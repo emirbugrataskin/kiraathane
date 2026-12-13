@@ -9,6 +9,7 @@ Belirsiz kalan noktalarda verilen kararlar. Her satır: **ne** seçildi, kısaca
 - **Router `react-router` paketinden:** v7'den beri `react-router-dom` sadece yeniden dışa aktarım; `HashRouter` ana pakette.
 - **`base` sabiti `app.config.ts`'te:** `vite.config.ts` oradan okur; uygulama kodu `import.meta.env.BASE_URL` kullanır. Repo adı değişirse tek satır.
 - **Fontlar pakete gömülü (`@fontsource-variable/*`):** Kurumsal ağlarda Google Fonts engelli olabilir. (İlk sürümdeki tebeşir fontu Caveat, tasarım sistemi değişince kaldırıldı; bkz. Tasarım.)
+- **Workflow action sürümleri (`checkout@v7` vb.):** Repo SHA-256 nesne biçiminde; `actions/checkout@v4` 64 haneli commit'i çekemeyip CI'ı düşürüyordu. SHA-256 desteği olan güncel ana sürümlere geçildi.
 - **Ayrı `ci.yml`:** PR'larda lint + test + build koşar; soru/içerik PR'ları otomatik doğrulanır. Deploy sadece `main`'e push'ta.
 
 ## Tasarım
