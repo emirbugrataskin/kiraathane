@@ -1,0 +1,145 @@
+@import 'tailwindcss';
+
+@theme {
+  /* Çay kahvesi — arka planlar */
+  --color-tea-950: #150b08;
+  --color-tea-900: #1f120d;
+  --color-tea-800: #2d1a12;
+  --color-tea-700: #43271a;
+  --color-tea-600: #5f3a26;
+  --color-tea-500: #875537;
+  --color-tea-400: #b07c56;
+  --color-tea-300: #cfa37d;
+  --color-tea-200: #e3c7a8;
+
+  /* Bordo */
+  --color-wine-900: #3a0f19;
+  --color-wine-800: #561524;
+  --color-wine-700: #751d30;
+
+  /* Krem — kartlar */
+  --color-cream-50: #fdf8ee;
+  --color-cream-100: #f7eedc;
+  --color-cream-200: #eddfc4;
+  --color-cream-300: #dcc8a2;
+  --color-cream-400: #c2a878;
+
+  /* İnce belli bardak kırmızısı — vurgu */
+  --color-glass-300: #f08a7c;
+  --color-glass-400: #e4574a;
+  --color-glass-500: #cc3329;
+  --color-glass-600: #a9261f;
+  --color-glass-700: #861d18;
+
+  /* Dem — sıcak kehribar, süre/uyarı */
+  --color-dem-300: #f5c078;
+  --color-dem-400: #eba045;
+  --color-dem-500: #d47f22;
+  --color-dem-600: #a85f14;
+
+  /* Kara tahta */
+  --color-board-900: #17211c;
+  --color-board-800: #1f2c25;
+  --color-board-700: #2b3b32;
+  --color-chalk: #f1efe4;
+
+  --color-ok: #3fa66a;
+
+  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-chalk: 'Caveat Variable', 'Segoe Print', 'Bradley Hand', cursive;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, monospace;
+
+  --animate-steam: steam 2.4s ease-in-out infinite;
+  --animate-pop: pop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both;
+  --animate-rise: rise 0.45s ease-out both;
+  --animate-fall: fall 2.6s linear forwards;
+  --animate-pulse-soft: pulse-soft 1.6s ease-in-out infinite;
+  --animate-shake: shake 0.35s ease-in-out;
+
+  @keyframes steam {
+    0% { transform: translateY(4px) scaleX(1); opacity: 0; }
+    30% { opacity: 0.85; }
+    100% { transform: translateY(-14px) scaleX(1.4); opacity: 0; }
+  }
+  @keyframes pop {
+    0% { transform: scale(0.6); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes rise {
+    0% { transform: translateY(12px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes fall {
+    0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+    10% { opacity: 1; }
+    100% { transform: translateY(110vh) rotate(var(--spin, 180deg)); opacity: 0.9; }
+  }
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+}
+
+@layer base {
+  html {
+    color-scheme: dark;
+    background-color: var(--color-tea-950);
+  }
+  body {
+    min-height: 100vh;
+    font-family: var(--font-sans);
+    color: var(--color-cream-100);
+    background:
+      radial-gradient(1200px 600px at 15% -10%, rgb(117 29 48 / 0.35), transparent 60%),
+      radial-gradient(900px 500px at 100% 0%, rgb(135 85 55 / 0.22), transparent 55%),
+      linear-gradient(180deg, var(--color-tea-900), var(--color-tea-950));
+    background-attachment: fixed;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection {
+    background: var(--color-glass-500);
+    color: var(--color-cream-50);
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-dem-400);
+    outline-offset: 2px;
+  }
+  button:not(:disabled),
+  [role='button']:not([aria-disabled='true']) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  /* Kara tahta zemini: hafif tebeşir tozu dokusu */
+  .blackboard {
+    background:
+      radial-gradient(600px 200px at 20% 10%, rgb(241 239 228 / 0.06), transparent 70%),
+      radial-gradient(500px 240px at 85% 90%, rgb(241 239 228 / 0.05), transparent 70%),
+      linear-gradient(160deg, var(--color-board-800), var(--color-board-900));
+    border: 6px solid #5a3a22;
+    box-shadow:
+      inset 0 0 0 1px rgb(0 0 0 / 0.4),
+      0 10px 30px rgb(0 0 0 / 0.35);
+  }
+  .chalk {
+    font-family: var(--font-chalk);
+    color: var(--color-chalk);
+    text-shadow: 0 0 1px rgb(241 239 228 / 0.5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
