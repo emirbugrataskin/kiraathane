@@ -1,0 +1,48 @@
+name: Soru önerisi
+description: Pasaparola ya da Tahmin Pokeri için yeni bir soru öner. Kod bilmen gerekmez.
+title: "Soru: "
+labels: ["içerik"]
+body:
+  - type: dropdown
+    id: game
+    attributes:
+      label: Hangi oyun?
+      options:
+        - Pasaparola
+        - Tahmin Pokeri
+    validations:
+      required: true
+  - type: textarea
+    id: question
+    attributes:
+      label: Soru
+      description: >
+        Pasaparola için harfi ve ipucunu yaz ("K ile başlar: LinkedIn'de doğan mesaj kuyruğu sistemi").
+        Tahmin Pokeri için cevabı tek bir sayı olan bir soru yaz ("Kızılırmak kaç km uzunluğundadır?").
+    validations:
+      required: true
+  - type: input
+    id: answer
+    attributes:
+      label: Cevap
+      description: Pasaparola'da kabul edilecek tüm yazımları virgülle ayır. Tahmin Pokeri'nde sayıyı birimiyle yaz.
+      placeholder: "Kafka, Apache Kafka   /   1355 km"
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Kategori
+      options:
+        - Yazılım ve teknoloji
+        - Genel kültür
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Kaynak (Tahmin Pokeri için zorunlu)
+      description: Sayının nereden geldiği; mümkünse bir bağlantı.
+  - type: markdown
+    attributes:
+      value: Kendin eklemek istersen [içerik kılavuzu](../blob/main/docs/CONTENT.md) iki dakikada anlatıyor.

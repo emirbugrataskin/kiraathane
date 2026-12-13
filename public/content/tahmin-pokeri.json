@@ -1,0 +1,803 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "question": "Ray Tomlinson ağ üzerinden ilk e-postayı hangi yıl gönderdi?",
+      "answer": 1971,
+      "unit": "yıl",
+      "source": "Wikipedia — Ray Tomlinson — https://en.wikipedia.org/wiki/Ray_Tomlinson",
+      "category": "tech"
+    },
+    {
+      "question": "CERN'deki ilk web sitesi (info.cern.ch) hangi yıl herkese açık olarak duyuruldu?",
+      "answer": 1991,
+      "unit": "yıl",
+      "source": "CERN, The birth of the Web — https://home.cern/science/computing/birth-web",
+      "category": "tech"
+    },
+    {
+      "question": "Linus Torvalds Git'in ilk sürümünü hangi yıl yayımladı?",
+      "answer": 2005,
+      "unit": "yıl",
+      "source": "Wikipedia — Git — https://en.wikipedia.org/wiki/Git",
+      "category": "tech"
+    },
+    {
+      "question": "GitHub hangi yıl kullanıma açıldı?",
+      "answer": 2008,
+      "unit": "yıl",
+      "source": "Wikipedia — GitHub — https://en.wikipedia.org/wiki/GitHub",
+      "category": "tech"
+    },
+    {
+      "question": "Java programlama dilinin ilk genel sürümü hangi yıl duyuruldu?",
+      "answer": 1995,
+      "unit": "yıl",
+      "source": "Wikipedia — Java (programming language) — https://en.wikipedia.org/wiki/Java_(programming_language)",
+      "category": "tech"
+    },
+    {
+      "question": "İnternetin ilk .com alan adı olan symbolics.com hangi yıl tescil edildi?",
+      "answer": 1985,
+      "unit": "yıl",
+      "source": "Wikipedia — Symbolics — https://en.wikipedia.org/wiki/Symbolics",
+      "category": "tech"
+    },
+    {
+      "question": "İşaretli 32 bit Unix zaman sayacı hangi yıl taşacak (\"Y2K38\" problemi)?",
+      "answer": 2038,
+      "unit": "yıl",
+      "source": "Wikipedia — Year 2038 problem — https://en.wikipedia.org/wiki/Year_2038_problem",
+      "category": "tech"
+    },
+    {
+      "question": "Brendan Eich, JavaScript'in ilk prototipini 1995'te kaç günde yazdı?",
+      "answer": 10,
+      "unit": "gün",
+      "source": "Wikipedia — JavaScript — https://en.wikipedia.org/wiki/JavaScript",
+      "category": "tech"
+    },
+    {
+      "question": "Standart 3,5 inçlik yüksek yoğunluklu (HD) disketin kapasitesi kaç MB'tır?",
+      "answer": 1.44,
+      "unit": "MB",
+      "source": "Wikipedia — Floppy disk — https://en.wikipedia.org/wiki/Floppy_disk",
+      "category": "tech"
+    },
+    {
+      "question": "Apollo Güdüm Bilgisayarı'nın silinebilir belleği (RAM) kaç kelimelikti (word)?",
+      "answer": 2048,
+      "unit": "kelime",
+      "source": "Wikipedia — Apollo Guidance Computer — https://en.wikipedia.org/wiki/Apollo_Guidance_Computer",
+      "category": "tech"
+    },
+    {
+      "question": "1956'da tanıtılan ilk sabit disk IBM 350'nin kapasitesi yaklaşık kaç MB'tı?",
+      "answer": 3.75,
+      "unit": "MB",
+      "source": "Wikipedia — IBM 305 RAMAC — https://en.wikipedia.org/wiki/IBM_305_RAMAC",
+      "category": "tech"
+    },
+    {
+      "question": "1945'te tamamlanan ENIAC bilgisayarı yaklaşık kaç ton ağırlığındaydı?",
+      "answer": 27,
+      "unit": "ton",
+      "source": "Wikipedia — ENIAC — https://en.wikipedia.org/wiki/ENIAC",
+      "category": "tech"
+    },
+    {
+      "question": "ENIAC bilgisayarında yaklaşık kaç bin vakum tüpü vardı?",
+      "answer": 18,
+      "unit": "bin adet",
+      "source": "Wikipedia — ENIAC — https://en.wikipedia.org/wiki/ENIAC",
+      "category": "tech"
+    },
+    {
+      "question": "1989 çıkışlı orijinal Game Boy'un işlemcisi yaklaşık kaç MHz hızında çalışıyordu?",
+      "answer": 4.19,
+      "unit": "MHz",
+      "source": "Wikipedia — Game Boy — https://en.wikipedia.org/wiki/Game_Boy",
+      "category": "tech"
+    },
+    {
+      "question": "1981 çıkışlı ilk IBM PC'nin (model 5150) işlemcisi kaç MHz hızında çalışıyordu?",
+      "answer": 4.77,
+      "unit": "MHz",
+      "source": "Wikipedia — IBM Personal Computer — https://en.wikipedia.org/wiki/IBM_Personal_Computer",
+      "category": "tech"
+    },
+    {
+      "question": "IPv4 adres uzayında toplam yaklaşık kaç milyar adres vardır?",
+      "answer": 4.29,
+      "unit": "milyar",
+      "source": "Wikipedia — IPv4 (2^32 = 4.294.967.296) — https://en.wikipedia.org/wiki/IPv4",
+      "category": "tech"
+    },
+    {
+      "question": "SSH'nin varsayılan port numarası kaçtır?",
+      "answer": 22,
+      "unit": "port no",
+      "source": "IANA Service Name and Transport Protocol Port Number Registry — https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml",
+      "category": "tech"
+    },
+    {
+      "question": "PostgreSQL'in varsayılan port numarası kaçtır?",
+      "answer": 5432,
+      "unit": "port no",
+      "source": "PostgreSQL resmî dokümantasyonu (Connections and Authentication: port)",
+      "category": "tech"
+    },
+    {
+      "question": "Redis'in varsayılan port numarası kaçtır?",
+      "answer": 6379,
+      "unit": "port no",
+      "source": "Wikipedia — Redis — https://en.wikipedia.org/wiki/Redis",
+      "category": "tech"
+    },
+    {
+      "question": "MongoDB'nin (mongod) varsayılan port numarası kaçtır?",
+      "answer": 27017,
+      "unit": "port no",
+      "source": "MongoDB Manual — Default MongoDB Port",
+      "category": "tech"
+    },
+    {
+      "question": "Standart (7 bit) ASCII tablosunda toplam kaç karakter kodu vardır?",
+      "answer": 128,
+      "unit": "adet",
+      "source": "Wikipedia — ASCII — https://en.wikipedia.org/wiki/ASCII",
+      "category": "tech"
+    },
+    {
+      "question": "TCP'de kullanılabilecek en büyük port numarası kaçtır?",
+      "answer": 65535,
+      "unit": "port no",
+      "source": "RFC 793 (16 bit port alanı) — https://www.rfc-editor.org/rfc/rfc793",
+      "category": "tech"
+    },
+    {
+      "question": "İşaretli 32 bit tam sayının (int32) alabileceği en büyük değer yaklaşık kaç milyardır?",
+      "answer": 2.147,
+      "unit": "milyar",
+      "source": "Wikipedia — 2,147,483,647 — https://en.wikipedia.org/wiki/2,147,483,647",
+      "category": "tech"
+    },
+    {
+      "question": "ANSI C (C89) standardında kaç anahtar sözcük (keyword) tanımlıdır?",
+      "answer": 32,
+      "unit": "adet",
+      "source": "ANSI C (C89/C90) standardı; Kernighan & Ritchie, The C Programming Language, 2. baskı, Ek A",
+      "category": "tech"
+    },
+    {
+      "question": "Go programlama dilinde kaç anahtar sözcük (keyword) vardır?",
+      "answer": 25,
+      "unit": "adet",
+      "source": "The Go Programming Language Specification, Keywords — https://go.dev/ref/spec#Keywords",
+      "category": "tech"
+    },
+    {
+      "question": "1991'de yayımlanan Linux 0.01 çekirdeği yaklaşık kaç bin satır koddan oluşuyordu?",
+      "answer": 10,
+      "unit": "bin satır",
+      "source": "Wikipedia — Linux kernel (10.239 satır) — https://en.wikipedia.org/wiki/Linux_kernel",
+      "category": "tech"
+    },
+    {
+      "question": "2020 yılı başında Linux çekirdeğinin kaynak deposunda yaklaşık kaç milyon satır vardı?",
+      "answer": 27.8,
+      "unit": "milyon satır",
+      "source": "Phoronix, Ocak 2020 (Linux Git deposu istatistikleri); Wikipedia — Linux kernel",
+      "category": "tech"
+    },
+    {
+      "question": "Unicode kod uzayında (U+0000–U+10FFFF) toplam yaklaşık kaç milyon kod noktası vardır?",
+      "answer": 1.11,
+      "unit": "milyon",
+      "source": "Wikipedia — Code point (1.114.112 kod noktası) — https://en.wikipedia.org/wiki/Code_point",
+      "category": "tech"
+    },
+    {
+      "question": "UTF-8'de tek bir karakter (kod noktası) en fazla kaç bayt yer kaplar?",
+      "answer": 4,
+      "unit": "bayt",
+      "source": "RFC 3629 — https://www.rfc-editor.org/rfc/rfc3629",
+      "category": "tech"
+    },
+    {
+      "question": "Bir IPv6 adresi kaç bit uzunluğundadır?",
+      "answer": 128,
+      "unit": "bit",
+      "source": "Wikipedia — IPv6 — https://en.wikipedia.org/wiki/IPv6",
+      "category": "tech"
+    },
+    {
+      "question": "HTTP'deki şaka amaçlı \"I'm a teapot\" (Ben bir çaydanlığım) durum kodu kaçtır?",
+      "answer": 418,
+      "unit": "durum kodu",
+      "source": "RFC 2324 (HTCPCP) — https://www.rfc-editor.org/rfc/rfc2324",
+      "category": "tech"
+    },
+    {
+      "question": "1971'de çıkan ilk ticari mikroişlemci Intel 4004'te yaklaşık kaç transistör vardı?",
+      "answer": 2300,
+      "unit": "transistör",
+      "source": "Wikipedia — Intel 4004 — https://en.wikipedia.org/wiki/Intel_4004",
+      "category": "tech"
+    },
+    {
+      "question": "2020'de tanıtılan Apple M1 yongasında kaç milyar transistör bulunur?",
+      "answer": 16,
+      "unit": "milyar transistör",
+      "source": "Apple basın bülteni, Kasım 2020; Wikipedia — Apple M1 — https://en.wikipedia.org/wiki/Apple_M1",
+      "category": "tech"
+    },
+    {
+      "question": "Standart tam boy ABD düzeni (ANSI) Windows klavyesinde kaç tuş bulunur?",
+      "answer": 104,
+      "unit": "tuş",
+      "source": "Wikipedia — Keyboard layout — https://en.wikipedia.org/wiki/Keyboard_layout",
+      "category": "tech"
+    },
+    {
+      "question": "Standart GSM 7 bit kodlamasıyla tek bir SMS en fazla kaç karakter içerebilir?",
+      "answer": 160,
+      "unit": "karakter",
+      "source": "Wikipedia — SMS — https://en.wikipedia.org/wiki/SMS",
+      "category": "tech"
+    },
+    {
+      "question": "Bitcoin protokolüne göre üretilebilecek azami bitcoin miktarı kaç milyondur?",
+      "answer": 21,
+      "unit": "milyon BTC",
+      "source": "Wikipedia — Bitcoin — https://en.wikipedia.org/wiki/Bitcoin",
+      "category": "tech"
+    },
+    {
+      "question": "Standart ses CD'si (Red Book) başlangıçta kaç dakikalık müzik alacak şekilde tasarlandı?",
+      "answer": 74,
+      "unit": "dakika",
+      "source": "Wikipedia — Compact Disc Digital Audio — https://en.wikipedia.org/wiki/Compact_Disc_Digital_Audio",
+      "category": "tech"
+    },
+    {
+      "question": "Tek katmanlı, tek yüzlü standart bir DVD'nin kapasitesi kaç GB'tır?",
+      "answer": 4.7,
+      "unit": "GB",
+      "source": "Wikipedia — DVD — https://en.wikipedia.org/wiki/DVD",
+      "category": "tech"
+    },
+    {
+      "question": "Google'ın adına ilham veren \"googol\" sayısında 1'in arkasında kaç sıfır vardır?",
+      "answer": 100,
+      "unit": "sıfır",
+      "source": "Wikipedia — Googol — https://en.wikipedia.org/wiki/Googol",
+      "category": "tech"
+    },
+    {
+      "question": "Standart Ethernet'te varsayılan MTU (azami paket yükü) kaç bayttır?",
+      "answer": 1500,
+      "unit": "bayt",
+      "source": "Wikipedia — Maximum transmission unit — https://en.wikipedia.org/wiki/Maximum_transmission_unit",
+      "category": "tech"
+    },
+    {
+      "question": "DNS kök sunucularının (a.root-servers.net, b.root-servers.net ...) kaç farklı adı vardır?",
+      "answer": 13,
+      "unit": "adet",
+      "source": "Wikipedia — Root name server — https://en.wikipedia.org/wiki/Root_name_server",
+      "category": "tech"
+    },
+    {
+      "question": "Microsoft, 2018'de GitHub'ı kaç milyar dolara satın aldığını duyurdu?",
+      "answer": 7.5,
+      "unit": "milyar dolar",
+      "source": "Microsoft basın bülteni, Haziran 2018; Wikipedia — GitHub — https://en.wikipedia.org/wiki/GitHub",
+      "category": "tech"
+    },
+    {
+      "question": "Facebook, 2014'te WhatsApp'ı yaklaşık kaç milyar dolara satın alacağını duyurdu?",
+      "answer": 19,
+      "unit": "milyar dolar",
+      "source": "Wikipedia — WhatsApp — https://en.wikipedia.org/wiki/WhatsApp",
+      "category": "tech"
+    },
+    {
+      "question": "1985 çıkışlı Super Mario Bros. oyununun NES kartuşundaki verinin tamamı yaklaşık kaç KB'tır?",
+      "answer": 40,
+      "unit": "KB",
+      "source": "NESdev Wiki — NROM kartuş (32 KB program + 8 KB grafik verisi)",
+      "category": "tech"
+    },
+    {
+      "question": "4K UHD (3840×2160) çözünürlüklü bir ekranda yaklaşık kaç milyon piksel vardır?",
+      "answer": 8.3,
+      "unit": "milyon piksel",
+      "source": "Wikipedia — 4K resolution (3840 × 2160 = 8.294.400) — https://en.wikipedia.org/wiki/4K_resolution",
+      "category": "tech"
+    },
+    {
+      "question": "En büyük QR kod sürümünün (Sürüm 40) bir kenarında kaç modül (kare) bulunur?",
+      "answer": 177,
+      "unit": "modül",
+      "source": "Wikipedia — QR code — https://en.wikipedia.org/wiki/QR_code",
+      "category": "tech"
+    },
+    {
+      "question": "Git'in SHA-1 commit özeti onaltılık (hex) gösterimde kaç karakter uzunluğundadır?",
+      "answer": 40,
+      "unit": "karakter",
+      "source": "Wikipedia — SHA-1 (160 bit = 40 hex karakter) — https://en.wikipedia.org/wiki/SHA-1",
+      "category": "tech"
+    },
+    {
+      "question": "Bir UUID, standart metin gösteriminde tireler dahil kaç karakterden oluşur?",
+      "answer": 36,
+      "unit": "karakter",
+      "source": "RFC 4122 — https://www.rfc-editor.org/rfc/rfc4122",
+      "category": "tech"
+    },
+    {
+      "question": "Python'da \"import this\" ile görülen Python'un Zen'i kaç ilkeden (satırdan) oluşur?",
+      "answer": 19,
+      "unit": "ilke",
+      "source": "PEP 20 — The Zen of Python — https://peps.python.org/pep-0020/",
+      "category": "tech"
+    },
+    {
+      "question": "\"Gang of Four\" imzalı Design Patterns kitabında kaç tasarım kalıbı anlatılır?",
+      "answer": 23,
+      "unit": "kalıp",
+      "source": "Wikipedia — Design Patterns — https://en.wikipedia.org/wiki/Design_Patterns",
+      "category": "tech"
+    },
+    {
+      "question": "2001'de yayımlanan Çevik Yazılım Manifestosu'nu (Agile Manifesto) kaç kişi imzaladı?",
+      "answer": 17,
+      "unit": "kişi",
+      "source": "Manifesto for Agile Software Development — https://agilemanifesto.org/",
+      "category": "tech"
+    },
+    {
+      "question": "Windows API'sindeki klasik MAX_PATH sınırı kaç karakterdir?",
+      "answer": 260,
+      "unit": "karakter",
+      "source": "Microsoft Learn — Maximum Path Length Limitation — https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation",
+      "category": "tech"
+    },
+    {
+      "question": "YouTube'a 2005'te yüklenen ilk video \"Me at the zoo\" kaç saniye sürer?",
+      "answer": 19,
+      "unit": "saniye",
+      "source": "Wikipedia — Me at the zoo — https://en.wikipedia.org/wiki/Me_at_the_zoo",
+      "category": "tech"
+    },
+    {
+      "question": "2000 yılında çıkan Nokia 3310 toplamda yaklaşık kaç milyon adet sattı?",
+      "answer": 126,
+      "unit": "milyon adet",
+      "source": "Wikipedia — Nokia 3310 — https://en.wikipedia.org/wiki/Nokia_3310",
+      "category": "tech"
+    },
+    {
+      "question": "USB 2.0 (Hi-Speed) standardının azami veri aktarım hızı kaç Mbit/s'dir?",
+      "answer": 480,
+      "unit": "Mbit/s",
+      "source": "Wikipedia — USB — https://en.wikipedia.org/wiki/USB",
+      "category": "tech"
+    },
+    {
+      "question": "Cat 5e/Cat 6 bakır Ethernet kablosunda standart azami segment uzunluğu kaç metredir?",
+      "answer": 100,
+      "unit": "metre",
+      "source": "Wikipedia — Ethernet over twisted pair — https://en.wikipedia.org/wiki/Ethernet_over_twisted_pair",
+      "category": "tech"
+    },
+    {
+      "question": "GPS uyduları Dünya yüzeyinden yaklaşık kaç km yükseklikte yörüngede döner?",
+      "answer": 20200,
+      "unit": "km",
+      "source": "Wikipedia — Global Positioning System — https://en.wikipedia.org/wiki/Global_Positioning_System",
+      "category": "tech"
+    },
+    {
+      "question": "Türkiye'nin yüzölçümü yaklaşık kaç bin km²'dir?",
+      "answer": 783.6,
+      "unit": "bin km²",
+      "source": "Vikipedi — Türkiye (783.562 km²) — https://tr.wikipedia.org/wiki/Türkiye",
+      "category": "general"
+    },
+    {
+      "question": "İstanbul Boğazı'nın uzunluğu yaklaşık kaç km'dir?",
+      "answer": 30,
+      "unit": "km",
+      "source": "Vikipedi — İstanbul Boğazı — https://tr.wikipedia.org/wiki/İstanbul_Boğazı",
+      "category": "general"
+    },
+    {
+      "question": "2020'de açıklanan güncel ölçüme göre Everest Dağı'nın yüksekliği yaklaşık kaç metredir?",
+      "answer": 8849,
+      "unit": "metre",
+      "source": "Wikipedia — Mount Everest (8.848,86 m) — https://en.wikipedia.org/wiki/Mount_Everest",
+      "category": "general"
+    },
+    {
+      "question": "Türkiye'nin en yüksek noktası olan Ağrı Dağı'nın yüksekliği kaç metredir?",
+      "answer": 5137,
+      "unit": "metre",
+      "source": "Vikipedi — Ağrı Dağı — https://tr.wikipedia.org/wiki/Ağrı_Dağı",
+      "category": "general"
+    },
+    {
+      "question": "Dünya ile Ay arasındaki ortalama uzaklık yaklaşık kaç bin km'dir?",
+      "answer": 384.4,
+      "unit": "bin km",
+      "source": "Wikipedia — Lunar distance — https://en.wikipedia.org/wiki/Lunar_distance",
+      "category": "general"
+    },
+    {
+      "question": "Türkiye'de kaç il vardır?",
+      "answer": 81,
+      "unit": "il",
+      "source": "Vikipedi — Türkiye'nin illeri — https://tr.wikipedia.org/wiki/Türkiye'nin_illeri",
+      "category": "general"
+    },
+    {
+      "question": "Türkiye'nin en büyük gölü olan Van Gölü'nün yüzölçümü yaklaşık kaç km²'dir?",
+      "answer": 3713,
+      "unit": "km²",
+      "source": "Vikipedi — Van Gölü — https://tr.wikipedia.org/wiki/Van_Gölü",
+      "category": "general"
+    },
+    {
+      "question": "Türkiye'nin en uzun nehri olan Kızılırmak'ın uzunluğu kaç km'dir?",
+      "answer": 1355,
+      "unit": "km",
+      "source": "Vikipedi — Kızılırmak — https://tr.wikipedia.org/wiki/Kızılırmak",
+      "category": "general"
+    },
+    {
+      "question": "Türkiye'nin kaç ülkeyle kara sınırı vardır?",
+      "answer": 8,
+      "unit": "ülke",
+      "source": "Vikipedi — Türkiye — https://tr.wikipedia.org/wiki/Türkiye",
+      "category": "general"
+    },
+    {
+      "question": "1915 Çanakkale Köprüsü'nün iki kulesi arasındaki orta açıklık kaç metredir?",
+      "answer": 2023,
+      "unit": "metre",
+      "source": "Vikipedi — 1915 Çanakkale Köprüsü — https://tr.wikipedia.org/wiki/1915_Çanakkale_Köprüsü",
+      "category": "general"
+    },
+    {
+      "question": "Işığın boşluktaki hızı saniyede yaklaşık kaç bin km'dir?",
+      "answer": 299.8,
+      "unit": "bin km/s",
+      "source": "Wikipedia — Speed of light (299.792.458 m/s) — https://en.wikipedia.org/wiki/Speed_of_light",
+      "category": "general"
+    },
+    {
+      "question": "Yetişkin bir insanın vücudunda kaç kemik bulunur?",
+      "answer": 206,
+      "unit": "kemik",
+      "source": "Wikipedia — Human skeleton — https://en.wikipedia.org/wiki/Human_skeleton",
+      "category": "general"
+    },
+    {
+      "question": "Yirmilik dişler dahil yetişkin bir insanda toplam kaç diş bulunur?",
+      "answer": 32,
+      "unit": "diş",
+      "source": "Wikipedia — Human tooth — https://en.wikipedia.org/wiki/Human_tooth",
+      "category": "general"
+    },
+    {
+      "question": "2016'dan itibaren periyodik tabloda adı onaylanmış kaç element bulunur?",
+      "answer": 118,
+      "unit": "element",
+      "source": "Wikipedia — Periodic table — https://en.wikipedia.org/wiki/Periodic_table",
+      "category": "general"
+    },
+    {
+      "question": "Sesin 20 °C'deki havada hızı saniyede yaklaşık kaç metredir?",
+      "answer": 343,
+      "unit": "m/s",
+      "source": "Wikipedia — Speed of sound — https://en.wikipedia.org/wiki/Speed_of_sound",
+      "category": "general"
+    },
+    {
+      "question": "Güneş ışığının Dünya'ya ulaşması ortalama yaklaşık kaç dakika sürer?",
+      "answer": 8.3,
+      "unit": "dakika",
+      "source": "Wikipedia — Astronomical unit (yaklaşık 499 ışık saniyesi) — https://en.wikipedia.org/wiki/Astronomical_unit",
+      "category": "general"
+    },
+    {
+      "question": "Dünya ile Güneş arasındaki ortalama uzaklık yaklaşık kaç milyon km'dir?",
+      "answer": 149.6,
+      "unit": "milyon km",
+      "source": "Wikipedia — Astronomical unit — https://en.wikipedia.org/wiki/Astronomical_unit",
+      "category": "general"
+    },
+    {
+      "question": "Dünya'nın ekvator çevresi yaklaşık kaç km'dir?",
+      "answer": 40075,
+      "unit": "km",
+      "source": "Wikipedia — Earth — https://en.wikipedia.org/wiki/Earth",
+      "category": "general"
+    },
+    {
+      "question": "Okyanusların en derin noktası olan Mariana Çukuru yaklaşık kaç km derinliğindedir?",
+      "answer": 11,
+      "unit": "km",
+      "source": "Wikipedia — Challenger Deep — https://en.wikipedia.org/wiki/Challenger_Deep",
+      "category": "general"
+    },
+    {
+      "question": "Güneş'in yüzey sıcaklığı yaklaşık kaç °C'dir?",
+      "answer": 5500,
+      "unit": "°C",
+      "source": "Wikipedia — Sun (etkin sıcaklık 5.772 K) — https://en.wikipedia.org/wiki/Sun",
+      "category": "general"
+    },
+    {
+      "question": "Güncel ölçümlere göre evrenin yaşı yaklaşık kaç milyar yıldır?",
+      "answer": 13.8,
+      "unit": "milyar yıl",
+      "source": "Wikipedia — Age of the universe — https://en.wikipedia.org/wiki/Age_of_the_universe",
+      "category": "general"
+    },
+    {
+      "question": "Uluslararası Uzay İstasyonu Dünya çevresinde saatte yaklaşık kaç km hızla döner?",
+      "answer": 27600,
+      "unit": "km/sa",
+      "source": "Wikipedia — International Space Station — https://en.wikipedia.org/wiki/International_Space_Station",
+      "category": "general"
+    },
+    {
+      "question": "Dünya atmosferinin (kuru hava) hacimce yaklaşık yüzde kaçı azottur?",
+      "answer": 78,
+      "unit": "%",
+      "source": "Wikipedia — Atmosphere of Earth — https://en.wikipedia.org/wiki/Atmosphere_of_Earth",
+      "category": "general"
+    },
+    {
+      "question": "Dünya yüzeyinin yaklaşık yüzde kaçı okyanuslarla kaplıdır?",
+      "answer": 71,
+      "unit": "%",
+      "source": "Wikipedia — Ocean — https://en.wikipedia.org/wiki/Ocean",
+      "category": "general"
+    },
+    {
+      "question": "İnsan genomunda (tek takım kromozomda) yaklaşık kaç milyar baz çifti bulunur?",
+      "answer": 3,
+      "unit": "milyar baz çifti",
+      "source": "Wikipedia — Human genome — https://en.wikipedia.org/wiki/Human_genome",
+      "category": "general"
+    },
+    {
+      "question": "Dakikada 70 atışla çalışan bir insan kalbi bir günde yaklaşık kaç bin kez atar?",
+      "answer": 100,
+      "unit": "bin atış",
+      "source": "Hesap: 70 × 60 × 24 = 100.800; Wikipedia — Heart rate — https://en.wikipedia.org/wiki/Heart_rate",
+      "category": "general"
+    },
+    {
+      "question": "Bir ahtapotun kaç kalbi vardır?",
+      "answer": 3,
+      "unit": "kalp",
+      "source": "Wikipedia — Octopus — https://en.wikipedia.org/wiki/Octopus",
+      "category": "general"
+    },
+    {
+      "question": "Bir zürafanın boynunda kaç omur bulunur?",
+      "answer": 7,
+      "unit": "omur",
+      "source": "Wikipedia — Giraffe — https://en.wikipedia.org/wiki/Giraffe",
+      "category": "general"
+    },
+    {
+      "question": "Bir günde kaç saniye vardır?",
+      "answer": 86400,
+      "unit": "saniye",
+      "source": "Hesap: 24 × 60 × 60 = 86.400",
+      "category": "general"
+    },
+    {
+      "question": "1 milyon saniye yaklaşık kaç gün eder?",
+      "answer": 11.57,
+      "unit": "gün",
+      "source": "Hesap: 1.000.000 / 86.400 ≈ 11,57",
+      "category": "general"
+    },
+    {
+      "question": "UEFA'nın standart kabul ettiği futbol sahasının uzunluğu kaç metredir?",
+      "answer": 105,
+      "unit": "metre",
+      "source": "Wikipedia — Football pitch (105 × 68 m) — https://en.wikipedia.org/wiki/Football_pitch",
+      "category": "general"
+    },
+    {
+      "question": "Futbolda iki kale direği arasındaki mesafe kaç metredir?",
+      "answer": 7.32,
+      "unit": "metre",
+      "source": "IFAB Oyun Kuralları, Kural 1; Wikipedia — Football pitch — https://en.wikipedia.org/wiki/Football_pitch",
+      "category": "general"
+    },
+    {
+      "question": "Basketbolda potanın (çemberin) yerden yüksekliği kaç metredir?",
+      "answer": 3.05,
+      "unit": "metre",
+      "source": "FIBA Resmî Basketbol Kuralları (çember yüksekliği 3,05 m)",
+      "category": "general"
+    },
+    {
+      "question": "Resmî maraton mesafesi kaç km'dir?",
+      "answer": 42.195,
+      "unit": "km",
+      "source": "Wikipedia — Marathon — https://en.wikipedia.org/wiki/Marathon",
+      "category": "general"
+    },
+    {
+      "question": "Snookerde tek el sırasında yapılabilecek standart en yüksek sayı (maksimum break) kaçtır?",
+      "answer": 147,
+      "unit": "sayı",
+      "source": "Wikipedia — Maximum break — https://en.wikipedia.org/wiki/Maximum_break",
+      "category": "general"
+    },
+    {
+      "question": "Bir satranç tahtasında kaç kare vardır?",
+      "answer": 64,
+      "unit": "kare",
+      "source": "Wikipedia — Chessboard — https://en.wikipedia.org/wiki/Chessboard",
+      "category": "general"
+    },
+    {
+      "question": "Standart 19×19'luk Go tahtasında taş konulabilecek kaç kesişim noktası vardır?",
+      "answer": 361,
+      "unit": "nokta",
+      "source": "Wikipedia — Go (game) — https://en.wikipedia.org/wiki/Go_(game)",
+      "category": "general"
+    },
+    {
+      "question": "Standart bir piyanoda kaç tuş bulunur?",
+      "answer": 88,
+      "unit": "tuş",
+      "source": "Wikipedia — Piano — https://en.wikipedia.org/wiki/Piano",
+      "category": "general"
+    },
+    {
+      "question": "Bir tavla setinde iki oyuncunun toplam kaç pulu vardır?",
+      "answer": 30,
+      "unit": "pul",
+      "source": "Vikipedi — Tavla — https://tr.wikipedia.org/wiki/Tavla",
+      "category": "general"
+    },
+    {
+      "question": "Bir okey takımında sahte okeyler dahil toplam kaç taş bulunur?",
+      "answer": 106,
+      "unit": "taş",
+      "source": "Vikipedi — Okey — https://tr.wikipedia.org/wiki/Okey",
+      "category": "general"
+    },
+    {
+      "question": "3×3×3 Rubik küpünün yaklaşık kaç kentilyon (10^18) farklı dizilimi vardır?",
+      "answer": 43,
+      "unit": "kentilyon",
+      "source": "Wikipedia — Rubik's Cube (43.252.003.274.489.856.000) — https://en.wikipedia.org/wiki/Rubik's_Cube",
+      "category": "general"
+    },
+    {
+      "question": "Türk alfabesinde kaç harf vardır?",
+      "answer": 29,
+      "unit": "harf",
+      "source": "Vikipedi — Türk alfabesi — https://tr.wikipedia.org/wiki/Türk_alfabesi",
+      "category": "general"
+    },
+    {
+      "question": "Darphane'nin bastığı ziynet çeyrek altın yaklaşık kaç gram ağırlığındadır?",
+      "answer": 1.75,
+      "unit": "gram",
+      "source": "Darphane ve Damga Matbaası Genel Müdürlüğü — ziynet altını teknik özellikleri (çeyrek: 1,75 g, 22 ayar)",
+      "category": "general"
+    },
+    {
+      "question": "2016 verilerine göre Türkiye'de kişi başına yıllık çay tüketimi yaklaşık kaç kg'dır?",
+      "answer": 3.16,
+      "unit": "kg",
+      "source": "Wikipedia — List of countries by tea consumption per capita — https://en.wikipedia.org/wiki/List_of_countries_by_tea_consumption_per_capita",
+      "category": "general"
+    },
+    {
+      "question": "Bir A4 kâğıdının uzun kenarı kaç milimetredir?",
+      "answer": 297,
+      "unit": "mm",
+      "source": "Wikipedia — ISO 216 (210 × 297 mm) — https://en.wikipedia.org/wiki/ISO_216",
+      "category": "general"
+    },
+    {
+      "question": "Bir deniz mili kaç metredir?",
+      "answer": 1852,
+      "unit": "metre",
+      "source": "Wikipedia — Nautical mile — https://en.wikipedia.org/wiki/Nautical_mile",
+      "category": "general"
+    },
+    {
+      "question": "Dünyanın en yüksek binası Burj Khalifa'nın (Dubai) yüksekliği kaç metredir?",
+      "answer": 828,
+      "unit": "metre",
+      "source": "Wikipedia — Burj Khalifa — https://en.wikipedia.org/wiki/Burj_Khalifa",
+      "category": "general"
+    },
+    {
+      "question": "Çin'in 2012'de açıkladığı resmî ölçüme göre Çin Seddi'nin toplam uzunluğu yaklaşık kaç bin km'dir?",
+      "answer": 21.2,
+      "unit": "bin km",
+      "source": "Wikipedia — Great Wall of China (21.196 km) — https://en.wikipedia.org/wiki/Great_Wall_of_China",
+      "category": "general"
+    },
+    {
+      "question": "Dünyanın en yüksek şelalesi olan Angel Şelalesi'nin (Venezuela) yüksekliği kaç metredir?",
+      "answer": 979,
+      "unit": "metre",
+      "source": "Wikipedia — Angel Falls — https://en.wikipedia.org/wiki/Angel_Falls",
+      "category": "general"
+    },
+    {
+      "question": "Dünyanın en derin gölü olan Baykal Gölü'nün azami derinliği kaç metredir?",
+      "answer": 1642,
+      "unit": "metre",
+      "source": "Wikipedia — Lake Baikal — https://en.wikipedia.org/wiki/Lake_Baikal",
+      "category": "general"
+    },
+    {
+      "question": "2011'den itibaren Birleşmiş Milletler'in kaç üye devleti vardır?",
+      "answer": 193,
+      "unit": "ülke",
+      "source": "Wikipedia — Member states of the United Nations — https://en.wikipedia.org/wiki/Member_states_of_the_United_Nations",
+      "category": "general"
+    },
+    {
+      "question": "İstanbul hangi yıl fethedildi?",
+      "answer": 1453,
+      "unit": "yıl",
+      "source": "Vikipedi — İstanbul'un Fethi — https://tr.wikipedia.org/wiki/İstanbul'un_Fethi",
+      "category": "general"
+    },
+    {
+      "question": "Malazgirt Meydan Muharebesi hangi yıl yapıldı?",
+      "answer": 1071,
+      "unit": "yıl",
+      "source": "Vikipedi — Malazgirt Meydan Muharebesi — https://tr.wikipedia.org/wiki/Malazgirt_Meydan_Muharebesi",
+      "category": "general"
+    },
+    {
+      "question": "Türkiye'de Cumhuriyet hangi yıl ilan edildi?",
+      "answer": 1923,
+      "unit": "yıl",
+      "source": "Vikipedi — Türkiye — https://tr.wikipedia.org/wiki/Türkiye",
+      "category": "general"
+    },
+    {
+      "question": "İnsanoğlu Ay'a ilk kez hangi yıl ayak bastı?",
+      "answer": 1969,
+      "unit": "yıl",
+      "source": "Wikipedia — Apollo 11 — https://en.wikipedia.org/wiki/Apollo_11",
+      "category": "general"
+    },
+    {
+      "question": "Titanik hangi yıl battı?",
+      "answer": 1912,
+      "unit": "yıl",
+      "source": "Wikipedia — Titanic — https://en.wikipedia.org/wiki/Titanic",
+      "category": "general"
+    },
+    {
+      "question": "İlk modern Olimpiyat Oyunları hangi yıl Atina'da düzenlendi?",
+      "answer": 1896,
+      "unit": "yıl",
+      "source": "Wikipedia — 1896 Summer Olympics — https://en.wikipedia.org/wiki/1896_Summer_Olympics",
+      "category": "general"
+    }
+  ]
+}

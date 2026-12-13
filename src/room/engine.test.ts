@@ -1,0 +1,347 @@
+import { afterEach, describe, expect, it } from 'vitest';
+import { findGame } from '../games/registry';
+import type { PingPrivate, PingPublic, PingState } from '../games/ping/logic';
+import type { ContentLoader } from '../games/types';
+import { createMemoryStore } from '../lib/storage';
+import { startIntervalTicker } from '../lib/ticker';
+import { generateKeyPair } from '../net/crypto';
+import { MemoryHub, type MemoryTransport } from '../net/MemoryTransport';
+import { ClientSession } from './ClientSession';
+import { createHostState, HostEngine } from './HostEngine';
+import { HostStorage } from './hostStorage';
+import type { Identity } from './identity';
+import type { RoomView } from './types';
+
+const CODE = 'KXPR';
+const content: ContentLoader = { load: () => Promise.resolve(null) };
+
+async function waitFor(check: () => boolean, what = 'condition', timeoutMs = 3000): Promise<void> {
+  const started = Date.now();
+  while (!check()) {
+    if (Date.now() - started > timeoutMs) throw new Error(`timed out waiting for ${what}`);
+    await new Promise((resolve) => setTimeout(resolve, 5));
+  }
+}
+
+async function makeIdentity(id: string, name: string): Promise<Identity> {
+  return { id, name, ...(await generateKeyPair()) };
+}
+
+interface Table {
+  hub: MemoryHub;
+  store: ReturnType<typeof createMemoryStore>;
+  storage: HostStorage;
+  clock: { t: number };
+  hostIdentity: Identity;
+  notices: string[];
+  host: { engine: HostEngine; view: () => RoomView };
+  startHost(): Promise<{ engine: HostEngine; view: () => RoomView }>;
+  join(id: string, name: string, role?: 'player' | 'stage'): Promise<{ session: ClientSession; view: () => RoomView; transport: MemoryTransport }>;
+}
+
+const disposers: (() => void)[] = [];
+afterEach(() => {
+  for (const dispose of disposers.splice(0)) dispose();
+});
+
+async function makeTable(): Promise<Table> {
+  const hub = new MemoryHub();
+  const store = createMemoryStore();
+  const storage = new HostStorage(store);
+  const clock = { t: 1_000_000 };
+  const hostIdentity = await makeIdentity('host', 'Emir');
+  const notices: string[] = [];
+  storage.save(createHostState(CODE, hostIdentity, '#ff8a70', 'ping', clock.t, 42));
+
+  const startHost = async () => {
+    const state = storage.load(CODE);
+    if (!state) throw new Error('no stored table');
+    let view: RoomView | null = null;
+    const engine = new HostEngine({
+      state,
+      identity: hostIdentity,
+      transport: hub.transport(),
+      findGame,
+      defaultGameId: 'ping',
+      storage,
+      content,
+      onView: (v) => (view = v),
+      onNotice: (m) => notices.push(m),
+      now: () => clock.t,
+      ticker: startIntervalTicker,
+      flushMs: 2,
+      tickMs: 5,
+      heartbeatMs: 40,
+    });
+    disposers.push(() => engine.dispose());
+    await engine.start();
+    await waitFor(() => view?.pub != null, 'host first view');
+    return {
+      engine,
+      view: () => {
+        if (!view) throw new Error('no host view');
+        return view;
+      },
+    };
+  };
+
+  const join: Table['join'] = async (id, name, role = 'player') => {
+    let view: RoomView | null = null;
+    const transport = hub.transport();
+    const session = new ClientSession({
+      code: CODE,
+      identity: await makeIdentity(id, name),
+      role,
+      transport,
+      onView: (v) => (view = v),
+      now: () => clock.t,
+      helloRetryMs: 20,
+    });
+    disposers.push(() => session.dispose());
+    await session.start();
+    await waitFor(() => view?.status === 'joined', `${name} joined`);
+    return {
+      session,
+      transport,
+      view: () => {
+        if (!view) throw new Error('no client view');
+        return view;
+      },
+    };
+  };
+
+  const table: Table = { hub, store, storage, clock, hostIdentity, notices, host: await startHost(), startHost, join };
+  return table;
+}
+
+const pingPub = (view: RoomView): PingPublic => view.pub?.game?.pub as PingPublic;
+
+describe('host engine + client sessions', () => {
+  it('seats players, gives them distinct colours and de-duplicates names', async () => {
+    const t = await makeTable();
+    const ali = await t.join('p1', 'Ali');
+    const ali2 = await t.join('p2', 'ali');
+    await waitFor(() => ali.view().pub?.players.length === 3, 'three players');
+
+    const players = ali2.view().pub?.players ?? [];
+    expect(players.map((p) => p.name)).toEqual(['Emir', 'Ali', 'ali 2']);
+    expect(new Set(players.map((p) => p.color)).size).toBe(3);
+    await waitFor(() => t.host.view().pub?.players.every((p) => p.online) === true, 'all online');
+    expect(ali.view().hostOnline).toBe(true);
+  });
+
+  it('plays a whole game with encrypted actions and private views, then updates the scoreboard', async () => {
+    const t = await makeTable();
+    const ali = await t.join('p1', 'Ali');
+    const ece = await t.join('p2', 'Ece');
+    await waitFor(() => t.host.view().pub?.players.filter((p) => p.online).length === 3, 'presence');
+
+    t.host.engine.api.host?.setSettings('ping', { rounds: 2, secondsPerRound: 10 });
+    t.host.engine.api.host?.startGame();
+    await waitFor(() => ali.view().pub?.game != null && ali.view().priv != null && ece.view().priv != null, 'game start');
+
+    // Everyone got their own secret, and it matches what the host holds.
+    const hostState = t.storage.load(CODE)?.game?.state as PingState;
+    expect((ali.view().priv as PingPrivate).lucky).toBe(hostState.lucky.p1);
+    expect((ece.view().priv as PingPrivate).lucky).toBe(hostState.lucky.p2);
+    expect((t.host.view().priv as PingPrivate).lucky).toBe(hostState.lucky.host);
+
+    for (let round = 1; round <= 2; round++) {
+      await waitFor(() => pingPub(ali.view()).round === round, `round ${round}`);
+      t.clock.t += 1000;
+      ali.session.api.dispatchGame({ type: 'ping' });
+      ece.session.api.dispatchGame({ type: 'ping' });
+      await waitFor(() => t.host.view().pub?.game?.finished === true || pingPub(t.host.view()).pressed.length === 2, 'two pings');
+      t.host.engine.api.dispatchGame({ type: 'ping' });
+      await waitFor(
+        () => t.host.view().pub?.game?.finished === true || pingPub(t.host.view()).round === round + 1,
+        `round ${round} over`,
+      );
+    }
+
+    await waitFor(() => ece.view().pub?.game?.finished === true, 'finished for players');
+    const pub = ece.view().pub;
+    expect(pub?.game?.scores).toEqual({ host: 180, p1: 180, p2: 180 });
+    expect(pub?.session.totals).toEqual({ host: 180, p1: 180, p2: 180 });
+    expect(pub?.session.gamesPlayed).toBe(1);
+
+    // Nothing an eavesdropper could use: game actions are ciphertext, privates are ciphertext.
+    const actions = t.hub.log.filter((m) => m.t === 'action');
+    expect(actions.length).toBeGreaterThanOrEqual(4);
+    for (const a of actions) expect(a.t === 'action' && a.enc !== undefined && a.action === undefined).toBe(true);
+    const wire = JSON.stringify(t.hub.log);
+    expect(wire).not.toContain('"lucky"');
+
+    // Back to the table, and a second game adds to the totals.
+    t.host.engine.api.host?.backToLobby();
+    await waitFor(() => ali.view().pub?.game === null, 'lobby');
+    expect(ali.view().priv).toBeNull();
+  });
+
+  it('ignores game actions sent in clear text', async () => {
+    const t = await makeTable();
+    const ali = await t.join('p1', 'Ali');
+    await waitFor(() => t.host.view().pub?.players.filter((p) => p.online).length === 2, 'presence');
+    t.host.engine.api.host?.startGame();
+    await waitFor(() => ali.view().pub?.game != null, 'game start');
+
+    ali.transport.send({ t: 'action', from: 'p1', seq: t.clock.t + 5, action: { k: 'game', gameId: 'ping', a: { type: 'ping' } } });
+    await new Promise((resolve) => setTimeout(resolve, 40));
+    await t.host.engine.idle();
+    expect(pingPub(t.host.view()).pressed).toEqual([]);
+
+    // A forged action in someone else's name fails too: it cannot be encrypted with their key.
+    const mallory = await t.join('p9', 'Mallory');
+    mallory.transport.send({ t: 'action', from: 'p1', seq: t.clock.t + 9, enc: { iv: 'AAAAAAAAAAAAAAAA', data: 'AAAA' } });
+    await new Promise((resolve) => setTimeout(resolve, 40));
+    expect(pingPub(t.host.view()).pressed).toEqual([]);
+  });
+
+  it('advances on deadlines, and a pause stops the clock', async () => {
+    const t = await makeTable();
+    const ali = await t.join('p1', 'Ali');
+    await waitFor(() => t.host.view().pub?.players.filter((p) => p.online).length === 2, 'presence');
+    t.host.engine.api.host?.setSettings('ping', { rounds: 3, secondsPerRound: 10 });
+    t.host.engine.api.host?.startGame();
+    await waitFor(() => ali.view().pub?.game != null, 'game start');
+
+    t.clock.t += 10_500;
+    await waitFor(() => pingPub(ali.view()).round === 2, 'round 2 by timeout');
+
+    t.host.engine.api.host?.pause();
+    await waitFor(() => ali.view().pub?.game?.pausedAt != null, 'paused');
+    t.clock.t += 60_000;
+    await new Promise((resolve) => setTimeout(resolve, 40));
+    expect(pingPub(ali.view()).round).toBe(2);
+    ali.session.api.dispatchGame({ type: 'ping' });
+    await new Promise((resolve) => setTimeout(resolve, 40));
+    expect(pingPub(t.host.view()).pressed).toEqual([]);
+
+    t.host.engine.api.host?.resume();
+    await waitFor(() => ali.view().pub?.game?.pausedAt === null, 'resumed');
+    await new Promise((resolve) => setTimeout(resolve, 40));
+    expect(pingPub(ali.view()).round).toBe(2);
+    expect(ali.view().pub?.game?.pausedTotal).toBe(60_000);
+
+    t.host.engine.api.host?.skip();
+    await waitFor(() => pingPub(ali.view()).round === 3, 'skipped to round 3');
+    t.host.engine.api.host?.endGame();
+    await waitFor(() => ali.view().pub?.game?.finished === true, 'ended by host');
+    expect(ali.view().pub?.session.gamesPlayed).toBe(1);
+  });
+
+  it('does not wait for a player who dropped, and lets a latecomer into the running game', async () => {
+    const t = await makeTable();
+    const ali = await t.join('p1', 'Ali');
+    const ece = await t.join('p2', 'Ece');
+    await waitFor(() => t.host.view().pub?.players.filter((p) => p.online).length === 3, 'presence');
+    t.host.engine.api.host?.setSettings('ping', { rounds: 3, secondsPerRound: 10 });
+    t.host.engine.api.host?.startGame();
+    await waitFor(() => ali.view().pub?.game != null, 'game start');
+
+    t.host.engine.api.dispatchGame({ type: 'ping' });
+    ali.session.api.dispatchGame({ type: 'ping' });
+    await waitFor(() => pingPub(t.host.view()).pressed.length === 2, 'two pressed');
+    expect(pingPub(t.host.view()).round).toBe(1);
+
+    ece.session.dispose();
+    await waitFor(() => pingPub(t.host.view()).round === 2, 'round advanced without Ece');
+    expect(t.host.view().pub?.players.find((p) => p.id === 'p2')?.online).toBe(false);
+
+    const can = await t.join('p3', 'Can');
+    await waitFor(() => can.view().pub?.game?.participants.includes('p3') === true && can.view().priv != null, 'latecomer dealt in');
+    can.session.api.dispatchGame({ type: 'ping' });
+    await waitFor(() => pingPub(t.host.view()).pressed.includes('p3'), 'latecomer can play');
+  });
+
+  it('survives a host refresh: the table and the running game continue', async () => {
+    const t = await makeTable();
+    const ali = await t.join('p1', 'Ali');
+    await waitFor(() => t.host.view().pub?.players.filter((p) => p.online).length === 2, 'presence');
+    t.host.engine.api.host?.startGame();
+    await waitFor(() => ali.view().priv != null, 'game start');
+    ali.session.api.dispatchGame({ type: 'ping' });
+    await waitFor(() => pingPub(t.host.view()).pressed.includes('p1'), 'ping registered');
+    const lucky = (ali.view().priv as PingPrivate).lucky;
+    const revBefore = t.storage.load(CODE)?.rev ?? 0;
+
+    t.host.engine.dispose();
+    await waitFor(() => !ali.view().hostOnline, 'host seen offline');
+
+    const host2 = await t.startHost();
+    await waitFor(() => ali.view().hostOnline, 'host back');
+    expect(pingPub(host2.view()).pressed).toEqual(['p1']);
+    expect((t.storage.load(CODE)?.rev ?? 0) > revBefore).toBe(true);
+
+    host2.engine.api.dispatchGame({ type: 'ping' });
+    await waitFor(() => pingPub(ali.view()).round === 2, 'game continues after refresh');
+    expect((ali.view().priv as PingPrivate).lucky).toBe(lucky);
+  });
+
+  it('removes a kicked player for good', async () => {
+    const t = await makeTable();
+    const ali = await t.join('p1', 'Ali');
+    await waitFor(() => t.host.view().pub?.players.length === 2, 'seated');
+    t.host.engine.api.host?.kick('p1');
+    await waitFor(() => ali.view().status === 'kicked', 'kicked');
+    await new Promise((resolve) => setTimeout(resolve, 60));
+    expect(t.host.view().pub?.players.map((p) => p.id)).toEqual(['host']);
+  });
+
+  it('limits "Çaycııı!" to one call per player per cooldown', async () => {
+    const t = await makeTable();
+    const ali = await t.join('p1', 'Ali');
+    ali.session.api.cay();
+    await waitFor(() => t.host.view().pub?.cay?.n === 1, 'first call');
+    ali.session.api.cay();
+    await new Promise((resolve) => setTimeout(resolve, 40));
+    expect(t.host.view().pub?.cay?.n).toBe(1);
+    t.host.engine.api.cay();
+    await waitFor(() => t.host.view().pub?.cay?.n === 2, 'another player may call');
+    t.clock.t += 10_001;
+    ali.session.api.cay();
+    await waitFor(() => t.host.view().pub?.cay?.n === 3, 'after cooldown');
+    expect(t.host.view().pub?.cay?.by).toBe('p1');
+  });
+
+  it('shows the TV everything public and nothing private', async () => {
+    const t = await makeTable();
+    await t.join('p1', 'Ali');
+    const tv = await t.join('tv-1', 'Kıraathane TV', 'stage');
+    await waitFor(() => t.host.view().pub?.players.filter((p) => p.online).length === 2, 'presence');
+    t.host.engine.api.host?.startGame();
+    await waitFor(() => tv.view().pub?.game != null, 'tv sees game');
+    await new Promise((resolve) => setTimeout(resolve, 40));
+    expect(tv.view().priv).toBeNull();
+    expect(tv.view().pub?.players.map((p) => p.id)).toEqual(['host', 'p1']);
+  });
+
+  it('refuses to start without enough players and tells the host why', async () => {
+    const t = await makeTable();
+    const strict = { ...(findGame('ping') ?? {}), id: 'ping', minPlayers: 3 };
+    // Same engine, but a registry where Ping needs three people.
+    t.host.engine.dispose();
+    let view: RoomView | null = null;
+    const state = t.storage.load(CODE);
+    if (!state) throw new Error('no state');
+    const engine = new HostEngine({
+      state,
+      identity: t.hostIdentity,
+      transport: t.hub.transport(),
+      findGame: (id) => (id === 'ping' ? (strict as ReturnType<typeof findGame>) : undefined),
+      defaultGameId: 'ping',
+      storage: t.storage,
+      content,
+      onView: (v) => (view = v),
+      onNotice: (m) => t.notices.push(m),
+      ticker: startIntervalTicker,
+      flushMs: 2,
+    });
+    disposers.push(() => engine.dispose());
+    await engine.start();
+    engine.api.host?.startGame();
+    await waitFor(() => t.notices.length === 1, 'notice');
+    expect(t.notices[0]).toContain('en az 3 kişi');
+    expect((view as RoomView | null)?.pub?.game ?? null).toBeNull();
+  });
+});
