@@ -46,7 +46,7 @@ Beş tip tanımla: ayarlar, aksiyon, durum, herkese açık görünüm, kişiye �
 | `parseAction(raw)` | Ağdan gelen aksiyonu doğrular; geçersizse `null`. |
 | `parseSettings(raw)` | Ayarları doğrular ve sınırlar. |
 
-İsteğe bağlı kancalar: `setOnline` (bağlı oyuncular değişti), `addPlayer` (oyun sürerken biri oturdu; yazmazsan geç gelen izler), `skip` (masa sahibi "Turu atla"ya bastı), `status` (üst barda gösterilecek süre, etiket ve puanlar), `Summary` (oyun bitince puan tablosunun altında gösterilecek bileşen; Meme Quiplash'in galerisi böyle gelir).
+İsteğe bağlı kancalar: `setOnline` (bağlı oyuncular değişti), `addPlayer` (oyun sürerken biri oturdu; yazmazsan geç gelen izler), `skip` (masa sahibi "Turu atla"ya bastı), `status` (üst barda gösterilecek süre, etiket ve puanlar), `Summary` (oyun bitince puan tablosunun altında gösterilecek bileşen; Meme Quiplash'in galerisi böyle gelir), `stop` (masa sahibi oyunu erken bitirdiğinde son durumu düzenler; Vampir Köylü kartları böyle açar), `resultTitle` (oyun sonu başlığına eklenecek kısa sonuç: "köy kazandı").
 
 `src/games/shared/logic.ts` içinde üç küçük yardımcı var: `clampInt` (ayar sınırlama), `everyoneHere` (bağlı olan herkes cevapladı mı), `addScores`.
 

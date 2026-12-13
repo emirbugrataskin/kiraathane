@@ -5,12 +5,13 @@ import { pasaparolaGame } from './pasaparola';
 import { pingGame } from './ping';
 import { tahminPokeriGame } from './tahmin-pokeri';
 import type { RegisteredGame } from './types';
+import { vampirKoyluGame } from './vampir-koylu';
 
 /**
  * Every game module the app knows, in the order the lobby shows them.
  * Adding a game = a folder under `src/games/` + one line here.
  */
-export const GAMES: readonly RegisteredGame[] = [pasaparolaGame, tahminPokeriGame, fibbageGame, ekiptenKimGame, memeQuiplashGame, pingGame];
+export const GAMES: readonly RegisteredGame[] = [pasaparolaGame, tahminPokeriGame, fibbageGame, ekiptenKimGame, memeQuiplashGame, vampirKoyluGame, pingGame];
 
 export type GameLookup = (id: string) => RegisteredGame | undefined;
 

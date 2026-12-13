@@ -118,6 +118,51 @@ Meme Quiplash:
 - **Galeri turların birincileridir,** oyun sonunda oyuncuda ve TV'de görünür; "PNG indir" tuvali olduğu gibi indirir. Başka sitedeki (Storage) görseller `crossOrigin` ile yüklenir ki tuval dışa aktarılabilsin.
 - **TV oylama ızgarası tek ekrana sığar:** Sütun sayısı meme sayısına göre seçilir ve yükseklik pencereye göre sınırlanır.
 
+## M4 — Vampir Köylü
+
+Roller ve denge:
+
+- **Rol seti masaya göre büyür ("Otomatik"):** 5–6 kişi klasik (Vampir, Doktor, Gözcü, Köylüler). Avcı 7, Sarımsakçı 9, Soytarı 10, Uşak 11, Muhtar 13 kişiden itibaren eklenir. PLAN.md'deki rollere Sarımsakçı (ilk ısırıktan sağ çıkar), Uşak (vampirleri bilen köylü görünümlü yardımcı) ve Muhtar (oyu iki sayılır) eklendi; sahibi "kalabalıkken daha eğlenceli roller" istedi. "Sade" ayarı her masada klasik seti verir.
+- **Vampir sayısı PLAN.md'deki gibi:** 5–7 kişi 1, 8–11 kişi 2, 12–16 kişi 3; 17–20 kişi için 4 eklendi. Ayardan elle 1–4 seçilebilir ama masanın üçte birini geçemez. En fazla 20 oyuncu.
+- **Denge gerçek gruplarla denenmedi:** Eşikler ve puanlar masa başı tahminidir. İlk oyunlardan sonra `roles.ts` içindeki `EXTRA_ROLES` ve `autoVampires` ile ayarlanır.
+- **Uşak eşitlik sayımında vampirlerle sayılır,** Gözcü'ye "vampir değil" görünür, vampirler onu tanımaz ve fısıltıyı okuyamaz.
+- **Soytarı asılırsa +1.000 alır ve oyun sürer;** kazanan taraf ayrıca belirlenir.
+- **Avcı nasıl ölürse ölsün son kurşununu atar** (25 saniye, atmayabilir) ve atana kadar rolleri göremez.
+
+Gece:
+
+- **Herkesin gece bir işi var:** Rolü olmayanlar da "kimden şüpheleniyorsun" seçimi yapar (doğruysa +100). Böylece bütün ekranlar aynı görünür, kimin ekrana dokunduğundan rol anlaşılmaz.
+- **Seçim kilitlenene kadar değiştirilebilir;** yaşayan ve bağlı herkes kilitleyince sabah olur. Süre dolarsa kilitlenmemiş seçimler de sayılır.
+- **Vampirler birbirinin seçimini anında görür;** kurban çoğunlukla belirlenir, eşitlikte kura çekilir.
+- **Vampir fısıltısı:** Yaşayan vampirler gece boyunca oyun ekranından yazışır (sahibinin isteği: "karar vermeleri için önemli"). Serbest metin (120 karakter) ve tek dokunuşluk hazır cümleler var; hazır cümleler, sesli görüşmede klavye sesiyle ele vermemek için. Kanal yalnızca gece açıktır: gündüz vampirler de herkes gibi sesli konuşur. Mesajlar diğer gizli veriler gibi kişiye şifrelenir; ölüler (hayalet gözü) okuyabilir. Tek vampir kaldıysa panel görünmez.
+- **Gece süresi varsayılan 90 saniye** (fısıltıya zaman kalsın diye; herkes kilitleyince zaten erken biter).
+- **Doktor kendini koruyabilir, aynı kişiyi üst üste iki gece koruyamaz.** Kurtardığı gece +200 alır ve bunu yalnızca kendisi öğrenir.
+- **Gözcü'nün sonucu sabah gelir,** ilk kez vampir bulduğunda +200.
+- **Sarımsak bir kez korur;** köy "kimse ölmedi" görür, sebebini yalnızca Sarımsakçı bilir.
+
+Gündüz:
+
+- **Tartışma sesli yapılır;** ekranda herkes şüphelendiğini işaretler ve bu işaretler herkese (TV'deki evlerin altında) görünür. İşaret oy değildir, değiştirilebilir.
+- **Oylama gizli, sonuç tek tek açılır:** En çok oyu alan asılır; eşitlikte ya da "kimse asılmasın" öndeyse kimse asılmaz.
+- **Muhtar'ın çift oyu gizlidir;** sonucu değiştirdiyse yalnızca bu söylenir.
+- **Ölenin rolü varsayılan olarak açıklanır** (ayar kapatılabilir; o zaman roller oyun sonunda açılır).
+- **Ölüler her şeyi görür** (roller, gece seçimleri, fısıltı) ve konuşmaz; kazanan tarafın puanını yine alır.
+
+Puan ve platform:
+
+- **Puan:** Kazanan taraf +1.000 (ölü ya da diri), hayatta kalan +300, üstüne rol bonusları. Bonuslar PLAN.md'de yoktu; Kara tahta'da herkes aynı puanı almasın diye eklendi. Puanlar oyun bitene kadar gizlidir.
+- **Sonradan oturan izler;** roller dağıtıldıktan sonra oyuna girilmez.
+- **`GameModule`'e iki kanca eklendi:** `stop` (masa sahibi oyunu erken bitirince son durumu düzenler; burada kartları açar) ve `resultTitle` (oyun sonu başlığı: "köy kazandı").
+- **Anlatıcı cümleleri host'un zarıyla seçilir,** böylece herkes ve TV aynı cümleyi görür.
+- **Sahne mevcut renklerle çizildi:** Gece koyu zemin, gündüz kâğıt; ay, güneş, yarasa ve evler CSS ve SVG. Yeni renk ya da görsel dosyası yok; hareket azaltma tercihi bütün sahne animasyonlarını kapatır.
+- **TV'de köy:** Her oyuncunun bir evi var; 12 kişiye kadar tek sıra, sonrası iki sıra.
+
+İçerik ve diğer:
+
+- **Yeni `turkiye` kategorisi** (Tahmin Pokeri ve Yalancı): sahibi soruları "Türkiye gündemine göre" artırmak istedi. Güncel siyaset ve kutuplaştırıcı konular bilerek dışarıda bırakıldı (PLAN.md: herkese uygun içerik); spor, teknoloji, şehirler, kültür ve güncel istatistikler var. 2025–2026 verileri geliştirme ortamından yalnızca arama özetleriyle doğrulanabildi; kaynak bağlantıları soruların yanında.
+- **Tahmin Pokeri ceza yorumu** (M2'deki karar) sahibi tarafından onaylandı; ileride değişebilir.
+- **Ping** deneme oyunu yalnızca geliştirme modunda (`npm run dev`) listelenir; yayındaki sitede görünmez.
+
 ## Supabase ve dokümantasyon
 
 - **Kurulum betiği:** `npm run supabase:setup` URL ve publishable anahtarı sorar, denetler (gizli anahtarı reddeder), `.env.local` yazar ve iki istemciyi bir deneme kanalında konuşturur. `npm run supabase:check` aynı denemeyi mevcut ayarla yapar. İkisi de Node 22+ ister (yerleşik WebSocket).

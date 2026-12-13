@@ -2,7 +2,7 @@
 
 `public/content/fibbage.json` içindeki `turkiye` sorularının dayandığı kaynaklar. Yalancı sorularında `source` alanı olmadığı için burada tutulur; yeni bir Türkiye sorusu eklersen kaynağını bu listeye yaz. Numaralar yalnızca sıradır, soruyu cevabından bulursun.
 
-Her satır: `N. <cevap> — <kaynak adı> — <URL>`. URL'ler web aramasının döndürdüğü sonuçlardan alındı; bu oturumda sayfaları doğrudan açmak (WebFetch) ağ kısıtı yüzünden mümkün olmadı, doğrulama arama sonuçlarındaki alıntı ve özetler üzerinden yapıldı.
+Her satır: `N. <cevap> — <kaynak adı> — <URL>`. Bağlantılar web aramasından alındı ve doğrulama arama sonuçlarındaki alıntılarla yapıldı; sayfalar tek tek açılıp okunmadı. Bir cevaptan şüphe edersen bağlantıyı aç, yanlışsa soruyu düzelt ya da sil.
 
 1. İTÜ — Wikipedia EN, Television in Turkey — https://en.wikipedia.org/wiki/Television_in_Turkey ; bianet, Televizyon Karşısında 44 Yıl — https://bianet.org/yazi/televizyon-karsisinda-44-yil-135779
    Not: İTÜ Radyosu bünyesindeki 100 vatlık vericiyle yapılan kısa mesafeli deneme yayını; TRT'nin ilk yayını 31 Ocak 1968.

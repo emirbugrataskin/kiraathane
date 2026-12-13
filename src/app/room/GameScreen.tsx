@@ -108,14 +108,18 @@ export function GameOver({ view, api }: { view: RoomView; api: RoomApi }) {
   const winners = top ? rows.filter((r) => r.score === top.score) : [];
   const hostName = pub.players.find((p) => p.id === pub.hostId)?.name ?? 'Masa sahibi';
   const Summary = module?.Summary;
+  // Team games say how they ended ("köy kazandı"); everything else is won on points.
+  const ending = module?.resultTitle && game.pub !== null ? module.resultTitle(game.pub) : null;
 
   return (
     <div className="seat flex animate-enter flex-col gap-8">
       <div className="flex flex-col gap-3">
         <h1 className="text-h2">
-          {winners.length === 1 && top
-            ? `${module?.title ?? 'Oyun'} bitti: ${top.player.name} kazandı`
-            : `${module?.title ?? 'Oyun'} bitti: masa berabere`}
+          {ending !== null
+            ? `${module?.title ?? 'Oyun'} bitti: ${ending}`
+            : winners.length === 1 && top
+              ? `${module?.title ?? 'Oyun'} bitti: ${top.player.name} kazandı`
+              : `${module?.title ?? 'Oyun'} bitti: masa berabere`}
         </h1>
         {top ? (
           <p className="text-lead">

@@ -399,6 +399,7 @@ export class HostEngine {
           const game = this.state.game;
           const module = game ? this.findGame(game.id) : undefined;
           if (!game || !module || game.finished) return;
+          if (module.stop) game.state = safely(() => module.stop?.(game.state) ?? game.state, game.state);
           this.finish(game, module);
           this.touch();
         }),
