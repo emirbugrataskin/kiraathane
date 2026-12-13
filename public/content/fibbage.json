@@ -1,0 +1,436 @@
+{
+  "questions": [
+    {
+      "prompt": "1947'de Harvard Mark II bilgisayarının rölesine sıkışan ve kayıt defterine bantlanan ünlü \"bug\", gerçek bir ___ idi.",
+      "answer": "güve",
+      "alternatives": ["örümcek", "karınca", "sinek", "hamamböceği"],
+      "category": "tech"
+    },
+    {
+      "prompt": "Python dilinin adının kaynağı bir yılan değil, Guido van Rossum'un hayranı olduğu bir ___ idi.",
+      "answer": "komedi grubu",
+      "alternatives": ["rock grubu", "futbol takımı", "çizgi roman", "masa oyunu"],
+      "category": "tech"
+    },
+    {
+      "prompt": "Dünyanın ilk web kamerasının Cambridge Üniversitesi'nde gözetlediği şey bir ___ idi.",
+      "answer": "kahve makinesi",
+      "alternatives": ["asansör kapısı", "bisiklet parkı", "yazıcı kuyruğu", "çay ocağı"],
+      "category": "tech"
+    },
+    {
+      "prompt": "Bluetooth teknolojisi adını, 10. yüzyılda yaşamış ___ kralı Harald'ın \"Mavi Diş\" lakabından alır.",
+      "answer": "Danimarka",
+      "alternatives": ["İsveç", "İzlanda", "Finlandiya", "İskoçya"],
+      "category": "tech"
+    },
+    {
+      "prompt": "İstenmeyen e-postalara adını veren \"Spam\", aslında 1937'den beri satılan bir ___ markasıdır.",
+      "answer": "konserve et",
+      "alternatives": ["çamaşır deterjanı", "diş macunu", "kedi maması", "ayakkabı boyası"],
+      "category": "tech"
+    },
+    {
+      "prompt": "Java programlama dilinin ilk adı, bir ağaç türünün İngilizce adı olan ___ idi.",
+      "answer": "Oak",
+      "alternatives": ["Pine", "Maple", "Cedar", "Willow"],
+      "category": "tech"
+    },
+    {
+      "prompt": "Douglas Engelbart'ın ekibinin 1960'larda yaptığı ilk bilgisayar faresinin gövdesinin malzemesi ___ idi.",
+      "answer": "ahşap",
+      "alternatives": ["alüminyum", "seramik", "deri", "bakır"],
+      "category": "tech"
+    },
+    {
+      "prompt": "Nintendo, 1889'da kurulduğunda video oyunu değil, ___ üreten bir şirketti.",
+      "answer": "oyun kâğıdı",
+      "alternatives": ["ipek kumaş", "kâğıt fener", "soya sosu", "çay fincanı"],
+      "category": "tech"
+    },
+    {
+      "prompt": "Nokia, cep telefonlarıyla ünlenmeden önce kâğıt, kablo ve ___ gibi ürünler üretiyordu.",
+      "answer": "lastik çizme",
+      "alternatives": ["dikiş makinesi", "balık konservesi", "odun sobası", "duvar saati"],
+      "category": "tech"
+    },
+    {
+      "prompt": "Google adı, 1'in ardından ___ sıfır gelen sayının adı olan \"googol\" sözcüğünden türetilmiştir.",
+      "answer": "100",
+      "alternatives": ["1000", "64", "50", "12"],
+      "category": "tech"
+    },
+    {
+      "prompt": "Jeff Bezos 1994'te şirketini kurduğunda, Amazon'un ilk resmî adı ___ idi.",
+      "answer": "Cadabra",
+      "alternatives": ["Bookzilla", "Orinoco", "Papyrus", "Everest"],
+      "category": "tech"
+    },
+    {
+      "prompt": "Firefox tarayıcısına adını veren \"firefox\" sözcüğü, İngilizcede aslında ___ için kullanılan bir lakaptır.",
+      "answer": "kızıl panda",
+      "alternatives": ["kızıl sincap", "çöl vaşağı", "ateş böceği", "ağaç sansarı"],
+      "category": "tech"
+    },
+    {
+      "prompt": "Linus Torvalds, Linux çekirdeğine başlangıçta ___ adını vermeyi düşünüyordu.",
+      "answer": "Freax",
+      "alternatives": ["Monix", "Freenix", "Unika", "Helsix"],
+      "category": "tech"
+    },
+    {
+      "prompt": "Kaydedilen ilk .com alan adı, 15 Mart 1985'te alınan ___ idi.",
+      "answer": "symbolics.com",
+      "alternatives": ["ibm.com", "xerox.com", "intel.com", "hp.com"],
+      "category": "tech"
+    },
+    {
+      "prompt": "YouTube'a 2005'te yüklenen ilk videonun çekildiği yer bir ___ idi.",
+      "answer": "hayvanat bahçesi",
+      "alternatives": ["üniversite kantini", "otopark", "kayak pisti", "bowling salonu"],
+      "category": "tech"
+    },
+    {
+      "prompt": "Türkiye'ye gelen ilk bilgisayar olan IBM 650, 1960'ta ___ Genel Müdürlüğü'nde çalışmaya başladı.",
+      "answer": "Karayolları",
+      "alternatives": ["Devlet Su İşleri", "Meteoroloji", "Tapu ve Kadastro", "PTT"],
+      "category": "tech"
+    },
+    {
+      "prompt": "İlk bilgisayar programcısı sayılan Ada Lovelace'ın babası, ünlü İngiliz şair ___ idi.",
+      "answer": "Lord Byron",
+      "alternatives": ["John Keats", "William Blake", "Percy Shelley", "William Wordsworth"],
+      "category": "tech"
+    },
+    {
+      "prompt": "Tetris'in adı, Yunanca \"dört\" anlamındaki \"tetra\" ile yaratıcısının en sevdiği spor olan ___ sözcüğünün birleşimidir.",
+      "answer": "tenis",
+      "alternatives": ["kriket", "hokey", "golf", "boks"],
+      "category": "tech"
+    },
+    {
+      "prompt": "Mario, ilk kez göründüğü 1981 tarihli Donkey Kong oyununda tesisatçı değil, bir ___ olarak tanıtılmıştı.",
+      "answer": "marangoz",
+      "alternatives": ["itfaiyeci", "duvarcı", "aşçı", "cambaz"],
+      "category": "tech"
+    },
+    {
+      "prompt": "Minecraft'taki Creeper, Notch'un bir ___ modellemeye çalışırken ölçüleri karıştırması sonucu ortaya çıktı.",
+      "answer": "domuz",
+      "alternatives": ["koyun", "inek", "tavuk", "kurt"],
+      "category": "tech"
+    },
+    {
+      "prompt": "Atari şirketinin adı, ___ oyununda rakibin taşının tehdit altında olduğunu belirten bir terimden gelir.",
+      "answer": "go",
+      "alternatives": ["şogi", "mahjong", "satranç", "tavla"],
+      "category": "tech"
+    },
+    {
+      "prompt": "PlayStation, başlangıçta ___ konsolu için Sony'nin geliştirdiği bir CD sürücü eklentisi olarak doğmuştu.",
+      "answer": "Super Nintendo",
+      "alternatives": ["Sega Mega Drive", "Atari Jaguar", "Neo Geo", "PC Engine"],
+      "category": "tech"
+    },
+    {
+      "prompt": "JavaScript'in 1995'te geliştirilirken taşıdığı ilk kod adı, bir kahve çeşidi olan ___ idi.",
+      "answer": "Mocha",
+      "alternatives": ["Latte", "Espresso", "Cappuccino", "Macchiato"],
+      "category": "tech"
+    },
+    {
+      "prompt": "\"Emoji\" sözcüğünün İngilizce \"emotion\" ile ilgisi yoktur; ___ \"resim\" ve \"karakter\" sözcüklerinden oluşur.",
+      "answer": "Japonca",
+      "alternatives": ["Korece", "Çince", "Fince", "Hintçe"],
+      "category": "tech"
+    },
+    {
+      "prompt": "\"Robot\" sözcüğü dünyaya, 1920'de bir ___ yazarın kaleme aldığı tiyatro oyunuyla yayıldı.",
+      "answer": "Çek",
+      "alternatives": ["Rus", "Alman", "Macar", "Polonyalı"],
+      "category": "tech"
+    },
+    {
+      "prompt": "eBay'in 1995'teki ilk hâlinde satılan ilk ürün, bozuk bir ___ idi.",
+      "answer": "lazer işaretçi",
+      "alternatives": ["daktilo", "telesekreter", "hesap makinesi", "çağrı cihazı"],
+      "category": "tech"
+    },
+    {
+      "prompt": "\"Wiki\" sözcüğü, ___ dilinde \"hızlı\" anlamına gelen bir kelimeden alınmıştır.",
+      "answer": "Hawaii",
+      "alternatives": ["Maori", "Svahili", "Bask", "Fin"],
+      "category": "tech"
+    },
+    {
+      "prompt": "Sony'nin kurucularının 1940'larda piyasaya sürmeyi denediği ilk ürünlerden biri, başarısız bir elektrikli ___ idi.",
+      "answer": "pirinç pişirici",
+      "alternatives": ["çay demliği", "saç kurutucu", "ekmek kızartıcı", "vantilatör"],
+      "category": "tech"
+    },
+    {
+      "prompt": "İlk ticari mikroişlemci Intel 4004, Japon Busicom firmasının sipariş ettiği bir ___ için tasarlanmıştı.",
+      "answer": "hesap makinesi",
+      "alternatives": ["yazar kasa", "kol saati", "daktilo", "trafik lambası"],
+      "category": "tech"
+    },
+    {
+      "prompt": "1969'da ARPANET üzerinden gönderilen ilk mesaj, sistem çöktüğü için yalnızca iki harften ibaret kaldı: ___.",
+      "answer": "LO",
+      "alternatives": ["HE", "OK", "HI", "TE"],
+      "category": "tech"
+    },
+    {
+      "prompt": "Aralık 1992'de gönderilen dünyanın ilk SMS mesajında yalnızca ___ yazıyordu.",
+      "answer": "Merry Christmas",
+      "alternatives": ["Hello World", "Happy New Year", "Good Morning", "Happy Birthday"],
+      "category": "tech"
+    },
+    {
+      "prompt": "Türkiye'nin ilk internet bağlantısı, 12 Nisan 1993'te ___ bilgi işlem merkezinden kuruldu.",
+      "answer": "ODTÜ",
+      "alternatives": ["İTÜ", "Bilkent", "Hacettepe", "Boğaziçi"],
+      "category": "tech"
+    },
+    {
+      "prompt": "Bilgisayar faresinin hareketini ölçmekte kullanılan birimin adı ___ olarak geçer.",
+      "answer": "mickey",
+      "alternatives": ["jerry", "stuart", "pixie", "remy"],
+      "category": "tech"
+    },
+    {
+      "prompt": "\"Lorem ipsum\" dolgu metninin kaynağı, Romalı yazar ___ tarafından yazılmış bir felsefe eseridir.",
+      "answer": "Cicero",
+      "alternatives": ["Seneca", "Vergilius", "Ovidius", "Horatius"],
+      "category": "tech"
+    },
+    {
+      "prompt": "1974'te bir süpermarket kasasında barkodu okutulan ilk ürün, bir paket ___ idi.",
+      "answer": "sakız",
+      "alternatives": ["kibrit", "bisküvi", "çay", "pil"],
+      "category": "tech"
+    },
+    {
+      "prompt": "MySQL adındaki \"My\" İngilizce \"benim\" demek değildir; kurucu ortak Michael Widenius'un ___ adıdır.",
+      "answer": "kızının",
+      "alternatives": ["köpeğinin", "teknesinin", "annesinin", "köyünün"],
+      "category": "tech"
+    },
+    {
+      "prompt": "Ahtapotların kanı, demir yerine bakır içeren bir protein taşıdığı için ___ renklidir.",
+      "answer": "mavi",
+      "alternatives": ["yeşil", "mor", "sarı", "turuncu"],
+      "category": "general"
+    },
+    {
+      "prompt": "Upuzun boynuna rağmen zürafanın boynunda, insandaki gibi yalnızca ___ omur bulunur.",
+      "answer": "7",
+      "alternatives": ["12", "24", "9", "33"],
+      "category": "general"
+    },
+    {
+      "prompt": "Hollanda ile özdeşleşen lale, Avrupa'ya 16. yüzyılda ___ topraklarından götürüldü.",
+      "answer": "Osmanlı",
+      "alternatives": ["Çin", "Hindistan", "Japonya", "Fas"],
+      "category": "general"
+    },
+    {
+      "prompt": "1875'te açılan İstanbul'daki Tünel, ___ metrosundan sonra dünyanın en eski ikinci yer altı toplu taşıma hattı sayılır.",
+      "answer": "Londra",
+      "alternatives": ["Paris", "Budapeşte", "Viyana", "Berlin"],
+      "category": "general"
+    },
+    {
+      "prompt": "Türkçede \"hindi\", İngilizcede \"turkey\" denen kuşun Portekizcedeki adı ___ sözcüğüdür.",
+      "answer": "peru",
+      "alternatives": ["china", "congo", "cuba", "malta"],
+      "category": "general"
+    },
+    {
+      "prompt": "Van Gölü'nün sodalı suyunda yaşayabilen ve yalnızca bu havzada bulunan balığın adı ___ olarak bilinir.",
+      "answer": "inci kefali",
+      "alternatives": ["gümüş sazanı", "Van alabalığı", "göl levreği", "tuz çiprası"],
+      "category": "general"
+    },
+    {
+      "prompt": "İngilizce \"cherry\" ve Fransızca \"cerise\" gibi kiraz adları, bugünkü ___ şehrinin antik adı Kerasus ile aynı kökten gelir.",
+      "answer": "Giresun",
+      "alternatives": ["Kayseri", "Kırşehir", "Kars", "Kastamonu"],
+      "category": "general"
+    },
+    {
+      "prompt": "\"Turkuaz\" sözcüğü, Fransızcada kabaca ___ anlamına gelen bir ifadeden türemiştir.",
+      "answer": "Türk taşı",
+      "alternatives": ["deniz gözü", "gök taşı", "mavi kum", "tavus tüyü"],
+      "category": "general"
+    },
+    {
+      "prompt": "\"Parşömen\" sözcüğü, bugünkü ___ ilçesinde bulunan antik bir kentin adından türemiştir.",
+      "answer": "Bergama",
+      "alternatives": ["Selçuk", "Milas", "Foça", "Didim"],
+      "category": "general"
+    },
+    {
+      "prompt": "\"Mozole\" sözcüğü, anıt mezarı bugünkü ___ ilçesinde yapılan Karya satrabı Mausolos'un adından gelir.",
+      "answer": "Bodrum",
+      "alternatives": ["Fethiye", "Marmaris", "Datça", "Kuşadası"],
+      "category": "general"
+    },
+    {
+      "prompt": "Sezar ünlü \"Geldim, gördüm, yendim\" sözünü, bugünkü ___ ilindeki Zile yakınlarında kazandığı zafer için kullanmıştır.",
+      "answer": "Tokat",
+      "alternatives": ["Amasya", "Çorum", "Sivas", "Yozgat"],
+      "category": "general"
+    },
+    {
+      "prompt": "Yağlı güreşte pehlivanların giydiği, manda veya dana derisinden dikilen pantolonun adı ___ olarak bilinir.",
+      "answer": "kispet",
+      "alternatives": ["potur", "zıpka", "şalvar", "dizlik"],
+      "category": "general"
+    },
+    {
+      "prompt": "James Naismith 1891'de basketbolu icat ettiğinde, pota olarak salonun iki ucuna birer ___ asılmıştı.",
+      "answer": "şeftali sepeti",
+      "alternatives": ["balık ağı", "süt kovası", "elma kasası", "şapka kutusu"],
+      "category": "general"
+    },
+    {
+      "prompt": "Astronot Alan Shepard, 1971'deki Apollo 14 görevinde Ay yüzeyinde ___ topuna vurdu.",
+      "answer": "golf",
+      "alternatives": ["beyzbol", "tenis", "kriket", "bilardo"],
+      "category": "general"
+    },
+    {
+      "prompt": "Parmak izleri insanınkilerle karıştırılabilecek kadar benzer olan keseli hayvan ___ olarak bilinir.",
+      "answer": "koala",
+      "alternatives": ["kanguru", "vombat", "opossum", "Tazmanya canavarı"],
+      "category": "general"
+    },
+    {
+      "prompt": "Yer fıstığı, adına rağmen botanik olarak bir sert kabuklu yemiş değil, bir ___ sayılır.",
+      "answer": "baklagil",
+      "alternatives": ["tahıl", "yumru", "kök sebze", "soğanlı bitki"],
+      "category": "general"
+    },
+    {
+      "prompt": "Fransa ile özdeşleşen kruvasanın atası olan \"kipferl\", aslında ___ mutfağına ait bir hamur işidir.",
+      "answer": "Avusturya",
+      "alternatives": ["Belçika", "İsviçre", "İtalya", "Danimarka"],
+      "category": "general"
+    },
+    {
+      "prompt": "Sezar salatası Roma'da değil, 1920'lerde aşçı Caesar Cardini tarafından ___ topraklarında icat edildi.",
+      "answer": "Meksika",
+      "alternatives": ["Arjantin", "İspanya", "Küba", "Brezilya"],
+      "category": "general"
+    },
+    {
+      "prompt": "Ananaslı \"Hawaii pizzası\" Hawaii'de değil, 1962'de ___ sınırları içindeki bir lokantada icat edildi.",
+      "answer": "Kanada",
+      "alternatives": ["Avustralya", "Yeni Zelanda", "Japonya", "İsveç"],
+      "category": "general"
+    },
+    {
+      "prompt": "Yeni Zelanda ile özdeşleşen kivi meyvesinin asıl anavatanı ___ olarak kabul edilir.",
+      "answer": "Çin",
+      "alternatives": ["Şili", "Hindistan", "Brezilya", "Endonezya"],
+      "category": "general"
+    },
+    {
+      "prompt": "Konya'daki Çatalhöyük'te sokak yoktu; insanlar evlerine kapıdan değil, merdivenle ___ girerdi.",
+      "answer": "çatıdan",
+      "alternatives": ["pencereden", "tünelden", "avludan", "ahırdan"],
+      "category": "general"
+    },
+    {
+      "prompt": "Maraş dondurmasına uzayan kıvamını veren salep, yabani ___ yumrularından elde edilir.",
+      "answer": "orkide",
+      "alternatives": ["zambak", "lale", "sümbül", "nergis"],
+      "category": "general"
+    },
+    {
+      "prompt": "Piri Reis'in 1513 tarihli ünlü dünya haritası ___ üzerine çizilmiştir.",
+      "answer": "ceylan derisi",
+      "alternatives": ["papirüs", "ipek kumaş", "keten bezi", "bakır levha"],
+      "category": "general"
+    },
+    {
+      "prompt": "Helyum, Dünya'da bulunmasından yıllar önce 1868'de ___ ışığının tayfında fark edildi.",
+      "answer": "Güneş",
+      "alternatives": ["Ay", "Sirius", "Venüs", "Jüpiter"],
+      "category": "general"
+    },
+    {
+      "prompt": "Kutup ayılarının beyaz görünen kürkünün altındaki derisi ___ renklidir.",
+      "answer": "siyah",
+      "alternatives": ["pembe", "beyaz", "kahverengi", "sarı"],
+      "category": "general"
+    },
+    {
+      "prompt": "Giza piramitleri yapıldıktan sonra bile Sibirya açıklarındaki Wrangel Adası'nda yaşamayı sürdüren hayvan ___ idi.",
+      "answer": "mamut",
+      "alternatives": ["mağara ayısı", "kılıç dişli kaplan", "dev geyik", "yünlü gergedan"],
+      "category": "general"
+    },
+    {
+      "prompt": "Eyfel Kulesi 1889'da yapıldığında, ___ yıl sonra sökülmek üzere izin almıştı.",
+      "answer": "20",
+      "alternatives": ["5", "10", "50", "2"],
+      "category": "general"
+    },
+    {
+      "prompt": "\"Patpat\" diye de bilinen balonlu naylon, 1957'de aslında ___ olarak tasarlanmıştı.",
+      "answer": "duvar kâğıdı",
+      "alternatives": ["yağmurluk", "duş perdesi", "masa örtüsü", "uyku tulumu"],
+      "category": "general"
+    },
+    {
+      "prompt": "Mikrodalga fırın fikri, radar üzerinde çalışan mühendis Percy Spencer'ın cebinde eriyen bir ___ sayesinde doğdu.",
+      "answer": "çikolata",
+      "alternatives": ["mum", "tereyağı", "peynir", "dondurma"],
+      "category": "general"
+    },
+    {
+      "prompt": "Cırt cırt bandın ilham kaynağı, mucidinin köpeğinin tüylerine yapışan ___ oldu.",
+      "answer": "pıtraklar",
+      "alternatives": ["çam iğneleri", "kar taneleri", "örümcek ağları", "karahindiba tohumları"],
+      "category": "general"
+    },
+    {
+      "prompt": "LEGO adı, Dancada ___ anlamına gelen \"leg godt\" sözünden türetilmiştir.",
+      "answer": "iyi oyna",
+      "alternatives": ["birlikte kur", "küçük tuğla", "hayal et", "sıkı tut"],
+      "category": "general"
+    },
+    {
+      "prompt": "Futboldaki sarı ve kırmızı kartların ilham kaynağı ___ olmuştur.",
+      "answer": "trafik ışıkları",
+      "alternatives": ["denizcilik bayrakları", "iskambil kâğıtları", "yarış bayrakları", "tren sinyalleri"],
+      "category": "general"
+    },
+    {
+      "prompt": "Olimpiyat altın madalyalarının yalnızca kaplaması altındır; asıl gövdesi büyük oranda ___ içerir.",
+      "answer": "gümüş",
+      "alternatives": ["bakır", "bronz", "nikel", "çelik"],
+      "category": "general"
+    },
+    {
+      "prompt": "Voleybolun 1895'te icat edildiğindeki ilk adı ___ idi.",
+      "answer": "Mintonette",
+      "alternatives": ["Netball", "Handnet", "Skyball", "Palmball"],
+      "category": "general"
+    },
+    {
+      "prompt": "\"Kanada\" adı, bir yerli dilinde ___ anlamına gelen \"kanata\" sözcüğünden gelir.",
+      "answer": "köy",
+      "alternatives": ["nehir", "orman", "göl", "kar"],
+      "category": "general"
+    },
+    {
+      "prompt": "İngilizcede kalabalık sürü anlamına gelen \"horde\" sözcüğü, Türkçedeki ___ sözcüğünden gelir.",
+      "answer": "ordu",
+      "alternatives": ["yurt", "hurda", "ortak", "oba"],
+      "category": "general"
+    }
+  ]
+}

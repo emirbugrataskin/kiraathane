@@ -119,6 +119,7 @@ function StageContent({ view }: { view: RoomView }) {
     const rows = rankScores(inGame, game.scores ?? {});
     const top = rows[0];
     const winners = top ? rows.filter((r) => r.score === top.score) : [];
+    const Summary = module.Summary;
     return (
       <Frame code={pub.code} status={<span>{module.title}</span>}>
         <div className="mx-auto flex w-full max-w-[960px] animate-enter flex-col gap-8">
@@ -126,6 +127,7 @@ function StageContent({ view }: { view: RoomView }) {
           <div className="ground-inverse card">
             <Scoreboard rows={rows} large />
           </div>
+          {Summary && game.pub !== null ? <Summary pub={game.pub} players={toPlayerInfos(pub)} stage /> : null}
         </div>
         {rain}
       </Frame>

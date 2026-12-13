@@ -107,6 +107,7 @@ export function GameOver({ view, api }: { view: RoomView; api: RoomApi }) {
   const top = rows[0];
   const winners = top ? rows.filter((r) => r.score === top.score) : [];
   const hostName = pub.players.find((p) => p.id === pub.hostId)?.name ?? 'Masa sahibi';
+  const Summary = module?.Summary;
 
   return (
     <div className="seat flex animate-enter flex-col gap-8">
@@ -126,6 +127,8 @@ export function GameOver({ view, api }: { view: RoomView; api: RoomApi }) {
       <section className="ground-inverse card" aria-label="Bu oyunun puanları">
         <Scoreboard rows={rows} me={view.me} />
       </section>
+
+      {Summary && game.pub !== null ? <Summary pub={game.pub} players={toPlayerInfos(pub)} stage={false} /> : null}
 
       <section className="card flex flex-col gap-4" aria-labelledby="over-board">
         <h2 id="over-board" className="text-h3">

@@ -111,6 +111,11 @@ export interface GameModule<S, A, Settings, Pub, Priv> {
 
   PlayerScreen: FC<PlayerScreenProps<A, Pub, Priv>>;
   StageScreen: FC<StageScreenProps<Pub>>;
+  /**
+   * Something to keep from a finished game, shown with the final scores (e.g. the winning memes).
+   * `stage` is true on the TV, where nothing can be clicked.
+   */
+  Summary?: FC<{ pub: Pub; players: PlayerInfo[]; stage: boolean }>;
 }
 
 /**

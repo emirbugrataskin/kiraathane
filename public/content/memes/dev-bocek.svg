@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#7767a6"/>
+  <rect y="455" width="800" height="145" fill="#5b4d88"/>
+  <!-- small desk -->
+  <rect x="55" y="335" width="70" height="48" rx="5" fill="#2b2d42"/>
+  <rect x="61" y="341" width="58" height="36" fill="#8fd3f4"/>
+  <rect x="86" y="383" width="8" height="12" fill="#2b2d42"/>
+  <rect x="28" y="395" width="125" height="10" rx="3" fill="#c79a6b"/>
+  <rect x="36" y="405" width="8" height="52" fill="#a67c52"/>
+  <rect x="137" y="405" width="8" height="52" fill="#a67c52"/>
+  <!-- giant beetle -->
+  <g fill="none" stroke="#2d2a3a" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+    <polyline points="405,265 345,235 325,275"/>
+    <polyline points="390,325 325,325 310,365"/>
+    <polyline points="410,395 355,425 350,456"/>
+    <polyline points="685,265 745,235 765,275"/>
+    <polyline points="700,325 765,325 780,365"/>
+    <polyline points="680,395 735,425 740,456"/>
+  </g>
+  <ellipse cx="545" cy="325" rx="150" ry="135" fill="#2fa37c"/>
+  <line x1="545" y1="262" x2="545" y2="460" stroke="#1f7a5c" stroke-width="5"/>
+  <circle cx="480" cy="320" r="19" fill="#1f7a5c"/>
+  <circle cx="610" cy="320" r="19" fill="#1f7a5c"/>
+  <circle cx="470" cy="395" r="14" fill="#1f7a5c"/>
+  <circle cx="620" cy="395" r="14" fill="#1f7a5c"/>
+  <path d="M425 300q8-48 48-70" fill="none" stroke="#7fd6b3" stroke-width="9" stroke-linecap="round"/>
+  <path d="M520 154q-14-32-42-26M570 154q14-32 42-26" fill="none" stroke="#2d2a3a" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="478" cy="128" r="7" fill="#2d2a3a"/>
+  <circle cx="612" cy="128" r="7" fill="#2d2a3a"/>
+  <circle cx="545" cy="208" r="62" fill="#2d2a3a"/>
+  <circle cx="522" cy="198" r="18" fill="#fff"/>
+  <circle cx="568" cy="198" r="18" fill="#fff"/>
+  <circle cx="516" cy="205" r="8" fill="#1b1926"/>
+  <circle cx="562" cy="205" r="8" fill="#1b1926"/>
+  <circle cx="499" cy="228" r="8" fill="#ff8fa3" opacity=".8"/>
+  <circle cx="591" cy="228" r="8" fill="#ff8fa3" opacity=".8"/>
+  <path d="M523 234q22 20 44 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+  <!-- tiny person with a fly swatter -->
+  <path d="M184 412l-3 42M208 412l4 42" stroke="#2f3e5c" stroke-width="16" stroke-linecap="round"/>
+  <ellipse cx="178" cy="457" rx="14" ry="6" fill="#1d1e2c"/>
+  <ellipse cx="216" cy="457" rx="14" ry="6" fill="#1d1e2c"/>
+  <line x1="172" y1="355" x2="160" y2="396" stroke="#e08e45" stroke-width="14" stroke-linecap="round"/>
+  <rect x="166" y="335" width="60" height="85" rx="22" fill="#f4a261"/>
+  <line x1="250" y1="380" x2="276" y2="330" stroke="#3a3a4a" stroke-width="5" stroke-linecap="round"/>
+  <g transform="translate(284 311) rotate(27)">
+    <rect x="-16" y="-22" width="32" height="44" rx="5" fill="#e63946"/>
+    <path d="M-6-18v36M6-18v36M-12-8h24M-12 6h24" stroke="#f7a1a8" stroke-width="2"/>
+  </g>
+  <polyline points="220,355 240,374 250,380" fill="none" stroke="#f4a261" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="251" cy="381" r="9" fill="#f2c9a0"/>
+  <circle cx="197" cy="300" r="30" fill="#f2c9a0"/>
+  <path d="M167 303q-4-36 30-36t30 36q-6-20-30-20t-30 20z" fill="#5a3a22" transform="rotate(-24 197 300)"/>
+  <circle cx="204" cy="292" r="3.8" fill="#2b2420"/>
+  <circle cx="219" cy="290" r="3.8" fill="#2b2420"/>
+  <circle cx="213" cy="309" r="5" fill="#5a1f1f"/>
+</svg>

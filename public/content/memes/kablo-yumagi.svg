@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#6b5876"/>
+  <rect y="470" width="800" height="130" fill="#4f3f59"/>
+  <!-- cable ball -->
+  <ellipse cx="400" cy="466" rx="130" ry="10" fill="#43354c"/>
+  <circle cx="400" cy="320" r="142" fill="#3b2f45"/>
+  <g fill="none" stroke-width="11" stroke-linecap="round">
+    <path d="M290 300C300 180 480 200 470 300S330 420 320 330S420 250 440 330" stroke="#e63946"/>
+    <path d="M330 220C420 160 540 260 500 340S360 460 310 380S380 280 460 290" stroke="#4cc9f0"/>
+    <path d="M280 330C320 420 470 450 510 380S480 220 400 230S320 300 380 350" stroke="#80ed99"/>
+    <path d="M350 200C300 260 320 400 400 430S530 350 480 270" stroke="#f1f1f1"/>
+    <path d="M310 260C380 300 430 200 500 250S460 400 380 400" stroke="#f77f00"/>
+    <path d="M272 322C300 260 380 200 440 240S540 360 450 400S340 380 380 300" stroke="#ffd166"/>
+    <path d="M470 440q40 30 84 20" stroke="#4cc9f0"/>
+    <path d="M330 440q-20 22-50 20" stroke="#80ed99"/>
+  </g>
+  <rect x="552" y="448" width="26" height="20" rx="4" fill="#f1f1f1"/>
+  <path d="M578 453h10M578 463h10" stroke="#c9ced6" stroke-width="4" stroke-linecap="round"/>
+  <!-- pulling person -->
+  <path d="M128 398l18 62M138 398l66 60" stroke="#2b2d42" stroke-width="24" stroke-linecap="round"/>
+  <ellipse cx="152" cy="466" rx="22" ry="8" fill="#1d1e2c"/>
+  <ellipse cx="214" cy="464" rx="22" ry="8" fill="#1d1e2c"/>
+  <line x1="132" y1="388" x2="108" y2="310" stroke="#2a9d8f" stroke-width="68" stroke-linecap="round"/>
+  <circle cx="94" cy="238" r="40" fill="#f2c9a0"/>
+  <path d="M54 241q-5-47 40-47t40 47q-8-26-40-26t-40 26z" fill="#c98a3a" transform="rotate(-14 94 238)"/>
+  <path d="M90 234l13 5M112 239l13-5" stroke="#2b2420" stroke-width="4.5" stroke-linecap="round"/>
+  <rect x="96" y="252" width="26" height="11" rx="3" fill="#fff" stroke="#2b2420" stroke-width="2.5"/>
+  <path d="M109 252v11" stroke="#2b2420" stroke-width="2"/>
+  <path d="M150 196q-8 13 0 17q8-4 0-17zM162 226q-7 11 0 15q7-4 0-15z" fill="#cdeeff"/>
+  <path d="M208 335L272 322" stroke="#ffd166" stroke-width="9" stroke-linecap="round"/>
+  <path d="M208 335q-10-14-8-34" fill="none" stroke="#ffd166" stroke-width="9" stroke-linecap="round"/>
+  <rect x="187" y="272" width="26" height="30" rx="5" fill="#f1f1f1"/>
+  <path d="M194 272v-12M206 272v-12" stroke="#c9ced6" stroke-width="4" stroke-linecap="round"/>
+  <line x1="118" y1="312" x2="204" y2="334" stroke="#23867a" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="208" cy="335" r="15" fill="#f2c9a0"/>
+  <!-- shrugging person -->
+  <path d="M645 400v64M675 400v64" stroke="#2b2d42" stroke-width="24" stroke-linecap="round"/>
+  <ellipse cx="643" cy="468" rx="22" ry="8" fill="#1d1e2c"/>
+  <ellipse cx="679" cy="468" rx="22" ry="8" fill="#1d1e2c"/>
+  <polyline points="624,308 586,344 572,304" fill="none" stroke="#f4a261" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="696,308 734,344 748,304" fill="none" stroke="#f4a261" stroke-width="22" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="568" cy="294" rx="18" ry="9" fill="#7a4a2e" transform="rotate(-15 568 294)"/>
+  <ellipse cx="752" cy="294" rx="18" ry="9" fill="#7a4a2e" transform="rotate(15 752 294)"/>
+  <rect x="615" y="282" width="90" height="128" rx="32" fill="#f4a261"/>
+  <g transform="rotate(9 660 240)">
+    <circle cx="660" cy="240" r="40" fill="#7a4a2e"/>
+    <path d="M620 243q-5-47 40-47t40 47q-8-26-40-26t-40 26z" fill="#1f1f2e"/>
+    <path d="M636 226q8-7 16-3M664 223q8-4 16 3" fill="none" stroke="#1f1f2e" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="645" cy="240" r="4.5" fill="#1f1f2e"/>
+    <circle cx="673" cy="240" r="4.5" fill="#1f1f2e"/>
+    <path d="M648 262l22-4" stroke="#2b1410" stroke-width="4" stroke-linecap="round"/>
+  </g>
+</svg>

@@ -46,7 +46,9 @@ Beş tip tanımla: ayarlar, aksiyon, durum, herkese açık görünüm, kişiye �
 | `parseAction(raw)` | Ağdan gelen aksiyonu doğrular; geçersizse `null`. |
 | `parseSettings(raw)` | Ayarları doğrular ve sınırlar. |
 
-İsteğe bağlı kancalar: `setOnline` (bağlı oyuncular değişti), `addPlayer` (oyun sürerken biri oturdu; yazmazsan geç gelen izler), `skip` (masa sahibi "Turu atla"ya bastı), `status` (üst barda gösterilecek süre, etiket ve puanlar).
+İsteğe bağlı kancalar: `setOnline` (bağlı oyuncular değişti), `addPlayer` (oyun sürerken biri oturdu; yazmazsan geç gelen izler), `skip` (masa sahibi "Turu atla"ya bastı), `status` (üst barda gösterilecek süre, etiket ve puanlar), `Summary` (oyun bitince puan tablosunun altında gösterilecek bileşen; Meme Quiplash'in galerisi böyle gelir).
+
+`src/games/shared/logic.ts` içinde üç küçük yardımcı var: `clampInt` (ayar sınırlama), `everyoneHere` (bağlı olan herkes cevapladı mı), `addScores`.
 
 **Kurallar.** Bunlara uymayan oyun, host sayfayı yenileyince ya da testte bozulur:
 
@@ -74,6 +76,18 @@ expect(s.phase).toBe('reveal');
 - `PlayerScreen({ pub, priv, me, players, dispatch, clock })`: oyuncunun ekranı. `priv` izleyiciler için ve ilk özel mesaj gelene kadar `null`'dır; ikisini de ele al.
 - `StageScreen({ pub, players, clock })`: Kıraathane TV. Sadece `pub` alır; Zoom paylaşımında okunacak kadar büyük yaz.
 - `SettingsForm({ value, onChange })`: lobide masa sahibinin gördüğü ayarlar. `ui/SelectField` hazır.
+
+**"Yaz, oyla, göster" oyunları.** Akışın parçaları `src/games/shared/phases.tsx` içinde hazır; Yalancı, Ekipten Kim? ve Meme Quiplash aynılarını kullanır:
+
+| Bileşen | Ne işe yarar |
+| --- | --- |
+| `WritePhase` | Bir ya da birkaç metin alanı ve tek gönder butonu. Metni temizler, uzunluğu denetler, host'un reddini (`problem`) gösterir, isteğe bağlı canlı önizleme alır. |
+| `VotePhase` | Seçeneklerden birini seç ve kilitle. `layout="list"` metin, `layout="grid"` görsel için. Seçenek `disabled` ve `note` alabilir ("Senin yalanın"). |
+| `RevealSequence` | Adım adım açılan sonuç: her adım animasyonla gelir, altta ilerleme çizgileri olur. Adımı host sayar (`tick`), bileşen sadece gösterir. |
+| `Locked` | "Cevabın kilitlendi, diğerleri bekleniyor" durumu. |
+| `DoneList`, `Faces` | Kim bitirdi (isim listesi) ve bir seçeneği kimlerin seçtiği (avatarlar). |
+
+**Görsel.** Oyuncudan görsel alacaksan `src/app/images.ts`: `shrinkImage` dosyayı tarayıcıda küçültür, `shareImage` Supabase Storage'a yükleyip adresini döndürür (yerel modda küçük bir data URL), `imageSrc` içerik klasöründeki ya da dışarıdaki adresi `<img>` için hazırlar. Host tarafında gelen adresi mutlaka doğrula (Meme Quiplash'te `isUploadUrl`): oyuncular birbirinin tarayıcısına rastgele adres yükletememeli.
 
 Görünüm için [DESIGN.md](../DESIGN.md)'deki sistemi kullan: odak kartı `ground-inverse card`, ekran başına tek `btn btn--primary`, sayılar `num` sınıfıyla, süre için `ui/Countdown` ve `TimeBar`, oyuncu için `ui/Avatar`. Yeni renk, yeni yazı boyu, yeni buton tipi ekleme.
 
@@ -110,4 +124,4 @@ JSON dosyasını `public/content/` altına koy, `init` içinde `ctx.content.load
 npm run check
 ```
 
-Sonra `npm run dev` ile üç dört sekme açıp oyunu baştan sona oyna ([README: tek bilgisayarda deneme](../README.md#tek-bilgisayarda-çok-oyunculu-deneme)). Özellikle şunları dene: host sayfasını oyun ortasında yenile, bir oyuncu sekmesini kapat, oyun sürerken yeni biri otursun, "Turu atla" ve "Duraklat". Sol alttaki mesaj sayacında saniyede 10'u aşan bir tepe ya da birkaç KB'yi aşan mesaj görürsen `publicView` fazla büyük ya da fazla sık değişiyor demektir.
+Sonra `npm run dev` ile üç dört sekme açıp oyunu baştan sona oyna ([README: tek bilgisayarda deneme](../README.md#tek-bilgisayarda-çok-oyunculu-deneme)). Kıraathane TV'yi 1600×900 bir pencerede aç: her aşama kaydırmadan tek ekrana sığmalı. Özellikle şunları dene: host sayfasını oyun ortasında yenile, bir oyuncu sekmesini kapat, oyun sürerken yeni biri otursun, "Turu atla" ve "Duraklat". Sol alttaki mesaj sayacında saniyede 10'u aşan bir tepe ya da birkaç KB'yi aşan mesaj görürsen `publicView` fazla büyük ya da fazla sık değişiyor demektir.

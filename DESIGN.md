@@ -164,6 +164,8 @@ The scale in the frontmatter is the whole scale. Text is never smaller than 13px
 
 `tv` is for Kıraathane TV only, where the answer has to be read through a Zoom share.
 
+**Anton** is not part of the interface. It exists only to paint meme captions onto a canvas in Meme Quiplash (white, black outline, upper case): that look is the genre, and the picture is content, not chrome. Never use it for headings, labels or buttons.
+
 ## Layout
 
 - One content column: `.wrap`, 1280px wide with 80px gutters (24px on a phone). The header and every screen share its edges.

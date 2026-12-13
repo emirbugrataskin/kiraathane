@@ -13,6 +13,11 @@ export class MemoryHub {
   /** Envelopes this returns true for wait in `held` until `release()`: a slow or reordering wire. */
   hold: ((msg: Envelope) => boolean) | null = null;
   private held: (() => void)[] = [];
+  /**
+   * Like a real wire: someone who connects first hears only of themselves, and of the others a
+   * moment later.
+   */
+  slowPresence = false;
 
   transport(): MemoryTransport {
     return new MemoryTransport(this);
@@ -22,6 +27,11 @@ export class MemoryHub {
     const members = this.rooms.get(room) ?? new Set<MemoryTransport>();
     members.add(t);
     this.rooms.set(room, members);
+    if (this.slowPresence) {
+      queueMicrotask(() => t.deliverPresence([t.selfId]));
+      setTimeout(() => this.syncPresence(room), 15);
+      return;
+    }
     this.syncPresence(room);
   }
 

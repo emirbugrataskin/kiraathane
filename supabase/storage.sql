@@ -1,7 +1,8 @@
--- Kıraathane: Storage bucket'ları (M3 ve sonrası için)
+-- Kıraathane: Storage bucket'ları
 --
--- Şu anki oyunlar (Pasaparola, Tahmin Pokeri) Storage KULLANMIYOR; bunu çalıştırmak için
--- acele etme. Meme Quiplash (`memes`) ve Telefon / Çiz & Bil (`drawings`) geldiğinde gerekecek.
+-- Sadece Meme Quiplash'te "Oyuncular da görsel yüklesin" ayarı açıldığında gerekir (`memes`).
+-- Diğer oyunlar ve hazır görsellerle oynanan Meme Quiplash Storage KULLANMAZ.
+-- `drawings`, ileride gelecek Telefon / Çiz & Bil içindir.
 --
 -- Nasıl çalıştırılır: Supabase paneli → SQL Editor → bu dosyayı yapıştır → Run.
 -- Tekrar çalıştırmak güvenlidir.

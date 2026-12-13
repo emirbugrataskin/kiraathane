@@ -1,0 +1,18 @@
+{
+  "memes": [
+    { "file": "kedi-klavye.svg", "alt": "Laptop klavyesinde uyuyan kedi ve arkasında kollarını açmış şaşkın sahibi" },
+    { "file": "uc-monitor-alarm.svg", "alt": "Üç monitörde de kırmızı uyarı üçgeni gören, gözleri kocaman açılmış yazılımcı" },
+    { "file": "toplanti-uykusu.svg", "alt": "Boş tahtada coşkuyla sunum yapan biri ve masada uyuklayan dört kişi" },
+    { "file": "dev-bocek.svg", "alt": "Elinde sineklikle, masanın yanındaki dev ama sevimli böceğe bakan minik insan" },
+    { "file": "kagit-kulesi.svg", "alt": "Devrilmek üzere olan upuzun kâğıt yığınını taşıyan, ter içinde bir çalışan" },
+    { "file": "lastik-ordek.svg", "alt": "Masadaki lastik ördeğe ciddiyetle bir şey anlatan gözlüklü yazılımcı" },
+    { "file": "kirmizi-buton.svg", "alt": "Büyük kırmızı butonun üstünde bekleyen parmak ve gözlerini kapatan iki kişi" },
+    { "file": "tek-kisilik-kutlama.svg", "alt": "Konfetiler içinde kollarını kaldırıp sevinen biri ve arkada ilgisiz iki çalışan" },
+    { "file": "sunucu-odasi.svg", "alt": "Işıkları yanıp sönen karanlık sunucu odasına kapı aralığından tedirgin bakan biri" },
+    { "file": "karsilikli-suclama.svg", "alt": "Aynı ekranı gösterip birbirine suçlayıcı bakan iki çalışan" },
+    { "file": "yerde-yatan.svg", "alt": "Devrilmiş sandalyenin yanında yüzüstü yatan biri ve dokunulmamış dolu çay bardağı" },
+    { "file": "salyangoz-kargo.svg", "alt": "Sırtında koliyle yolda ilerleyen salyangoz ve yolun ucunda saatine bakan kişi" },
+    { "file": "sakin-sulama.svg", "alt": "Pencerenin ardında roket fırlatılırken sakince çiçek sulayan biri" },
+    { "file": "kablo-yumagi.svg", "alt": "Dev kablo yumağından tek bir fişi çekmeye çalışan biri ve omuz silken arkadaşı" }
+  ]
+}
