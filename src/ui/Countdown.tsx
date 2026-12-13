@@ -9,7 +9,7 @@ export function Countdown({ deadline, clock, className = '' }: { deadline: numbe
     <span
       role="timer"
       aria-label={`Kalan süre ${left} saniye`}
-      className={`num ${left <= 5 && left > 0 ? 'animate-pulse-soft' : ''} ${className}`}
+      className={`num whitespace-nowrap ${left <= 5 && left > 0 ? 'animate-pulse-soft' : ''} ${className}`}
     >
       {left}
       <span aria-hidden="true"> sn</span>

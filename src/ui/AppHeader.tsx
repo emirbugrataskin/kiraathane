@@ -7,9 +7,10 @@ export function SoundToggle() {
   const sound = usePrefs((s) => s.sound);
   const toggle = usePrefs((s) => s.toggleSound);
   return (
-    <button type="button" className="btn btn--secondary btn--sm" aria-pressed={sound} onClick={toggle}>
+    <button type="button" className="btn btn--secondary btn--sm" aria-pressed={sound} aria-label={sound ? 'Ses açık' : 'Ses kapalı'} onClick={toggle}>
       {sound ? <IconSoundOn /> : <IconSoundOff />}
-      {sound ? 'Ses açık' : 'Ses kapalı'}
+      {/* On a phone the bar only has room for the icon. */}
+      <span className="hidden sm:inline">{sound ? 'Ses açık' : 'Ses kapalı'}</span>
     </button>
   );
 }

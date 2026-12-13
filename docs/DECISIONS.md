@@ -40,3 +40,33 @@ Belirsiz kalan noktalarda verilen kararlar. Her satır: **ne** seçildi, kısaca
 - **Supabase istemcisi ayrı parça:** `SupabaseTransport` dinamik import; lokal modda ~220 kB hiç indirilmez.
 - **Ses varsayılan kapalı:** Ofiste sürpriz olmasın; üst bardan açılır.
 - **Masa en fazla 30 oyuncu, isim en fazla 20 karakter.** Aynı isim gelirse sonuna sayı eklenir ("Ali 2").
+
+## M2 — Pasaparola ve Tahmin Pokeri
+
+Ortak:
+
+- **Ayarlar açılır liste:** Soru sayısı, süre ve kategori birkaç hazır seçenekten seçilir (serbest sayı girişi yok); host her değişikliği doğrulayıp sınırladığı için yazarken değerin zıplaması engellenir.
+- **Kategori ayarı eklendi:** "Karışık / Yazılım ve teknoloji / Genel kültür". Yazılımcı olmayan ekipler de oynayabilsin diye (içerikteki `category` alanı PLAN.md'deki şemaya ektir).
+- **Reveal süresi sabit:** Pasaparola 7 sn, Tahmin Pokeri 15 sn; masa sahibi "Turu atla" ile kısaltır, "Duraklat" ile uzatır.
+- **Sonradan oturan oyuna girer:** İki oyun da `addPlayer` destekler; geç gelen o anki sorudan başlar.
+- **İçerik doğrulaması test olarak:** `src/content/*.test.ts` JSON dosyalarını denetler (`npm run content:check`); CI'da da koşar, bozuk soru PR'ı kırmızı olur.
+
+Pasaparola:
+
+- **Harfler farklı ve A'dan Z'ye:** Bir oyunun soruları mümkün olduğunca farklı harflerden seçilir ve Türk alfabesi sırasıyla sorulur (TV'deki halka hissi). Soru sayısı en fazla 29.
+- **Aynı yanlış iki kez ceza yemez;** bir soruda en fazla 10 yanlış cezalandırılır (−50 × 10), sonrası yok sayılır. Puan eksiye düşebilir.
+- **Tek harf hatası "çok yakın":** Normalize edilmiş cevaba Levenshtein uzaklığı 1 olan tahmin (5+ harfli cevaplarda) ceza almaz, oyuncuya "yazımını kontrol et" denir. PLAN.md bunu Çiz & Bil için tarif ediyor; yazım hatası yüzünden −50 haksız olurdu.
+- **Kimin bildiği soru sırasında görünür** (cevap değil): masadaki baskı oyunun parçası.
+- **Alternatif cevaplar harf kuralına uymak zorunda değil:** `answers[0]` uymak zorunda (reveal'da o gösterilir); "Çekirdek" sorusunda "Kernel" de kabul edilir.
+
+Tahmin Pokeri:
+
+- **En uzak tahmin, fişi 2x/3x ise sıralama puanı almaz, yerine −200 × fiş alır.** PLAN.md'deki cümle "sıralama puanına ek olarak" diye de okunabilir; ama o zaman küçük masalarda (≤5 kişi) son sıra bile artıda kalır, 3x her zaman en iyi seçim olur ve fişin anlamı kalmaz. Bu yorumla blöf gerçekten risk taşır.
+- **Ceza için en az iki tahmin ve gerçek bir "en uzak" gerekir:** Tek başına tahmin eden ya da herkesle aynı uzaklıkta olan cezalanmaz. En uzaklıkta eşitlik varsa hepsi cezalanır.
+- **Eşit uzaklık sırayı paylaşır** (1, 1, 3…). 6. ve sonrası 0 puan.
+- **Tahmin bir kez kilitlenir,** sonradan değiştirilemez; herkes kilitleyince süre beklenmez.
+- **Sadece pozitif sayılar:** Log ölçek sıfır ve negatifte tanımsız; içerikte de `answer > 0` şartı var.
+- **Sayı girişi Türkçe yazıma göre okunur:** `1.500` = bin beş yüz, `2,5` = iki buçuk; okunan değer girişin altında gösterilir.
+- **Sayı doğrusu log ölçekli ve ±3 basamakla sınırlı:** Doğru cevabın 1000 katından uzak tahminler kenara sabitlenir, yoksa tek bir uç tahmin herkesi üst üste bindirirdi.
+- **En az 2 oyuncu.** (Pasaparola tek kişiyle de açılır.)
+- **Yıl, port ve durum kodu birimsiz ve binlik ayraçsız gösterilir** ("1971", "1.971 yıl" değil).

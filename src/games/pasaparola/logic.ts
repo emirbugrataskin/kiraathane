@@ -1,0 +1,352 @@
+import { levenshtein } from '../../lib/levenshtein';
+import type { Rng } from '../../lib/rng';
+import { isRecord } from '../../lib/storage';
+import { cleanLine, matchesAnswer, normalizeTr } from '../../lib/text';
+import type { GameCtx, InitCtx, PlayerId } from '../types';
+import { letterOrder, parsePasaContent, type PasaQuestion } from './content';
+
+/**
+ * Pasaparola: everyone sees the same clue at the same time ("K ile başlar: mesaj kuyruğu
+ * sistemi") and types the word. Faster is better, wrong guesses cost a little.
+ */
+
+export type PasaCategory = 'mixed' | 'tech' | 'general';
+
+export interface PasaSettings {
+  questions: number;
+  secondsPerQuestion: number;
+  category: PasaCategory;
+}
+
+export type PasaAction = { type: 'guess'; text: string } | { type: 'pass' };
+
+export interface PasaSolve {
+  /** Milliseconds from the start of the question to the correct answer. */
+  ms: number;
+  /** Speed points, without the bonus. */
+  points: number;
+  /** Bonus for being among the first three. */
+  bonus: number;
+}
+
+export interface PasaFeedback {
+  kind: 'wrong' | 'close';
+  text: string;
+  /** Counter, so the same feedback twice in a row still reads as a new event. */
+  n: number;
+}
+
+export interface PasaState {
+  settings: PasaSettings;
+  players: PlayerId[];
+  online: PlayerId[];
+  questions: PasaQuestion[];
+  index: number;
+  phase: 'question' | 'reveal' | 'done';
+  /** Start and end of the current phase, in game time. */
+  startedAt: number;
+  deadline: number;
+  // --- per question, reset on every new question ---
+  /** In the order they solved it. */
+  solvedOrder: PlayerId[];
+  solved: Record<PlayerId, PasaSolve>;
+  passed: PlayerId[];
+  /** Normalized wrong guesses, so repeating one is not punished twice. */
+  wrong: Record<PlayerId, string[]>;
+  feedback: Record<PlayerId, PasaFeedback>;
+  // --- whole game ---
+  scores: Record<PlayerId, number>;
+  correct: Record<PlayerId, number>;
+}
+
+export interface PasaReveal {
+  answer: string;
+  solved: ({ id: PlayerId } & PasaSolve)[];
+  /** Number of penalised wrong guesses per player. */
+  wrong: Record<PlayerId, number>;
+}
+
+export interface PasaPublic {
+  phase: PasaState['phase'];
+  index: number;
+  total: number;
+  /** Letters of the whole round, for the ring on the stage. */
+  letters: string[];
+  letter: string;
+  mode: PasaQuestion['mode'];
+  category: PasaQuestion['category'];
+  question: string;
+  startedAt: number;
+  deadline: number;
+  solved: PlayerId[];
+  passed: PlayerId[];
+  scores: Record<PlayerId, number>;
+  correct: Record<PlayerId, number>;
+  /** Only during the reveal: the answer never travels before that. */
+  reveal: PasaReveal | null;
+}
+
+export interface PasaPrivate {
+  status: 'thinking' | 'solved' | 'passed';
+  /** Net points from the current question so far. */
+  gained: number;
+  wrongCount: number;
+  feedback: PasaFeedback | null;
+}
+
+export const PASA_DEFAULTS: PasaSettings = { questions: 15, secondsPerQuestion: 20, category: 'mixed' };
+export const PASA_CONTENT_PATH = 'pasaparola.json';
+
+export const WRONG_PENALTY = 50;
+export const MAX_POINTS = 1000;
+export const MIN_POINTS = 200;
+export const FIRST_BONUSES = [100, 50, 25] as const;
+/** How long the answer stays on screen before the next question. */
+export const REVEAL_MS = 7000;
+/** After this many different wrong guesses on one question, further ones are ignored. */
+export const MAX_WRONG_PER_QUESTION = 10;
+export const MAX_GUESS_LENGTH = 60;
+
+const clampInt = (v: unknown, min: number, max: number, fallback: number): number =>
+  typeof v === 'number' && Number.isFinite(v) ? Math.min(max, Math.max(min, Math.round(v))) : fallback;
+
+export function parsePasaSettings(raw: unknown): PasaSettings {
+  const r = isRecord(raw) ? raw : {};
+  const category = r.category === 'tech' || r.category === 'general' || r.category === 'mixed' ? r.category : PASA_DEFAULTS.category;
+  return {
+    questions: clampInt(r.questions, 3, 29, PASA_DEFAULTS.questions),
+    secondsPerQuestion: clampInt(r.secondsPerQuestion, 8, 60, PASA_DEFAULTS.secondsPerQuestion),
+    category,
+  };
+}
+
+export function parsePasaAction(raw: unknown): PasaAction | null {
+  if (!isRecord(raw)) return null;
+  if (raw.type === 'pass') return { type: 'pass' };
+  if (raw.type === 'guess' && typeof raw.text === 'string') {
+    const text = cleanLine(raw.text, MAX_GUESS_LENGTH);
+    return text === '' ? null : { type: 'guess', text };
+  }
+  return null;
+}
+
+/**
+ * Pick the questions of one game: as many different letters as possible, then from A to Z
+ * like the TV show. Falls back to repeating letters when the pool is small.
+ */
+export function pickQuestions(pool: readonly PasaQuestion[], settings: PasaSettings, rng: Rng): PasaQuestion[] {
+  const inCategory = settings.category === 'mixed' ? pool : pool.filter((q) => q.category === settings.category);
+  const shuffled = rng.shuffle(inCategory.length > 0 ? inCategory : pool);
+  const picked: PasaQuestion[] = [];
+  const usedLetters = new Set<string>();
+  const rest: PasaQuestion[] = [];
+  for (const q of shuffled) {
+    if (picked.length < settings.questions && !usedLetters.has(q.letter)) {
+      picked.push(q);
+      usedLetters.add(q.letter);
+    } else {
+      rest.push(q);
+    }
+  }
+  for (const q of rest) {
+    if (picked.length >= settings.questions) break;
+    picked.push(q);
+  }
+  // Stable sort: equal letters keep their shuffled order.
+  return picked
+    .map((q, i) => ({ q, i }))
+    .sort((a, b) => letterOrder(a.q.letter) - letterOrder(b.q.letter) || a.i - b.i)
+    .map((x) => x.q);
+}
+
+function startQuestion(state: PasaState, index: number, now: number): PasaState {
+  return {
+    ...state,
+    index,
+    phase: 'question',
+    startedAt: now,
+    deadline: now + state.settings.secondsPerQuestion * 1000,
+    solvedOrder: [],
+    solved: {},
+    passed: [],
+    wrong: {},
+    feedback: {},
+  };
+}
+
+export function pasaStart(pool: readonly PasaQuestion[], players: PlayerId[], settings: PasaSettings, ctx: GameCtx): PasaState {
+  const questions = pickQuestions(pool, settings, ctx.rng);
+  if (questions.length === 0) throw new Error('pasaparola: soru yok');
+  const zero = () => Object.fromEntries(players.map((id) => [id, 0]));
+  const base: PasaState = {
+    settings,
+    players,
+    online: players,
+    questions,
+    index: 0,
+    phase: 'question',
+    startedAt: ctx.now,
+    deadline: ctx.now,
+    solvedOrder: [],
+    solved: {},
+    passed: [],
+    wrong: {},
+    feedback: {},
+    scores: zero(),
+    correct: zero(),
+  };
+  return startQuestion(base, 0, ctx.now);
+}
+
+export async function pasaInit(ctx: InitCtx<PasaSettings>): Promise<PasaState> {
+  const pool = parsePasaContent(await ctx.content.load(PASA_CONTENT_PATH));
+  return pasaStart(
+    pool,
+    ctx.players.map((p) => p.id),
+    ctx.settings,
+    ctx,
+  );
+}
+
+function toReveal(state: PasaState, now: number): PasaState {
+  return { ...state, phase: 'reveal', startedAt: now, deadline: now + REVEAL_MS };
+}
+
+function afterReveal(state: PasaState, now: number): PasaState {
+  if (state.index + 1 >= state.questions.length) return { ...state, phase: 'done' };
+  return startQuestion(state, state.index + 1, now);
+}
+
+/** Everyone who is here has either solved it or passed. Nobody here = keep the clock running. */
+function everyoneHereDone(state: PasaState): boolean {
+  const here = state.players.filter((id) => state.online.includes(id));
+  return here.length > 0 && here.every((id) => id in state.solved || state.passed.includes(id));
+}
+
+/** Speed points for answering at `now`: 1000 at the start, falling linearly, never below 200. */
+export function speedPoints(startedAt: number, deadline: number, now: number): number {
+  const total = Math.max(1, deadline - startedAt);
+  const ratio = Math.min(1, Math.max(0, (deadline - now) / total));
+  return Math.max(MIN_POINTS, Math.round(MAX_POINTS * ratio));
+}
+
+/** One typo away from an accepted answer (only for answers long enough for that to mean something). */
+function isClose(guess: string, answers: readonly string[]): boolean {
+  const g = normalizeTr(guess);
+  return answers.some((answer) => {
+    const a = normalizeTr(answer);
+    return a.length >= 5 && levenshtein(g, a) === 1;
+  });
+}
+
+export function pasaReduce(state: PasaState, action: PasaAction & { playerId: PlayerId }, ctx: GameCtx): PasaState {
+  const id = action.playerId;
+  const question = state.questions[state.index];
+  if (state.phase !== 'question' || !question || !state.players.includes(id)) return state;
+  if (id in state.solved || state.passed.includes(id) || ctx.now >= state.deadline) return state;
+
+  let next: PasaState;
+  if (action.type === 'pass') {
+    next = { ...state, passed: [...state.passed, id] };
+  } else if (matchesAnswer(action.text, question.answers)) {
+    const points = speedPoints(state.startedAt, state.deadline, ctx.now);
+    const bonus = FIRST_BONUSES[state.solvedOrder.length] ?? 0;
+    next = {
+      ...state,
+      solvedOrder: [...state.solvedOrder, id],
+      solved: { ...state.solved, [id]: { ms: ctx.now - state.startedAt, points, bonus } },
+      scores: { ...state.scores, [id]: (state.scores[id] ?? 0) + points + bonus },
+      correct: { ...state.correct, [id]: (state.correct[id] ?? 0) + 1 },
+    };
+  } else {
+    const n = (state.feedback[id]?.n ?? 0) + 1;
+    if (isClose(action.text, question.answers)) {
+      return { ...state, feedback: { ...state.feedback, [id]: { kind: 'close', text: action.text, n } } };
+    }
+    const key = normalizeTr(action.text);
+    const mine = state.wrong[id] ?? [];
+    if (key === '') return state;
+    const feedback = { ...state.feedback, [id]: { kind: 'wrong' as const, text: action.text, n } };
+    // The same wrong word again, or one guess too many: tell the player, but no second penalty.
+    if (mine.includes(key) || mine.length >= MAX_WRONG_PER_QUESTION) return { ...state, feedback };
+    return {
+      ...state,
+      wrong: { ...state.wrong, [id]: [...mine, key] },
+      feedback,
+      scores: { ...state.scores, [id]: (state.scores[id] ?? 0) - WRONG_PENALTY },
+    };
+  }
+  return everyoneHereDone(next) ? toReveal(next, ctx.now) : next;
+}
+
+export function pasaTick(state: PasaState, now: number): PasaState {
+  if (state.phase === 'done' || now < state.deadline) return state;
+  return state.phase === 'question' ? toReveal(state, now) : afterReveal(state, now);
+}
+
+/** Host pressed "turu atla": close the question, or cut the reveal short. */
+export function pasaSkip(state: PasaState, ctx: GameCtx): PasaState {
+  if (state.phase === 'done') return state;
+  return state.phase === 'question' ? toReveal(state, ctx.now) : afterReveal(state, ctx.now);
+}
+
+export function pasaSetOnline(state: PasaState, online: PlayerId[], ctx: GameCtx): PasaState {
+  const next = { ...state, online };
+  return state.phase === 'question' && everyoneHereDone(next) ? toReveal(next, ctx.now) : next;
+}
+
+export function pasaAddPlayer(state: PasaState, player: { id: PlayerId }): PasaState {
+  if (state.players.includes(player.id)) return state;
+  return {
+    ...state,
+    players: [...state.players, player.id],
+    online: [...state.online, player.id],
+    scores: { ...state.scores, [player.id]: 0 },
+    correct: { ...state.correct, [player.id]: 0 },
+  };
+}
+
+const EMPTY_QUESTION: PasaQuestion = { letter: '', mode: 'starts', category: 'general', question: '', answers: [''] };
+
+export function pasaPublic(state: PasaState): PasaPublic {
+  const question = state.questions[state.index] ?? EMPTY_QUESTION;
+  const showAnswer = state.phase !== 'question';
+  return {
+    phase: state.phase,
+    index: state.index,
+    total: state.questions.length,
+    letters: state.questions.map((q) => q.letter),
+    letter: question.letter,
+    mode: question.mode,
+    category: question.category,
+    question: question.question,
+    startedAt: state.startedAt,
+    deadline: state.deadline,
+    solved: state.solvedOrder,
+    passed: state.passed,
+    scores: state.scores,
+    correct: state.correct,
+    reveal: showAnswer
+      ? {
+          answer: question.answers[0] ?? '',
+          solved: state.solvedOrder.flatMap((id) => {
+            const solve = state.solved[id];
+            return solve ? [{ id, ...solve }] : [];
+          }),
+          wrong: Object.fromEntries(Object.entries(state.wrong).map(([id, list]) => [id, list.length])),
+        }
+      : null,
+  };
+}
+
+export function pasaPrivate(state: PasaState, playerId: PlayerId): PasaPrivate | null {
+  if (!state.players.includes(playerId)) return null;
+  const solve = state.solved[playerId];
+  const wrongCount = state.wrong[playerId]?.length ?? 0;
+  return {
+    status: solve ? 'solved' : state.passed.includes(playerId) ? 'passed' : 'thinking',
+    gained: (solve ? solve.points + solve.bonus : 0) - wrongCount * WRONG_PENALTY,
+    wrongCount,
+    feedback: state.feedback[playerId] ?? null,
+  };
+}
