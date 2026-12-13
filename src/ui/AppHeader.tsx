@@ -1,0 +1,34 @@
+import type { ReactNode } from 'react';
+import { Link } from 'react-router';
+import { usePrefs } from '../app/prefs';
+import { IconSoundOff, IconSoundOn, TeaGlass } from './icons';
+
+export function SoundToggle() {
+  const sound = usePrefs((s) => s.sound);
+  const toggle = usePrefs((s) => s.toggleSound);
+  return (
+    <button type="button" className="btn btn--secondary btn--sm" aria-pressed={sound} onClick={toggle}>
+      {sound ? <IconSoundOn /> : <IconSoundOff />}
+      {sound ? 'Ses açık' : 'Ses kapalı'}
+    </button>
+  );
+}
+
+/**
+ * The fixed bar at the top of every screen: the wordmark on the left edge, table and game
+ * information in the middle, and at most a couple of quiet actions on the right edge.
+ */
+export function AppHeader({ children, actions }: { children?: ReactNode; actions?: ReactNode }) {
+  return (
+    <header className="nav">
+      <div className="wrap">
+        <Link to="/" className="wordmark" aria-label="Kıraathane ana sayfa">
+          <TeaGlass size={18} />
+          <span>Kıraathane</span>
+        </Link>
+        <div className="flex min-w-0 flex-1 items-center justify-center gap-3 text-small">{children}</div>
+        <div className="flex shrink-0 items-center gap-3">{actions}</div>
+      </div>
+    </header>
+  );
+}

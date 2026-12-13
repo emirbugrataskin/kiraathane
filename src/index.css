@@ -1,136 +1,444 @@
 @import 'tailwindcss';
 
+/*
+ * One system for the whole app (see DESIGN.md).
+ *
+ * Tokens come from the taste-skill dealer for a game site: palette "forest-pale-lime"
+ * (a dark green ground, like the felt of a card table, with one lime accent), the type pairing
+ * Sora / Figtree / Martian Mono, soft radii and "block" buttons. Everything below uses these
+ * tokens only: one spacing scale, one type scale, one radius family, one button pair, one card.
+ */
 @theme {
-  /* Çay kahvesi — arka planlar */
-  --color-tea-950: #150b08;
-  --color-tea-900: #1f120d;
-  --color-tea-800: #2d1a12;
-  --color-tea-700: #43271a;
-  --color-tea-600: #5f3a26;
-  --color-tea-500: #875537;
-  --color-tea-400: #b07c56;
-  --color-tea-300: #cfa37d;
-  --color-tea-200: #e3c7a8;
+  --color-*: initial;
 
-  /* Bordo */
-  --color-wine-900: #3a0f19;
-  --color-wine-800: #561524;
-  --color-wine-700: #751d30;
+  /* The ground and what sits on it */
+  --color-bg: #0f1f10;
+  --color-surface: #162a17;
+  --color-ink: #ffffff;
+  --color-muted: #9aa39a;
+  --color-accent: #c6f19d;
+  --color-accent-ink: #0f1f10;
+  --color-line: color-mix(in oklab, #ffffff 11%, transparent);
+  --color-line-strong: color-mix(in oklab, #ffffff 20%, transparent);
 
-  /* Krem — kartlar */
-  --color-cream-50: #fdf8ee;
-  --color-cream-100: #f7eedc;
-  --color-cream-200: #eddfc4;
-  --color-cream-300: #dcc8a2;
-  --color-cream-400: #c2a878;
+  /* The inverse ground: one focal object per screen (the card on the felt) */
+  --color-paper: #ffffff;
+  --color-paper-surface: #ecedec;
+  --color-paper-ink: #0f1f10;
+  --color-paper-muted: #606c60;
+  --color-paper-line: color-mix(in oklab, #0f1f10 14%, transparent);
 
-  /* İnce belli bardak kırmızısı — vurgu */
-  --color-glass-300: #f08a7c;
-  --color-glass-400: #e4574a;
-  --color-glass-500: #cc3329;
-  --color-glass-600: #a9261f;
-  --color-glass-700: #861d18;
+  /* State (never decoration) and the one illustrated object, the tea in the glass */
+  --color-danger: #ff9b87;
+  --color-danger-ink: #a3271a;
+  --color-tea: #c4541c;
 
-  /* Dem — sıcak kehribar, süre/uyarı */
-  --color-dem-300: #f5c078;
-  --color-dem-400: #eba045;
-  --color-dem-500: #d47f22;
-  --color-dem-600: #a85f14;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
 
-  /* Kara tahta */
-  --color-board-900: #17211c;
-  --color-board-800: #1f2c25;
-  --color-board-700: #2b3b32;
-  --color-chalk: #f1efe4;
+  --font-display: 'Sora Variable', system-ui, sans-serif;
+  --font-sans: 'Figtree Variable', system-ui, sans-serif;
+  --font-mono: 'Martian Mono Variable', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
 
-  --color-ok: #3fa66a;
+  /* Type scale: the only sizes in the app */
+  --text-*: initial;
+  --text-label: 13px;
+  --text-label--line-height: 1.4;
+  --text-small: 14px;
+  --text-small--line-height: 1.5;
+  --text-body: 16px;
+  --text-body--line-height: 1.55;
+  --text-lead: 18px;
+  --text-lead--line-height: 1.5;
+  --text-h3: 24px;
+  --text-h3--line-height: 1.2;
+  --text-h2: clamp(30px, 1.72vw + 23.3px, 48px);
+  --text-h2--line-height: 1.1;
+  --text-h1: clamp(38px, 3.24vw + 25.4px, 72px);
+  --text-h1--line-height: 1.04;
+  --text-stat: clamp(28px, 0.952vw + 24.29px, 38px);
+  --text-stat--line-height: 1;
+  /* Kıraathane TV only: read from across a Zoom share */
+  --text-tv: clamp(48px, 5vw, 96px);
+  --text-tv--line-height: 1.04;
 
-  --font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-  --font-chalk: 'Caveat Variable', 'Segoe Print', 'Bradley Hand', cursive;
-  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Code', 'JetBrains Mono', Menlo, Consolas, monospace;
+  --radius-*: initial;
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 20px;
+  --radius-btn: 2px;
+  --radius-full: 999px;
 
-  --animate-steam: steam 2.4s ease-in-out infinite;
-  --animate-pop: pop 0.35s cubic-bezier(0.2, 1.4, 0.4, 1) both;
-  --animate-rise: rise 0.45s ease-out both;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --animate-steam: steam 2.4s var(--ease-out) infinite;
+  --animate-enter: enter 420ms var(--ease-enter) both;
+  --animate-pop: pop 320ms var(--ease-enter) both;
   --animate-fall: fall 2.6s linear forwards;
+  --animate-shake: shake 320ms var(--ease-out);
   --animate-pulse-soft: pulse-soft 1.6s ease-in-out infinite;
-  --animate-shake: shake 0.35s ease-in-out;
 
   @keyframes steam {
-    0% { transform: translateY(4px) scaleX(1); opacity: 0; }
-    30% { opacity: 0.85; }
-    100% { transform: translateY(-14px) scaleX(1.4); opacity: 0; }
+    0% { transform: translateY(3px) scaleX(1); opacity: 0; }
+    30% { opacity: 0.7; }
+    100% { transform: translateY(-12px) scaleX(1.35); opacity: 0; }
+  }
+  @keyframes enter {
+    0% { transform: translateY(10px); opacity: 0; }
+    100% { transform: none; opacity: 1; }
   }
   @keyframes pop {
-    0% { transform: scale(0.6); opacity: 0; }
-    100% { transform: scale(1); opacity: 1; }
-  }
-  @keyframes rise {
-    0% { transform: translateY(12px); opacity: 0; }
-    100% { transform: translateY(0); opacity: 1; }
+    0% { transform: scale(0.92); opacity: 0; }
+    100% { transform: none; opacity: 1; }
   }
   @keyframes fall {
-    0% { transform: translateY(-10vh) rotate(0deg); opacity: 0; }
+    0% { transform: translateY(-12vh) rotate(0deg); opacity: 0; }
     10% { opacity: 1; }
-    100% { transform: translateY(110vh) rotate(var(--spin, 180deg)); opacity: 0.9; }
-  }
-  @keyframes pulse-soft {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.55; }
+    100% { transform: translateY(112vh) rotate(var(--spin, 160deg)); opacity: 1; }
   }
   @keyframes shake {
     0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-6px); }
-    75% { transform: translateX(6px); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
   }
+  @keyframes pulse-soft {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+  }
+}
+
+:root {
+  --nav: 72px;
+  --gut: 80px;
+  --btn-h: 48px;
+  --btn-h-sm: 36px;
+  --dur: 180ms;
+  --m-in: 150ms;
+  --m-out: 120ms;
+  --m-press: 90ms;
+  --display-tracking: -0.035em;
+
+  /* What components read; `.ground-inverse` swaps them for the one focal card. */
+  --bg: var(--color-bg);
+  --card: var(--color-surface);
+  --ink: var(--color-ink);
+  --muted: var(--color-muted);
+  --action: var(--color-accent);
+  --action-ink: var(--color-accent-ink);
+  --line: var(--color-line);
+  --line-strong: var(--color-line-strong);
+  --bad: var(--color-danger);
+}
+@media (max-width: 639px) {
+  :root {
+    --nav: 56px;
+    --gut: 24px;
+  }
+}
+
+.ground-inverse {
+  --bg: var(--color-paper);
+  --card: var(--color-paper-surface);
+  --ink: var(--color-paper-ink);
+  --muted: var(--color-paper-muted);
+  --action: var(--color-paper-ink);
+  --action-ink: var(--color-paper);
+  --line: var(--color-paper-line);
+  --line-strong: color-mix(in oklab, var(--color-paper-ink) 26%, transparent);
+  --bad: var(--color-danger-ink);
+  background: var(--bg);
+  color: var(--ink);
 }
 
 @layer base {
   html {
     color-scheme: dark;
-    background-color: var(--color-tea-950);
+    background: var(--color-bg);
+    -webkit-text-size-adjust: 100%;
+    scrollbar-color: var(--color-line-strong) var(--color-bg);
   }
   body {
     min-height: 100vh;
-    font-family: var(--font-sans);
-    color: var(--color-cream-100);
-    background:
-      radial-gradient(1200px 600px at 15% -10%, rgb(117 29 48 / 0.35), transparent 60%),
-      radial-gradient(900px 500px at 100% 0%, rgb(135 85 55 / 0.22), transparent 55%),
-      linear-gradient(180deg, var(--color-tea-900), var(--color-tea-950));
-    background-attachment: fixed;
+    background: var(--color-bg);
+    color: var(--color-ink);
+    font: 400 var(--text-body) / 1.55 var(--font-sans);
     -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+    caret-color: var(--color-accent);
   }
   ::selection {
-    background: var(--color-glass-500);
-    color: var(--color-cream-50);
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: var(--display-tracking);
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  h1 {
+    font-size: var(--text-h1);
+    line-height: 1.04;
+  }
+  h2 {
+    font-size: var(--text-h2);
+    line-height: 1.1;
+  }
+  h3 {
+    font-size: var(--text-h3);
+    line-height: 1.2;
+  }
+  p {
+    text-wrap: pretty;
   }
   :focus-visible {
-    outline: 2px solid var(--color-dem-400);
+    outline: 2px solid var(--action);
     outline-offset: 2px;
+    border-radius: 2px;
   }
-  button:not(:disabled),
-  [role='button']:not([aria-disabled='true']) {
+  button:not(:disabled) {
     cursor: pointer;
   }
 }
 
 @layer components {
-  /* Kara tahta zemini: hafif tebeşir tozu dokusu */
-  .blackboard {
-    background:
-      radial-gradient(600px 200px at 20% 10%, rgb(241 239 228 / 0.06), transparent 70%),
-      radial-gradient(500px 240px at 85% 90%, rgb(241 239 228 / 0.05), transparent 70%),
-      linear-gradient(160deg, var(--color-board-800), var(--color-board-900));
-    border: 6px solid #5a3a22;
-    box-shadow:
-      inset 0 0 0 1px rgb(0 0 0 / 0.4),
-      0 10px 30px rgb(0 0 0 / 0.35);
+  /* The one content column: the same left and right edge for the header and every screen. */
+  .wrap {
+    width: 100%;
+    max-width: calc(1280px + 2 * var(--gut));
+    margin-inline: auto;
+    padding-inline: var(--gut);
   }
-  .chalk {
-    font-family: var(--font-chalk);
-    color: var(--color-chalk);
-    text-shadow: 0 0 1px rgb(241 239 228 / 0.5);
+  /* The player's column (PLAN.md 5: about 720px, centred). */
+  .seat {
+    width: 100%;
+    max-width: 720px;
+    margin-inline: auto;
+  }
+
+  .nav {
+    position: fixed;
+    inset: 0 0 auto 0;
+    z-index: 10;
+    height: var(--nav);
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+  }
+  .nav > .wrap {
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+  }
+  .wordmark {
+    font-family: var(--font-display);
+    font-size: 20px;
+    letter-spacing: var(--display-tracking);
+    color: var(--color-ink);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+  }
+
+  /* Buttons: exactly two looks. The filled one marks the main action of a view; every other
+     action is the underlined text button. Hover steps up 1px, press sinks 1px. */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    height: var(--btn-h);
+    padding: 0 24px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-btn);
+    font: 500 var(--text-body) / 1 var(--font-sans);
+    white-space: nowrap;
+    transition:
+      background-color var(--m-out) var(--ease-out),
+      color var(--m-out) var(--ease-out),
+      border-color var(--m-out) var(--ease-out),
+      text-decoration-color var(--m-out) var(--ease-out),
+      transform var(--m-press) var(--ease-out);
+  }
+  .btn--primary {
+    background: var(--action);
+    color: var(--action-ink);
+  }
+  .btn--secondary {
+    background: none;
+    color: var(--ink);
+    padding-inline: 8px;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--line-strong);
+  }
+  .btn--sm {
+    height: var(--btn-h-sm);
+    padding: 0 16px;
+    font-size: var(--text-small);
+  }
+  .btn--sm.btn--secondary {
+    padding-inline: 4px;
+  }
+  .btn--wide {
+    width: 100%;
+  }
+  .btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+  .btn--primary:not(:disabled):hover {
+    background: color-mix(in oklab, var(--action) 84%, var(--bg));
+    transition-duration: var(--m-in);
+  }
+  .btn--secondary:not(:disabled):hover {
+    text-decoration-color: var(--ink);
+    transition-duration: var(--m-in);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .btn--primary:not(:disabled):hover {
+      transform: translateY(-1px);
+    }
+  }
+  .btn--primary:not(:disabled):active {
+    transform: translateY(1px) scale(0.985);
+  }
+  .btn--secondary:not(:disabled):active {
+    transform: scale(0.985);
+  }
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .link {
+    font-weight: 500;
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: var(--line-strong);
+    transition: text-decoration-color var(--m-out) var(--ease-out);
+  }
+  .link:hover {
+    text-decoration-color: var(--ink);
+  }
+
+  /* The one card. Never a card inside a card: inner groups use `.rows`. */
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 24px;
+  }
+  .ground-inverse.card {
+    background: var(--bg);
+    border-color: transparent;
+  }
+  @media (max-width: 639px) {
+    .card {
+      padding: 16px;
+    }
+  }
+
+  /* Lists of things with a value: players, scores, settings. A hairline closes each row. */
+  .rows > * {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-height: 48px;
+    padding-block: 8px;
+    border-bottom: 1px solid var(--line);
+  }
+  .rows > *:last-child {
+    border-bottom: 0;
+  }
+
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 32px;
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-full);
+    font-size: var(--text-label);
+    font-weight: 500;
+    color: var(--ink);
+    white-space: nowrap;
+  }
+
+  .label {
+    font-size: var(--text-label);
+    font-weight: 500;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+    color: var(--muted);
+  }
+
+  /* Form fields: a visible label above, 48px tall, 16px text. */
+  .field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    min-width: 0;
+  }
+  .field > label,
+  .field > .field__label {
+    font-size: var(--text-small);
+    font-weight: 500;
+    color: var(--ink);
+  }
+  .input {
+    width: 100%;
+    height: 48px;
+    padding: 0 16px;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-sm);
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 var(--text-body) / 1 var(--font-sans);
+    transition: border-color var(--m-out) var(--ease-out);
+  }
+  .input::placeholder {
+    color: var(--muted);
+  }
+  .input:hover {
+    border-color: color-mix(in oklab, var(--ink) 48%, transparent);
+  }
+  .input:focus-visible {
+    outline: 2px solid var(--action);
+    outline-offset: 2px;
+    border-radius: var(--radius-sm);
+  }
+  .input[aria-invalid='true'] {
+    border-color: var(--bad);
+  }
+  .field__error {
+    font-size: var(--text-small);
+    color: var(--bad);
+  }
+
+  .stat {
+    font-family: var(--font-display);
+    font-size: var(--text-stat);
+    line-height: 1;
+    letter-spacing: var(--display-tracking);
+    font-variant-numeric: tabular-nums;
+  }
+  .num {
+    font-family: var(--font-mono);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.02em;
   }
 }
 
@@ -141,5 +449,9 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .btn:hover,
+  .btn:active {
+    transform: none !important;
   }
 }

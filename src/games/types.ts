@@ -1,0 +1,125 @@
+import type { FC } from 'react';
+import type { Rng } from '../lib/rng';
+import type { PlayerId } from '../net/protocol';
+
+export type { PlayerId };
+
+export interface PlayerInfo {
+  id: PlayerId;
+  name: string;
+  color: string;
+}
+
+/**
+ * Game time in host-epoch milliseconds. It stands still while the host has paused the game,
+ * so deadlines stored in game state never need adjusting.
+ */
+export interface Clock {
+  now(): number;
+}
+
+/** Loads static JSON from `public/content/`. Callers validate what they get. */
+export interface ContentLoader {
+  load(path: string): Promise<unknown>;
+}
+
+export interface GameCtx {
+  /** Game time (see `Clock`). */
+  now: number;
+  /** Seeded randomness: the only source of randomness game logic may use. */
+  rng: Rng;
+}
+
+export interface InitCtx<Settings> extends GameCtx {
+  players: PlayerInfo[];
+  settings: Settings;
+  content: ContentLoader;
+}
+
+/** What the shell shows in the top bar for any game. */
+export interface GameStatus {
+  /** Deadline of the current phase in game time, if a countdown is running. */
+  deadline?: number | null;
+  /** Running scores of this game. */
+  scores?: Record<PlayerId, number>;
+  /** Short progress text, e.g. "Soru 3/15". */
+  label?: string;
+}
+
+export interface PlayerScreenProps<A, Pub, Priv> {
+  pub: Pub;
+  /** Null for spectators and until the first private message arrives. May lag `pub` briefly. */
+  priv: Priv | null;
+  me: PlayerId;
+  players: PlayerInfo[];
+  dispatch(action: A): void;
+  clock: Clock;
+}
+
+export interface StageScreenProps<Pub> {
+  pub: Pub;
+  players: PlayerInfo[];
+  clock: Clock;
+}
+
+/**
+ * A game is a folder under `src/games/<id>/` exporting one of these, plus a line in `registry.ts`.
+ *
+ * The host's browser owns the state `S`. Players send actions `A`; the host runs them through
+ * `reduce` and publishes `publicView` to everyone and `privateView` (encrypted) to each player.
+ * `init`, `reduce`, `tick` and the hooks below must be pure: no Date.now(), no Math.random(),
+ * and "nothing changed" is signalled by returning the very same state object.
+ */
+export interface GameModule<S, A, Settings, Pub, Priv> {
+  id: string;
+  /** Turkish display name. */
+  title: string;
+  description: string;
+  /** Debug-only module: hidden from the lobby in production once real games exist. */
+  debug?: boolean;
+  minPlayers: number;
+  maxPlayers: number;
+  defaultSettings: Settings;
+  SettingsForm?: FC<{ value: Settings; onChange(v: Settings): void }>;
+
+  init(ctx: InitCtx<Settings>): S | Promise<S>;
+  reduce(state: S, action: A & { playerId: PlayerId }, ctx: GameCtx): S;
+  /** Called by the host about every 250 ms while the game runs; advances on deadlines. */
+  tick?(state: S, now: number, rng: Rng): S;
+  publicView(state: S): Pub;
+  privateView(state: S, playerId: PlayerId): Priv | null;
+  isFinished(state: S): boolean;
+  finalScores(state: S): Record<PlayerId, number>;
+
+  // --- Additions to the interface in PLAN.md (see docs/DECISIONS.md) ---
+
+  /** Validate an action received from the network. Return null to drop it silently. */
+  parseAction(raw: unknown): A | null;
+  /** Validate/clamp settings coming from the settings form or from storage. */
+  parseSettings(raw: unknown): Settings;
+  /**
+   * The set of connected players changed. Games keep it in state so "has everyone answered?"
+   * only waits for people who are actually here.
+   */
+  setOnline?(state: S, online: PlayerId[], ctx: GameCtx): S;
+  /** A player sat down mid-game. Omit to make late joiners spectators. */
+  addPlayer?(state: S, player: PlayerInfo, ctx: GameCtx): S;
+  /** Host pressed "turu atla": end the current phase now. */
+  skip?(state: S, ctx: GameCtx): S;
+  /** Generic header info derived from the public view. */
+  status?(pub: Pub): GameStatus;
+
+  PlayerScreen: FC<PlayerScreenProps<A, Pub, Priv>>;
+  StageScreen: FC<StageScreenProps<Pub>>;
+}
+
+/**
+ * A module with its type parameters erased, as stored in the registry. The shell only ever
+ * passes a game's own data back to it, so the erasure is sound; `defineGame` is the single
+ * place where the cast happens.
+ */
+export type RegisteredGame = GameModule<unknown, unknown, unknown, unknown, unknown>;
+
+export function defineGame<S, A, Settings, Pub, Priv>(module: GameModule<S, A, Settings, Pub, Priv>): RegisteredGame {
+  return module as unknown as RegisteredGame;
+}

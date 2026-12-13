@@ -1,0 +1,32 @@
+import { pingGame } from './ping';
+import type { RegisteredGame } from './types';
+
+/**
+ * Every game module the app knows, in the order the lobby shows them.
+ * Adding a game = a folder under `src/games/` + one line here.
+ */
+export const GAMES: readonly RegisteredGame[] = [pingGame];
+
+export type GameLookup = (id: string) => RegisteredGame | undefined;
+
+export const findGame: GameLookup = (id) => GAMES.find((g) => g.id === id);
+
+/** What the lobby offers: debug modules only in development, or while nothing else exists. */
+export function lobbyGames(dev: boolean): readonly RegisteredGame[] {
+  const real = GAMES.filter((g) => g.debug !== true);
+  return dev || real.length === 0 ? GAMES : real;
+}
+
+export const DEFAULT_GAME_ID = (GAMES.find((g) => g.debug !== true) ?? GAMES[0])?.id ?? '';
+
+/** The eight games of PLAN.md, for the home page. `id` matches the module's id once it exists. */
+export const PLANNED_GAMES: readonly { id: string; title: string; summary: string }[] = [
+  { id: 'pasaparola', title: 'Pasaparola', summary: 'Harfi verilen kelimeyi en hızlı kim bulacak?' },
+  { id: 'tahmin-pokeri', title: 'Tahmin Pokeri', summary: 'Sayıyı tahmin et, kendine ne kadar güvendiğini fişle göster.' },
+  { id: 'fibbage', title: 'Yalancı', summary: 'İnandırıcı bir yalan yaz, gerçeği diğerlerinin yalanları arasından seç.' },
+  { id: 'ekipten-kim', title: 'Ekipten Kim?', summary: 'Az bilinen bilgi kime ait: ekibini ne kadar tanıyorsun?' },
+  { id: 'meme-quiplash', title: 'Meme Quiplash', summary: 'Görsele en iyi altyazıyı yaz, favorine oy ver.' },
+  { id: 'vampir-koylu', title: 'Vampir Köylü', summary: 'Gizli roller, gece ve gündüz: köy vampirleri bulabilecek mi?' },
+  { id: 'telefon', title: 'Telefon', summary: 'Yaz, çiz, tarif et: cümle zincirin sonunda neye dönüşecek?' },
+  { id: 'ciz-bil', title: 'Çiz & Bil', summary: 'Biri çizer, diğerleri canlı izleyip tahmin eder.' },
+];

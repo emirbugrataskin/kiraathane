@@ -8,3 +8,9 @@ coverage
 .DS_Store
 *.tsbuildinfo
 .vite
+
+# Local agent/tool state
+.claude/settings.local.json
+.impeccable/config.local.json
+.impeccable/hook.cache.json
+.taste-skill/
