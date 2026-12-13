@@ -1,0 +1,113 @@
+# Yeni oyun eklemek
+
+Bir oyun, `src/games/<id>/` altında bir klasör ve `src/games/registry.ts` içinde bir satırdır. Bağlantıyı, şifrelemeyi, zamanlayıcıyı, duraklatmayı, puan tablosunu ve kopan oyuncuları platform halleder. Sen kuralı ve ekranı yazarsın.
+
+En küçük çalışan örnek: [`src/games/ping/`](../src/games/ping). İçeriği JSON'dan gelen, soru ve reveal aşamaları olan bir oyun için [`pasaparola/`](../src/games/pasaparola), puanlama ağırlıklı bir oyun için [`tahmin-pokeri/`](../src/games/tahmin-pokeri).
+
+## Akış
+
+```
+oyuncu ekranı ──dispatch(action)──▶ (şifreli) ──▶ host: parseAction → reduce(state, action, ctx)
+                                                          │
+                              tick(state, now) her ~250 ms┤
+                                                          ▼
+                                                     yeni state
+                                         ┌────────────────┴────────────────┐
+                                publicView(state)                 privateView(state, oyuncu)
+                                herkese, düz                      o oyuncuya, şifreli
+                                         │                                 │
+                             PlayerScreen ve StageScreen             PlayerScreen
+```
+
+Durum (`state`) yalnızca masa sahibinin tarayıcısında yaşar. Oyunculara giden tek şey iki görünümdür.
+
+## Dosyalar
+
+```
+src/games/benim-oyunum/
+  logic.ts        durum, aksiyonlar, saf fonksiyonlar
+  logic.test.ts   testler
+  screens.tsx     PlayerScreen, StageScreen, SettingsForm
+  index.tsx       defineGame({ ... })
+```
+
+### 1. `logic.ts`
+
+Beş tip tanımla: ayarlar, aksiyon, durum, herkese açık görünüm, kişiye özel görünüm. Sonra fonksiyonları yaz:
+
+| Fonksiyon | Ne yapar |
+| --- | --- |
+| `init(ctx)` | İlk durumu kurar. `ctx.players`, `ctx.settings`, `ctx.now`, `ctx.rng`, `ctx.content`. İçerik yükleyecekse `async` olabilir. |
+| `reduce(state, action, ctx)` | Bir oyuncunun aksiyonunu uygular. `action.playerId` platform tarafından eklenir ve güvenilirdir. |
+| `tick(state, now, rng)` | Süre dolunca ilerletir. Yaklaşık 250 ms'de bir çağrılır. |
+| `publicView(state)` | Herkesin görebileceği kısım. **Gizli hiçbir şey koyma.** |
+| `privateView(state, playerId)` | O oyuncunun göreceği gizli kısım; oyunda değilse `null`. |
+| `isFinished(state)`, `finalScores(state)` | Oyun bitti mi, kim kaç puan aldı. |
+| `parseAction(raw)` | Ağdan gelen aksiyonu doğrular; geçersizse `null`. |
+| `parseSettings(raw)` | Ayarları doğrular ve sınırlar. |
+
+İsteğe bağlı kancalar: `setOnline` (bağlı oyuncular değişti), `addPlayer` (oyun sürerken biri oturdu; yazmazsan geç gelen izler), `skip` (masa sahibi "Turu atla"ya bastı), `status` (üst barda gösterilecek süre, etiket ve puanlar).
+
+**Kurallar.** Bunlara uymayan oyun, host sayfayı yenileyince ya da testte bozulur:
+
+- **Saf ol.** `Date.now()` ve `Math.random()` yok. Zaman `ctx.now`, rastgelelik `ctx.rng` üzerinden gelir.
+- **Değişmediyse aynı nesneyi döndür.** `return state` "hiçbir şey olmadı" demektir; platform boşuna mesaj göndermez.
+- **Durumu yerinde değiştirme.** Her zaman yeni nesne döndür (`{ ...state, x }`).
+- **Durum JSON'a çevrilebilir olsun.** `Map`, `Set`, `Date`, sınıf yok: durum `localStorage`'a yazılır.
+- **Süreleri oyun saatinde tut.** `deadline = ctx.now + 20_000`. Oyun saati duraklatmada donar, senin bir şey yapman gerekmez.
+- **Kimseyi sonsuza dek bekleme.** "Herkes cevapladı mı?" sorusu yalnızca bağlı oyunculara baksın (`setOnline` ile gelen liste) ve süre dolunca `tick` her durumda ilerletsin.
+- **Gelen her şeyi doğrula.** `parseAction` tipi, uzunluğu, aralığı denetler; `reduce` de sırası olmayan, oyunda olmayan ya da geç kalan aksiyonu `return state` ile yok sayar.
+
+### 2. `logic.test.ts`
+
+En az şu dördü (PLAN.md 9): tam bir oyun akışı, puanlama, süre dolması, bir oyuncunun kopması. Fonksiyonlar saf olduğu için test düz çağrılardan ibarettir:
+
+```ts
+let s = start(['a', 'b', 'c']);
+s = reduce(s, { type: 'guess', text: 'Ankara', playerId: 'a' }, ctx(2000));
+s = tick(s, 20_000);
+expect(s.phase).toBe('reveal');
+```
+
+### 3. `screens.tsx`
+
+- `PlayerScreen({ pub, priv, me, players, dispatch, clock })`: oyuncunun ekranı. `priv` izleyiciler için ve ilk özel mesaj gelene kadar `null`'dır; ikisini de ele al.
+- `StageScreen({ pub, players, clock })`: Kıraathane TV. Sadece `pub` alır; Zoom paylaşımında okunacak kadar büyük yaz.
+- `SettingsForm({ value, onChange })`: lobide masa sahibinin gördüğü ayarlar. `ui/SelectField` hazır.
+
+Görünüm için [DESIGN.md](../DESIGN.md)'deki sistemi kullan: odak kartı `ground-inverse card`, ekran başına tek `btn btn--primary`, sayılar `num` sınıfıyla, süre için `ui/Countdown` ve `TimeBar`, oyuncu için `ui/Avatar`. Yeni renk, yeni yazı boyu, yeni buton tipi ekleme.
+
+### 4. `index.tsx` ve kayıt
+
+```tsx
+export const benimOyunum = defineGame<State, Action, Settings, Public, Private>({
+  id: 'benim-oyunum',
+  title: 'Benim Oyunum',
+  description: 'Lobide görünen bir iki cümle.',
+  minPlayers: 3,
+  maxPlayers: 12,
+  defaultSettings: DEFAULTS,
+  SettingsForm,
+  init, reduce, tick, publicView, privateView,
+  isFinished: (s) => s.phase === 'done',
+  finalScores: (s) => s.scores,
+  parseAction, parseSettings,
+  setOnline, skip,
+  status: (pub) => ({ deadline: pub.deadline, scores: pub.scores, label: `Tur ${pub.round}/${pub.rounds}` }),
+  PlayerScreen, StageScreen,
+});
+```
+
+`src/games/registry.ts` içindeki `GAMES` listesine ekle. `id`, aynı dosyadaki `PLANNED_GAMES` listesinde varsa ana sayfada "Yolda" yerine "Hazır" görünür.
+
+### 5. İçerik (varsa)
+
+JSON dosyasını `public/content/` altına koy, `init` içinde `ctx.content.load('dosya.json')` ile yükle ve **doğrula** (dosya `unknown` gelir). Doğrulayıcıyı `content.ts` içine yaz, `src/content/` altına bir test ekle ve [CONTENT.md](CONTENT.md)'de şemayı anlat.
+
+## Bitirmeden önce
+
+```bash
+npm run check
+```
+
+Sonra `npm run dev` ile üç dört sekme açıp oyunu baştan sona oyna ([README: tek bilgisayarda deneme](../README.md#tek-bilgisayarda-çok-oyunculu-deneme)). Özellikle şunları dene: host sayfasını oyun ortasında yenile, bir oyuncu sekmesini kapat, oyun sürerken yeni biri otursun, "Turu atla" ve "Duraklat". Sol alttaki mesaj sayacında saniyede 10'u aşan bir tepe ya da birkaç KB'yi aşan mesaj görürsen `publicView` fazla büyük ya da fazla sık değişiyor demektir.

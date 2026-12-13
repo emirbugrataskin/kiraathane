@@ -1,11 +1,281 @@
-# Kıraathane ☕
+# Kıraathane
 
-Ekip çay molası için sunucusuz, çok oyunculu oyun platformu. Ayrıntılı plan: [PLAN.md](PLAN.md).
+Ekibinle çay molasında oynanan, sunucusuz çok oyunculu parti oyunları. Bir kişi masa açar, diğerleri dört harfli kodla oturur; hesap yok, kurulum yok.
 
-> Geliştirme sürüyor — bu README milestone'lar ilerledikçe güncellenir.
+![Ana sayfa](docs/img/home.png)
+
+- **Sunucusuz:** GitHub Pages'te duran statik bir site. Oyunun hakemi, masayı açan kişinin tarayıcısı.
+- **Hesapsız:** Adını yaz, otur. Kimliğin tarayıcında durur.
+- **Ücretsiz:** Cihazlar arası bağlantı için Supabase'in ücretsiz planı yeter (sadece Realtime; tablo yok).
+- **Ekibe özel:** Sorular repodaki JSON dosyalarında. Kendi sorularını bir PR ile eklersin.
+
+## İçindekiler
+
+- [Oyunlar](#oyunlar)
+- [Hızlı başlangıç](#hızlı-başlangıç)
+- [Tek bilgisayarda çok oyunculu deneme](#tek-bilgisayarda-çok-oyunculu-deneme)
+- [Supabase'i bağlamak](#supabasei-bağlamak)
+- [GitHub Pages'te yayınlamak](#github-pageste-yayınlamak)
+- [Soru eklemek](#soru-eklemek)
+- [Yeni oyun eklemek](#yeni-oyun-eklemek)
+- [Nasıl çalışıyor](#nasıl-çalışıyor)
+- [Güven modeli](#güven-modeli)
+- [Komutlar](#komutlar)
+- [Yol haritası](#yol-haritası)
+
+## Oyunlar
+
+| Oyun | Durum | Kişi | Nasıl oynanır |
+| --- | --- | --- | --- |
+| **Pasaparola** | Hazır | 1–30 | Herkes aynı soruyu görür: "K ile başlar: mesaj kuyruğu sistemi". Hızlı yazan çok puan alır, yanlış cevap 50 puan götürür. |
+| **Tahmin Pokeri** | Hazır | 2–30 | Sayısal bir soru. Herkes bir sayı yazar ve 1x, 2x ya da 3x güven fişi basar. En yakın kazanır, en uzak blöf yaptıysa kaybeder. |
+| Yalancı (Fibbage) | Yolda (M3) | | İnandırıcı bir yalan yaz, gerçeği yalanların arasından seç. |
+| Ekipten Kim? | Yolda (M3) | | Az bilinen bilgi kime ait? |
+| Meme Quiplash | Yolda (M3) | | Görsele en iyi altyazıyı yaz, favorine oy ver. |
+| Vampir Köylü | Yolda (M4) | | Gizli roller, gece ve gündüz. |
+| Telefon | Yolda (M5) | | Yaz, çiz, tarif et: cümle neye dönüşecek? |
+| Çiz & Bil | Yolda (M5) | | Biri çizer, diğerleri canlı tahmin eder. |
+
+| Pasaparola | Tahmin Pokeri |
+| --- | --- |
+| ![Pasaparola: soru ekranı](docs/img/pasaparola.png) | ![Tahmin Pokeri: sayı doğrusu](docs/img/tahmin-pokeri.png) |
+
+**Kıraathane TV:** Masanın `…/tv` adresi, Zoom'da ekran paylaşmak için yapılmış salt okunur sahne ekranıdır. Sadece herkese açık bilgiyi alır; kimsenin cevabı ya da rolü orada görünmez.
+
+![Kıraathane TV](docs/img/tv-tahmin-pokeri.png)
+
+## Hızlı başlangıç
+
+Node.js 22 ya da üstü gerekir.
 
 ```bash
 npm install
-npm run dev     # http://localhost:5173/kiraathane/
-npm run check   # lint + test + build
 ```
+
+```bash
+npm run dev
+```
+
+Tarayıcıda `http://localhost:5173/kiraathane/` adresini aç. Supabase ayarı yoksa uygulama **yerel modda** çalışır: masalar aynı tarayıcının sekmeleri arasında bağlanır. Geliştirmek ve denemek için hesap açmaya gerek yok.
+
+## Tek bilgisayarda çok oyunculu deneme
+
+Yerel modda her sekme ayrı bir oyuncudur. Dört kişilik bir masayı tek başına şöyle kurarsın:
+
+1. `npm run dev` çalışırken `http://localhost:5173/kiraathane/` adresini aç, adını yaz, **Masa aç**'a bas. Bu sekme masa sahibi.
+2. **Bağlantıyı kopyala**'ya bas. Aynı tarayıcı penceresinde yeni bir sekme aç, bağlantıyı yapıştır, başka bir ad yaz. İkinci oyuncu oturdu.
+3. İstediğin kadar sekme için tekrarla. (Ana sayfadan dört harfli masa kodunu yazarak da oturabilirsin.)
+4. **Kıraathane TV'yi aç**'a bas: sahne ekranı ayrı bir sekmede açılır.
+5. Masa sahibi sekmesinde oyunu seç ve başlat. Sekmeler arasında gezerek her oyuncu adına cevap ver.
+
+Denemeye değer durumlar:
+
+| Ne yap | Ne olmalı |
+| --- | --- |
+| Oyun sırasında masa sahibi sekmesini yenile | Oyun kaldığı yerden sürer; diğerleri kısa süre "Masa sahibi bekleniyor…" görür. |
+| Bir oyuncu sekmesini yenile | Aynı koltuğa, aynı puanla döner. |
+| Bir oyuncu sekmesini kapat | Listede "çay almaya gitti…" olur; oyun onu beklemez. |
+| Oyun sürerken yeni bir sekmeyle otur | Yeni oyuncu o anki sorudan oyuna girer. |
+| Masa sahibi **Duraklat**'a bassın | Süre herkes için durur, **Devam et** ile sürer. |
+| **Çaycııı!**'ya bas | Herkesin ekranına çay bardağı yağar (oyuncu başına 10 saniyede bir). |
+
+Bilmen gerekenler:
+
+- **Sekmeler aynı pencere profilinde olmalı.** Gizli pencere ya da başka bir tarayıcı ayrı bir dünyadır; yerel modda o masayı göremez. Cihazlar arası oyun için [Supabase'i bağla](#supabasei-bağlamak).
+- **Kimlik sekmeye bağlıdır.** İlk sekme tarayıcının kalıcı kimliğini alır; sonraki her sekme yeni bir oyuncu olur ve yenilense de kendi koltuğunda kalır.
+- Geliştirme modunda sol altta bir **mesaj sayacı** görünür (saniyede giden mesaj, en büyük mesaj boyu) ve lobide **Ping** adlı deneme oyunu listelenir. Yayındaki sitede ikisi de yoktur.
+- Sorun mu var? Ana sayfanın en altındaki **Bağlantıyı dene** iki bağlantı açıp aralarında bir mesaj gönderir ve sonucu söyler.
+
+## Supabase'i bağlamak
+
+Farklı bilgisayarlardan aynı masaya oturmak için gerekir. Sadece **Realtime** (Broadcast ve Presence) kullanılır: veritabanı tablosu, şema ya da giriş ayarı yoktur. Beş dakika sürer.
+
+**1. Proje aç.** [supabase.com](https://supabase.com) üzerinden ücretsiz bir proje oluştur. Bölge olarak sana yakın olanı seç (Türkiye için Frankfurt). Veritabanı parolasını bir yere kaydet; bu uygulama onu kullanmaz.
+
+**2. Kurulum betiğini çalıştır.**
+
+```bash
+npm run supabase:setup
+```
+
+Betik iki değer sorar:
+
+| Değer | Panelde nerede | Neye benzer |
+| --- | --- | --- |
+| Proje URL'si | Project Settings → Data API → Project URL | `https://abcdefghijkl.supabase.co` |
+| Publishable anahtar | Project Settings → API Keys → Publishable key | `sb_publishable_…` (eski projelerde `anon`: `eyJ…`) |
+
+Panelin üstündeki **Connect** düğmesi de aynı iki değeri gösterir. Betik değerleri denetler, `.env.local` dosyasına yazar ve iki istemciyi bir deneme kanalında konuşturarak bağlantıyı kanıtlar. Soru sorulmadan çalıştırmak için:
+
+```bash
+npm run supabase:setup -- --url https://abcdefghijkl.supabase.co --key sb_publishable_xxx
+```
+
+**3. Geliştirme sunucusunu yeniden başlat.** Ana sayfanın altında "Çoklu cihaz açık" yazmalı. İstediğin zaman tekrar denemek için:
+
+```bash
+npm run supabase:check
+```
+
+**4. Yayındaki site için** aynı iki değeri GitHub'a da ver: [GitHub Pages'te yayınlamak](#github-pageste-yayınlamak).
+
+> **Anahtar güvenliği.** Publishable (ya da `anon`) anahtar tarayıcıya gömülmek için vardır; herkese açık olması sorun değildir. `secret` ya da `service_role` anahtarını **hiçbir zaman** `.env` dosyasına, GitHub değişkenlerine ya da bu repoya koyma. Betik ve uygulama gizli anahtarı tanır ve reddeder.
+
+> **Dürüst not.** Supabase bağlantı katmanı yazılırken gerçek bir projeye karşı denenemedi (geliştirme ortamında hesap yoktu). Yerel mod aynı arayüzün arkasında uçtan uca test edildi. İlk kurulumda `npm run supabase:check` kırmızı verirse çıktıyı bir issue'ya yapıştır.
+
+Sık karşılaşılanlar:
+
+| Belirti | Olası neden |
+| --- | --- |
+| "Projeye ulaşılamadı" | URL yanlış ya da proje duraklatılmış. Ücretsiz projeler bir hafta kullanılmayınca durur; panelden **Restore project** de. |
+| "Proje anahtarı kabul etmedi" | Anahtar başka bir projeye ait ya da eksik kopyalanmış. |
+| Kanala bağlanılamıyor, zaman aşımı | Kurumsal ağ ya da proxy WebSocket (`wss://`) bağlantısını kesiyor. Başka bir ağdan dene. |
+| Bağlanıyor ama mesaj gitmiyor | Panel → Realtime → Settings altında **Allow public access** kapalı olabilir. |
+| Sitede hâlâ "Supabase ayarlanmamış" yazıyor | Değişkenler derleme sırasında gömülür: `npm run dev`'i yeniden başlat ya da siteyi yeniden yayınla. |
+
+**Ücretsiz plan yeter mi?** Evet. Uygulama masa başına saniyede en fazla 10 durum mesajı gönderir. Yazıldığı tarihte ücretsiz planın sınırı 200 eşzamanlı bağlantı ve saniyede 100 mesajdı; güncel değerler için Supabase'in fiyat sayfasına bak.
+
+**Storage (şimdilik gerekmez).** Meme Quiplash, Telefon ve Çiz & Bil geldiğinde görseller için `memes` ve `drawings` adlı iki bucket gerekecek. Hazır SQL: [`supabase/storage.sql`](supabase/storage.sql). Panel → SQL Editor'e yapıştırıp çalıştırman yeter: iki public bucket açar (dosya başına 1 MB, sadece görsel) ve hesapsız kullanıcılara yalnızca yükleme izni verir. Eski dosyaları temizleme notu dosyanın sonunda.
+
+## GitHub Pages'te yayınlamak
+
+1. **Pages kaynağı:** Repo → Settings → Pages → Build and deployment → Source: **GitHub Actions**.
+2. **Supabase değerleri:** Repo → Settings → Secrets and variables → Actions → **Variables** sekmesi → New repository variable. İki değişken ekle: `VITE_SUPABASE_URL` ve `VITE_SUPABASE_ANON_KEY`. (Secrets sekmesine eklersen de çalışır; değerler zaten herkese açıktır.) GitHub CLI ile:
+
+   ```bash
+   gh variable set VITE_SUPABASE_URL --body "https://abcdefghijkl.supabase.co"
+   ```
+
+   ```bash
+   gh variable set VITE_SUPABASE_ANON_KEY --body "sb_publishable_xxx"
+   ```
+
+3. **Yayınla:** `main` dalına her push'ta [`deploy.yml`](.github/workflows/deploy.yml) lint, test ve build çalıştırıp siteyi yayınlar. Elle tetiklemek için Actions → Deploy to GitHub Pages → Run workflow.
+
+Site `https://<kullanıcı>.github.io/kiraathane/` adresinde açılır. Değişkenler yoksa derleme yine başarılı olur; site yerel moda düşer ve ana sayfada "Çoklu cihaz için Supabase ayarlanmamış" uyarısını gösterir.
+
+Repo adını değiştirirsen [`app.config.ts`](app.config.ts) içindeki `REPO_NAME` sabitini de değiştir; adres yolu tek o satırdan gelir.
+
+## Soru eklemek
+
+Sorular `public/content/` altındaki JSON dosyalarındadır. Kod yazmadan, sadece bu dosyalara satır ekleyerek katkı verilir. Ayrıntılı kılavuz ve iyi soru yazma ipuçları: [docs/CONTENT.md](docs/CONTENT.md).
+
+**Pasaparola** (`public/content/pasaparola.json`):
+
+```json
+{ "letter": "K", "mode": "starts", "category": "tech", "question": "LinkedIn'de doğan, dağıtık mesaj kuyruğu ve akış platformu", "answers": ["Kafka", "Apache Kafka"] }
+```
+
+**Tahmin Pokeri** (`public/content/tahmin-pokeri.json`):
+
+```json
+{ "question": "Türkiye'nin en uzun nehri olan Kızılırmak'ın uzunluğu kaç km'dir?", "answer": 1355, "unit": "km", "source": "Wikipedia — Kızılırmak — https://tr.wikipedia.org/wiki/Kızılırmak", "category": "general" }
+```
+
+Ekledikten sonra dosyayı denetle:
+
+```bash
+npm run content:check
+```
+
+Hatalı bir soru varsa çıktı hangi soru olduğunu ve neyin yanlış olduğunu Türkçe söyler ("ilk cevap "Redis" K harfiyle başlamıyor"). Aynı denetim her PR'da otomatik çalışır.
+
+Kod bilmeyen ekip arkadaşların için: repoda **Issues → New issue → Soru önerisi** formu var; soruyu oradan yazarlar, biri dosyaya ekler.
+
+## Yeni oyun eklemek
+
+Bir oyun, `src/games/<id>/` altında bir klasör ve [`src/games/registry.ts`](src/games/registry.ts) içinde bir satırdır. Bağlantı, şifreleme, süre, puan tablosu, duraklatma, kopan oyuncu gibi her şeyi platform halleder; oyun sadece kuralını ve ekranını yazar.
+
+```
+src/games/benim-oyunum/
+  logic.ts        saf fonksiyonlar: init, reduce, tick, publicView, privateView
+  logic.test.ts   tam akış, puanlama, süre dolması, oyuncunun kopması
+  screens.tsx     oyuncu ekranı, sahne (TV) ekranı, ayar formu
+  index.tsx       defineGame({ ... })
+```
+
+Adım adım anlatım, kurallar ve kopyalanacak en küçük örnek (Ping): [docs/ADDING_A_GAME.md](docs/ADDING_A_GAME.md). İçeriği JSON'dan gelen bir oyun için Pasaparola'ya, puanlama ağırlıklı bir oyun için Tahmin Pokeri'ne bak.
+
+## Nasıl çalışıyor
+
+```mermaid
+flowchart LR
+  subgraph Host["Masa sahibinin tarayıcısı"]
+    Engine["HostEngine<br/>oyunun tek doğrusu"]
+    Store[("localStorage<br/>yenilemeye dayanır")]
+    Engine <--> Store
+  end
+  subgraph Kanal["Kanal: room:KODU"]
+    RT["Supabase Realtime<br/>(yerel modda BroadcastChannel)"]
+  end
+  P1["Oyuncu"] -- "şifreli aksiyon" --> RT
+  P2["Oyuncu"] -- "şifreli aksiyon" --> RT
+  RT --> Engine
+  Engine -- "herkese açık durum" --> RT
+  Engine -- "kişiye özel, şifreli" --> RT
+  RT --> P1
+  RT --> P2
+  RT -- "sadece açık durum" --> TV["Kıraathane TV"]
+```
+
+- **Masa sahibi hakemdir.** Oyunun durumu onun tarayıcısındadır. Oyuncular aksiyon gönderir; host aksiyonu doğrular, oyunun `reduce` fonksiyonundan geçirir ve yeni durumu yayınlar. Sunucu yok, veritabanı yok.
+- **İki görünüm.** Herkese açık durum (`publicView`) düz gider. Kişiye özel durum (`privateView`: senin tahminin, ileride rolün) her oyuncuya ayrı ayrı, ECDH P-256 ile türetilen AES-GCM anahtarıyla şifrelenir. Oyuncunun gönderdiği cevaplar da aynı anahtarla şifrelidir; kanalı dinleyen biri kimin ne yazdığını göremez.
+- **Yenilemeye dayanıklı.** Host durumu her değişiklikte `localStorage`'a yazar; sayfa yenilenince kaldığı yerden sürer. Host sekmesini kapatırsa oyun durur ve diğerleri "Masa sahibi bekleniyor…" görür; aynı tarayıcıdan geri gelince devam eder.
+- **Oyun saati.** Süreler host'un saatine göredir ve duraklatmada donar. İstemciler kendi saat farklarını kendileri hesaplar.
+- **Mesaj bütçesi.** Durum mesajı en fazla 100 ms'de bir, yani saniyede 10 kez gider; kişiye özel mesajlar sadece değişince. Kopan mesajlar 5 saniyelik kalp atışıyla kendini onarır.
+- **Aktarım değiştirilebilir.** `Transport` arayüzünün iki uygulaması var: `SupabaseTransport` ve `LocalTransport`. Ortam değişkenleri yoksa ikincisi kendiliğinden seçilir.
+
+```
+src/
+  app/     sayfalar (ana sayfa, masa, TV), lobi, oyun kabuğu
+  net/     Transport, protokol, şifreleme, Supabase ve yerel aktarım
+  room/    HostEngine, ClientSession, kimlik, host kaydı
+  games/   GameModule arayüzü, registry, oyun klasörleri
+  ui/      ortak bileşenler (sayaç, skor tablosu, avatar)
+  lib/     rng, Türkçe metin normalizasyonu, levenshtein
+  content/ içerik dosyalarını denetleyen testler
+public/content/   sorular (JSON)
+scripts/          Supabase kurulum ve deneme betikleri
+supabase/         Storage SQL'i
+docs/             kılavuzlar ve kararlar
+```
+
+Verilen kararlar ve nedenleri: [docs/DECISIONS.md](docs/DECISIONS.md). Tasarım sistemi: [DESIGN.md](DESIGN.md). Projenin tam planı: [PLAN.md](PLAN.md).
+
+## Güven modeli
+
+Bu bir ekip içi eğlence aracıdır, turnuva sistemi değil. Açıkça:
+
+- **Masa sahibinin tarayıcısı her şeyi bilir** (cevaplar, ileride roller). Arayüz bunları host'a göstermez, ama geliştirici araçlarını açan bir host görebilir. Masa sahibini güvendiğin biri yap.
+- **Oyuncular birbirinin gizli bilgisini göremez:** kişiye özel her şey uçtan uca şifrelidir.
+- **Masa kodunu bilen herkes oturabilir.** Kod dört harflidir; masa sahibi istemediği birini **Masadan kaldır** ile çıkarır, o kişi aynı masaya geri oturamaz.
+- **Kalıcı veri yoktur.** Puanlar ve oyun durumu masa sahibinin tarayıcısında durur ve 24 saat sonra silinir. Supabase'e hiçbir şey kaydedilmez; mesajlar sadece o an bağlı olanlara iletilir.
+
+## Komutlar
+
+| Komut | Ne yapar |
+| --- | --- |
+| `npm run dev` | Geliştirme sunucusu (`http://localhost:5173/kiraathane/`) |
+| `npm run check` | Lint, test ve build: PR açmadan önce çalıştır |
+| `npm test` | Tüm testler (Vitest) |
+| `npm run test:watch` | Testleri izleme modunda çalıştırır |
+| `npm run content:check` | Sadece soru dosyalarını denetler |
+| `npm run lint` | ESLint |
+| `npm run build` | Tip denetimi ve üretim derlemesi (`dist/`) |
+| `npm run preview` | Üretim derlemesini yerelde sunar |
+| `npm run supabase:setup` | Supabase değerlerini sorar, `.env.local` yazar, bağlantıyı dener |
+| `npm run supabase:check` | Ayarlı Supabase bağlantısını dener |
+
+## Yol haritası
+
+- [x] **M0** İskelet: Vite, React, TypeScript, Tailwind, router, test, deploy
+- [x] **M1** Çekirdek: aktarım, protokol, şifreleme, host motoru, kimlik, lobi, Kara tahta, Kıraathane TV
+- [x] **M2** Pasaparola ve Tahmin Pokeri
+- [ ] **M3** Yalancı, Ekipten Kim?, Meme Quiplash (ortak "yaz, oyla, göster" bileşenleri, görsel yükleme)
+- [ ] **M4** Vampir Köylü (şifreli roller, gece ve gündüz)
+- [ ] **M5** Telefon ve Çiz & Bil (ortak çizim tuvali)
+- [ ] **M6** Cila: animasyon, boş ve hata durumları, erişilebilirlik, içerik gözden geçirme
+
+## Lisans
+
+[Apache 2.0](LICENSE)
