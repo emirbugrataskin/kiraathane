@@ -172,9 +172,36 @@ describe('host engine + client sessions', () => {
     const wire = JSON.stringify(t.hub.log);
     expect(wire).not.toContain('"lucky"');
 
-    // Back to the table, and a second game adds to the totals.
+    // Back to the table: the secret of the finished game goes away with it.
     t.host.engine.api.host?.backToLobby();
     await waitFor(() => ali.view().pub?.game === null, 'lobby');
+    expect(ali.view().priv).toBeNull();
+  });
+
+  it('drops the private view with the game, even when private messages are slow or late', async () => {
+    const t = await makeTable();
+    const ali = await t.join('p1', 'Ali');
+    await waitFor(() => t.host.view().pub?.players.filter((p) => p.online).length === 2, 'presence');
+    t.host.engine.api.host?.setSettings('ping', { rounds: 3, secondsPerRound: 10 });
+    t.host.engine.api.host?.startGame();
+    await waitFor(() => ali.view().pub?.game != null && ali.view().priv != null, 'game start');
+
+    // From here on the snapshots arrive but the private messages are stuck on the wire.
+    t.hub.hold = (m) => m.t === 'private';
+    t.clock.t += 1000;
+    ali.session.api.dispatchGame({ type: 'ping' });
+    await waitFor(() => pingPub(ali.view()).pressed.includes('p1'), 'ping seen');
+    t.host.engine.api.host?.endGame();
+    await waitFor(() => ali.view().pub?.game?.finished === true, 'game over');
+    t.host.engine.api.host?.backToLobby();
+    await waitFor(() => ali.view().pub?.game === null, 'lobby');
+    expect(ali.view().priv).toBeNull();
+
+    // The stuck ones (some still from inside the game) arrive now and change nothing.
+    const stuck = t.hub.log.filter((m) => m.t === 'private').length;
+    t.hub.release();
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    expect(stuck).toBeGreaterThan(0);
     expect(ali.view().priv).toBeNull();
   });
 

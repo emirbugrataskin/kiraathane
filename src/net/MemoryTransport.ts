@@ -10,6 +10,9 @@ export class MemoryHub {
   private rooms = new Map<string, Set<MemoryTransport>>();
   /** Every envelope that crossed the wire, for assertions about what an eavesdropper sees. */
   readonly log: Envelope[] = [];
+  /** Envelopes this returns true for wait in `held` until `release()`: a slow or reordering wire. */
+  hold: ((msg: Envelope) => boolean) | null = null;
+  private held: (() => void)[] = [];
 
   transport(): MemoryTransport {
     return new MemoryTransport(this);
@@ -32,13 +35,22 @@ export class MemoryHub {
     const wire = JSON.stringify(msg);
     const parsedForLog = parseEnvelope(JSON.parse(wire));
     if (parsedForLog) this.log.push(parsedForLog);
+    const hold = parsedForLog !== null && this.hold?.(parsedForLog) === true;
     for (const member of this.rooms.get(room) ?? []) {
       if (member === sender) continue;
-      queueMicrotask(() => {
+      const deliver = () => {
         const parsed = parseEnvelope(JSON.parse(wire));
         if (parsed) member.deliver(parsed);
-      });
+      };
+      if (hold) this.held.push(deliver);
+      else queueMicrotask(deliver);
     }
+  }
+
+  /** Delivers everything that was held back, in the order it was sent, and stops holding. */
+  release(): void {
+    this.hold = null;
+    for (const deliver of this.held.splice(0)) queueMicrotask(deliver);
   }
 
   private syncPresence(room: string): void {

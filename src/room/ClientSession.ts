@@ -179,6 +179,9 @@ export class ClientSession {
       this.privRev = this.pendingPriv.rev;
       this.pendingPriv = null;
     }
+    // The snapshot is sent before the private views of the same revision (those are encrypted
+    // first), so the news that the game is over gets here ahead of the emptied private view.
+    if (!this.pub?.game) this.priv = null;
 
     const me = this.identity.id;
     if (pub.kicked.includes(me)) this.status = 'kicked';
@@ -211,7 +214,8 @@ export class ClientSession {
     if (msg.rev <= this.privRev) return;
 
     if (msg.rev <= this.pubRev) {
-      this.priv = value;
+      // A private view only means something inside a game; one that arrives late stays out.
+      this.priv = this.pub.game ? value : null;
       this.privRev = msg.rev;
       this.emitView();
     } else if (!this.pendingPriv || msg.rev > this.pendingPriv.rev) {
