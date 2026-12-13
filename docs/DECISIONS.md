@@ -75,7 +75,7 @@ Tahmin Pokeri:
 
 - **Kurulum betiği:** `npm run supabase:setup` URL ve publishable anahtarı sorar, denetler (gizli anahtarı reddeder), `.env.local` yazar ve iki istemciyi bir deneme kanalında konuşturur. `npm run supabase:check` aynı denemeyi mevcut ayarla yapar. İkisi de Node 22+ ister (yerleşik WebSocket).
 - **Değişken adı `VITE_SUPABASE_ANON_KEY`:** PLAN.md'deki ad korundu; değer yeni tip `sb_publishable_…` anahtar da olabilir. `VITE_SUPABASE_PUBLISHABLE_KEY` de okunur.
-- **SupabaseTransport gerçek projeyle denenmedi:** Geliştirme ortamında Supabase hesabı ve ağ erişimi yoktu. Aktarım arayüzü LocalTransport ve bellek içi aktarımla uçtan uca test edildi; Supabase tarafı ilk kurulumda `supabase:check` ile doğrulanmalı.
+- **Supabase bağlantısı otomatik testlerde yok:** Geliştirme ortamında Supabase hesabı ve ağ erişimi olmadığı için aktarım arayüzü LocalTransport ve bellek içi aktarımla test edildi. Gerçek projeyle bağlantının çalıştığını proje sahibi kendi hesabıyla doğruladı (13 Aralık 2026); her yeni kurulumda `supabase:check` aynı denemeyi yapar.
 - **Storage SQL'i hazır ama uygulanmadı:** `supabase/storage.sql` M3+ içindir. Anonlara yalnızca `insert` izni verir (listeleme, silme yok). 24 saatlik temizlik SQL ile değil Storage API ile yapılmalı; şimdilik elle.
 - **Oda kanalları herkese açık (public) Realtime kanalı:** Hesap olmadığı için kanal yetkilendirmesi yok; gizlilik uçtan uca şifrelemeyle sağlanır, masaya giriş masa koduyla sınırlıdır.
 - **README ekran görüntüleri üretim derlemesinden** (`docs/img/`), 2x çözünürlükte.

@@ -121,7 +121,7 @@ npm run supabase:check
 
 > **Anahtar güvenliği.** Publishable (ya da `anon`) anahtar tarayıcıya gömülmek için vardır; herkese açık olması sorun değildir. `secret` ya da `service_role` anahtarını **hiçbir zaman** `.env` dosyasına, GitHub değişkenlerine ya da bu repoya koyma. Betik ve uygulama gizli anahtarı tanır ve reddeder.
 
-> **Dürüst not.** Supabase bağlantı katmanı yazılırken gerçek bir projeye karşı denenemedi (geliştirme ortamında hesap yoktu). Yerel mod aynı arayüzün arkasında uçtan uca test edildi. İlk kurulumda `npm run supabase:check` kırmızı verirse çıktıyı bir issue'ya yapıştır.
+> **Takılırsan.** `npm run supabase:check` kırmızı verirse çıktıyı bir issue'ya yapıştır; anahtar çıktıda maskeli görünür, paylaşması güvenlidir.
 
 Sık karşılaşılanlar:
 
