@@ -5,8 +5,8 @@ Oyunların soruları ve görselleri `public/content/` altındadır. Soru eklemek
 | Oyun | Dosya | Şu an |
 | --- | --- | --- |
 | Pasaparola | `public/content/pasaparola.json` | 211 soru |
-| Tahmin Pokeri | `public/content/tahmin-pokeri.json` | 114 soru |
-| Yalancı | `public/content/fibbage.json` | 72 soru |
+| Tahmin Pokeri | `public/content/tahmin-pokeri.json` | 156 soru (53'ü `turkiye`) |
+| Yalancı | `public/content/fibbage.json` | 103 soru (31'i `turkiye`) |
 | Meme Quiplash | `public/content/memes/` (görseller ve `index.json`) | 14 görsel |
 | Ekipten Kim? | Dosya yok; bilgileri oyuncular masada yazar | |
 
@@ -75,7 +75,7 @@ Her kategoride en az 15 farklı harf bulunmalı ki varsayılan 15 soruluk oyun h
 | `answer` | Gerçek değer, `unit` cinsinden. **Tırnaksız**, sıfırdan büyük. Ondalık için nokta: `27.8`. |
 | `unit` | Sayının yanında görünen birim: `"km"`, `"yıl"`, `"milyon satır"`, `"%"`. |
 | `source` | Sayının kaynağı. Sonunda bir bağlantı varsa oyunda tıklanabilir olur. |
-| `category` | `"tech"` ya da `"general"`. |
+| `category` | `"tech"`, `"general"` ya da `"turkiye"`. |
 
 Büyük sayıları birime taşı: `27800000` ve `"satır"` yerine `27.8` ve `"milyon satır"`. Oyuncu o birimde yazar, kimse sıfır saymak zorunda kalmaz.
 
@@ -88,6 +88,8 @@ Birim `"yıl"`, `"port no"` ya da `"durum kodu"` ise sayı tek başına ve binli
 - **Kaynağı vardır.** Reveal'da biri "o yanlış" dediğinde bağlantı işe yarar.
 - **Pozitiftir.** Yakınlık log ölçekte ölçülür (2 yerine 4 demek ile 2 milyon yerine 4 milyon demek aynı uzaklıktır); sıfır ve negatif cevap sorulamaz.
 - **Sayı soruda geçmez.** Denetim, dört ve daha çok haneli cevapların soru metninde yazıp yazmadığına bakar.
+
+**`turkiye` kategorisi** Türkiye'den rakamlardır: nüfus ve ulaşım istatistikleri, köprüler ve tüneller, spor rekorları, Türk teknoloji şirketleri, dizi ve film gişeleri. Güncel bir veri soruyorsan yılı soruya yaz ("2025 sonunda…") ve haberi ya da resmî kurumu kaynak göster; rakam seneye değişecek. Güncel siyaset, seçim sonuçları ve masada tartışma çıkaracak konular bu oyunun yeri değil.
 
 ## Yalancı
 
@@ -105,7 +107,7 @@ Birim `"yıl"`, `"port no"` ya da `"durum kodu"` ise sayı tek başına ve binli
 | `prompt` | Boşluklu cümle. Boşluk **üç alt çizgidir** (`___`) ve tam bir tane olmalıdır. En az 20 karakter. |
 | `answer` | Boşluğa gelen gerçek. En fazla 40 karakter; oyuncular da yalanlarını bu sınırla yazar. |
 | `alternatives` | 3 ile 6 arası hazır yalan. Masada az yalan çıkarsa (az kişi, yazmayan oyuncu, aynı yalanı yazanlar) liste bunlarla dörde tamamlanır. Hazır yalana oy veren kimseye puan kazandırmaz. |
-| `category` | `"tech"` ya da `"general"`. |
+| `category` | `"tech"`, `"general"` ya da `"turkiye"`. |
 
 Oyunda bütün seçenekler büyük harfle gösterilir; `answer` ve `alternatives` alanlarını normal yaz.
 
@@ -116,6 +118,8 @@ Oyunda bütün seçenekler büyük harfle gösterilir; `answer` ve `alternatives
 - **Hazır yalanlar gerçekle aynı türdendir.** Cevap bir hayvansa yalanlar da hayvan olsun, aynı uzunlukta ve aynı yazım biçiminde. Yoksa gerçek kendini ele verir.
 - **Cevap cümlede geçmez** ve hazır yalanların hiçbiri gerçeğe bir harf uzaklıkta değildir (oyun onu "bu çok doğru" diye reddederdi). Denetim ikisine de bakar.
 - **Doğruluğundan eminsin.** Şehir efsanesi olan "bilgileri" ekleme; gerçek açıldığında biri itiraz ederse oyunun tadı kaçar.
+
+**`turkiye` kategorisi** Türkiye'den az bilinen gerçeklerdir: marka adlarının kökeni, semt adları, televizyon ve spor tarihi, Türkçeden başka dillere geçen sözcükler. Aynı sınır burada da geçerli: siyaset ve kimseyi kıracak konular yok. Bu soruların kaynakları [SOURCES_YALANCI_TURKIYE.md](SOURCES_YALANCI_TURKIYE.md) dosyasında.
 
 ## Meme Quiplash
 
@@ -152,7 +156,7 @@ Masada oyuncuların kendi görselini yüklemesi ayrı bir şeydir (lobide "Oyunc
 - Aynı soru ya da aynı harf ve cevap ikilisi tekrar ediyor mu
 - Yalancı'da tek boşluk var mı, cevap cümlede geçiyor mu, hazır yalanlar birbirinden ve gerçekten farklı mı
 - Meme görsellerinde liste ile klasör birbirini tutuyor mu, SVG'ler tuvale çizilebilir mi
-- Alt sınırlar: Pasaparola en az 120, Tahmin Pokeri ve Yalancı en az 60 soru, en az 10 meme görseli; iki kategori de dengeli mi
+- Alt sınırlar: Pasaparola en az 120, Tahmin Pokeri ve Yalancı en az 100 soru, en az 10 meme görseli; her kategoride yeterince soru var mı (Tahmin Pokeri ve Yalancı'da kategori başına en az 20)
 
 Dosya bozuksa (eksik virgül, kapanmamış tırnak) oyun başlamaz ve masa sahibi "içerik yüklenemedi" uyarısı görür; denetim bunu yayına çıkmadan yakalar.
 

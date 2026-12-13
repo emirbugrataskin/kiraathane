@@ -284,6 +284,7 @@ const CATEGORY_OPTIONS: { value: FibbageCategory; label: string }[] = [
   { value: 'mixed', label: 'Karışık' },
   { value: 'tech', label: 'Yazılım ve teknoloji' },
   { value: 'general', label: 'Genel kültür' },
+  { value: 'turkiye', label: 'Türkiye' },
 ];
 
 export function FibbageSettingsForm({ value, onChange }: { value: FibbageSettings; onChange(v: FibbageSettings): void }) {

@@ -9,7 +9,7 @@ export interface FibbageQuestion {
   answer: string;
   /** Ready-made lies: they fill the list when few people play or someone wrote nothing. */
   alternatives: string[];
-  category: 'tech' | 'general';
+  category: 'tech' | 'general' | 'turkiye';
 }
 
 export const BLANK = '___';
@@ -48,7 +48,7 @@ export function fibbageQuestionProblems(raw: unknown): string[] {
     }
   }
 
-  if (category !== 'tech' && category !== 'general') problems.push('"category" "tech" ya da "general" olmalı');
+  if (category !== 'tech' && category !== 'general' && category !== 'turkiye') problems.push('"category" "tech", "general" ya da "turkiye" olmalı');
   return problems;
 }
 

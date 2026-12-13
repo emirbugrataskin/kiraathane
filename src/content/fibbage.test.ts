@@ -16,11 +16,12 @@ describe('content: fibbage.json', () => {
     expect(problems).toEqual([]);
   });
 
-  it('has at least 60 questions, with both categories represented', () => {
+  it('has at least 100 questions, with every category represented', () => {
     const questions = parseFibbageContent(raw);
-    expect(questions.length).toBeGreaterThanOrEqual(60);
-    const tech = questions.filter((q) => q.category === 'tech').length;
-    expect(Math.min(tech, questions.length - tech)).toBeGreaterThanOrEqual(20);
+    expect(questions.length).toBeGreaterThanOrEqual(100);
+    for (const category of ['tech', 'general', 'turkiye'] as const) {
+      expect(questions.filter((q) => q.category === category).length, category).toBeGreaterThanOrEqual(20);
+    }
   });
 
   it('asks nothing twice', () => {

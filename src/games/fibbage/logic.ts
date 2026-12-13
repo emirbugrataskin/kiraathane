@@ -10,7 +10,7 @@ import { MAX_ANSWER_LENGTH, parseFibbageContent, type FibbageQuestion } from './
  * the truth out of everyone's lies. Finding the truth pays, and so does every player you fool.
  */
 
-export type FibbageCategory = 'mixed' | 'tech' | 'general';
+export type FibbageCategory = 'mixed' | 'tech' | 'general' | 'turkiye';
 
 export interface FibbageSettings {
   rounds: number;
@@ -100,7 +100,7 @@ export const FINAL_STEP_MS = 10_000;
 
 export function parseFibbageSettings(raw: unknown): FibbageSettings {
   const r = isRecord(raw) ? raw : {};
-  const category = r.category === 'tech' || r.category === 'general' || r.category === 'mixed' ? r.category : FIBBAGE_DEFAULTS.category;
+  const category = r.category === 'tech' || r.category === 'general' || r.category === 'turkiye' || r.category === 'mixed' ? r.category : FIBBAGE_DEFAULTS.category;
   return {
     rounds: clampInt(r.rounds, 1, 10, FIBBAGE_DEFAULTS.rounds),
     secondsToWrite: clampInt(r.secondsToWrite, 20, 180, FIBBAGE_DEFAULTS.secondsToWrite),

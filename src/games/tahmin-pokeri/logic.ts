@@ -10,7 +10,7 @@ import { MAX_VALUE, parseTahminContent, type TahminQuestion } from './content';
  */
 
 export type Chip = 1 | 2 | 3;
-export type TahminCategory = 'mixed' | 'tech' | 'general';
+export type TahminCategory = 'mixed' | 'tech' | 'general' | 'turkiye';
 
 export interface TahminSettings {
   questions: number;
@@ -81,7 +81,7 @@ const clampInt = (v: unknown, min: number, max: number, fallback: number): numbe
 
 export function parseTahminSettings(raw: unknown): TahminSettings {
   const r = isRecord(raw) ? raw : {};
-  const category = r.category === 'tech' || r.category === 'general' || r.category === 'mixed' ? r.category : TAHMIN_DEFAULTS.category;
+  const category = r.category === 'tech' || r.category === 'general' || r.category === 'turkiye' || r.category === 'mixed' ? r.category : TAHMIN_DEFAULTS.category;
   return {
     questions: clampInt(r.questions, 3, 20, TAHMIN_DEFAULTS.questions),
     secondsPerQuestion: clampInt(r.secondsPerQuestion, 15, 120, TAHMIN_DEFAULTS.secondsPerQuestion),

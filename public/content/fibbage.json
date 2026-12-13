@@ -431,6 +431,192 @@
       "answer": "ordu",
       "alternatives": ["yurt", "hurda", "ortak", "oba"],
       "category": "general"
+    },
+    {
+      "prompt": "Türkiye'de ilk televizyon yayınını 1952'de TRT değil, ___ yaptı.",
+      "answer": "İTÜ",
+      "alternatives": ["PTT", "Ankara Radyosu", "İstanbul Üniversitesi", "Robert Kolej"],
+      "category": "turkiye"
+    },
+    {
+      "prompt": "TRT televizyonu 31 Ocak 1968'de yayına başladığında, ilk yıl haftada yalnızca ___ gün yayın yapıyordu.",
+      "answer": "3",
+      "alternatives": ["1", "2", "5", "6"],
+      "category": "turkiye"
+    },
+    {
+      "prompt": "Türkiye 1954 Dünya Kupası biletini, İspanya ile oynadığı eleme maçı berabere bitince gözleri bağlı bir ___ çektiği kurayla aldı.",
+      "answer": "İtalyan çocuğun",
+      "alternatives": ["İsviçreli hakemin", "İtalyan polisin", "Fransız gazetecinin", "FIFA başkanının"],
+      "category": "turkiye"
+    },
+    {
+      "prompt": "Kemal Sunal'ın 1998'de Marmara Üniversitesi'nde verdiği yüksek lisans tezinin konusu ___ idi.",
+      "answer": "kendi güldürüsü",
+      "alternatives": ["Karagöz perdesi", "Chaplin filmleri", "Nasreddin Hoca", "radyo tiyatrosu"],
+      "category": "turkiye"
+    },
+    {
+      "prompt": "Beşiktaş, 1903'te futbol takımı olarak değil, \"Bereket\" adını taşıyan bir ___ kulübü olarak kuruldu.",
+      "answer": "jimnastik",
+      "alternatives": ["güreş", "kürek", "eskrim", "binicilik"],
+      "category": "turkiye"
+    },
+    {
+      "prompt": "Avrupa kupalarında yarı final oynayan ilk Türk takımı, 1968-69 sezonunda Fuar Şehirleri Kupası'nda bunu başaran ___ oldu.",
+      "answer": "Göztepe",
+      "alternatives": ["Altay", "Eskişehirspor", "Karşıyaka", "Mersin İdman Yurdu"],
+      "category": "turkiye"
+    },
+    {
+      "prompt": "VakıfBank Kadın Voleybol Takımı, 2012-2014 arasında art arda ___ resmî maç kazanarak Guinness Rekorlar Kitabı'na girdi.",
+      "answer": "73",
+      "alternatives": ["41", "52", "64", "99"],
+      "category": "turkiye"
+    },
+    {
+      "prompt": "Sedat Kapanoğlu'nun 1999'da kurduğu Ekşi Sözlük'ün ilham kaynağı, ___ adlı bilimkurgu kitabıydı.",
+      "answer": "Otostopçunun Galaksi Rehberi",
+      "alternatives": ["Cesur Yeni Dünya", "Dünyalar Savaşı", "Ben, Robot", "Fahrenheit 451"],
+      "category": "turkiye"
+    },
+    {
+      "prompt": "Ülker'in sahibi Yıldız Holding'in 2007'de 850 milyon dolara satın almak için anlaştığı Belçika kökenli ünlü çikolata markası: ___.",
+      "answer": "Godiva",
+      "alternatives": ["Neuhaus", "Leonidas", "Guylian", "Côte d'Or"],
+      "category": "turkiye"
+    },
+    {
+      "prompt": "Sertab Erener 2003'te Eurovision'u, ikinci olan Belçika'nın yalnızca ___ puan önünde kazandı.",
+      "answer": "2",
+      "alternatives": ["1", "5", "12", "20"],
+      "category": "turkiye"
+    },
+    {
+      "prompt": "Tarkan'ın \"Şımarık\" şarkısının Holly Valance tarafından söylenen İngilizce uyarlaması \"Kiss Kiss\", 2002'de Avustralya'nın yanı sıra ___ listelerinde de bir numaraya yükseldi.",
+      "answer": "Birleşik Krallık",
+      "alternatives": ["ABD", "Japonya", "Brezilya", "Kanada"],
+      "category": "turkiye"
+    },
+    {
+      "prompt": "İngilizcede lale anlamına gelen \"tulip\" sözcüğü, Türkçedeki ___ sözcüğünden türemiştir.",
+      "answer": "tülbent",
+      "alternatives": ["tül", "tulum", "tuğ", "türbe"],
+      "category": "turkiye"
+    },
+    {
+      "prompt": "Taksim adı, 18. yüzyılda burada mahallelere \"taksim edilen\", yani paylaştırılan şeyden gelir: ___.",
+      "answer": "su",
+      "alternatives": ["ekmek", "tuz", "odun", "posta"],
+      "category": "turkiye"
+    },
+    {
+      "prompt": "Nişantaşı semti adını, Osmanlı padişahlarının attığı ___ düştüğü yerlere dikilen anıt taşlardan alır.",
+      "answer": "okların",
+      "alternatives": ["ciritlerin", "mızrakların", "gürzlerin", "sapan taşlarının"],
+      "category": "turkiye"
+    },
+    {
+      "prompt": "MADO markasının adı, ___ sözcüklerinin ilk hecelerinden oluşur.",
+      "answer": "Maraş ve dondurma",
+      "alternatives": ["manda ve dondurma", "Mardin ve dolma", "macun ve dolgu", "mahalle ve dost"],
+      "category": "turkiye"
+    },
+    {
+      "prompt": "Eti markasının adı, Türkçede ___ uygarlığına verilen eski addır; logosundaki güneş kursu da aynı uygarlıktan gelir.",
+      "answer": "Hitit",
+      "alternatives": ["Frig", "Lidya", "Urartu", "Sümer"],
+      "category": "turkiye"
+    },
+    {
+      "prompt": "ABD'nin en çok bilinen yoğurt markalarından Chobani'nin adı, Türkçedeki ___ sözcüğünden türetilmiştir.",
+      "answer": "çoban",
+      "alternatives": ["çorba", "çömlek", "çınar", "çaba"],
+      "category": "turkiye"
+    },
+    {
+      "prompt": "Dünyanın en büyük çevrim içi kurs platformlarından ___, 2010'da Malatya doğumlu yazılımcı Eren Bali ve ortakları tarafından kuruldu.",
+      "answer": "Udemy",
+      "alternatives": ["Coursera", "Skillshare", "Codecademy", "Duolingo"],
+      "category": "turkiye"
+    },
+    {
+      "prompt": "Arda Güler, EURO 2024'te Gürcistan'a attığı golle, Avrupa Şampiyonası'ndaki ilk maçında gol atan en genç oyuncu rekorunu ___ elinden aldı.",
+      "answer": "Cristiano Ronaldo'nun",
+      "alternatives": ["Wayne Rooney'nin", "Kylian Mbappé'nin", "Zlatan İbrahimović'in", "Michael Laudrup'un"],
+      "category": "turkiye"
+    },
+    {
+      "prompt": "On bir haneli T.C. kimlik numarasının ilk hanesi hiçbir zaman ___ olamaz.",
+      "answer": "0",
+      "alternatives": ["1", "5", "7", "9"],
+      "category": "turkiye"
+    },
+    {
+      "prompt": "Türkiye'de 2000 yılına kadar elle yapılan genel nüfus sayımlarında, sayım günü ülke genelinde ___ uygulanırdı.",
+      "answer": "sokağa çıkma yasağı",
+      "alternatives": ["ücretsiz toplu taşıma", "zorunlu bayrak asma", "telefon kesintisi", "okullarda yoklama"],
+      "category": "turkiye"
+    },
+    {
+      "prompt": "Orta Çağ savaşlarını konu alan Mount & Blade oyun serisinin geliştiricisi TaleWorlds'ün merkezi ___ şehrindedir.",
+      "answer": "Ankara",
+      "alternatives": ["Prag", "Varşova", "Helsinki", "Stockholm"],
+      "category": "turkiye"
+    },
+    {
+      "prompt": "İngilizcede \"saçmalık\" anlamında kullanılan \"bosh\" sözcüğü, Türkçedeki ___ sözcüğünden gelir.",
+      "answer": "boş",
+      "alternatives": ["boza", "bohça", "bozuk", "boğaz"],
+      "category": "turkiye"
+    },
+    {
+      "prompt": "2017'de Uluslararası Emmy Ödülü kazanan ilk Türk dizisi ___ oldu.",
+      "answer": "Kara Sevda",
+      "alternatives": ["Aşk-ı Memnu", "Muhteşem Yüzyıl", "Ezel", "Binbir Gece"],
+      "category": "turkiye"
+    },
+    {
+      "prompt": "Cüneyt Arkın'ın başrolünde oynadığı 1982 yapımı \"Dünyayı Kurtaran Adam\", uzay sahneleri izinsiz olarak ___ filminden alındığı için dünyada kült oldu.",
+      "answer": "Star Wars",
+      "alternatives": ["Star Trek", "Superman", "Alien", "Mad Max"],
+      "category": "turkiye"
+    },
+    {
+      "prompt": "LC Waikiki, 1997'de Türk şirketi olmadan önce 1988'de ___ kurulmuş bir markaydı.",
+      "answer": "Fransa'da",
+      "alternatives": ["Hawaii'de", "İtalya'da", "Brezilya'da", "Avustralya'da"],
+      "category": "turkiye"
+    },
+    {
+      "prompt": "1961'de Eskişehir'deki demiryolu fabrikasında yapılan ilk yerli otomobil Devrim'den toplam ___ adet üretildi.",
+      "answer": "4",
+      "alternatives": ["1", "12", "25", "50"],
+      "category": "turkiye"
+    },
+    {
+      "prompt": "1915 Çanakkale Köprüsü'nün iki kulesi arasındaki orta açıklık, simgesel bir sayı olarak tam ___ metredir.",
+      "answer": "2023",
+      "alternatives": ["1915", "1923", "1453", "2071"],
+      "category": "turkiye"
+    },
+    {
+      "prompt": "Cumhuriyet'in 1927'de tedavüle çıkan ilk banknotları Türkiye'de değil, ___ basılmıştı.",
+      "answer": "İngiltere'de",
+      "alternatives": ["Almanya'da", "Fransa'da", "İsviçre'de", "Avusturya'da"],
+      "category": "turkiye"
+    },
+    {
+      "prompt": "İhsan Sıtkı Yener'in Türkçe için tasarladığı F klavye, ___ yılında \"Standart Türk Klavyesi\" olarak kabul edildi.",
+      "answer": "1955",
+      "alternatives": ["1929", "1938", "1968", "1982"],
+      "category": "turkiye"
+    },
+    {
+      "prompt": "Batman şehri, 1950'lerde bu adı almadan önce ___ adında küçük bir köydü.",
+      "answer": "İluh",
+      "alternatives": ["Garzan", "Raman", "Sinan", "Malabadi"],
+      "category": "turkiye"
     }
   ]
 }
