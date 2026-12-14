@@ -4,7 +4,7 @@ Oyunların soruları ve görselleri `public/content/` altındadır. Soru eklemek
 
 | Oyun | Dosya | Şu an |
 | --- | --- | --- |
-| Pasaparola | `public/content/pasaparola.json` | 211 soru |
+| Pasaparola | `public/content/pasaparola.json` | 349 soru |
 | Tahmin Pokeri | `public/content/tahmin-pokeri.json` | 156 soru (53'ü `turkiye`) |
 | Yalancı | `public/content/fibbage.json` | 103 soru (31'i `turkiye`) |
 | Meme Quiplash | `public/content/memes/` (görseller ve `index.json`) | 14 görsel |
@@ -40,7 +40,7 @@ Kod ortamı kurmak istemiyorsan GitHub'da dosyayı tarayıcıdan düzenleyip PR 
 | Alan | Anlamı |
 | --- | --- |
 | `letter` | Tek bir **büyük** harf. Türk alfabesinin 29 harfi; teknik terimler için Q, W, X de geçerli. `I` ve `İ` ayrı harflerdir. |
-| `mode` | `"starts"`: cevap bu harfle başlar. `"contains"`: harf cevabın içinde geçer. |
+| `mode` | `"starts"`: cevap bu harfle başlar. `"contains"`: harf cevabın içinde geçer. Oyun bir harfi, o harfle başlayan soru varken hep `starts` ile sorar; `contains` yalnızca hiçbir kelimenin başlamadığı harfler (Ğ) içindir. Yeni soruyu `starts` yaz. |
 | `category` | `"tech"` (yazılım ve teknoloji) ya da `"general"` (genel kültür). Masa sahibi oyunu tek kategoriyle açabilir. |
 | `question` | Ekranda görünen ipucu. Cevabın kendisini içermemeli. |
 | `answers` | Kabul edilen cevaplar. **İlki** asıl cevaptır: harf kuralına uymak zorundadır ve cevap açıklanırken o gösterilir. Diğerleri eş anlamlılar ve yaygın yazımlardır; harf kuralına uymaları gerekmez. |
@@ -55,7 +55,7 @@ Cevaplar karşılaştırılırken büyük/küçük harf, Türkçe karakter (`ı/
 - **İki dili de düşün.** Teknik terimlerde hem Türkçesini hem İngilizcesini kabul et: `["Önbellek", "Cache"]` (ilk sıradaki, harfle uyuşan olmalı).
 - **Herkese uygundur.** Ekip içi şaka güzeldir; kimseyi hedef alan soru yazma.
 
-Her kategoride en az 15 farklı harf bulunmalı ki varsayılan 15 soruluk oyun hep farklı harflerle kurulabilsin (denetim buna bakar). Az sorusu olan harfler: Ğ (yalnızca `contains` ile), J, Ö.
+Varsayılan tur bütün alfabedir: A'dan Z'ye 29 harf, her harften bir soru. Bu yüzden **her kategoride her harften en az beş soru** bulunmalı: Ğ'de `contains`, diğer harflerde `starts` (denetim buna bakar). Şu an her harfte kategori başına altı soru var. Bir harfin sorusu azsa o harf sık sık aynı soruyla gelir; soru eklerken harfleri dengeli tut. Kelime bulması en zor harfler Ğ, I, J, Ö ve Ü'dür.
 
 ## Tahmin Pokeri
 
@@ -156,7 +156,7 @@ Masada oyuncuların kendi görselini yüklemesi ayrı bir şeydir (lobide "Oyunc
 - Aynı soru ya da aynı harf ve cevap ikilisi tekrar ediyor mu
 - Yalancı'da tek boşluk var mı, cevap cümlede geçiyor mu, hazır yalanlar birbirinden ve gerçekten farklı mı
 - Meme görsellerinde liste ile klasör birbirini tutuyor mu, SVG'ler tuvale çizilebilir mi
-- Alt sınırlar: Pasaparola en az 120, Tahmin Pokeri ve Yalancı en az 100 soru, en az 10 meme görseli; her kategoride yeterince soru var mı (Tahmin Pokeri ve Yalancı'da kategori başına en az 20)
+- Alt sınırlar: Pasaparola en az 300 (her kategoride her harften en az 5), Tahmin Pokeri ve Yalancı en az 100 soru, en az 10 meme görseli; her kategoride yeterince soru var mı (Tahmin Pokeri ve Yalancı'da kategori başına en az 20)
 
 Dosya bozuksa (eksik virgül, kapanmamış tırnak) oyun başlamaz ve masa sahibi "içerik yüklenemedi" uyarısı görür; denetim bunu yayına çıkmadan yakalar.
 

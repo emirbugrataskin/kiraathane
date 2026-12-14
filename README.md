@@ -27,7 +27,7 @@ Ekibinle çay molasında oynanan, sunucusuz çok oyunculu parti oyunları. Bir k
 
 | Oyun | Durum | Kişi | Nasıl oynanır |
 | --- | --- | --- | --- |
-| **Pasaparola** | Hazır | 1–30 | Herkes aynı soruyu görür: "K ile başlar: mesaj kuyruğu sistemi". Hızlı yazan çok puan alır, yanlış cevap 50 puan götürür. |
+| **Pasaparola** | Hazır | 1–30 | A'dan Z'ye bütün alfabe, her harften bir soru: "K ile başlar: mesaj kuyruğu sistemi". Herkes aynı soruyu görür; hızlı yazan çok puan alır, yanlış cevap 50 puan götürür. Herkesin kendi harf halkası bildikçe yeşile, bilemedikçe kırmızıya döner. |
 | **Tahmin Pokeri** | Hazır | 2–30 | Sayısal bir soru. Herkes bir sayı yazar ve 1x, 2x ya da 3x güven fişi basar. En yakın kazanır, en uzak blöf yaptıysa kaybeder. |
 | **Yalancı** (Fibbage) | Hazır | 2–16 | Boşluklu bir ilginç bilgi. Herkes boşluğa inandırıcı bir yalan yazar, sonra gerçeği yalanların arasından seçer. Gerçeği bulan 1.000, kandırdığı her kişi için yalancı 500 puan alır. |
 | **Ekipten Kim?** | Hazır | 3–20 | Herkes kendisi hakkında az bilinen bilgiler yazar. Bilgiler tek tek gelir, kime ait olduğu tahmin edilir. Bilen 500, bilgi sahibi her yanlış tahmin için 200 puan alır. |

@@ -5,12 +5,15 @@ import { Countdown, TimeBar } from '../../ui/Countdown';
 import { IconCheck } from '../../ui/icons';
 import { formatScore } from '../../ui/scores';
 import { SelectField } from '../../ui/SelectField';
+import { upperTr } from '../../lib/text';
 import type { PlayerId, PlayerInfo, PlayerScreenProps, StageScreenProps } from '../types';
 import {
+  FULL_ROUND,
   MAX_GUESS_LENGTH,
   WRONG_PENALTY,
   type PasaAction,
   type PasaCategory,
+  type PasaMark,
   type PasaPrivate,
   type PasaPublic,
   type PasaReveal,
@@ -33,6 +36,52 @@ function Letter({ letter, size }: { letter: string; size: number }) {
     >
       {letter}
     </span>
+  );
+}
+
+/** The answer with the letter of the question marked in it: the first one, or the one inside. */
+function Answer({ pub, answer }: { pub: Pick<PasaPublic, 'letter' | 'mode'>; answer: string }) {
+  const chars = Array.from(answer);
+  const at = pub.mode === 'starts' ? 0 : chars.findIndex((ch) => upperTr(ch) === pub.letter);
+  if (at < 0 || upperTr(chars[at] ?? '') !== pub.letter) return <>{answer}</>;
+  return (
+    <>
+      {chars.slice(0, at).join('')}
+      <span className="underline decoration-[0.08em] underline-offset-[0.14em]">{chars[at]}</span>
+      {chars.slice(at + 1).join('')}
+    </>
+  );
+}
+
+const MARK_CLASS: Record<PasaMark, string> = {
+  right: 'border-transparent bg-accent text-accent-ink',
+  wrong: 'border-transparent bg-danger text-accent-ink',
+  passed: 'border-transparent bg-tea text-white',
+  away: 'border-line text-muted',
+};
+const MARK_TEXT: Record<PasaMark, string> = { right: 'bildin', wrong: 'bilemedin', passed: 'pas', away: 'masada değildin' };
+
+/** Your own ring, as on the show: green for right, red for wrong, tea for a pass. */
+function MyRing({ pub, marks }: { pub: PasaPublic; marks: readonly PasaMark[] }) {
+  return (
+    <ol className="flex flex-wrap justify-center gap-1" aria-label="Harflerin">
+      {pub.letters.map((letter, i) => {
+        const mark = marks[i];
+        const current = i === pub.index && mark === undefined;
+        return (
+          <li
+            key={i}
+            aria-current={current ? 'step' : undefined}
+            className={`flex h-7 w-7 items-center justify-center rounded-full border font-display text-small leading-none ${
+              mark ? MARK_CLASS[mark] : current ? 'border-ink text-ink' : 'border-line text-muted'
+            }`}
+          >
+            {letter}
+            {mark ? <span className="sr-only">: {MARK_TEXT[mark]}</span> : null}
+          </li>
+        );
+      })}
+    </ol>
   );
 }
 
@@ -183,14 +232,18 @@ export function PasaPlayerScreen({ pub, priv, me, players, dispatch, clock }: Pl
     const mine = myRevealLine(pub, priv);
     return (
       <div className="flex flex-col gap-6">
+        {priv ? <MyRing pub={pub} marks={priv.marks} /> : null}
         <div key={pub.index} className="ground-inverse card flex animate-enter flex-col gap-6">
           <div className="flex items-start gap-4">
             <Letter letter={pub.letter} size={56} />
             <div className="flex min-w-0 flex-col gap-1">
               <p className="label">
-                Soru {pub.index + 1}/{pub.total} · {pub.question}
+                Soru {pub.index + 1}/{pub.total} · {rule(pub)}
               </p>
-              <h1 className="text-h2">{pub.reveal.answer}</h1>
+              <h1 className="text-h2">
+                <Answer pub={pub} answer={pub.reveal.answer} />
+              </h1>
+              <p className="text-[var(--muted)]">{pub.question}</p>
             </div>
           </div>
           {mine ? <p className="font-medium">{mine}</p> : null}
@@ -207,10 +260,11 @@ export function PasaPlayerScreen({ pub, priv, me, players, dispatch, clock }: Pl
 
   return (
     <div className="flex flex-col gap-6">
+      {priv ? <MyRing pub={pub} marks={priv.marks} /> : null}
       <div className="ground-inverse card flex flex-col gap-6">
         <div className="flex items-start justify-between gap-4">
           <Clue pub={pub} />
-          <Countdown deadline={pub.deadline} clock={clock} className="shrink-0 text-h3" />
+          <Countdown deadline={pub.deadline} clock={clock} className="shrink-0 text-lead sm:text-h3" />
         </div>
         <TimeBar startedAt={pub.startedAt} deadline={pub.deadline} clock={clock} />
         {priv === null ? (
@@ -235,8 +289,10 @@ export function PasaPlayerScreen({ pub, priv, me, players, dispatch, clock }: Pl
 
 /** The letters of the round in a row: done ones filled, the current one in the accent. */
 function LetterRing({ pub }: { pub: PasaPublic }) {
+  // The whole alphabet has to sit on one line of the TV.
+  const dense = pub.letters.length > 24;
   return (
-    <ol className="flex flex-wrap gap-2" aria-label={`Soru ${pub.index + 1}/${pub.total}`}>
+    <ol className={`flex flex-wrap ${dense ? 'gap-1.5' : 'gap-2'}`} aria-label={`Soru ${pub.index + 1}/${pub.total}`}>
       {pub.letters.map((letter, i) => {
         const current = i === pub.index;
         const done = i < pub.index;
@@ -244,7 +300,7 @@ function LetterRing({ pub }: { pub: PasaPublic }) {
           <li
             key={i}
             aria-current={current ? 'step' : undefined}
-            className={`flex h-10 w-10 items-center justify-center rounded-full border font-display text-lead leading-none ${
+            className={`flex items-center justify-center rounded-full border font-display leading-none ${dense ? 'h-9 w-9 text-body' : 'h-10 w-10 text-lead'} ${
               current ? 'border-transparent bg-accent text-accent-ink' : done ? 'border-transparent bg-surface text-muted' : 'border-line-strong text-ink'
             }`}
           >
@@ -272,7 +328,7 @@ export function PasaStageScreen({ pub, players, clock }: StageScreenProps<PasaPu
           <h1 className="text-h2">{pub.question}</h1>
           {pub.reveal ? (
             <p key={pub.index} className="animate-enter font-display text-tv tracking-[-0.035em] text-accent">
-              {pub.reveal.answer}
+              <Answer pub={pub} answer={pub.reveal.answer} />
             </p>
           ) : (
             <>
@@ -319,7 +375,10 @@ export function PasaStageScreen({ pub, players, clock }: StageScreenProps<PasaPu
   );
 }
 
-const QUESTION_OPTIONS = [5, 10, 15, 20, 25].map((n) => ({ value: n, label: `${n} soru` }));
+const QUESTION_OPTIONS = [
+  { value: FULL_ROUND, label: `Bütün alfabe (${FULL_ROUND} harf)` },
+  ...[20, 15, 10].map((n) => ({ value: n, label: `Kısa tur: ${n} harf` })),
+];
 const SECOND_OPTIONS = [10, 15, 20, 30, 45].map((n) => ({ value: n, label: `${n} saniye` }));
 const CATEGORY_OPTIONS: { value: PasaCategory; label: string }[] = [
   { value: 'mixed', label: 'Karışık' },
@@ -330,7 +389,7 @@ const CATEGORY_OPTIONS: { value: PasaCategory; label: string }[] = [
 export function PasaSettingsForm({ value, onChange }: { value: PasaSettings; onChange(v: PasaSettings): void }) {
   return (
     <div className="grid gap-4 sm:grid-cols-3">
-      <SelectField label="Soru sayısı" value={value.questions} options={QUESTION_OPTIONS} onChange={(questions) => onChange({ ...value, questions })} />
+      <SelectField label="Tur" value={value.questions} options={QUESTION_OPTIONS} onChange={(questions) => onChange({ ...value, questions })} />
       <SelectField
         label="Soru süresi"
         value={value.secondsPerQuestion}

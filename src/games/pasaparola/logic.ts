@@ -57,7 +57,12 @@ export interface PasaState {
   // --- whole game ---
   scores: Record<PlayerId, number>;
   correct: Record<PlayerId, number>;
+  /** One mark per closed question, per player: how their own ring of letters looks. Optional only because games saved before this field existed may be resumed. */
+  marks?: Record<PlayerId, PasaMark[]>;
 }
+
+/** right, wrong (tried and missed), passed (or said nothing), away (was not at the table yet). */
+export type PasaMark = 'right' | 'wrong' | 'passed' | 'away';
 
 export interface PasaReveal {
   answer: string;
@@ -92,9 +97,14 @@ export interface PasaPrivate {
   gained: number;
   wrongCount: number;
   feedback: PasaFeedback | null;
+  /** This player's result for every question closed so far, in the order of `letters`. */
+  marks: PasaMark[];
 }
 
-export const PASA_DEFAULTS: PasaSettings = { questions: 15, secondsPerQuestion: 20, category: 'mixed' };
+/** A full round is the whole Turkish alphabet. */
+export const FULL_ROUND = 29;
+
+export const PASA_DEFAULTS: PasaSettings = { questions: FULL_ROUND, secondsPerQuestion: 20, category: 'mixed' };
 export const PASA_CONTENT_PATH = 'pasaparola.json';
 
 export const WRONG_PENALTY = 50;
@@ -114,7 +124,7 @@ export function parsePasaSettings(raw: unknown): PasaSettings {
   const r = isRecord(raw) ? raw : {};
   const category = r.category === 'tech' || r.category === 'general' || r.category === 'mixed' ? r.category : PASA_DEFAULTS.category;
   return {
-    questions: clampInt(r.questions, 3, 29, PASA_DEFAULTS.questions),
+    questions: clampInt(r.questions, 3, FULL_ROUND, PASA_DEFAULTS.questions),
     secondsPerQuestion: clampInt(r.secondsPerQuestion, 8, 60, PASA_DEFAULTS.secondsPerQuestion),
     category,
   };
@@ -131,26 +141,26 @@ export function parsePasaAction(raw: unknown): PasaAction | null {
 }
 
 /**
- * Pick the questions of one game: as many different letters as possible, then from A to Z
- * like the TV show. Falls back to repeating letters when the pool is small.
+ * Pick the questions of one game: one per letter, from A to Z like the TV show. A full round
+ * is the whole alphabet; a shorter one is a random handful of letters, still in order.
+ *
+ * A letter is asked as "starts with" whenever the pool has such a question. "Contains" is
+ * kept for the letters no Turkish word starts with (Ğ), so the disc on screen is almost
+ * always the first letter of the answer. Letters repeat only when the pool is too small.
  */
 export function pickQuestions(pool: readonly PasaQuestion[], settings: PasaSettings, rng: Rng): PasaQuestion[] {
   const inCategory = settings.category === 'mixed' ? pool : pool.filter((q) => q.category === settings.category);
   const shuffled = rng.shuffle(inCategory.length > 0 ? inCategory : pool);
-  const picked: PasaQuestion[] = [];
-  const usedLetters = new Set<string>();
-  const rest: PasaQuestion[] = [];
+  const byLetter = new Map<string, PasaQuestion>();
   for (const q of shuffled) {
-    if (picked.length < settings.questions && !usedLetters.has(q.letter)) {
-      picked.push(q);
-      usedLetters.add(q.letter);
-    } else {
-      rest.push(q);
-    }
+    const held = byLetter.get(q.letter);
+    if (!held || (held.mode === 'contains' && q.mode === 'starts')) byLetter.set(q.letter, q);
   }
-  for (const q of rest) {
+  // The map keeps the shuffled order of first sight, so a short round gets random letters.
+  const picked = [...byLetter.values()].slice(0, settings.questions);
+  for (const q of shuffled) {
     if (picked.length >= settings.questions) break;
-    picked.push(q);
+    if (!picked.includes(q)) picked.push(q);
   }
   // Stable sort: equal letters keep their shuffled order.
   return picked
@@ -194,6 +204,7 @@ export function pasaStart(pool: readonly PasaQuestion[], players: PlayerId[], se
     feedback: {},
     scores: zero(),
     correct: zero(),
+    marks: {},
   };
   return startQuestion(base, 0, ctx.now);
 }
@@ -209,7 +220,14 @@ export async function pasaInit(ctx: InitCtx<PasaSettings>): Promise<PasaState> {
 }
 
 function toReveal(state: PasaState, now: number): PasaState {
-  return { ...state, phase: 'reveal', startedAt: now, deadline: now + REVEAL_MS };
+  const marks: Record<PlayerId, PasaMark[]> = {};
+  for (const id of state.players) {
+    const before = (state.marks ?? {})[id] ?? [];
+    const padded = [...before, ...Array.from({ length: Math.max(0, state.index - before.length) }, (): PasaMark => 'away')];
+    const mark: PasaMark = id in state.solved ? 'right' : (state.wrong[id]?.length ?? 0) > 0 ? 'wrong' : 'passed';
+    marks[id] = [...padded.slice(0, state.index), mark];
+  }
+  return { ...state, phase: 'reveal', startedAt: now, deadline: now + REVEAL_MS, marks };
 }
 
 function afterReveal(state: PasaState, now: number): PasaState {
@@ -348,5 +366,6 @@ export function pasaPrivate(state: PasaState, playerId: PlayerId): PasaPrivate |
     gained: (solve ? solve.points + solve.bonus : 0) - wrongCount * WRONG_PENALTY,
     wrongCount,
     feedback: state.feedback[playerId] ?? null,
+    marks: (state.marks ?? {})[playerId] ?? [],
   };
 }

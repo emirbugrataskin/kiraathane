@@ -163,6 +163,16 @@ Puan ve platform:
 - **Tahmin Pokeri ceza yorumu** (M2'deki karar) sahibi tarafından onaylandı; ileride değişebilir.
 - **Ping** deneme oyunu yalnızca geliştirme modunda (`npm run dev`) listelenir; yayındaki sitede görünmez.
 
+## Pasaparola: tam alfabe (M4 sonrası)
+
+Sahibi bir oyunda "Pencere" cevabının yanında C harfini görüp hata sandı (soru "içinde C geçer" türündendi) ve turun bütün harfleri kullanmasını istedi.
+
+- **Varsayılan tur bütün alfabe:** A'dan Z'ye 29 harf, her harften bir soru (önceden rastgele 15 harfti). Ayarda 20, 15 ve 10 harflik kısa turlar duruyor; onlar da rastgele harfleri alfabe sırasıyla sorar.
+- **"İçinde geçer" yalnızca zorunlu harflerde:** Bir harfin o harfle başlayan sorusu varsa hep o sorulur. Pratikte yalnızca Ğ "içinde geçer" olarak gelir. Dosyadaki diğer 27 `contains` sorusu, cevabının baş harfine `starts` olarak taşındı ("Pencere" artık P sorusu).
+- **Kural sonuç ekranında da yazar** ("İçinde Ğ geçer") ve cevaptaki o harfin altı çizilir.
+- **Kişisel harf halkası:** Her oyuncu kendi ekranında bütün harfleri görür; bildiği yeşil, yanlış yazdığı kırmızı, pas geçtiği ya da boş bıraktığı çay rengi olur (yarışmadaki yeşil, kırmızı, sarı). TV'deki halka kişisel sonuç göstermez.
+- **Soru havuzu:** İlk hâlinde kategori başına harf başı 2–5 soru vardı ve arka arkaya oynayınca sorular tekrar ediyordu. Sahibinin isteğiyle 138 soru eklendi; her harfte kategori başına 6 soru var (toplam 349). Sorular özgün yazıldı: sahibinin önerdiği parolla.app'e geliştirme ortamından erişilemedi, başka bir oyunun soru metinlerini kopyalamak da doğru olmazdı.
+
 ## Supabase ve dokümantasyon
 
 - **Kurulum betiği:** `npm run supabase:setup` URL ve publishable anahtarı sorar, denetler (gizli anahtarı reddeder), `.env.local` yazar ve iki istemciyi bir deneme kanalında konuşturur. `npm run supabase:check` aynı denemeyi mevcut ayarla yapar. İkisi de Node 22+ ister (yerleşik WebSocket).
