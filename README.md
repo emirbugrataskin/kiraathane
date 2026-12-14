@@ -183,6 +183,8 @@ Site `https://<kullanıcı>.github.io/kiraathane/` adresinde açılır. Değişk
 
 Repo adını değiştirirsen [`app.config.ts`](app.config.ts) içindeki `REPO_NAME` sabitini de değiştir; adres yolu tek o satırdan gelir.
 
+**Başka bir sitenin içinde yayınlamak.** Derleme başka bir sitenin alt yoluna konacaksa (örneğin bir araç kataloğunun eklentisi olarak) göreli taban yoluyla derle: `npm run build -- --base ./`. `./` ile çıkan dosyalar hangi yola konursa orada çalışır; davet bağlantıları da sayfanın o anki adresinden üretilir.
+
 ## Soru eklemek
 
 Sorular ve meme görselleri `public/content/` altındadır. Kod yazmadan, sadece bu dosyalara satır ekleyerek katkı verilir. Ayrıntılı kılavuz ve iyi soru yazma ipuçları: [docs/CONTENT.md](docs/CONTENT.md).
