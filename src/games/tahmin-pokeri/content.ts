@@ -9,7 +9,7 @@ export interface TahminQuestion {
   unit: string;
   /** Where the number comes from (name and, ideally, a link). */
   source: string;
-  category: 'tech' | 'general';
+  category: 'tech' | 'general' | 'turkiye';
 }
 
 /** The largest number a player may type; also the largest answer the content may hold. */
@@ -26,7 +26,7 @@ export function tahminQuestionProblems(raw: unknown): string[] {
   }
   if (typeof unit !== 'string' || unit.trim() === '' || unit.length > 24) problems.push('"unit" kısa bir birim olmalı ("km", "yıl", "milyon satır")');
   if (typeof source !== 'string' || source.trim().length < 4) problems.push('"source" boş olamaz: sayının kaynağını yaz');
-  if (category !== 'tech' && category !== 'general') problems.push('"category" "tech" ya da "general" olmalı');
+  if (category !== 'tech' && category !== 'general' && category !== 'turkiye') problems.push('"category" "tech", "general" ya da "turkiye" olmalı');
   return problems;
 }
 

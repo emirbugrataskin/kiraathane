@@ -29,16 +29,42 @@ Ekibinle çay molasında oynanan, sunucusuz çok oyunculu parti oyunları. Bir k
 | --- | --- | --- | --- |
 | **Pasaparola** | Hazır | 1–30 | Herkes aynı soruyu görür: "K ile başlar: mesaj kuyruğu sistemi". Hızlı yazan çok puan alır, yanlış cevap 50 puan götürür. |
 | **Tahmin Pokeri** | Hazır | 2–30 | Sayısal bir soru. Herkes bir sayı yazar ve 1x, 2x ya da 3x güven fişi basar. En yakın kazanır, en uzak blöf yaptıysa kaybeder. |
-| Yalancı (Fibbage) | Yolda (M3) | | İnandırıcı bir yalan yaz, gerçeği yalanların arasından seç. |
-| Ekipten Kim? | Yolda (M3) | | Az bilinen bilgi kime ait? |
-| Meme Quiplash | Yolda (M3) | | Görsele en iyi altyazıyı yaz, favorine oy ver. |
-| Vampir Köylü | Yolda (M4) | | Gizli roller, gece ve gündüz. |
+| **Yalancı** (Fibbage) | Hazır | 2–16 | Boşluklu bir ilginç bilgi. Herkes boşluğa inandırıcı bir yalan yazar, sonra gerçeği yalanların arasından seçer. Gerçeği bulan 1.000, kandırdığı her kişi için yalancı 500 puan alır. |
+| **Ekipten Kim?** | Hazır | 3–20 | Herkes kendisi hakkında az bilinen bilgiler yazar. Bilgiler tek tek gelir, kime ait olduğu tahmin edilir. Bilen 500, bilgi sahibi her yanlış tahmin için 200 puan alır. |
+| **Meme Quiplash** | Hazır | 3–16 | Her tur bir görsel. Herkes üstüne ve altına yazı yazar, en iyi meme oylanır. Kimse kendine oy veremez; turların birincileri sonunda PNG olarak indirilir. |
+| **Vampir Köylü** | Hazır | 5–20 | Gizli roller. Gece vampirler fısıldaşıp kurban seçer, gündüz köy tartışıp birini asar. Roller masadaki kişi sayısına göre çoğalır: 5 kişide sade, kalabalıkta Avcı, Soytarı, Muhtar… |
 | Telefon | Yolda (M5) | | Yaz, çiz, tarif et: cümle neye dönüşecek? |
 | Çiz & Bil | Yolda (M5) | | Biri çizer, diğerleri canlı tahmin eder. |
 
 | Pasaparola | Tahmin Pokeri |
 | --- | --- |
 | ![Pasaparola: soru ekranı](docs/img/pasaparola.png) | ![Tahmin Pokeri: sayı doğrusu](docs/img/tahmin-pokeri.png) |
+
+| Yalancı | Meme Quiplash (TV) |
+| --- | --- |
+| ![Yalancı: gerçeği yalanların arasından seç](docs/img/yalanci.png) | ![Meme Quiplash: oylama, TV ekranı](docs/img/meme-quiplash-tv.png) |
+
+| Vampir Köylü (vampirin gecesi) | Vampir Köylü (TV) |
+| --- | --- |
+| ![Vampir Köylü: vampirler fısıldaşıp kurban seçiyor](docs/img/vampir-koylu.png) | ![Vampir Köylü: köy meydanı, TV ekranı](docs/img/vampir-koylu-tv.png) |
+
+### Vampir Köylü'de roller
+
+Roller oyuncunun kendi ekranına şifreli gelir; kimse başkasının rolünü, TV dahil hiçbir yerde göremez. "Otomatik" ayarda masa büyüdükçe yeni roller eklenir:
+
+| Masa | Vampir | Eklenen rol | Ne yapar |
+| --- | --- | --- | --- |
+| 5–6 | 1 | Doktor, Gözcü, Köylüler | Doktor her gece birini korur (aynı kişiyi üst üste koruyamaz). Gözcü her gece birinin vampir olup olmadığını öğrenir. |
+| 7+ | 1 | Avcı | Ölürken son kurşunuyla birini yanında götürür. |
+| 8+ | 2 | | Vampirler gece birbirinin seçimini görür ve **fısıltı** kanalından yazışır. |
+| 9+ | 2 | Sarımsakçı | İlk ısırıktan sağ çıkar. |
+| 10+ | 2 | Soytarı | Tek başına oynar: asılmayı başarırsa kazanır. |
+| 11+ | 2 | Uşak | Köylü görünür, vampirleri tanır ve onlarla kazanır. |
+| 12+ | 3 | | |
+| 13+ | 3 | Muhtar | Oyu gizlice iki sayılır. |
+| 17–20 | 4 | | |
+
+Bir tur şöyle geçer: **gece** herkes kendi ekranında bir seçim yapar (rolü olmayanlar da şüphelendiği kişiyi seçer, böylece kimin ne yaptığı ekrana dokunmasından anlaşılmaz). **Sabah** anlatıcı kimin öldüğünü söyler. **Gündüz** tartışma sesli yapılır; herkes şüphelendiğini ekranda işaretler, işaretler TV'deki evlerin altında görünür. Sonra **gizli oylama** yapılır ve oylar tek tek açılır. Ölenler konuşamaz ama "hayalet gözü" ile bütün rolleri, gece seçimlerini ve vampirlerin fısıltısını izler. Lobideki "Roller" ayarını "Sade" yaparsan her masada klasik set oynanır.
 
 **Kıraathane TV:** Masanın `…/tv` adresi, Zoom'da ekran paylaşmak için yapılmış salt okunur sahne ekranıdır. Sadece herkese açık bilgiyi alır; kimsenin cevabı ya da rolü orada görünmez.
 
@@ -78,6 +104,7 @@ Denemeye değer durumlar:
 | Oyun sürerken yeni bir sekmeyle otur | Yeni oyuncu o anki sorudan oyuna girer. |
 | Masa sahibi **Duraklat**'a bassın | Süre herkes için durur, **Devam et** ile sürer. |
 | **Çaycııı!**'ya bas | Herkesin ekranına çay bardağı yağar (oyuncu başına 10 saniyede bir). |
+| Vampir Köylü'yü en az beş sekmeyle başlat (vampir fısıltısı için sekiz) | Her sekme kendi rol kartını görür. Vampir sekmelerinde gece "Vampir fısıltısı" paneli açılır; diğer sekmelerde ve TV'de bu yazışmadan iz yoktur. |
 
 Bilmen gerekenler:
 
@@ -135,7 +162,7 @@ Sık karşılaşılanlar:
 
 **Ücretsiz plan yeter mi?** Evet. Uygulama masa başına saniyede en fazla 10 durum mesajı gönderir. Yazıldığı tarihte ücretsiz planın sınırı 200 eşzamanlı bağlantı ve saniyede 100 mesajdı; güncel değerler için Supabase'in fiyat sayfasına bak.
 
-**Storage (şimdilik gerekmez).** Meme Quiplash, Telefon ve Çiz & Bil geldiğinde görseller için `memes` ve `drawings` adlı iki bucket gerekecek. Hazır SQL: [`supabase/storage.sql`](supabase/storage.sql). Panel → SQL Editor'e yapıştırıp çalıştırman yeter: iki public bucket açar (dosya başına 1 MB, sadece görsel) ve hesapsız kullanıcılara yalnızca yükleme izni verir. Eski dosyaları temizleme notu dosyanın sonunda.
+**Storage (sadece kendi görselini yüklemek için).** Meme Quiplash hazır görsellerle Storage olmadan oynanır. Lobideki "Oyuncular da görsel yüklesin" ayarını açacaksan `memes` adlı bucket gerekir (`drawings`, ileride Telefon ve Çiz & Bil için). Hazır SQL: [`supabase/storage.sql`](supabase/storage.sql). Panel → SQL Editor'e yapıştırıp çalıştırman yeter: iki public bucket açar (dosya başına 1 MB, sadece görsel) ve hesapsız kullanıcılara yalnızca yükleme izni verir. Görseller yüklenmeden önce tarayıcıda küçültülür (en fazla 800 piksel, yaklaşık 120 KB). SQL çalıştırılmadıysa yükleyen oyuncu "Görsel yüklenemedi" uyarısını görür, oyun hazır görsellerle devam eder. Eski dosyaları temizleme notu dosyanın sonunda.
 
 ## GitHub Pages'te yayınlamak
 
@@ -158,7 +185,7 @@ Repo adını değiştirirsen [`app.config.ts`](app.config.ts) içindeki `REPO_NA
 
 ## Soru eklemek
 
-Sorular `public/content/` altındaki JSON dosyalarındadır. Kod yazmadan, sadece bu dosyalara satır ekleyerek katkı verilir. Ayrıntılı kılavuz ve iyi soru yazma ipuçları: [docs/CONTENT.md](docs/CONTENT.md).
+Sorular ve meme görselleri `public/content/` altındadır. Kod yazmadan, sadece bu dosyalara satır ekleyerek katkı verilir. Ayrıntılı kılavuz ve iyi soru yazma ipuçları: [docs/CONTENT.md](docs/CONTENT.md).
 
 **Pasaparola** (`public/content/pasaparola.json`):
 
@@ -171,6 +198,22 @@ Sorular `public/content/` altındaki JSON dosyalarındadır. Kod yazmadan, sadec
 ```json
 { "question": "Türkiye'nin en uzun nehri olan Kızılırmak'ın uzunluğu kaç km'dir?", "answer": 1355, "unit": "km", "source": "Wikipedia — Kızılırmak — https://tr.wikipedia.org/wiki/Kızılırmak", "category": "general" }
 ```
+
+**Yalancı** (`public/content/fibbage.json`): `___` boşluktur, `alternatives` masada az yalan çıkarsa listeyi dolduran hazır yalanlardır.
+
+```json
+{ "prompt": "Python dilinin adının kaynağı bir yılan değil, Guido van Rossum'un hayranı olduğu bir ___ idi.", "answer": "komedi grubu", "alternatives": ["rock grubu", "futbol takımı", "çizgi roman", "masa oyunu"], "category": "tech" }
+```
+
+**Meme Quiplash** (`public/content/memes/`): görseli klasöre koy, `index.json` içine bir satır ekle.
+
+```json
+{ "file": "kedi-klavye.svg", "alt": "Laptop klavyesinde uyuyan kedi ve arkasında kollarını açmış şaşkın sahibi" }
+```
+
+**Ekipten Kim?** için dosya yoktur; bilgileri oyuncular masada yazar.
+
+Tahmin Pokeri ve Yalancı'da `category` üç değerden biridir: `"tech"`, `"general"` ya da `"turkiye"` (Türkiye'den güncel rakamlar ve az bilinen bilgiler; lobide "Türkiye" olarak seçilir). Pasaparola'da `tech` ve `general` vardır.
 
 Ekledikten sonra dosyayı denetle:
 
@@ -194,7 +237,7 @@ src/games/benim-oyunum/
   index.tsx       defineGame({ ... })
 ```
 
-Adım adım anlatım, kurallar ve kopyalanacak en küçük örnek (Ping): [docs/ADDING_A_GAME.md](docs/ADDING_A_GAME.md). İçeriği JSON'dan gelen bir oyun için Pasaparola'ya, puanlama ağırlıklı bir oyun için Tahmin Pokeri'ne bak.
+Adım adım anlatım, kurallar ve kopyalanacak en küçük örnek (Ping): [docs/ADDING_A_GAME.md](docs/ADDING_A_GAME.md). İçeriği JSON'dan gelen bir oyun için Pasaparola'ya, puanlama ağırlıklı bir oyun için Tahmin Pokeri'ne, "yaz, oyla, göster" akışlı bir oyun için Yalancı'ya bak; gizli rolleri, kişiye özel görünümü ve kendi sahnesi olan bir oyun için Vampir Köylü'ye bak; o akışın hazır parçaları `src/games/shared/` altındadır.
 
 ## Nasıl çalışıyor
 
@@ -271,8 +314,8 @@ Bu bir ekip içi eğlence aracıdır, turnuva sistemi değil. Açıkça:
 - [x] **M0** İskelet: Vite, React, TypeScript, Tailwind, router, test, deploy
 - [x] **M1** Çekirdek: aktarım, protokol, şifreleme, host motoru, kimlik, lobi, Kara tahta, Kıraathane TV
 - [x] **M2** Pasaparola ve Tahmin Pokeri
-- [ ] **M3** Yalancı, Ekipten Kim?, Meme Quiplash (ortak "yaz, oyla, göster" bileşenleri, görsel yükleme)
-- [ ] **M4** Vampir Köylü (şifreli roller, gece ve gündüz)
+- [x] **M3** Yalancı, Ekipten Kim?, Meme Quiplash (ortak "yaz, oyla, göster" bileşenleri, görsel yükleme)
+- [x] **M4** Vampir Köylü (şifreli roller, masaya göre büyüyen rol seti, vampir fısıltısı, gece ve gündüz sahnesi)
 - [ ] **M5** Telefon ve Çiz & Bil (ortak çizim tuvali)
 - [ ] **M6** Cila: animasyon, boş ve hata durumları, erişilebilirlik, içerik gözden geçirme
 

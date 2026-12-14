@@ -72,11 +72,102 @@ Tahmin Pokeri:
 - **En az 2 oyuncu.** (Pasaparola tek kişiyle de açılır.)
 - **Yıl, port ve durum kodu birimsiz ve binlik ayraçsız gösterilir** ("1971", "1.971 yıl" değil).
 
+## M3 — Yalancı, Ekipten Kim?, Meme Quiplash
+
+Ortak ve platform:
+
+- **Ortak bileşenler `src/games/shared/` altında:** `WritePhase`, `VotePhase`, `RevealSequence` (PLAN.md'deki üçlü) ve yanlarında `Locked`, `DoneList`, `Faces`. Üç oyun da bunları kullanır; M5'teki Telefon için de hazır.
+- **Reveal adımlarını host sayar:** Adım numarası durumun parçasıdır ve `tick` ile ilerler; böylece herkes ve TV aynı anda aynı adımı görür, sonradan bağlanan kaldığı yerden izler.
+- **Host yenilemesinden sonra 3 saniye bekleme (`presenceGraceMs`):** Yenilenen host ilk anda masada yalnızca kendini görüyordu; oyunlar "bağlı olan herkes cevapladı" sanıp turu kapatıyordu. Süren bir oyuna dönen host artık bağlı oyuncu listesini 3 saniye sonra uygular. Tarayıcı testinde bulundu, `engine.test.ts` içinde testi var.
+- **Lobide ayarlar iyimser güncellenir:** Art arda iki ayar değiştirilince ikincisi, host'tan henüz dönmemiş birincinin üstüne yazıyordu. Form artık kendi taslağını tutar.
+- **Oyun sonu özeti (`Summary`):** `GameModule` arayüzüne isteğe bağlı bir bileşen eklendi; oyun bitince puan tablosunun altında (oyuncuda ve TV'de) gösterilir. Meme galerisi bunu kullanır.
+
+Yalancı:
+
+- **Adı "Yalancı":** Fibbage bir ürün adı; arayüzde Türkçe ad kullanıldı, dosya ve kimlik `fibbage` kaldı (PLAN.md'deki ad).
+- **`alternatives` hazır yalanlardır:** Seçenek listesi en az dörde tamamlanır (az kişi, yazmayan ya da aynı yalanı yazan oyuncular). Hazır yalana gelen oy kimseye puan kazandırmaz.
+- **Aynı yalanı yazanlar tek seçenek olur** ve o seçeneğe gelen her oy için hepsi ayrı ayrı +500 alır. Karşılaştırma büyük/küçük harf ve Türkçe karakter farkını yok sayar.
+- **Gerçeğe çok benzeyen yalan reddedilir:** Normalize edilmiş hali aynıysa ya da 5+ harfli cevaplarda tek harf farklıysa "Bu çok doğru, başka bir şey yaz." (Pasaparola'daki "çok yakın" kuralıyla aynı ölçü.)
+- **Bütün seçenekler büyük harfle gösterilir:** Yazım biçimi (büyük harf, nokta) kimin yazdığını ya da hangisinin gerçek olduğunu ele vermesin.
+- **Kimse kendi yalanına oy veremez;** seçenek kendi ekranında kapalıdır.
+- **Reveal'da yalnızca birini kandıran yalanlar gösterilir,** en az kandırandan en çoğa, sonra gerçek. Puanlar gerçek açılana kadar gizlidir (üst bardaki toplam da).
+- **En az 2 oyuncu,** en fazla 16. İki kişiyle liste hazır yalanlarla dolar. Yalan en fazla 40 karakter.
+- **İçeriğe `category` alanı eklendi** (diğer iki soru oyunuyla aynı ayar).
+
+Ekipten Kim?:
+
+- **Bilgi sahibi yalnızca yanlış tahminlerden puan alır** (+200); cevap vermeyenler sayılmaz. Yoksa kimsenin cevap vermediği tur en kârlısı olurdu.
+- **Tahmin sırasında kimin cevapladığı gösterilmez, sadece sayı:** Bilgi sahibi tahmin etmediği için isim listesi onu ele verirdi.
+- **Reveal iki adım:** Önce oyların dağılımı (isimsiz), sonra bilgi sahibi, kimin kimi seçtiği ve puanlar.
+- **Deste en fazla 24 bilgi:** Kalabalık masada herkesten eşit sayıda alınır. Aynı kişinin iki bilgisi mümkün olduğunca art arda gelmez.
+- **Bilgi 5 ile 140 karakter,** kişi başı 1–3 (varsayılan 2). En az 3 oyuncu.
+- **Sonradan oturan tahminci olur;** bilgi yazmaz.
+- **Bilgiler saklanmaz:** Sadece host'un tarayıcısındaki oyun durumunda yaşar, oyun bitince silinir.
+
+Meme Quiplash:
+
+- **Hazır görseller bu repo için çizilmiş 14 SVG sahne:** PLAN.md "20–30 lisans sorunu olmayan şablon" istiyor; bilinen meme şablonlarının çoğu film karesi ya da stok fotoğraf olduğu için kullanılmadı. Sayı 14'te kaldı; yenisi `docs/CONTENT.md`'deki tarifle eklenir.
+- **Görsel yükleme lobide değil, oyunun başındaki isteğe bağlı "görsel toplama" aşamasında:** Lobi durumu oyunlardan bağımsız; yüklemeyi oyunun içine almak platformu sade tuttu. Ayar varsayılan olarak kapalıdır; açılınca kişi başı bir görsel, en fazla 75 saniye.
+- **Yüklenen görseller önce oynanır,** tur sayısı yetmezse kalanı kullanılmaz; eksik turlar hazır görsellerle dolar.
+- **Yalnızca iki tür adres kabul edilir:** bu sitenin Supabase projesindeki `memes` bucket'ının herkese açık adresi ya da (yerel modda) en fazla 140 KB'lik data URL. Oyuncu başka bir siteye işaret eden adres gönderemez.
+- **Görseller tarayıcıda küçültülür:** Storage için en fazla 800 piksel ve ~120 KB, yerel mod için 640 piksel ve ~90 KB (WebP, olmazsa JPEG). 15 MB üstü dosya reddedilir.
+- **Storage yüklemesi gerçek projeyle denenmedi:** Geliştirme ortamından Supabase'e erişim yok. Yerel moddaki yol (data URL) tarayıcı testinden geçti; Storage yolu için proje sahibinin `supabase/storage.sql` çalıştırıp bir kez denemesi gerekir.
+- **Altyazı fontu Anton:** Klasik meme görünümü (beyaz, siyah çerçeveli, büyük harf) için tek istisna; arayüzde kullanılmaz, sadece tuvale çizilir. Türkçe karakterleri var.
+- **"Aynı görsel" ve "farklı görsel" modu ayarda;** farklı modda TV yazma sırasında görsel göstermez.
+- **Oy başına 100, turun birincisine +300;** birincilik eşitse hepsi bonusu alır, hiç oy çıkmadıysa bonus yok. Tek meme çıkan turda oylama atlanır.
+- **Galeri turların birincileridir,** oyun sonunda oyuncuda ve TV'de görünür; "PNG indir" tuvali olduğu gibi indirir. Başka sitedeki (Storage) görseller `crossOrigin` ile yüklenir ki tuval dışa aktarılabilsin.
+- **TV oylama ızgarası tek ekrana sığar:** Sütun sayısı meme sayısına göre seçilir ve yükseklik pencereye göre sınırlanır.
+
+## M4 — Vampir Köylü
+
+Roller ve denge:
+
+- **Rol seti masaya göre büyür ("Otomatik"):** 5–6 kişi klasik (Vampir, Doktor, Gözcü, Köylüler). Avcı 7, Sarımsakçı 9, Soytarı 10, Uşak 11, Muhtar 13 kişiden itibaren eklenir. PLAN.md'deki rollere Sarımsakçı (ilk ısırıktan sağ çıkar), Uşak (vampirleri bilen köylü görünümlü yardımcı) ve Muhtar (oyu iki sayılır) eklendi; sahibi "kalabalıkken daha eğlenceli roller" istedi. "Sade" ayarı her masada klasik seti verir.
+- **Vampir sayısı PLAN.md'deki gibi:** 5–7 kişi 1, 8–11 kişi 2, 12–16 kişi 3; 17–20 kişi için 4 eklendi. Ayardan elle 1–4 seçilebilir ama masanın üçte birini geçemez. En fazla 20 oyuncu.
+- **Denge gerçek gruplarla denenmedi:** Eşikler ve puanlar masa başı tahminidir. İlk oyunlardan sonra `roles.ts` içindeki `EXTRA_ROLES` ve `autoVampires` ile ayarlanır.
+- **Uşak eşitlik sayımında vampirlerle sayılır,** Gözcü'ye "vampir değil" görünür, vampirler onu tanımaz ve fısıltıyı okuyamaz.
+- **Soytarı asılırsa +1.000 alır ve oyun sürer;** kazanan taraf ayrıca belirlenir.
+- **Avcı nasıl ölürse ölsün son kurşununu atar** (25 saniye, atmayabilir) ve atana kadar rolleri göremez.
+
+Gece:
+
+- **Herkesin gece bir işi var:** Rolü olmayanlar da "kimden şüpheleniyorsun" seçimi yapar (doğruysa +100). Böylece bütün ekranlar aynı görünür, kimin ekrana dokunduğundan rol anlaşılmaz.
+- **Seçim kilitlenene kadar değiştirilebilir;** yaşayan ve bağlı herkes kilitleyince sabah olur. Süre dolarsa kilitlenmemiş seçimler de sayılır.
+- **Vampirler birbirinin seçimini anında görür;** kurban çoğunlukla belirlenir, eşitlikte kura çekilir.
+- **Vampir fısıltısı:** Yaşayan vampirler gece boyunca oyun ekranından yazışır (sahibinin isteği: "karar vermeleri için önemli"). Serbest metin (120 karakter) ve tek dokunuşluk hazır cümleler var; hazır cümleler, sesli görüşmede klavye sesiyle ele vermemek için. Kanal yalnızca gece açıktır: gündüz vampirler de herkes gibi sesli konuşur. Mesajlar diğer gizli veriler gibi kişiye şifrelenir; ölüler (hayalet gözü) okuyabilir. Tek vampir kaldıysa panel görünmez.
+- **Gece süresi varsayılan 90 saniye** (fısıltıya zaman kalsın diye; herkes kilitleyince zaten erken biter).
+- **Doktor kendini koruyabilir, aynı kişiyi üst üste iki gece koruyamaz.** Kurtardığı gece +200 alır ve bunu yalnızca kendisi öğrenir.
+- **Gözcü'nün sonucu sabah gelir,** ilk kez vampir bulduğunda +200.
+- **Sarımsak bir kez korur;** köy "kimse ölmedi" görür, sebebini yalnızca Sarımsakçı bilir.
+
+Gündüz:
+
+- **Tartışma sesli yapılır;** ekranda herkes şüphelendiğini işaretler ve bu işaretler herkese (TV'deki evlerin altında) görünür. İşaret oy değildir, değiştirilebilir.
+- **Oylama gizli, sonuç tek tek açılır:** En çok oyu alan asılır; eşitlikte ya da "kimse asılmasın" öndeyse kimse asılmaz.
+- **Muhtar'ın çift oyu gizlidir;** sonucu değiştirdiyse yalnızca bu söylenir.
+- **Ölenin rolü varsayılan olarak açıklanır** (ayar kapatılabilir; o zaman roller oyun sonunda açılır).
+- **Ölüler her şeyi görür** (roller, gece seçimleri, fısıltı) ve konuşmaz; kazanan tarafın puanını yine alır.
+
+Puan ve platform:
+
+- **Puan:** Kazanan taraf +1.000 (ölü ya da diri), hayatta kalan +300, üstüne rol bonusları. Bonuslar PLAN.md'de yoktu; Kara tahta'da herkes aynı puanı almasın diye eklendi. Puanlar oyun bitene kadar gizlidir.
+- **Sonradan oturan izler;** roller dağıtıldıktan sonra oyuna girilmez.
+- **`GameModule`'e iki kanca eklendi:** `stop` (masa sahibi oyunu erken bitirince son durumu düzenler; burada kartları açar) ve `resultTitle` (oyun sonu başlığı: "köy kazandı").
+- **Anlatıcı cümleleri host'un zarıyla seçilir,** böylece herkes ve TV aynı cümleyi görür.
+- **Sahne mevcut renklerle çizildi:** Gece koyu zemin, gündüz kâğıt; ay, güneş, yarasa ve evler CSS ve SVG. Yeni renk ya da görsel dosyası yok; hareket azaltma tercihi bütün sahne animasyonlarını kapatır.
+- **TV'de köy:** Her oyuncunun bir evi var; 12 kişiye kadar tek sıra, sonrası iki sıra.
+
+İçerik ve diğer:
+
+- **Yeni `turkiye` kategorisi** (Tahmin Pokeri ve Yalancı): sahibi soruları "Türkiye gündemine göre" artırmak istedi. Güncel siyaset ve kutuplaştırıcı konular bilerek dışarıda bırakıldı (PLAN.md: herkese uygun içerik); spor, teknoloji, şehirler, kültür ve güncel istatistikler var. 2025–2026 verileri geliştirme ortamından yalnızca arama özetleriyle doğrulanabildi; kaynak bağlantıları soruların yanında.
+- **Tahmin Pokeri ceza yorumu** (M2'deki karar) sahibi tarafından onaylandı; ileride değişebilir.
+- **Ping** deneme oyunu yalnızca geliştirme modunda (`npm run dev`) listelenir; yayındaki sitede görünmez.
+
 ## Supabase ve dokümantasyon
 
 - **Kurulum betiği:** `npm run supabase:setup` URL ve publishable anahtarı sorar, denetler (gizli anahtarı reddeder), `.env.local` yazar ve iki istemciyi bir deneme kanalında konuşturur. `npm run supabase:check` aynı denemeyi mevcut ayarla yapar. İkisi de Node 22+ ister (yerleşik WebSocket).
 - **Değişken adı `VITE_SUPABASE_ANON_KEY`:** PLAN.md'deki ad korundu; değer yeni tip `sb_publishable_…` anahtar da olabilir. `VITE_SUPABASE_PUBLISHABLE_KEY` de okunur.
 - **Supabase bağlantısı otomatik testlerde yok:** Geliştirme ortamında Supabase hesabı ve ağ erişimi olmadığı için aktarım arayüzü LocalTransport ve bellek içi aktarımla test edildi. Gerçek projeyle bağlantının çalıştığını proje sahibi kendi hesabıyla doğruladı (13 Aralık 2026); her yeni kurulumda `supabase:check` aynı denemeyi yapar.
-- **Storage SQL'i hazır ama uygulanmadı:** `supabase/storage.sql` M3+ içindir. Anonlara yalnızca `insert` izni verir (listeleme, silme yok). 24 saatlik temizlik SQL ile değil Storage API ile yapılmalı; şimdilik elle.
+- **Storage SQL'i hazır ama uygulanmadı:** `supabase/storage.sql` yalnızca Meme Quiplash'te görsel yükleme açılınca gerekir. Anonlara yalnızca `insert` izni verir (listeleme, silme yok). 24 saatlik temizlik SQL ile değil Storage API ile yapılmalı; şimdilik elle.
 - **Oda kanalları herkese açık (public) Realtime kanalı:** Hesap olmadığı için kanal yetkilendirmesi yok; gizlilik uçtan uca şifrelemeyle sağlanır, masaya giriş masa koduyla sınırlıdır.
 - **README ekran görüntüleri üretim derlemesinden** (`docs/img/`), 2x çözünürlükte.

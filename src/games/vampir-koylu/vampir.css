@@ -1,0 +1,734 @@
+/*
+ * Vampir Köylü: the night-and-day scene and the few motions that belong to this game only.
+ * Colours come from the app's tokens (forest ground, paper, lime, the tea orange for the sun,
+ * the danger red for a bite). Nothing here is used outside src/games/vampir-koylu.
+ */
+
+/* ---------- The frame: the game's card, dark at night and paper by day ---------- */
+
+.vk-frame {
+  --vk-ground: var(--color-surface);
+  overflow: hidden;
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  transition:
+    background-color 1200ms ease,
+    color 900ms ease,
+    border-color 900ms ease;
+}
+.vk-frame[data-time='day'] {
+  --vk-ground: var(--color-paper);
+  border-color: transparent;
+  background: var(--color-paper);
+  color: var(--color-paper-ink);
+}
+.vk-frame__body {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 24px;
+}
+@media (min-width: 640px) {
+  .vk-frame__body {
+    padding: 32px;
+  }
+}
+
+/* ---------- The sky ---------- */
+
+.vk-sky {
+  position: relative;
+  isolation: isolate;
+  height: 168px;
+  overflow: hidden;
+}
+.vk-sky--stage {
+  --vk-ground: var(--color-bg);
+  height: clamp(170px, 26vh, 300px);
+  border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+}
+.vk-sky--stage[data-crowd='true'] {
+  height: clamp(130px, 17vh, 220px);
+}
+.vk-sky__layer {
+  position: absolute;
+  inset: 0;
+  transition: opacity 1600ms ease;
+}
+.vk-sky__layer--night {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--color-bg) 45%, black) 0%, var(--color-bg) 62%, color-mix(in oklab, var(--color-surface) 80%, var(--color-accent)) 100%);
+}
+.vk-sky__layer--day {
+  background: linear-gradient(180deg, color-mix(in oklab, var(--color-tea) 26%, white) 0%, color-mix(in oklab, var(--color-tea) 8%, white) 55%, var(--color-paper) 100%);
+  opacity: 0;
+}
+.vk-sky[data-time='day'] .vk-sky__layer--day {
+  opacity: 1;
+}
+
+.vk-stars {
+  position: absolute;
+  inset: 0;
+  transition: opacity 1200ms ease;
+}
+.vk-sky[data-time='day'] .vk-stars,
+.vk-sky[data-time='day'] .vk-bats {
+  opacity: 0;
+}
+.vk-star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--color-white);
+  animation: vk-twinkle 3.2s ease-in-out infinite;
+}
+.vk-star--big {
+  width: 3px;
+  height: 3px;
+}
+
+.vk-moon,
+.vk-sun {
+  position: absolute;
+  border-radius: 999px;
+  transition:
+    transform 1800ms var(--ease-enter),
+    opacity 1200ms ease;
+}
+.vk-moon {
+  top: 22px;
+  right: 12%;
+  width: 54px;
+  height: 54px;
+  background: var(--color-white);
+  box-shadow:
+    0 0 0 10px color-mix(in oklab, white 6%, transparent),
+    0 0 0 24px color-mix(in oklab, white 3%, transparent),
+    0 0 48px color-mix(in oklab, white 40%, transparent);
+}
+.vk-moon::before,
+.vk-moon::after {
+  position: absolute;
+  border-radius: 999px;
+  background: var(--color-paper-surface);
+  content: '';
+}
+.vk-moon::before {
+  top: 12px;
+  left: 14px;
+  width: 12px;
+  height: 12px;
+}
+.vk-moon::after {
+  top: 30px;
+  left: 30px;
+  width: 8px;
+  height: 8px;
+}
+.vk-sun {
+  top: 24px;
+  right: 12%;
+  width: 54px;
+  height: 54px;
+  background: var(--color-tea);
+  box-shadow:
+    0 0 0 12px color-mix(in oklab, var(--color-tea) 16%, transparent),
+    0 0 0 28px color-mix(in oklab, var(--color-tea) 8%, transparent);
+  opacity: 0;
+  transform: translateY(160px);
+}
+.vk-sky--stage .vk-moon,
+.vk-sky--stage .vk-sun {
+  top: 12%;
+  scale: 1.7;
+}
+.vk-sky[data-time='day'] .vk-moon {
+  opacity: 0;
+  transform: translateY(160px);
+}
+.vk-sky[data-time='day'] .vk-sun {
+  opacity: 1;
+  transform: none;
+}
+
+.vk-bats {
+  position: absolute;
+  inset: 0;
+  transition: opacity 900ms ease;
+}
+.vk-bat {
+  position: absolute;
+  left: -40px;
+  width: 30px;
+  color: color-mix(in oklab, var(--color-bg) 30%, black);
+  animation: vk-fly 11s linear infinite;
+}
+.vk-bat svg {
+  display: block;
+  width: 100%;
+  animation: vk-flap 260ms ease-in-out infinite alternate;
+  transform-origin: center;
+}
+.vk-sky--stage .vk-bat {
+  width: 46px;
+}
+
+.vk-ground {
+  position: absolute;
+  right: 0;
+  bottom: -1px;
+  left: 0;
+  width: 100%;
+  height: 64px;
+}
+.vk-sky--stage .vk-ground {
+  height: 34%;
+}
+.vk-ground .vk-hill {
+  fill: var(--vk-ground);
+  transition: fill 1200ms ease;
+}
+.vk-ground .vk-hill--far {
+  fill: color-mix(in oklab, var(--vk-ground) 78%, var(--color-bg));
+  opacity: 0.9;
+}
+.vk-sky[data-time='day'] .vk-ground .vk-hill--far {
+  fill: color-mix(in oklab, var(--color-paper) 82%, var(--color-bg));
+}
+.vk-ground .vk-hut {
+  fill: color-mix(in oklab, var(--color-bg) 70%, black);
+  transition: fill 1200ms ease;
+}
+.vk-sky[data-time='day'] .vk-ground .vk-hut {
+  fill: var(--color-bg);
+}
+.vk-ground .vk-lamp {
+  fill: var(--color-accent);
+  animation: vk-lamp 5s ease-in-out infinite;
+  transition: opacity 900ms ease;
+}
+.vk-sky[data-time='day'] .vk-ground .vk-lamp {
+  opacity: 0;
+}
+
+.vk-sky__caption {
+  position: absolute;
+  top: 16px;
+  left: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  color: var(--color-ink);
+  transition: color 900ms ease;
+}
+.vk-sky[data-time='day'] .vk-sky__caption {
+  color: var(--color-paper-ink);
+}
+@media (min-width: 640px) {
+  .vk-sky__caption {
+    left: 32px;
+  }
+}
+
+/* ---------- The role card ---------- */
+
+.vk-card {
+  position: relative;
+  width: 100%;
+  max-width: 340px;
+  margin-inline: auto;
+  perspective: 1200px;
+}
+.vk-card__inner {
+  position: relative;
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 720ms var(--ease-enter);
+}
+.vk-card[data-open='true'] .vk-card__inner {
+  transform: rotateY(180deg);
+}
+.vk-card__face {
+  grid-area: 1 / 1;
+  display: flex;
+  min-height: 380px;
+  flex-direction: column;
+  gap: 12px;
+  border-radius: var(--radius-lg);
+  padding: 24px;
+  backface-visibility: hidden;
+}
+.vk-card__face--back {
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--color-line-strong);
+  background:
+    repeating-linear-gradient(45deg, color-mix(in oklab, var(--color-accent) 7%, transparent) 0 2px, transparent 2px 14px),
+    repeating-linear-gradient(-45deg, color-mix(in oklab, var(--color-accent) 7%, transparent) 0 2px, transparent 2px 14px), var(--color-bg);
+  color: var(--color-accent);
+  text-align: center;
+}
+.vk-card__face--front {
+  background: var(--color-paper);
+  color: var(--color-paper-ink);
+  transform: rotateY(180deg);
+}
+.vk-card__face--front[data-team='vampir'] {
+  background: color-mix(in oklab, var(--color-bg) 55%, black);
+  color: var(--color-ink);
+  box-shadow: inset 0 0 0 2px var(--color-danger);
+}
+.vk-card__face--front[data-team='tek'] {
+  box-shadow: inset 0 0 0 2px var(--color-tea);
+}
+.vk-card--small .vk-card__face {
+  min-height: 0;
+}
+.vk-seal {
+  display: inline-flex;
+  width: 72px;
+  height: 72px;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px solid currentColor;
+  border-radius: 999px;
+}
+
+/* ---------- People ---------- */
+
+.vk-people {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+@media (min-width: 520px) {
+  .vk-people {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+.vk-person {
+  position: relative;
+  display: flex;
+  min-height: 64px;
+  align-items: center;
+  gap: 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--radius-md);
+  padding: 10px 12px;
+  text-align: left;
+  transition:
+    border-color var(--dur) ease,
+    background-color var(--dur) ease,
+    color var(--dur) ease,
+    transform var(--m-press) ease;
+}
+label.vk-person {
+  cursor: pointer;
+}
+label.vk-person:hover {
+  border-color: var(--ink);
+}
+label.vk-person:active {
+  transform: scale(0.98);
+}
+.vk-person:has(:focus-visible) {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+.vk-person[data-on='true'] {
+  border-color: var(--ink);
+  background: var(--action);
+  color: var(--action-ink);
+}
+.vk-person[data-off='true'] {
+  cursor: not-allowed;
+  border-color: var(--line);
+  color: var(--muted);
+}
+.vk-person[data-off='true']:hover {
+  border-color: var(--line);
+}
+.vk-person[data-dead='true'] {
+  border-style: dashed;
+  border-color: var(--line);
+  color: var(--muted);
+}
+.vk-person[data-dead='true'] .vk-person__name {
+  text-decoration: line-through;
+}
+.vk-person[data-aim='true'][data-on='true'] {
+  border-color: var(--bad);
+  box-shadow: inset 0 0 0 2px var(--bad);
+}
+.vk-person__marks {
+  position: absolute;
+  top: -8px;
+  right: 8px;
+  display: flex;
+  gap: 2px;
+}
+.vk-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  border-radius: var(--radius-full);
+  background: var(--bad);
+  padding: 1px 6px 1px 2px;
+  color: var(--bg);
+  font-size: 13px;
+  line-height: 1.4;
+  animation: vk-stamp 260ms var(--ease-enter) both;
+}
+
+/* ---------- The narrator ---------- */
+
+.vk-say > span {
+  display: inline-block;
+  animation: vk-word 460ms var(--ease-enter) both;
+  animation-delay: calc(var(--i) * 85ms + 500ms);
+  white-space: pre;
+}
+
+.vk-note {
+  border: 1px dashed var(--line-strong);
+  border-radius: var(--radius-md);
+  padding: 12px 16px;
+}
+
+.vk-zzz {
+  display: inline-flex;
+  gap: 3px;
+  font-family: var(--font-display);
+}
+.vk-zzz > span {
+  animation: vk-snore 2.4s ease-in-out infinite;
+}
+.vk-zzz > span:nth-child(2) {
+  animation-delay: 0.3s;
+  font-size: 1.2em;
+}
+.vk-zzz > span:nth-child(3) {
+  animation-delay: 0.6s;
+  font-size: 1.45em;
+}
+
+.vk-flash {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  background: var(--color-white);
+  pointer-events: none;
+  animation: vk-flash 620ms ease-out both;
+}
+
+.vk-bar {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--action);
+  transition: width 500ms var(--ease-enter);
+}
+.vk-bar[data-lead='true'] {
+  background: var(--bad);
+}
+
+.vk-peek {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  align-self: center;
+  border: 1px dashed var(--color-line-strong);
+  border-radius: var(--radius-full);
+  padding: 10px 22px;
+  color: var(--color-ink);
+  font-weight: 500;
+  transition:
+    background-color 160ms ease,
+    transform 160ms var(--ease-out);
+}
+.vk-peek:hover {
+  background: color-mix(in oklab, var(--color-ink) 6%, transparent);
+}
+.vk-peek[aria-pressed='true'] {
+  border-style: solid;
+  background: color-mix(in oklab, var(--color-ink) 10%, transparent);
+  transform: scale(0.98);
+}
+
+/* ---------- The vampires' channel ---------- */
+
+.vk-den {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border: 1px solid color-mix(in oklab, var(--color-danger) 34%, transparent);
+  border-radius: var(--radius-md);
+  background: color-mix(in oklab, var(--color-danger) 5%, transparent);
+  padding: 16px;
+}
+.vk-den__lines {
+  display: flex;
+  max-height: 148px;
+  flex-direction: column;
+  gap: 8px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+.vk-den__line {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  line-height: 1.35;
+}
+.vk-den__line[data-mine='true'] {
+  color: var(--color-muted);
+}
+.vk-den__title {
+  color: var(--color-accent);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  line-height: 1.3;
+}
+.vk-den__quicks {
+  display: flex;
+  gap: 8px;
+  margin-inline: -16px;
+  overflow-x: auto;
+  padding-inline: 16px;
+  scrollbar-width: none;
+}
+.vk-den__quicks::-webkit-scrollbar {
+  display: none;
+}
+.vk-den__quick {
+  flex: none;
+  white-space: nowrap;
+  border: 1px solid var(--color-line-strong);
+  border-radius: var(--radius-full);
+  padding: 6px 12px;
+  font-size: 14px;
+  transition:
+    background-color 160ms ease,
+    transform 160ms var(--ease-out);
+}
+.vk-den__quick:hover {
+  background: color-mix(in oklab, var(--color-ink) 8%, transparent);
+}
+.vk-den__quick:active {
+  transform: scale(0.96);
+}
+
+/* ---------- The village on the TV ---------- */
+
+.vk-village {
+  display: grid;
+  grid-template-columns: repeat(var(--vk-columns, 6), minmax(0, var(--vk-house, 128px)));
+  align-items: start;
+  justify-content: center;
+  gap: 4px;
+  margin-top: -56px;
+  position: relative;
+  z-index: 1;
+}
+.vk-house {
+  position: relative;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+.vk-house svg {
+  display: block;
+  width: 78%;
+  overflow: visible;
+}
+.vk-house__wall {
+  fill: color-mix(in oklab, var(--color-surface) 70%, white 6%);
+  transition: fill 1200ms ease;
+}
+.vk-village[data-time='day'] .vk-house__wall {
+  fill: var(--color-paper);
+}
+.vk-house__glass {
+  fill: var(--color-accent);
+  transition: fill 900ms ease;
+}
+.vk-village[data-time='night'] .vk-house__glass {
+  fill: color-mix(in oklab, var(--color-bg) 60%, black);
+}
+.vk-village[data-time='day'] .vk-house__glass {
+  fill: color-mix(in oklab, var(--color-bg) 85%, white);
+}
+.vk-house__door {
+  fill: color-mix(in oklab, var(--color-bg) 70%, black);
+}
+.vk-house[data-dead='true'] .vk-house__roof,
+.vk-house[data-dead='true'] .vk-house__wall {
+  opacity: 0.32;
+}
+.vk-house[data-dead='true'] .vk-house__glass {
+  fill: color-mix(in oklab, var(--color-bg) 60%, black);
+}
+.vk-house__boards {
+  stroke: var(--color-danger);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.vk-house[data-fresh='true'] svg {
+  animation: vk-shudder 900ms var(--ease-out) both;
+}
+.vk-house[data-hot='true'] svg {
+  animation: vk-shudder 600ms var(--ease-out) both;
+}
+.vk-house__name {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 16px;
+}
+.vk-house[data-dead='true'] .vk-house__name {
+  color: var(--color-muted);
+  text-decoration: line-through;
+}
+.vk-house__tags {
+  display: flex;
+  min-height: 26px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 2px;
+}
+
+/* ---------- Motion ---------- */
+
+@keyframes vk-twinkle {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+@keyframes vk-fly {
+  0% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(28vw, -18px);
+  }
+  50% {
+    transform: translate(56vw, 10px);
+  }
+  75% {
+    transform: translate(84vw, -14px);
+  }
+  100% {
+    transform: translate(115vw, 6px);
+  }
+}
+@keyframes vk-flap {
+  from {
+    transform: scaleY(1);
+  }
+  to {
+    transform: scaleY(0.45);
+  }
+}
+@keyframes vk-lamp {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  48% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.55;
+  }
+  52% {
+    opacity: 1;
+  }
+}
+@keyframes vk-word {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes vk-snore {
+  0%,
+  100% {
+    opacity: 0.25;
+    transform: translateY(2px);
+  }
+  50% {
+    opacity: 1;
+    transform: translateY(-4px);
+  }
+}
+@keyframes vk-stamp {
+  from {
+    opacity: 0;
+    transform: scale(1.6) rotate(-8deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+@keyframes vk-flash {
+  0% {
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+@keyframes vk-shudder {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: translateX(-4px) rotate(-2deg);
+  }
+  40% {
+    transform: translateX(4px) rotate(2deg);
+  }
+  60% {
+    transform: translateX(-3px) rotate(-1deg);
+  }
+  80% {
+    transform: translateX(2px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vk-bats {
+    display: none;
+  }
+  .vk-card__inner,
+  .vk-moon,
+  .vk-sun,
+  .vk-sky__layer,
+  .vk-frame {
+    transition-duration: 0.01ms;
+  }
+}

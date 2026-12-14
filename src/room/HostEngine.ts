@@ -43,6 +43,12 @@ export interface HostEngineOptions {
   tickMs?: number;
   /** An unchanged snapshot is re-sent this often, for clock sync and to heal lost messages. */
   heartbeatMs?: number;
+  /**
+   * After a start that finds a game in progress (the host refreshed the page), how long the game
+   * keeps its old idea of who is here. Presence arrives a moment after connecting; without this
+   * the game would see an empty table for that moment and close the round on everyone.
+   */
+  presenceGraceMs?: number;
 }
 
 export function createHostState(code: string, host: Identity, color: string, defaultGameId: string, now: number, seed: number): HostState {
@@ -89,6 +95,10 @@ export class HostEngine {
   private readonly flushMs: number;
   private readonly tickMs: number;
   private readonly heartbeatMs: number;
+  private readonly presenceGraceMs: number;
+  /** False while a resumed game still waits to learn who is really here (see `presenceGraceMs`). */
+  private presenceSettled = true;
+  private settleTimer: ReturnType<typeof setTimeout> | null = null;
 
   private status: RoomStatus = 'connecting';
   private error: string | null = null;
@@ -128,6 +138,7 @@ export class HostEngine {
     this.flushMs = options.flushMs ?? 100;
     this.tickMs = options.tickMs ?? 250;
     this.heartbeatMs = options.heartbeatMs ?? 5000;
+    this.presenceGraceMs = options.presenceGraceMs ?? 3000;
 
     // Jump ahead so nothing we publish after a restore can look older than what clients hold.
     const state: HostState = { ...options.state, rev: options.state.rev + 10 };
@@ -174,6 +185,18 @@ export class HostEngine {
       this.forceSnapshot = true;
       this.scheduleFlush();
     }, this.heartbeatMs);
+    const resumed = this.state.game !== null && !this.state.game.finished;
+    if (resumed && this.presenceGraceMs > 0) {
+      this.presenceSettled = false;
+      this.settleTimer = setTimeout(() => {
+        this.settleTimer = null;
+        this.enqueue(() => {
+          this.presenceSettled = true;
+          this.applyOnline();
+          this.touch();
+        });
+      }, this.presenceGraceMs);
+    }
     this.enqueue(() => {
       this.applyOnline();
       this.touch();
@@ -186,6 +209,7 @@ export class HostEngine {
     this.stopTick?.();
     this.stopHeartbeat?.();
     if (this.flushTimer !== null) clearTimeout(this.flushTimer);
+    if (this.settleTimer !== null) clearTimeout(this.settleTimer);
     for (const off of this.unsubscribe) off();
     this.persist();
     this.transport.disconnect();
@@ -375,6 +399,7 @@ export class HostEngine {
           const game = this.state.game;
           const module = game ? this.findGame(game.id) : undefined;
           if (!game || !module || game.finished) return;
+          if (module.stop) game.state = safely(() => module.stop?.(game.state) ?? game.state, game.state);
           this.finish(game, module);
           this.touch();
         }),
@@ -509,6 +534,7 @@ export class HostEngine {
 
   /** Tell the game who is actually here, so it never waits for someone who left. */
   private applyOnline(): void {
+    if (!this.presenceSettled) return;
     const game = this.state.game;
     const module = game ? this.findGame(game.id) : undefined;
     const setOnline = module?.setOnline;

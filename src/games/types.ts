@@ -108,9 +108,24 @@ export interface GameModule<S, A, Settings, Pub, Priv> {
   skip?(state: S, ctx: GameCtx): S;
   /** Generic header info derived from the public view. */
   status?(pub: Pub): GameStatus;
+  /**
+   * Host pressed "oyunu bitir" before the game was over. A game with secrets can use this to
+   * turn its cards over (the result of this is what `finalScores` and the last view are taken from).
+   */
+  stop?(state: S): S;
+  /**
+   * How a finished game ended, for games that are not won on points ("köy kazandı").
+   * Lower case, no full stop; null falls back to "the top scorer won".
+   */
+  resultTitle?(pub: Pub): string | null;
 
   PlayerScreen: FC<PlayerScreenProps<A, Pub, Priv>>;
   StageScreen: FC<StageScreenProps<Pub>>;
+  /**
+   * Something to keep from a finished game, shown with the final scores (e.g. the winning memes).
+   * `stage` is true on the TV, where nothing can be clicked.
+   */
+  Summary?: FC<{ pub: Pub; players: PlayerInfo[]; stage: boolean }>;
 }
 
 /**

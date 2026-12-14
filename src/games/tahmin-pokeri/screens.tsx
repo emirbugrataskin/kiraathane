@@ -409,6 +409,7 @@ const CATEGORY_OPTIONS: { value: TahminCategory; label: string }[] = [
   { value: 'mixed', label: 'Karışık' },
   { value: 'tech', label: 'Yazılım ve teknoloji' },
   { value: 'general', label: 'Genel kültür' },
+  { value: 'turkiye', label: 'Türkiye' },
 ];
 
 export function TahminSettingsForm({ value, onChange }: { value: TahminSettings; onChange(v: TahminSettings): void }) {

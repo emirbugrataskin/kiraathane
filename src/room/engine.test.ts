@@ -72,6 +72,7 @@ async function makeTable(): Promise<Table> {
       flushMs: 2,
       tickMs: 5,
       heartbeatMs: 40,
+      presenceGraceMs: 60,
     });
     disposers.push(() => engine.dispose());
     await engine.start();
@@ -303,6 +304,30 @@ describe('host engine + client sessions', () => {
     host2.engine.api.dispatchGame({ type: 'ping' });
     await waitFor(() => pingPub(ali.view()).round === 2, 'game continues after refresh');
     expect((ali.view().priv as PingPrivate).lucky).toBe(lucky);
+  });
+
+  it('does not mistake a host refresh for everyone else leaving', async () => {
+    const t = await makeTable();
+    const ali = await t.join('p1', 'Ali');
+    await waitFor(() => t.host.view().pub?.players.filter((p) => p.online).length === 2, 'presence');
+    t.host.engine.api.host?.setSettings('ping', { rounds: 3, secondsPerRound: 10 });
+    t.host.engine.api.host?.startGame();
+    await waitFor(() => ali.view().priv != null, 'game start');
+    // The host has pressed and waits for Ali: the round closes when everyone here has pressed.
+    t.host.engine.api.dispatchGame({ type: 'ping' });
+    await waitFor(() => pingPub(ali.view()).pressed.includes('host'), 'host ping');
+
+    t.host.engine.dispose();
+    t.hub.slowPresence = true;
+    const host2 = await t.startHost();
+    // For a moment the new host hears only of itself. Ali is still at the table: same round.
+    await new Promise((resolve) => setTimeout(resolve, 100));
+    expect(pingPub(host2.view()).round).toBe(1);
+    expect(host2.view().pub?.players.find((p) => p.id === 'p1')?.online).toBe(true);
+
+    // Once things have settled, someone who really leaves is no longer waited for.
+    ali.session.dispose();
+    await waitFor(() => pingPub(host2.view()).round === 2, 'round closes without Ali');
   });
 
   it('removes a kicked player for good', async () => {

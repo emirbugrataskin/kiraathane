@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type FC } from 'react';
 import { findGame, lobbyGames } from '../../games/registry';
 import { CAY_COOLDOWN_MS, type RoomApi, type RoomView } from '../../room/types';
 import { Avatar } from '../../ui/Avatar';
@@ -7,6 +7,25 @@ import { Scoreboard } from '../../ui/Scoreboard';
 import { rankScores } from '../../ui/scores';
 import { CopyLinkButton } from './CopyLinkButton';
 import { tvUrl } from './shared';
+
+/**
+ * The host's settings form. A change takes a moment to come back from the engine; until it does
+ * the form shows what was just picked, so a second change made right away builds on the first
+ * instead of on the old values.
+ */
+function HostSettings({ Form, value, onChange }: { Form: FC<{ value: unknown; onChange(v: unknown): void }>; value: unknown; onChange(v: unknown): void }) {
+  const [draft, setDraft] = useState<{ base: unknown; value: unknown } | null>(null);
+  const shown = draft !== null && draft.base === value ? draft.value : value;
+  return (
+    <Form
+      value={shown}
+      onChange={(next) => {
+        setDraft({ base: value, value: next });
+        onChange(next);
+      }}
+    />
+  );
+}
 
 function CayButton({ onCall }: { onCall(): void }) {
   const [cooling, setCooling] = useState(false);
@@ -133,7 +152,7 @@ export function Lobby({ view, api }: { view: RoomView; api: RoomApi }) {
           {isHost && selected && SettingsForm ? (
             <fieldset className="flex flex-col gap-4 border-t border-line pt-6">
               <legend className="sr-only">{selected.title} ayarları</legend>
-              <SettingsForm value={pub.settings} onChange={(v) => host?.setSettings(selected.id, v)} />
+              <HostSettings key={selected.id} Form={SettingsForm} value={pub.settings} onChange={(v) => host?.setSettings(selected.id, v)} />
             </fieldset>
           ) : null}
 

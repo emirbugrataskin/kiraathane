@@ -405,14 +405,14 @@
       "answer": 783.6,
       "unit": "bin km²",
       "source": "Vikipedi — Türkiye (783.562 km²) — https://tr.wikipedia.org/wiki/Türkiye",
-      "category": "general"
+      "category": "turkiye"
     },
     {
       "question": "İstanbul Boğazı'nın uzunluğu yaklaşık kaç km'dir?",
       "answer": 30,
       "unit": "km",
       "source": "Vikipedi — İstanbul Boğazı — https://tr.wikipedia.org/wiki/İstanbul_Boğazı",
-      "category": "general"
+      "category": "turkiye"
     },
     {
       "question": "2020'de açıklanan güncel ölçüme göre Everest Dağı'nın yüksekliği yaklaşık kaç metredir?",
@@ -426,7 +426,7 @@
       "answer": 5137,
       "unit": "metre",
       "source": "Vikipedi — Ağrı Dağı — https://tr.wikipedia.org/wiki/Ağrı_Dağı",
-      "category": "general"
+      "category": "turkiye"
     },
     {
       "question": "Dünya ile Ay arasındaki ortalama uzaklık yaklaşık kaç bin km'dir?",
@@ -440,35 +440,35 @@
       "answer": 81,
       "unit": "il",
       "source": "Vikipedi — Türkiye'nin illeri — https://tr.wikipedia.org/wiki/Türkiye'nin_illeri",
-      "category": "general"
+      "category": "turkiye"
     },
     {
       "question": "Türkiye'nin en büyük gölü olan Van Gölü'nün yüzölçümü yaklaşık kaç km²'dir?",
       "answer": 3713,
       "unit": "km²",
       "source": "Vikipedi — Van Gölü — https://tr.wikipedia.org/wiki/Van_Gölü",
-      "category": "general"
+      "category": "turkiye"
     },
     {
       "question": "Türkiye'nin en uzun nehri olan Kızılırmak'ın uzunluğu kaç km'dir?",
       "answer": 1355,
       "unit": "km",
       "source": "Vikipedi — Kızılırmak — https://tr.wikipedia.org/wiki/Kızılırmak",
-      "category": "general"
+      "category": "turkiye"
     },
     {
       "question": "Türkiye'nin kaç ülkeyle kara sınırı vardır?",
       "answer": 8,
       "unit": "ülke",
       "source": "Vikipedi — Türkiye — https://tr.wikipedia.org/wiki/Türkiye",
-      "category": "general"
+      "category": "turkiye"
     },
     {
       "question": "1915 Çanakkale Köprüsü'nün iki kulesi arasındaki orta açıklık kaç metredir?",
       "answer": 2023,
       "unit": "metre",
       "source": "Vikipedi — 1915 Çanakkale Köprüsü — https://tr.wikipedia.org/wiki/1915_Çanakkale_Köprüsü",
-      "category": "general"
+      "category": "turkiye"
     },
     {
       "question": "Işığın boşluktaki hızı saniyede yaklaşık kaç bin km'dir?",
@@ -692,7 +692,7 @@
       "answer": 29,
       "unit": "harf",
       "source": "Vikipedi — Türk alfabesi — https://tr.wikipedia.org/wiki/Türk_alfabesi",
-      "category": "general"
+      "category": "turkiye"
     },
     {
       "question": "Darphane'nin bastığı ziynet çeyrek altın yaklaşık kaç gram ağırlığındadır?",
@@ -706,7 +706,7 @@
       "answer": 3.16,
       "unit": "kg",
       "source": "Wikipedia — List of countries by tea consumption per capita — https://en.wikipedia.org/wiki/List_of_countries_by_tea_consumption_per_capita",
-      "category": "general"
+      "category": "turkiye"
     },
     {
       "question": "Bir A4 kâğıdının uzun kenarı kaç milimetredir?",
@@ -776,7 +776,7 @@
       "answer": 1923,
       "unit": "yıl",
       "source": "Vikipedi — Türkiye — https://tr.wikipedia.org/wiki/Türkiye",
-      "category": "general"
+      "category": "turkiye"
     },
     {
       "question": "İnsanoğlu Ay'a ilk kez hangi yıl ayak bastı?",
@@ -798,6 +798,300 @@
       "unit": "yıl",
       "source": "Wikipedia — 1896 Summer Olympics — https://en.wikipedia.org/wiki/1896_Summer_Olympics",
       "category": "general"
+    },
+    {
+      "question": "TÜİK'in adrese dayalı nüfus kayıt sistemine göre 2025 sonunda Türkiye'nin nüfusu kaç milyondu?",
+      "answer": 86.09,
+      "unit": "milyon kişi",
+      "source": "DHA — TÜİK: Türkiye nüfusu 86 milyon 92 bin 168 kişi oldu — https://www.dha.com.tr/gundem/tuik-turkiye-nufusu-86-milyon-92-bin-168-kisi-oldu-2815103",
+      "category": "turkiye"
+    },
+    {
+      "question": "TÜİK verilerine göre 2025 sonunda Türkiye nüfusunun ortanca yaşı kaçtı?",
+      "answer": 34.9,
+      "unit": "yaş",
+      "source": "CNBC-e — Türkiye'nin nüfusu belli oldu: Kentleşme derinleşti, ortanca yaş yükseldi — https://www.cnbce.com/veriler/turkiyenin-nufusu-belli-oldu-kentlesme-derinlesti-ortanca-yas-yukseldi-turkiyenin-nufusu-ne-kadar-turkiye-ortalama-yas-kac-h24622",
+      "category": "turkiye"
+    },
+    {
+      "question": "TÜİK'e göre 2025'te Türkiye'de ortalama hanehalkı büyüklüğü kaç kişiydi?",
+      "answer": 3.08,
+      "unit": "kişi",
+      "source": "DHA — TÜİK: Ortalama hanehalkı büyüklüğü 3,08'e geriledi — https://www.dha.com.tr/gundem/tuik-ortalama-hanehalki-buyuklugu-3-08e-geriledi-2871313",
+      "category": "turkiye"
+    },
+    {
+      "question": "TÜİK'e göre 2025 sonunda Türkiye'de trafiğe kayıtlı kaç milyon otomobil vardı?",
+      "answer": 17.37,
+      "unit": "milyon otomobil",
+      "source": "Karar — Türkiye'de trafiğe kayıtlı araç sayısı kaç? (TÜİK, Aralık 2025: 17.373.581 otomobil) — https://www.karar.com/ekonomi-haberleri/turkiyede-trafige-kayitli-arac-sayisi-kac-2025-yilinda-kac-araba-2034458",
+      "category": "turkiye"
+    },
+    {
+      "question": "TÜİK'e göre 2025 sonunda Türkiye'de trafiğe kayıtlı kaç bin elektrikli otomobil vardı?",
+      "answer": 370.6,
+      "unit": "bin otomobil",
+      "source": "CNBC-e — Türkiye'de trafiğe kayıtlı elektrikli otomobil sayısı 370 bini aştı (370.591) — https://www.cnbce.com/otomotiv/turkiyede-trafige-kayitli-elektrikli-otomobil-sayisi-370-bini-asti-h23234",
+      "category": "turkiye"
+    },
+    {
+      "question": "ÖSYM'ye göre 2026 Yükseköğretim Kurumları Sınavı'na (YKS) kaç milyon aday başvurdu?",
+      "answer": 2.43,
+      "unit": "milyon aday",
+      "source": "ÖSYM — YKS'ye 2 milyon 425 bin 560 aday başvurdu (26.03.2026) — https://www.osym.gov.tr/TR,33951/yksye-2-milyon-425-bin-560-aday-basvurdu-26032026.html",
+      "category": "turkiye"
+    },
+    {
+      "question": "Kültür ve Turizm Bakanlığına göre Türkiye 2025 yılında toplam kaç milyon ziyaretçi ağırladı?",
+      "answer": 63.9,
+      "unit": "milyon ziyaretçi",
+      "source": "Sabah — Turizmde 2025 yılında rekor gelir: 63 milyonu aşkın ziyaretçi geldi (63 milyon 941 bin) — https://sabah.com.tr/ekonomi/turizmde-2025-yilinda-rekor-gelir-bakan-ersoy-63-milyonu-askin-ziyaretci-geldi-7514039",
+      "category": "turkiye"
+    },
+    {
+      "question": "İstanbul Havalimanı 2025 yılında toplam kaç milyon yolcuya hizmet verdi?",
+      "answer": 84.4,
+      "unit": "milyon yolcu",
+      "source": "CNBC-e — İstanbul Havalimanı'nın 2025 karnesi: Toplam yolcu 84,4 milyona ulaştı — https://www.cnbce.com/haberler/istanbul-havalimaninin-2025-karnesi-toplam-yolcu-844-milyona-ulasti-istanbul-havalimani-yolcu-kapasitesi-h22291",
+      "category": "turkiye"
+    },
+    {
+      "question": "2023'te açılan ve Türkiye'nin en uzun kara yolu tüneli olan Yeni Zigana Tüneli yaklaşık kaç km uzunluğundadır?",
+      "answer": 14.5,
+      "unit": "km",
+      "source": "Posta — Zigana Tüneli açıldı: 1 saat süren yol 30 dakikaya düşüyor — https://www.posta.com.tr/ekonomi/zigana-tuneli-acildi-1-saat-suren-yol-30-dakikaya-dusuyor-2631563",
+      "category": "turkiye"
+    },
+    {
+      "question": "Türkiye'nin en yüksek barajı olan Artvin'deki Yusufeli Barajı'nın gövde yüksekliği kaç metredir?",
+      "answer": 275,
+      "unit": "metre",
+      "source": "TRT Haber — Türkiye'nin en yüksek barajında 275 metreye ulaşıldı — https://www.trthaber.com/haber/turkiye/turkiyenin-en-yuksek-barajinda-275-metreye-ulasildi-569322.html",
+      "category": "turkiye"
+    },
+    {
+      "question": "İzmit Körfezi'ni geçen Osmangazi Köprüsü'nün iki kulesi arasındaki orta açıklık kaç metredir?",
+      "answer": 1550,
+      "unit": "metre",
+      "source": "Wikipedia — Osman Gazi Bridge — https://en.wikipedia.org/wiki/Osman_Gazi_Bridge",
+      "category": "turkiye"
+    },
+    {
+      "question": "İstanbul Boğazı'ndaki Yavuz Sultan Selim Köprüsü'nün kuleleri kaç metre yüksekliğindedir?",
+      "answer": 322,
+      "unit": "metre",
+      "source": "CNN Türk — 322 metre yüksekten İstanbul: CNN Türk ekibi 3. Köprünün kulesine çıktı — https://www.cnnturk.com/video/turkiye/322-metre-yuksekten-istanbul-cnn-turk-ekibi-3-koprunun-kulesine-cikti-1641953",
+      "category": "turkiye"
+    },
+    {
+      "question": "Marmaray'ın Boğaz'ın altındaki batırma tüp tüneli, en derin noktasında deniz yüzeyinin yaklaşık kaç metre altındadır?",
+      "answer": 60,
+      "unit": "metre",
+      "source": "Türkgün — Dünyanın en derini: Marmaray'da yolcu sayısı 1 milyarı aştı (60,46 metre) — https://www.turkgun.com/ekonomi/dunyanin-en-derini-turkiyenin-mega-projesinde-yolcu-sayisi-1-milyari-asti/223340",
+      "category": "turkiye"
+    },
+    {
+      "question": "2021'de açılan İstanbul'daki Çamlıca Kulesi'nin yüksekliği kaç metredir?",
+      "answer": 369,
+      "unit": "metre",
+      "source": "Wikipedia — Çamlıca Tower — https://en.wikipedia.org/wiki/%C3%87aml%C4%B1ca_Tower",
+      "category": "turkiye"
+    },
+    {
+      "question": "1875'te açılan, Karaköy ile Beyoğlu arasındaki tarihî Tünel hattı kaç metre uzunluğundadır?",
+      "answer": 573,
+      "unit": "metre",
+      "source": "Wikipedia — Tünel — https://en.wikipedia.org/wiki/T%C3%BCnel",
+      "category": "turkiye"
+    },
+    {
+      "question": "Tanju Çolak, Avrupa'da Altın Ayakkabı kazandığı 1987-88 sezonunda ligde kaç gol attı?",
+      "answer": 39,
+      "unit": "gol",
+      "source": "Guinness World Records — Most goals by a football player in a single season of the Turkish Süper Lig — https://www.guinnessworldrecords.com/world-records/479325-most-goals-by-a-football-soccer-player-in-a-single-season-of-the-turkish-super",
+      "category": "turkiye"
+    },
+    {
+      "question": "Galatasaray, 38 maçlık 2023-24 Süper Lig sezonunu kaç puanla şampiyon tamamladı?",
+      "answer": 102,
+      "unit": "puan",
+      "source": "beIN SPORTS — Galatasaray, rekorlarla şampiyonluğa koştu — https://beinsports.com.tr/haber/galatasaray-rekorlarla-sampiyonluga-kostu",
+      "category": "turkiye"
+    },
+    {
+      "question": "Fenerbahçe, şampiyon olduğu 1988-89 sezonunda ligde oynadığı 36 maçta toplam kaç gol attı?",
+      "answer": 103,
+      "unit": "gol",
+      "source": "TFF — TamSaha 225. sayı, Ağustos 2023 — https://www.tff.org/Resources/Tamsaha/225/10-11/",
+      "category": "turkiye"
+    },
+    {
+      "question": "Kaleci Rüştü Reçber, A Milli Futbol Takımı formasını toplam kaç maçta giydi?",
+      "answer": 120,
+      "unit": "maç",
+      "source": "Halk TV — Hakan Çalhanoğlu Bülent Korkmaz'ı yakaladı (ilk sırada 120 maçla Rüştü Reçber) — https://halktv.com.tr/spor/hakan-calhanoglu-bulent-korkmazi-yakaladi-986550h",
+      "category": "turkiye"
+    },
+    {
+      "question": "Galatasaray, Temmuz 2025'te Victor Osimhen için Napoli'ye kaç milyon avro bonservis bedeli ödemeyi kabul etti?",
+      "answer": 75,
+      "unit": "milyon avro",
+      "source": "CNN Türk — Osimhen resmen Galatasaray'da: Transferin maliyeti açıklandı — https://www.cnnturk.com/spor/futbol/osimhen-resmen-galatasarayda-transferin-maliyeti-aciklandi-2317691",
+      "category": "turkiye"
+    },
+    {
+      "question": "Edirne'deki Tarihi Kırkpınar Yağlı Güreşleri 2026'da kaçıncı kez düzenlendi?",
+      "answer": 665,
+      "unit": "kez",
+      "source": "beIN SPORTS — 665. Kırkpınar Yağlı Güreşleri'ni Erkan Taş kazandı — https://beinsports.com.tr/haber/665-kirkpinar-yagli-gureslerini-erkan-tas-kazandi",
+      "category": "turkiye"
+    },
+    {
+      "question": "Paris 2024 dahil, Türkiye yaz olimpiyatları tarihinde toplam kaç madalya kazandı?",
+      "answer": 112,
+      "unit": "madalya",
+      "source": "Yeni Şafak — Olimpiyatlarda Türkiye (41 altın, 30 gümüş, 41 bronz) — https://www.yenisafak.com/spor/olimpiyatlarda-turkiye-4640746",
+      "category": "turkiye"
+    },
+    {
+      "question": "Naim Süleymanoğlu, Seul 1988'de 60 kiloda altın madalyayı toplamda kaç kg kaldırarak kazandı?",
+      "answer": 342.5,
+      "unit": "kg",
+      "source": "Anadolu Ajansı — Cep Herkülü'nün rekorlarla dolu hayatı — https://aa.com.tr/tr/spor/cep-herkulunun-rekorlarla-dolu-hayati/969072",
+      "category": "turkiye"
+    },
+    {
+      "question": "VakıfBank Kadın Voleybol Takımı, Ekim 2012 ile Ocak 2014 arasında art arda kaç resmî maç kazanarak Guinness rekoru kırdı?",
+      "answer": 73,
+      "unit": "maç",
+      "source": "Guinness World Records — Most consecutive volleyball victories in all competitions (female) — https://www.guinnessworldrecords.com/world-records/most-consecutive-volleyball-victories-in-all-competitions-(female)",
+      "category": "turkiye"
+    },
+    {
+      "question": "Formula 1 yarışlarına ev sahipliği yapan İstanbul Park pistinin bir turu kaç km'dir?",
+      "answer": 5.338,
+      "unit": "km",
+      "source": "Wikipedia — Istanbul Park — https://en.wikipedia.org/wiki/Istanbul_Park",
+      "category": "turkiye"
+    },
+    {
+      "question": "Zynga, 2020'de İstanbul merkezli oyun şirketi Peak'i kaç milyar dolara satın aldı?",
+      "answer": 1.8,
+      "unit": "milyar dolar",
+      "source": "Habertürk — Peak 1.8 milyar dolara satıldı — https://www.haberturk.com/son-dakika-haberi-peak-18-milyar-dolara-satildi-2698061-teknoloji",
+      "category": "turkiye"
+    },
+    {
+      "question": "Delivery Hero, 2015'te Yemeksepeti'ni kaç milyon dolara satın aldı?",
+      "answer": 589,
+      "unit": "milyon dolar",
+      "source": "NTV — Yemeksepeti satıldı (589 milyon dolarlık başarı öyküsü) — https://www.ntv.com.tr/ekonomi/yemeksepeti-rekor-fiyata-satildi,XoJyuVmSNEWx_FRpHm0gug",
+      "category": "turkiye"
+    },
+    {
+      "question": "Trendyol, Ağustos 2021'deki yatırım turunda kaç milyar dolar değerlemeye ulaşarak Türkiye'nin ilk \"decacorn\"u oldu?",
+      "answer": 16.5,
+      "unit": "milyar dolar",
+      "source": "NTV — Trendyol yeni yatırım aldı, değerlemesi 16,5 milyar dolar oldu — https://www.ntv.com.tr/ekonomi/trendyol-yeni-yatirim-aldi-degerlemesi-16-5-milyar-dolar-oldu,cpiRCR9ZRk6mEUSW0HB4cg",
+      "category": "turkiye"
+    },
+    {
+      "question": "Getir, Mart 2022'deki yatırım turunda kaç milyar dolar değerlemeye ulaştı?",
+      "answer": 11.8,
+      "unit": "milyar dolar",
+      "source": "Webrazzi — 768 milyon dolar yatırım alan Getir, 11.8 milyar dolar değerleme ile decacorn oldu — https://webrazzi.com/2022/03/17/768-milyon-dolar-yatirim-alan-getir-118-milyar-dolar-degerleme-ile-decacorn-oldu",
+      "category": "turkiye"
+    },
+    {
+      "question": "2025 sonu itibarıyla e-Devlet Kapısı'nın kaç milyon kayıtlı kullanıcısı vardı?",
+      "answer": 68.2,
+      "unit": "milyon kullanıcı",
+      "source": "e-Devlet Kapısı — Resmî İstatistik Programı 2025 (68.193.133 kullanıcı) — https://www.turkiye.gov.tr/resmi-istatistik-programi?y=2025",
+      "category": "turkiye"
+    },
+    {
+      "question": "Sertab Erener, 2003'te Eurovision'u \"Everyway That I Can\" ile kaç puan alarak kazandı?",
+      "answer": 167,
+      "unit": "puan",
+      "source": "Eurovision.tv — Riga 2003 — https://eurovision.tv/event/riga-2003",
+      "category": "turkiye"
+    },
+    {
+      "question": "Türkiye'de en çok bilet satan filmlerden \"Recep İvedik 5\" (2017) sinemalarda toplam kaç milyon seyirci topladı?",
+      "answer": 7.44,
+      "unit": "milyon seyirci",
+      "source": "Diken — Sinemalarda tüm zamanların en çok izlenen 10 filmi (7.437.050 seyirci) — https://www.diken.com.tr/sinemalarda-tum-zamanlarin-en-cok-izlenen-10-filmi/",
+      "category": "turkiye"
+    },
+    {
+      "question": "2011-2014 arasında yayımlanan \"Muhteşem Yüzyıl\" dizisi toplam kaç bölüm sürdü?",
+      "answer": 139,
+      "unit": "bölüm",
+      "source": "Akşam — Ve Muhteşem Yüzyıl sona erdi — https://www.aksam.com.tr/aksam-tv/televizyon/ve-muhtesem-yuzyil-sona-erdi/10274",
+      "category": "turkiye"
+    },
+    {
+      "question": "Kemal Sunal, 26 yıllık sinema kariyerinde toplam kaç filmde rol aldı?",
+      "answer": 82,
+      "unit": "film",
+      "source": "Cumhuriyet — Türk sinemasının gülen ve güldüren yüzü Kemal Sunal ölümünün 23. yılında anılıyor — https://www.cumhuriyet.com.tr/turkiye/turk-sinemasinin-gulen-ve-gulduren-yuzu-kemal-sunal-olumunun-23-yilinda-aniliyor-2095825",
+      "category": "turkiye"
+    },
+    {
+      "question": "2026 itibarıyla Türkiye'de toplam kaç ilçe vardır?",
+      "answer": 922,
+      "unit": "ilçe",
+      "source": "Milliyet — Türkiye'de toplam kaç ilçe var? 2026 ilçe belediyesi sayısı — https://www.milliyet.com.tr/egitim/turkiyede-toplam-kac-ilce-var-2024-ilce-belediyesi-sayisi-6336199",
+      "category": "turkiye"
+    },
+    {
+      "question": "İstanbul'un en yüksek noktası olan Aydos Tepesi'nin yüksekliği kaç metredir?",
+      "answer": 537,
+      "unit": "metre",
+      "source": "Hürriyet — Aydos nerede, İstanbul'un neresinde? — https://www.hurriyet.com.tr/galeri-aydos-nerede-istanbulun-neresinde-41585759",
+      "category": "turkiye"
+    },
+    {
+      "question": "Bursa'nın kayak merkezi Uludağ'ın zirvesi kaç metre yüksekliğindedir?",
+      "answer": 2543,
+      "unit": "metre",
+      "source": "Kültür ve Turizm Bakanlığı — Ski Centers of Turkey (Uludağ 2543 m) — https://teda.ktb.gov.tr/Eklenti/6591%2Cskicentersofturkeypdf.pdf",
+      "category": "turkiye"
+    },
+    {
+      "question": "Temmuz 2025'te Şırnak'ın Silopi ilçesinde ölçülen ve o tarihte Türkiye rekoru olan hava sıcaklığı kaç °C'ydi?",
+      "answer": 50.5,
+      "unit": "°C",
+      "source": "NTV — Silopi'de tüm zamanların sıcaklık rekoru kırıldı — https://www.ntv.com.tr/turkiye/silopide-tum-zamanlarin-sicaklik-rekoru-kirildi,bM9-bBtKYke_IQb4LjBBbA",
+      "category": "turkiye"
+    },
+    {
+      "question": "İstanbul'daki Kapalıçarşı'da kaç üstü kapalı sokak bulunur?",
+      "answer": 61,
+      "unit": "sokak",
+      "source": "Wikipedia — Grand Bazaar, Istanbul — https://en.wikipedia.org/wiki/Grand_Bazaar,_Istanbul",
+      "category": "turkiye"
+    },
+    {
+      "question": "Türk Hava Yolları (AJet dahil) 2025 yılında toplam kaç milyon yolcu taşıdı?",
+      "answer": 92.6,
+      "unit": "milyon yolcu",
+      "source": "Alomaliye — Türk Hava Yolları 2025'i 92,6 milyon yolcuyla kapattı — https://www.alomaliye.com/2026/01/09/turk-hava-yollari-2025i-92-6-milyon-yolcuyla-kapatti/",
+      "category": "turkiye"
+    },
+    {
+      "question": "2004-2009 arasında yayımlanan \"Avrupa Yakası\" dizisi toplam kaç bölümden oluşur?",
+      "answer": 190,
+      "unit": "bölüm",
+      "source": "Habertürk — Avrupa Yakası hangi yıl yayınlandı, kaç bölüm? — https://www.haberturk.com/avrupa-yakasi-hangi-yil-yayinlandi-avrupa-yakasi-dizisi-kac-yil-surdu-kac-bolum-3694832",
+      "category": "turkiye"
+    },
+    {
+      "question": "İstanbul Boğazı'nın altından geçen Avrasya Tüneli, en derin noktasında deniz yüzeyinin kaç metre altındadır?",
+      "answer": 106,
+      "unit": "metre",
+      "source": "Wikipedia — Eurasia Tunnel — https://en.wikipedia.org/wiki/Eurasia_Tunnel",
+      "category": "turkiye"
     }
   ]
 }

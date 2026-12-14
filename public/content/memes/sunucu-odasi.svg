@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#1f2a44"/>
+  <rect y="480" width="800" height="120" fill="#182238"/>
+  <polygon points="200,480 298,480 430,600 225,600" fill="#2c3a5c"/>
+  <!-- doorway with light from the corridor -->
+  <rect x="80" y="130" width="230" height="352" fill="#3a4666"/>
+  <rect x="92" y="142" width="206" height="338" fill="#f0cf85"/>
+  <!-- person peeking -->
+  <rect x="196" y="328" width="100" height="152" rx="30" fill="#e76f51"/>
+  <circle cx="228" cy="275" r="44" fill="#f2c9a0"/>
+  <path d="M184 278q-5-52 44-52t44 52q-9-28-44-28t-44 28z" fill="#5a3a22"/>
+  <circle cx="224" cy="274" r="11" fill="#fff"/>
+  <circle cx="252" cy="274" r="11" fill="#fff"/>
+  <circle cx="228" cy="274" r="5" fill="#2b2420"/>
+  <circle cx="256" cy="274" r="5" fill="#2b2420"/>
+  <path d="M212 256l16-6M244 250l16 6" stroke="#5a3a22" stroke-width="4" stroke-linecap="round"/>
+  <path d="M222 301q6-6 12 0t12 0" fill="none" stroke="#5a1f1f" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M284 240q-8 13 0 17q8-4 0-17z" fill="#7ec8f2"/>
+  <!-- door -->
+  <rect x="92" y="142" width="108" height="338" fill="#5a3f30"/>
+  <rect x="106" y="160" width="80" height="120" fill="#4d3528"/>
+  <rect x="106" y="300" width="80" height="162" fill="#4d3528"/>
+  <circle cx="176" cy="312" r="7" fill="#c9a03d"/>
+  <g fill="#f2c9a0">
+    <rect x="190" y="340" width="21" height="9" rx="4.5"/>
+    <rect x="190" y="352" width="21" height="9" rx="4.5"/>
+    <rect x="190" y="364" width="21" height="9" rx="4.5"/>
+    <rect x="190" y="376" width="21" height="9" rx="4.5"/>
+  </g>
+  <!-- server racks -->
+  <g fill="#2a3554" stroke="#3d4b73" stroke-width="3">
+    <rect x="385" y="150" width="116" height="332" rx="4"/>
+    <rect x="520" y="150" width="116" height="332" rx="4"/>
+    <rect x="655" y="150" width="116" height="332" rx="4"/>
+  </g>
+  <path d="M395 180h96M395 219h96M395 258h96M395 297h96M395 336h96M395 375h96M395 414h96M395 453h96M530 180h96M530 219h96M530 258h96M530 297h96M530 336h96M530 375h96M530 414h96M530 453h96M665 180h96M665 219h96M665 258h96M665 297h96M665 336h96M665 375h96M665 414h96M665 453h96" stroke="#172038" stroke-width="28"/>
+  <g stroke-width="8" stroke-linecap="round" stroke-dasharray="0 16">
+    <path d="M407 180h80M407 219h80M407 297h80M407 336h80M407 453h80M542 180h80M542 258h80M542 297h80M542 414h80M677 219h80M677 258h80M677 336h80M677 375h80M677 453h80" stroke="#5be37d"/>
+    <path d="M407 258h80M542 219h48M542 375h80M677 180h80M677 414h32" stroke="#f5c542"/>
+    <path d="M407 375h32M542 336h80M677 297h16" stroke="#ff5d5d"/>
+    <path d="M455 375h32M407 414h80M606 219h16M542 453h80M709 297h48M725 414h32" stroke="#6ec1ff"/>
+  </g>
+</svg>

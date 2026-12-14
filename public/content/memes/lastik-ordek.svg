@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#5f9a80"/>
+  <rect y="420" width="800" height="180" fill="#9c6b47"/>
+  <rect y="420" width="800" height="10" fill="#b58258"/>
+  <!-- laptop seen from behind -->
+  <rect x="22" y="338" width="112" height="86" rx="8" fill="#c9ced6"/>
+  <circle cx="78" cy="381" r="10" fill="#aab1bd"/>
+  <!-- person -->
+  <path d="M190 420V342q0-46 46-46h68q46 0 46 46v78z" fill="#3d5a80"/>
+  <g transform="rotate(6 275 240)">
+    <circle cx="275" cy="178" r="16" fill="#b0452f"/>
+    <circle cx="275" cy="235" r="50" fill="#f0c19a"/>
+    <path d="M225 238q-6-58 50-58t50 58q-10-32-50-32t-50 32z" fill="#b0452f"/>
+    <path d="M266 216l17-6M300 210l17 6" stroke="#7a2d1e" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="278" cy="238" r="4.5" fill="#2b2420"/>
+    <circle cx="308" cy="238" r="4.5" fill="#2b2420"/>
+    <circle cx="278" cy="238" r="13" fill="none" stroke="#2b2420" stroke-width="3"/>
+    <circle cx="308" cy="238" r="13" fill="none" stroke="#2b2420" stroke-width="3"/>
+    <path d="M291 238h4" stroke="#2b2420" stroke-width="3"/>
+    <path d="M282 262q12 16 26-2z" fill="#5a1f1f"/>
+  </g>
+  <polyline points="204,336 158,370 160,302" fill="none" stroke="#3d5a80" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="160" y1="288" x2="160" y2="256" stroke="#f0c19a" stroke-width="11" stroke-linecap="round"/>
+  <circle cx="160" cy="290" r="15" fill="#f0c19a"/>
+  <polyline points="338,336 404,374 460,347" fill="none" stroke="#3d5a80" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
+  <ellipse cx="474" cy="338" rx="20" ry="11" fill="#f0c19a" transform="rotate(-24 474 338)"/>
+  <!-- rubber duck -->
+  <polygon points="662,372 706,338 690,396" fill="#ffd23f"/>
+  <ellipse cx="604" cy="388" rx="78" ry="47" fill="#ffd23f"/>
+  <path d="M590 384q30 30 64-4" fill="none" stroke="#e0ae1c" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="552" cy="322" r="41" fill="#ffd23f"/>
+  <path d="M520 316q-38 2-34 13q14 12 38 7z" fill="#f77f00"/>
+  <circle cx="545" cy="309" r="6.5" fill="#2b2420"/>
+  <circle cx="543" cy="307" r="2" fill="#fff"/>
+</svg>

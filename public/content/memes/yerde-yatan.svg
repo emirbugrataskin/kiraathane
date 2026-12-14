@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#8fa3b5"/>
+  <rect y="300" width="800" height="300" fill="#4f6d7a"/>
+  <rect y="292" width="800" height="12" fill="#71879a"/>
+  <!-- desk in the background -->
+  <rect x="610" y="140" width="110" height="66" rx="6" fill="#2b2d42"/>
+  <rect x="617" y="147" width="96" height="52" fill="#9ad1d4"/>
+  <rect x="660" y="206" width="10" height="12" fill="#2b2d42"/>
+  <rect x="540" y="218" width="240" height="12" rx="3" fill="#7b5b45"/>
+  <rect x="552" y="230" width="10" height="64" fill="#64493a"/>
+  <rect x="758" y="230" width="10" height="64" fill="#64493a"/>
+  <!-- shadow -->
+  <ellipse cx="370" cy="452" rx="250" ry="9" fill="#44606c"/>
+  <!-- tea glass, full and untouched -->
+  <path d="M60 350q-9-10 0-20t0-18M84 350q-9-10 0-20t0-18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".6"/>
+  <g transform="translate(72 448) scale(1.35) translate(-72 -448)">
+    <ellipse cx="72" cy="447" rx="34" ry="7" fill="#f5f5f5" stroke="#d1495b" stroke-width="2.5"/>
+    <path d="M52 385C54 400 60 402 60 412C60 422 50 426 52 436C53 442 56 446 60 446H84C88 446 91 442 92 436C94 426 84 422 84 412C84 402 90 400 92 385z" fill="#b23a1e" stroke="#f3e9e2" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M53 387h38" stroke="#f3e9e2" stroke-width="4" stroke-linecap="round"/>
+    <path d="M58 426q-2 8 3 13" fill="none" stroke="#e58a6c" stroke-width="2.5" stroke-linecap="round"/>
+  </g>
+  <!-- person lying face-down -->
+  <line x1="390" y1="429" x2="556" y2="431" stroke="#2b2d42" stroke-width="30" stroke-linecap="round"/>
+  <ellipse cx="572" cy="427" rx="12" ry="20" fill="#1d1e2c"/>
+  <line x1="330" y1="440" x2="374" y2="447" stroke="#d4ad52" stroke-width="20" stroke-linecap="round"/>
+  <rect x="235" y="400" width="180" height="48" rx="24" fill="#e9c46a"/>
+  <line x1="252" y1="434" x2="142" y2="443" stroke="#e9c46a" stroke-width="22" stroke-linecap="round"/>
+  <circle cx="130" cy="444" r="13" fill="#d9a074"/>
+  <circle cx="205" cy="420" r="32" fill="#d9a074"/>
+  <path d="M173 424a32 32 0 0 1 64 0z" fill="#2b2420"/>
+  <!-- tipped-over office chair -->
+  <g transform="translate(705 395) rotate(-90)">
+    <rect x="-41" y="-40" width="8" height="20" fill="#3a3a4a"/>
+    <rect x="-45" y="-110" width="16" height="80" rx="8" fill="#d1495b"/>
+    <rect x="-48" y="-30" width="92" height="18" rx="8" fill="#d1495b"/>
+    <rect x="-6" y="-12" width="12" height="44" fill="#3a3a4a"/>
+    <rect x="-46" y="30" width="92" height="8" rx="4" fill="#3a3a4a"/>
+    <circle cx="-44" cy="44" r="8" fill="#1d1e2c"/>
+    <circle cx="0" cy="44" r="8" fill="#1d1e2c"/>
+    <circle cx="44" cy="44" r="8" fill="#1d1e2c"/>
+  </g>
+</svg>

@@ -1,15 +1,18 @@
 # İçerik kılavuzu
 
-Oyunların soruları `public/content/` altındaki JSON dosyalarındadır. Soru eklemek için kod bilmek gerekmez: dosyaya bir satır ekler, denetimi çalıştırır, PR açarsın.
+Oyunların soruları ve görselleri `public/content/` altındadır. Soru eklemek için kod bilmek gerekmez: dosyaya bir satır ekler, denetimi çalıştırır, PR açarsın.
 
 | Oyun | Dosya | Şu an |
 | --- | --- | --- |
 | Pasaparola | `public/content/pasaparola.json` | 211 soru |
-| Tahmin Pokeri | `public/content/tahmin-pokeri.json` | 114 soru |
+| Tahmin Pokeri | `public/content/tahmin-pokeri.json` | 156 soru (53'ü `turkiye`) |
+| Yalancı | `public/content/fibbage.json` | 103 soru (31'i `turkiye`) |
+| Meme Quiplash | `public/content/memes/` (görseller ve `index.json`) | 14 görsel |
+| Ekipten Kim? | Dosya yok; bilgileri oyuncular masada yazar | |
 
 ## Adım adım
 
-1. Dosyayı aç, `"questions": [ … ]` listesinin içine yeni satırını ekle. Satırlar virgülle ayrılır; **son satırdan sonra virgül olmaz**.
+1. Dosyayı aç, `"questions": [ … ]` listesinin (memlerde `"memes": [ … ]`) içine yeni satırını ekle. Satırlar virgülle ayrılır; **son satırdan sonra virgül olmaz**.
 2. Denetimi çalıştır:
 
    ```bash
@@ -72,7 +75,7 @@ Her kategoride en az 15 farklı harf bulunmalı ki varsayılan 15 soruluk oyun h
 | `answer` | Gerçek değer, `unit` cinsinden. **Tırnaksız**, sıfırdan büyük. Ondalık için nokta: `27.8`. |
 | `unit` | Sayının yanında görünen birim: `"km"`, `"yıl"`, `"milyon satır"`, `"%"`. |
 | `source` | Sayının kaynağı. Sonunda bir bağlantı varsa oyunda tıklanabilir olur. |
-| `category` | `"tech"` ya da `"general"`. |
+| `category` | `"tech"`, `"general"` ya da `"turkiye"`. |
 
 Büyük sayıları birime taşı: `27800000` ve `"satır"` yerine `27.8` ve `"milyon satır"`. Oyuncu o birimde yazar, kimse sıfır saymak zorunda kalmaz.
 
@@ -86,6 +89,64 @@ Birim `"yıl"`, `"port no"` ya da `"durum kodu"` ise sayı tek başına ve binli
 - **Pozitiftir.** Yakınlık log ölçekte ölçülür (2 yerine 4 demek ile 2 milyon yerine 4 milyon demek aynı uzaklıktır); sıfır ve negatif cevap sorulamaz.
 - **Sayı soruda geçmez.** Denetim, dört ve daha çok haneli cevapların soru metninde yazıp yazmadığına bakar.
 
+**`turkiye` kategorisi** Türkiye'den rakamlardır: nüfus ve ulaşım istatistikleri, köprüler ve tüneller, spor rekorları, Türk teknoloji şirketleri, dizi ve film gişeleri. Güncel bir veri soruyorsan yılı soruya yaz ("2025 sonunda…") ve haberi ya da resmî kurumu kaynak göster; rakam seneye değişecek. Güncel siyaset, seçim sonuçları ve masada tartışma çıkaracak konular bu oyunun yeri değil.
+
+## Yalancı
+
+```json
+{
+  "prompt": "Python dilinin adının kaynağı bir yılan değil, Guido van Rossum'un hayranı olduğu bir ___ idi.",
+  "answer": "komedi grubu",
+  "alternatives": ["rock grubu", "futbol takımı", "çizgi roman", "masa oyunu"],
+  "category": "tech"
+}
+```
+
+| Alan | Anlamı |
+| --- | --- |
+| `prompt` | Boşluklu cümle. Boşluk **üç alt çizgidir** (`___`) ve tam bir tane olmalıdır. En az 20 karakter. |
+| `answer` | Boşluğa gelen gerçek. En fazla 40 karakter; oyuncular da yalanlarını bu sınırla yazar. |
+| `alternatives` | 3 ile 6 arası hazır yalan. Masada az yalan çıkarsa (az kişi, yazmayan oyuncu, aynı yalanı yazanlar) liste bunlarla dörde tamamlanır. Hazır yalana oy veren kimseye puan kazandırmaz. |
+| `category` | `"tech"`, `"general"` ya da `"turkiye"`. |
+
+Oyunda bütün seçenekler büyük harfle gösterilir; `answer` ve `alternatives` alanlarını normal yaz.
+
+İyi bir Yalancı sorusu:
+
+- **Gerçek, yalana benzer.** En iyi sorularda doğru cevap listenin en az inandırıcı görüneni olur ("ilk web kamerası bir kahve makinesini gözetliyordu").
+- **Boşluk tek bir kısa şeydir:** bir nesne, bir hayvan, bir meslek, bir sayı. Uzun bir cümle parçası hem yazması zor hem de yalanların arasında sırıtır.
+- **Hazır yalanlar gerçekle aynı türdendir.** Cevap bir hayvansa yalanlar da hayvan olsun, aynı uzunlukta ve aynı yazım biçiminde. Yoksa gerçek kendini ele verir.
+- **Cevap cümlede geçmez** ve hazır yalanların hiçbiri gerçeğe bir harf uzaklıkta değildir (oyun onu "bu çok doğru" diye reddederdi). Denetim ikisine de bakar.
+- **Doğruluğundan eminsin.** Şehir efsanesi olan "bilgileri" ekleme; gerçek açıldığında biri itiraz ederse oyunun tadı kaçar.
+
+**`turkiye` kategorisi** Türkiye'den az bilinen gerçeklerdir: marka adlarının kökeni, semt adları, televizyon ve spor tarihi, Türkçeden başka dillere geçen sözcükler. Aynı sınır burada da geçerli: siyaset ve kimseyi kıracak konular yok. Bu soruların kaynakları [SOURCES_YALANCI_TURKIYE.md](SOURCES_YALANCI_TURKIYE.md) dosyasında.
+
+## Meme Quiplash
+
+Görseller `public/content/memes/` klasöründedir; `index.json` hangilerinin oyunda olduğunu söyler:
+
+```json
+{ "file": "kedi-klavye.svg", "alt": "Laptop klavyesinde uyuyan kedi ve arkasında kollarını açmış şaşkın sahibi" }
+```
+
+| Alan | Anlamı |
+| --- | --- |
+| `file` | Klasördeki dosyanın adı. Küçük harf, rakam ve tire; uzantı `svg`, `webp`, `png`, `jpg` ya da `jpeg`. |
+| `alt` | Görselde ne olduğunu anlatan bir cümle (10 ile 120 karakter). Ekran okuyucu kullanan oyuncu altyazısını buna göre yazar. |
+
+Yeni görsel eklemek: dosyayı klasöre koy, `index.json` listesine satırını ekle, `npm run content:check` çalıştır. Denetim, klasördeki her dosyanın listede olduğuna ve listedeki her dosyanın klasörde bulunduğuna bakar.
+
+İyi bir meme görseli:
+
+- **Yatay ve yaklaşık 4:3** (şimdikiler 800×600). Oyun görseli 800 piksel genişliğe getirir; çok dar ya da çok uzun görseller kenarlarından kırpılır.
+- **Üstünde ve altında boşluk var.** Yazılar görselin üst ve alt şeridine, beyaz ve siyah çerçeveli olarak basılır; olay ortada geçsin.
+- **Üstünde yazı yok.** Yazıyı oyuncular yazacak.
+- **Bir durum anlatır, espriyi yapmaz.** "Kırmızı butona uzanan parmak ve gözlerini kapatan iki kişi" iyi bir şablondur: on farklı altyazı kaldırır.
+- **Küçük.** SVG ya da 150 KB altı WebP/JPG. SVG'ler dışarıdan font, görsel ya da stil çağırmamalı ve `<text>` içermemeli (tuvale çizilirken görünmezler); denetim buna bakar.
+- **Kullanma hakkın var.** Şimdiki 14 görsel bu repo için çizildi. İnternetten bulunan bir meme şablonunu, film karesini ya da stok fotoğrafı ekleme; kendi çizimini, kendi fotoğrafını ya da açıkça serbest lisanslı bir görseli ekle.
+
+Masada oyuncuların kendi görselini yüklemesi ayrı bir şeydir (lobide "Oyuncular da görsel yüklesin"): o görseller repoya girmez, sadece o oyunda kullanılır.
+
 ## Denetim neye bakar
 
 `npm run content:check` şunları dener (`src/content/*.test.ts`):
@@ -93,10 +154,12 @@ Birim `"yıl"`, `"port no"` ya da `"durum kodu"` ise sayı tek başına ve binli
 - Her sorunun alanları tam ve doğru tipte mi
 - Pasaparola'da ilk cevap harf kuralına uyuyor mu, aynı cevap iki kez yazılmış mı, soru metni cevabı içeriyor mu
 - Aynı soru ya da aynı harf ve cevap ikilisi tekrar ediyor mu
-- Alt sınırlar: Pasaparola en az 120, Tahmin Pokeri en az 60 soru; iki kategori de dengeli mi
+- Yalancı'da tek boşluk var mı, cevap cümlede geçiyor mu, hazır yalanlar birbirinden ve gerçekten farklı mı
+- Meme görsellerinde liste ile klasör birbirini tutuyor mu, SVG'ler tuvale çizilebilir mi
+- Alt sınırlar: Pasaparola en az 120, Tahmin Pokeri ve Yalancı en az 100 soru, en az 10 meme görseli; her kategoride yeterince soru var mı (Tahmin Pokeri ve Yalancı'da kategori başına en az 20)
 
 Dosya bozuksa (eksik virgül, kapanmamış tırnak) oyun başlamaz ve masa sahibi "içerik yüklenemedi" uyarısı görür; denetim bunu yayına çıkmadan yakalar.
 
 ## Yeni oyunların içeriği
 
-Sıradaki oyunların dosyaları geldikçe bu sayfaya eklenecek: Yalancı (`fibbage.json`), Ekipten Kim? (masada toplanır, dosya yok), Meme Quiplash (şablon görselleri), Vampir Köylü (rol metinleri), Çiz & Bil (`ciz-bil.json`, zorluk seviyeli kelimeler).
+Sıradaki oyunların dosyaları geldikçe bu sayfaya eklenecek: Vampir Köylü (rol metinleri), Çiz & Bil (`ciz-bil.json`, zorluk seviyeli kelimeler).

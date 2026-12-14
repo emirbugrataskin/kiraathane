@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">
+  <rect width="800" height="600" fill="#a89468"/>
+  <!-- blank whiteboard -->
+  <rect x="200" y="128" width="380" height="168" rx="6" fill="#f3f1e7" stroke="#6b6558" stroke-width="7"/>
+  <rect x="240" y="299" width="300" height="9" rx="3" fill="#6b6558"/>
+  <!-- presenter -->
+  <rect x="616" y="246" width="88" height="170" rx="32" fill="#2a9d8f"/>
+  <polyline points="632,272 592,250 574,226" fill="none" stroke="#2a9d8f" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <line x1="572" y1="222" x2="518" y2="178" stroke="#5a3a22" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="572" cy="222" r="14" fill="#c98d62"/>
+  <polyline points="690,272 736,238 728,180" fill="none" stroke="#2a9d8f" stroke-width="24" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="727" cy="168" r="14" fill="#c98d62"/>
+  <circle cx="660" cy="152" r="14" fill="#1f1f2e"/>
+  <circle cx="660" cy="200" r="40" fill="#c98d62"/>
+  <path d="M620 203q-5-47 40-47t40 47q-8-26-40-26t-40 26z" fill="#1f1f2e"/>
+  <path d="M638 186q8-7 16-2M666 184q8-5 16 2" fill="none" stroke="#1f1f2e" stroke-width="3.5" stroke-linecap="round"/>
+  <circle cx="646" cy="198" r="4.5" fill="#1f1f2e"/>
+  <circle cx="674" cy="198" r="4.5" fill="#1f1f2e"/>
+  <path d="M640 212q20 26 40 0z" fill="#fff" stroke="#5a1f1f" stroke-width="3" stroke-linejoin="round"/>
+  <!-- sleeper with head on the table -->
+  <ellipse cx="115" cy="394" rx="62" ry="34" fill="#e76f51"/>
+  <g transform="rotate(-28 118 356)">
+    <circle cx="118" cy="356" r="36" fill="#f2c9a0"/>
+    <path d="M82 359q-4-42 36-42t36 42q-7-23-36-23t-36 23z" fill="#5a3a22"/>
+    <path d="M100 360q7 6 14 0M124 360q7 6 14 0" fill="none" stroke="#2b2420" stroke-width="3.5" stroke-linecap="round"/>
+    <ellipse cx="119" cy="377" rx="5" ry="6" fill="#5a1f1f"/>
+  </g>
+  <!-- sleeper with head back -->
+  <rect x="203" y="352" width="104" height="60" rx="28" fill="#457b9d"/>
+  <g transform="rotate(14 255 318)">
+    <circle cx="255" cy="318" r="36" fill="#8d5a3b"/>
+    <path d="M219 321q-4-42 36-42t36 42q-7-23-36-23t-36 23z" fill="#1f1f2e"/>
+    <path d="M237 312q7 6 14 0M259 312q7 6 14 0" fill="none" stroke="#1f1f2e" stroke-width="3.5" stroke-linecap="round"/>
+    <ellipse cx="255" cy="335" rx="9" ry="11" fill="#5a1f1f"/>
+  </g>
+  <!-- bored one -->
+  <rect x="343" y="352" width="104" height="60" rx="28" fill="#7d5ba6"/>
+  <g transform="rotate(10 395 322)">
+    <rect x="357" y="300" width="76" height="76" rx="22" fill="#c98a3a"/>
+    <circle cx="395" cy="322" r="36" fill="#f6d7b8"/>
+    <path d="M359 325q-4-42 36-42t36 42q-7-23-36-23t-36 23z" fill="#c98a3a"/>
+    <circle cx="383" cy="326" r="4" fill="#2b2420"/>
+    <circle cx="407" cy="326" r="4" fill="#2b2420"/>
+    <path d="M375 319h16M399 319h16M386 344h18" stroke="#2b2420" stroke-width="4" stroke-linecap="round"/>
+  </g>
+  <!-- nodding off -->
+  <rect x="483" y="358" width="104" height="56" rx="28" fill="#f4a261"/>
+  <circle cx="535" cy="344" r="36" fill="#a86f48"/>
+  <path d="M499 347q-4-45 36-45t36 45q-7-6-36-6t-36 6z" fill="#2b2420"/>
+  <path d="M519 356q6 5 12 0M539 356q6 5 12 0" fill="none" stroke="#2b2420" stroke-width="3.5" stroke-linecap="round"/>
+  <path d="M529 369h12" stroke="#2b2420" stroke-width="3.5" stroke-linecap="round"/>
+  <!-- table -->
+  <rect x="30" y="395" width="740" height="28" rx="6" fill="#8d5f3c"/>
+  <rect x="50" y="423" width="700" height="177" fill="#6f4a2f"/>
+  <rect x="58" y="380" width="124" height="24" rx="12" fill="#e76f51"/>
+  <circle cx="182" cy="392" r="11" fill="#f2c9a0"/>
+  <line x1="452" y1="402" x2="434" y2="356" stroke="#7d5ba6" stroke-width="20" stroke-linecap="round"/>
+  <circle cx="432" cy="350" r="13" fill="#f6d7b8"/>
+  <circle cx="506" cy="399" r="11" fill="#a86f48"/>
+  <circle cx="566" cy="399" r="11" fill="#a86f48"/>
+  <!-- sleep bubbles -->
+  <g fill="#cfe6f5" stroke="#7fa8c4" stroke-width="2">
+    <circle cx="160" cy="316" r="5"/>
+    <circle cx="172" cy="298" r="8"/>
+    <circle cx="188" cy="275" r="11"/>
+    <circle cx="298" cy="272" r="5"/>
+    <circle cx="310" cy="254" r="8"/>
+    <circle cx="326" cy="231" r="11"/>
+    <circle cx="578" cy="306" r="5"/>
+    <circle cx="588" cy="289" r="8"/>
+  </g>
+</svg>

@@ -1,6 +1,7 @@
 import { Navigate, useParams } from 'react-router';
 import { findGame } from '../../games/registry';
 import { isRoomCode, sanitizeRoomCode } from '../../lib/id';
+import { upperTr } from '../../lib/text';
 import type { Identity } from '../../room/identity';
 import type { RoomView } from '../../room/types';
 import { Avatar } from '../../ui/Avatar';
@@ -119,13 +120,16 @@ function StageContent({ view }: { view: RoomView }) {
     const rows = rankScores(inGame, game.scores ?? {});
     const top = rows[0];
     const winners = top ? rows.filter((r) => r.score === top.score) : [];
+    const Summary = module.Summary;
+    const ending = module.resultTitle && game.pub !== null ? module.resultTitle(game.pub) : null;
     return (
       <Frame code={pub.code} status={<span>{module.title}</span>}>
         <div className="mx-auto flex w-full max-w-[960px] animate-enter flex-col gap-8">
-          <h1>{winners.length === 1 && top ? `${top.player.name} kazandı` : 'Masa berabere'}</h1>
+          <h1>{ending !== null ? upperTr(ending.slice(0, 1)) + ending.slice(1) : winners.length === 1 && top ? `${top.player.name} kazandı` : 'Masa berabere'}</h1>
           <div className="ground-inverse card">
             <Scoreboard rows={rows} large />
           </div>
+          {Summary && game.pub !== null ? <Summary pub={game.pub} players={toPlayerInfos(pub)} stage /> : null}
         </div>
         {rain}
       </Frame>

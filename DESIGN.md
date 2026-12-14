@@ -164,6 +164,8 @@ The scale in the frontmatter is the whole scale. Text is never smaller than 13px
 
 `tv` is for Kıraathane TV only, where the answer has to be read through a Zoom share.
 
+**Anton** is not part of the interface. It exists only to paint meme captions onto a canvas in Meme Quiplash (white, black outline, upper case): that look is the genre, and the picture is content, not chrome. Never use it for headings, labels or buttons.
+
 ## Layout
 
 - One content column: `.wrap`, 1280px wide with 80px gutters (24px on a phone). The header and every screen share its edges.
@@ -201,6 +203,15 @@ All in `src/index.css` under `@layer components`, used by class name.
 - React pieces in `src/ui/`: `Avatar`, `Countdown`, `TimeBar`, `Scoreboard`, `SelectField`, `Notices`, `Waiting`, `CayRain`, `AppHeader`.
 
 A game screen is built from these and nothing else. See `docs/ADDING_A_GAME.md`.
+
+### Game scenes
+
+A game may bring its own scene when the fiction needs one. Vampir Köylü does: a sky that turns from night to day, a moon, a sun, bats, and one house per player on the TV. The rules for such a scene:
+
+- Only existing tokens. Night is the dark ground, day is the paper ground, the sun is `tea`, lit windows are `accent`, boarded windows are `danger`. No new colours, no image files.
+- Scene styles live next to the game (`src/games/vampir-koylu/vampir.css`) under one prefix (`vk-`), not in the global sheet.
+- Motion tells the story (night falls, a house shudders when its owner dies, votes turn over one at a time) and all of it stops under `prefers-reduced-motion`.
+- The scene never carries information on its own: every death, vote and role is also written out in text.
 
 ## Do's and Don'ts
 
