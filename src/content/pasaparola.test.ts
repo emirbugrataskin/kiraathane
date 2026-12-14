@@ -1,7 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import raw from '../../public/content/pasaparola.json';
 import { parsePasaContent, pasaQuestionProblems } from '../games/pasaparola/content';
-import { PASA_DEFAULTS } from '../games/pasaparola/logic';
 import { normalizeTr } from '../lib/text';
 
 /**
@@ -38,11 +37,16 @@ describe('content: pasaparola.json', () => {
     expect(repeats).toEqual([]);
   });
 
-  it('has enough different letters in each category for a default game', () => {
+  it('can play the whole alphabet in every category, starting with the letter wherever Turkish allows', () => {
     const questions = parsePasaContent(raw);
     for (const category of ['tech', 'general'] as const) {
-      const letters = new Set(questions.filter((q) => q.category === category).map((q) => q.letter));
-      expect(letters.size, category).toBeGreaterThanOrEqual(PASA_DEFAULTS.questions);
+      const mine = questions.filter((q) => q.category === category);
+      for (const letter of Array.from('ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ')) {
+        const ofLetter = mine.filter((q) => q.letter === letter);
+        expect(ofLetter.length, `${category}: ${letter}`).toBeGreaterThanOrEqual(1);
+        // No Turkish word starts with Ğ; every other letter must have a "starts with" question.
+        if (letter !== 'Ğ') expect(ofLetter.filter((q) => q.mode === 'starts').length, `${category}: ${letter} ile başlayan`).toBeGreaterThanOrEqual(2);
+      }
     }
   });
 });

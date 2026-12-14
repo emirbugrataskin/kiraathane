@@ -3,6 +3,7 @@ import { createRng } from '../../lib/rng';
 import type { ContentLoader } from '../types';
 import { parsePasaContent, pasaQuestionProblems, type PasaQuestion } from './content';
 import {
+  FULL_ROUND,
   REVEAL_MS,
   parsePasaAction,
   parsePasaSettings,
@@ -76,6 +77,61 @@ describe('pasaparola: setup', () => {
     expect(pickQuestions(pool, { ...settings, questions: 3 }, createRng(3)).map((x) => x.letter)).toEqual(['A', 'A', 'B']);
   });
 
+  it('plays the whole alphabet in order, one question per letter', () => {
+    const alphabet = Array.from('ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ');
+    const pool = alphabet.flatMap((letter) => [
+      q(letter, `${letter}bir`, letter === 'Ğ' ? { mode: 'contains', answers: ['Dağ'] } : {}),
+      q(letter, `${letter}iki`, letter === 'Ğ' ? { mode: 'contains', answers: ['Yağmur'] } : {}),
+    ]);
+    for (const seed of [1, 2, 3]) {
+      const round = pickQuestions(pool, { ...settings, questions: FULL_ROUND }, createRng(seed));
+      expect(round.map((x) => x.letter)).toEqual(alphabet);
+    }
+    // A short round is a random handful of letters, still from A to Z and never twice the same.
+    const short = pickQuestions(pool, { ...settings, questions: 10 }, createRng(5)).map((x) => x.letter);
+    expect(short).toHaveLength(10);
+    expect(new Set(short).size).toBe(10);
+    expect([...short].sort((a, b) => alphabet.indexOf(a) - alphabet.indexOf(b))).toEqual(short);
+    expect(pickQuestions(pool, { ...settings, questions: 10 }, createRng(6)).map((x) => x.letter)).not.toEqual(short);
+  });
+
+  it('asks "contains" only for letters that have no "starts with" question', () => {
+    const pool = [
+      q('C', 'Pencere', { mode: 'contains' }),
+      q('C', 'Ceviz'),
+      q('C', 'Gece', { mode: 'contains' }),
+      q('Ğ', 'Dağ', { mode: 'contains' }),
+      q('P', 'Pencere'),
+    ];
+    for (const seed of [1, 2, 3, 4, 5, 6]) {
+      const round = pickQuestions(pool, { ...settings, questions: 3 }, createRng(seed));
+      expect(round.map((x) => [x.letter, x.mode, x.answers[0]])).toEqual([
+        ['C', 'starts', 'Ceviz'],
+        ['Ğ', 'contains', 'Dağ'],
+        ['P', 'starts', 'Pencere'],
+      ]);
+    }
+  });
+
+  it('keeps a ring of marks for every player: right, wrong, passed', () => {
+    let s = start(['a', 'b', 'c']);
+    s = guess(s, 'a', answer(s), 1000);
+    s = guess(s, 'b', 'yanlış bir şey', 1200);
+    s = pass(s, 'c', 1500);
+    s = pasaTick(s, s.deadline);
+    expect(s.phase).toBe('reveal');
+    expect(pasaPrivate(s, 'a')?.marks).toEqual(['right']);
+    expect(pasaPrivate(s, 'b')?.marks).toEqual(['wrong']);
+    expect(pasaPrivate(s, 'c')?.marks).toEqual(['passed']);
+    // Someone who sits down later starts with the letters they missed marked as such.
+    s = pasaTick(s, s.deadline);
+    s = pasaAddPlayer(s, { id: 'd' });
+    s = guess(s, 'd', answer(s), s.startedAt + 500);
+    s = pasaSkip(s, { now: s.startedAt + 900, rng: createRng(1) });
+    expect(pasaPrivate(s, 'd')?.marks).toEqual(['away', 'right']);
+    expect(pasaPrivate(s, 'a')?.marks).toEqual(['right', 'passed']);
+  });
+
   it('loads and validates content in init', async () => {
     const players = ['a', 'b'].map((id) => ({ id, name: id, color: '#fff' }));
     const good: ContentLoader = { load: () => Promise.resolve({ version: 1, questions: POOL }) };
@@ -88,7 +144,7 @@ describe('pasaparola: setup', () => {
 
   it('clamps settings and validates actions', () => {
     expect(parsePasaSettings({ questions: 999, secondsPerQuestion: 1, category: 'x' })).toEqual({ questions: 29, secondsPerQuestion: 8, category: 'mixed' });
-    expect(parsePasaSettings(null)).toEqual({ questions: 15, secondsPerQuestion: 20, category: 'mixed' });
+    expect(parsePasaSettings(null)).toEqual({ questions: 29, secondsPerQuestion: 20, category: 'mixed' });
     expect(parsePasaAction({ type: 'guess', text: '  kafka  ' })).toEqual({ type: 'guess', text: 'kafka' });
     expect(parsePasaAction({ type: 'guess', text: '   ' })).toBeNull();
     expect(parsePasaAction({ type: 'guess', text: 5 })).toBeNull();

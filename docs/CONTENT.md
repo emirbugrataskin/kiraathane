@@ -40,7 +40,7 @@ Kod ortamı kurmak istemiyorsan GitHub'da dosyayı tarayıcıdan düzenleyip PR 
 | Alan | Anlamı |
 | --- | --- |
 | `letter` | Tek bir **büyük** harf. Türk alfabesinin 29 harfi; teknik terimler için Q, W, X de geçerli. `I` ve `İ` ayrı harflerdir. |
-| `mode` | `"starts"`: cevap bu harfle başlar. `"contains"`: harf cevabın içinde geçer. |
+| `mode` | `"starts"`: cevap bu harfle başlar. `"contains"`: harf cevabın içinde geçer. Oyun bir harfi, o harfle başlayan soru varken hep `starts` ile sorar; `contains` yalnızca hiçbir kelimenin başlamadığı harfler (Ğ) içindir. Yeni soruyu `starts` yaz. |
 | `category` | `"tech"` (yazılım ve teknoloji) ya da `"general"` (genel kültür). Masa sahibi oyunu tek kategoriyle açabilir. |
 | `question` | Ekranda görünen ipucu. Cevabın kendisini içermemeli. |
 | `answers` | Kabul edilen cevaplar. **İlki** asıl cevaptır: harf kuralına uymak zorundadır ve cevap açıklanırken o gösterilir. Diğerleri eş anlamlılar ve yaygın yazımlardır; harf kuralına uymaları gerekmez. |
@@ -55,7 +55,7 @@ Cevaplar karşılaştırılırken büyük/küçük harf, Türkçe karakter (`ı/
 - **İki dili de düşün.** Teknik terimlerde hem Türkçesini hem İngilizcesini kabul et: `["Önbellek", "Cache"]` (ilk sıradaki, harfle uyuşan olmalı).
 - **Herkese uygundur.** Ekip içi şaka güzeldir; kimseyi hedef alan soru yazma.
 
-Her kategoride en az 15 farklı harf bulunmalı ki varsayılan 15 soruluk oyun hep farklı harflerle kurulabilsin (denetim buna bakar). Az sorusu olan harfler: Ğ (yalnızca `contains` ile), J, Ö.
+Varsayılan tur bütün alfabedir: A'dan Z'ye 29 harf, her harften bir soru. Bu yüzden **her kategoride her harften** soru bulunmalı, Ğ dışındaki harflerde en az iki tane `starts` (denetim buna bakar). Bir harfin sorusu azsa o harf her oyunda aynı soruyla gelir; en çok işe yarayan katkı az sorusu olan harflere soru eklemektir: Ğ (yalnızca `contains`), J, Ö, Ü, I.
 
 ## Tahmin Pokeri
 
