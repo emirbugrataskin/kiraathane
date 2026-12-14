@@ -15,9 +15,9 @@ describe('content: pasaparola.json', () => {
     expect(problems).toEqual([]);
   });
 
-  it('has at least 120 questions, about half tech and half general', () => {
+  it('has at least 300 questions, about half tech and half general', () => {
     const questions = parsePasaContent(raw);
-    expect(questions.length).toBeGreaterThanOrEqual(120);
+    expect(questions.length).toBeGreaterThanOrEqual(300);
     const tech = questions.filter((q) => q.category === 'tech').length;
     const general = questions.length - tech;
     expect(Math.min(tech, general) / questions.length).toBeGreaterThanOrEqual(0.4);
@@ -37,15 +37,15 @@ describe('content: pasaparola.json', () => {
     expect(repeats).toEqual([]);
   });
 
-  it('can play the whole alphabet in every category, starting with the letter wherever Turkish allows', () => {
+  it('has five questions for every letter in every category, starting with the letter wherever Turkish allows', () => {
     const questions = parsePasaContent(raw);
     for (const category of ['tech', 'general'] as const) {
       const mine = questions.filter((q) => q.category === category);
       for (const letter of Array.from('ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ')) {
         const ofLetter = mine.filter((q) => q.letter === letter);
-        expect(ofLetter.length, `${category}: ${letter}`).toBeGreaterThanOrEqual(1);
-        // No Turkish word starts with Ğ; every other letter must have a "starts with" question.
-        if (letter !== 'Ğ') expect(ofLetter.filter((q) => q.mode === 'starts').length, `${category}: ${letter} ile başlayan`).toBeGreaterThanOrEqual(2);
+        // No Turkish word starts with Ğ, so it is the one letter asked as "contains".
+        if (letter === 'Ğ') expect(ofLetter.length, `${category}: içinde Ğ geçen`).toBeGreaterThanOrEqual(5);
+        else expect(ofLetter.filter((q) => q.mode === 'starts').length, `${category}: ${letter} ile başlayan`).toBeGreaterThanOrEqual(5);
       }
     }
   });
