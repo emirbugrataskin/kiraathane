@@ -9,6 +9,8 @@ import { Countdown } from '../../ui/Countdown';
 import { DevStats } from '../../ui/DevStats';
 import { Notices } from '../../ui/Notices';
 import { Waiting } from '../../ui/Waiting';
+import { RewardsLayer } from '../../rewards/RewardsLayer';
+import { KeseButton } from '../../rewards/ui';
 import { useGameClock } from '../clock';
 import { GameOver, GameScreen } from '../room/GameScreen';
 import { Lobby } from '../room/Lobby';
@@ -42,10 +44,19 @@ export function RoomPage() {
   return <Table code={code} identity={identity} />;
 }
 
-function Shell({ children, header }: { children: React.ReactNode; header?: React.ReactNode }) {
+function Shell({ children, header, actions }: { children: React.ReactNode; header?: React.ReactNode; actions?: React.ReactNode }) {
   return (
     <>
-      <AppHeader actions={<SoundToggle />}>{header}</AppHeader>
+      <AppHeader
+        actions={
+          <>
+            {actions}
+            <SoundToggle />
+          </>
+        }
+      >
+        {header}
+      </AppHeader>
       <main id="top" className="wrap pb-24 pt-[calc(var(--nav)+48px)]">
         {children}
       </main>
@@ -147,7 +158,7 @@ function Table({ code, identity }: { code: string; identity: Identity }) {
   const game = pub.game;
 
   return (
-    <Shell header={<TableStatus view={view} />}>
+    <Shell header={<TableStatus view={view} />} actions={<KeseButton />}>
       {view.role !== 'host' && !view.hostOnline ? (
         <p className="ground-inverse seat mb-6 rounded-md px-4 py-3 text-center font-medium" role="status">
           Masa sahibi bekleniyor… Bağlantısı gelince oyun kaldığı yerden sürer.
@@ -155,6 +166,7 @@ function Table({ code, identity }: { code: string; identity: Identity }) {
       ) : null}
       {!game ? <Lobby view={view} api={api} /> : game.finished ? <GameOver view={view} api={api} /> : <GameScreen view={view} api={api} />}
       <CayRain cay={pub.cay} callerName={caller} />
+      <RewardsLayer pub={pub} me={view.me} />
     </Shell>
   );
 }

@@ -72,6 +72,9 @@ export class ClientSession {
     cay: () => {
       if (this.role === 'player') this.sendAction({ k: 'cay' }, false);
     },
+    ikram: (to, item) => {
+      if (this.role === 'player') this.sendAction({ k: 'ikram', to, item }, false);
+    },
     host: null,
   };
 

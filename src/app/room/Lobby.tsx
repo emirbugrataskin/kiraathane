@@ -7,6 +7,8 @@ import { Avatar } from '../../ui/Avatar';
 import { IconClock, IconTv, TeaGlass } from '../../ui/icons';
 import { Scoreboard } from '../../ui/Scoreboard';
 import { rankScores } from '../../ui/scores';
+import { IkramBar } from '../../rewards/ui';
+import { KupaArt } from '../../rewards/art';
 import { CopyLinkButton } from './CopyLinkButton';
 import { QrJoinToggle } from './QrJoin';
 import { tvUrl } from './shared';
@@ -47,9 +49,45 @@ function CayButton({ onCall }: { onCall(): void }) {
         setCooling(true);
       }}
     >
-      <TeaGlass size={14} />
+      <TeaGlass size={14} plain />
       {cooling ? 'Çaylar geliyor' : 'Çaycııı!'}
     </button>
+  );
+}
+
+/** The host closes the kara tahta as a tournament: a confirm step, since the board starts over. */
+function CloseTournament({ onClose }: { onClose(): void }) {
+  const [confirming, setConfirming] = useState(false);
+  return (
+    <div className="flex flex-wrap items-center gap-3 border-t border-line pt-4">
+      <span className="flex -space-x-2" aria-hidden="true">
+        <KupaArt id="demlik" size={36} />
+        <KupaArt id="tabak" size={40} />
+        <KupaArt id="kasik" size={36} />
+      </span>
+      {confirming ? (
+        <div className="btn-row">
+          <span className="text-small">Kupalar dağıtılsın, kara tahta silinsin mi?</span>
+          <button
+            type="button"
+            className="btn btn--secondary btn--sm"
+            onClick={() => {
+              onClose();
+              setConfirming(false);
+            }}
+          >
+            Evet, kupaları dağıt
+          </button>
+          <button type="button" className="btn btn--secondary btn--sm" onClick={() => setConfirming(false)}>
+            Vazgeç
+          </button>
+        </div>
+      ) : (
+        <button type="button" className="btn btn--secondary btn--sm" onClick={() => setConfirming(true)}>
+          Turnuvayı bitir
+        </button>
+      )}
+    </div>
   );
 }
 
@@ -151,6 +189,8 @@ export function Lobby({ view, api }: { view: RoomView; api: RoomApi }) {
         <div>
           <CayButton onCall={api.cay} />
         </div>
+
+        <IkramBar pub={pub} me={view.me} api={api} />
       </section>
 
       <div className="flex flex-col gap-6 lg:col-span-7">
@@ -227,7 +267,8 @@ export function Lobby({ view, api }: { view: RoomView; api: RoomApi }) {
               Kara tahta
             </h2>
             <Scoreboard rows={rankScores(pub.players, pub.session.totals, pub.session.last?.scores)} me={view.me} />
-            <p className="text-small text-muted">{pub.session.gamesPlayed} oyun oynandı.</p>
+            <p className="text-small text-muted">{pub.session.gamesPlayed} oyun oynandı. Masa sahibi turnuvayı kapatınca ilk üçe kupa ve bonus pul gider.</p>
+            {host ? <CloseTournament onClose={host.closeTournament} /> : null}
           </section>
         ) : null}
       </div>

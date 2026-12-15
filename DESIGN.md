@@ -148,6 +148,7 @@ Two grounds, one accent.
 - **Lime** (`#c6f19d`) is the action colour on felt: the primary button, the focus ring, the time bar, the current letter, "solved" ticks, the answer on Kıraathane TV. It is never a decoration, a background wash or a text highlight.
 - **Danger** means something was lost or went wrong (a wrong answer, a penalty, a form error): `#ff9b87` on felt, `#a3271a` on paper. Never red for emphasis.
 - **Tea** (`#c4541c`) appears only inside the tea glass drawing.
+- **The illustration palette** (`--color-saucer-*`, `gold`, `crust`, `sesame`, `lokum`, `silver`, `copper`, `stamp` in `:root`) belongs to the drawings in `src/rewards/art.tsx` and nowhere else: the classic kıraathane saucer (white, ten red panels, gold sprigs, a black flower in the middle), çay pulu, simit, üçgen peynir, lokum and the three trophies. The owner asked for the real tea saucer in the brand, so these colours exist; they are never used for text, buttons or surfaces.
 - **Player colours** are a separate set of twelve (`src/room/colors.ts`), handed out by the host in an order that keeps neighbours apart. They appear only in avatars. There is no violet in the set or anywhere else.
 
 Components read CSS variables (`--bg`, `--card`, `--ink`, `--muted`, `--action`, `--action-ink`, `--line`, `--bad`), not the raw colours, so the same markup works on both grounds. Lines are the ink at 11% (hairline) and 20% (strong).
@@ -179,14 +180,14 @@ The scale in the frontmatter is the whole scale. Text is never smaller than 13px
 
 There are no shadows. Depth is the two grounds: felt, the slightly lighter card on it, and the white card that sits brightest. Lists inside a card are separated by hairlines (`.rows`), not by boxes. A card never contains another card.
 
-Motion is short and means something: a card enters when the question changes (`enter`, 420ms), a pill pops when a player sits down (`pop`), the input shakes on a wrong answer (`shake`), the last five seconds of a countdown pulse, tea glasses fall on "Çaycııı!". Buttons step up 1px on hover and sink on press. Nothing animates on scroll. `prefers-reduced-motion` turns all of it off.
+Motion is short and means something: a card enters when the question changes (`enter`, 420ms), a pill pops when a player sits down (`pop`), the input shakes on a wrong answer (`shake`), the last five seconds of a countdown pulse, tea glasses fall on "Çaycııı!", a treat flies to the middle of every screen, earned pul fly into the kese, and a closed tournament raises a podium with trophies dropping onto it under a shower of pul, simit and tea. Reward moments are the one place where the app is allowed to be loud, because the player caused them and they are rare. Buttons step up 1px on hover and sink on press. Nothing animates on scroll. `prefers-reduced-motion` turns all of it off.
 
 ## Shapes
 
 - Buttons are blocks: 2px corners, 48px tall (36px small).
 - Inputs: 8px. Cards: 20px. Pills and avatars: fully round.
 - Icons are drawn for this app in `src/ui/icons.tsx`: 1.5px strokes, round caps, 20px box. No emoji as icons, anywhere.
-- The tea glass (`TeaGlass`) is the only illustration.
+- The illustrations are the tea glass on its saucer (`TeaGlass`, also the wordmark) and the tea-table drawings in `src/rewards/art.tsx`. The saucer is drawn once, top-down (`TabakG`), and squashed into perspective under the glass. Waiting screens use `TabakLoader`: a steaming glass on a slowly turning saucer that rocks now and then as if stirred.
 
 ## Components
 
@@ -200,6 +201,7 @@ All in `src/index.css` under `@layer components`, used by class name.
 - **`.field` + `.input`**: a visible label above a 48px field; help or error text (`.field__error`) below it. Selects use `.input` too (`ui/SelectField`).
 - **`.label`**: the 13px muted line above a heading inside a card ("Soru 3/15 · K ile başlar"). It carries real information, never a decorative kicker.
 - **`.num`**, **`.stat`**: figures.
+- **Rewards** (`src/rewards/`): `KeseButton` in the header (pul count, bumps when it changes), `KeseSheet` (a `<dialog class="sheet">`: pul, trophy shelf, treats received, latest lines), `IkramBar` (pick a person, then a `.ikram-tile`), and `RewardsLayer`, which plays the treat flight, the pul burst into the kese and the tournament ceremony on every screen including the TV.
 - React pieces in `src/ui/`: `Avatar`, `Countdown`, `TimeBar`, `Scoreboard`, `SelectField`, `Notices`, `Waiting`, `CayRain`, `AppHeader`.
 
 A game screen is built from these and nothing else. See `docs/ADDING_A_GAME.md`.

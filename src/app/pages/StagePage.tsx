@@ -12,6 +12,7 @@ import { TeaGlass } from '../../ui/icons';
 import { Scoreboard } from '../../ui/Scoreboard';
 import { rankScores } from '../../ui/scores';
 import { Waiting } from '../../ui/Waiting';
+import { RewardsLayer } from '../../rewards/RewardsLayer';
 import { useGameClock } from '../clock';
 import { joinUrl, toPlayerInfos } from '../room/shared';
 import { useRoomStore } from '../roomStore';
@@ -44,7 +45,7 @@ function Frame({ code, children, status }: { code: string; children: React.React
       <header className="border-b border-line">
         <div className="wrap flex h-[var(--nav)] items-center justify-between gap-6">
           <span className="wordmark">
-            <TeaGlass size={16} />
+            <TeaGlass size={20} />
             <span>Kıraathane TV</span>
           </span>
           <div className="flex items-center gap-6 text-lead">{status}</div>
@@ -81,7 +82,12 @@ function StageContent({ view }: { view: RoomView }) {
   const game = pub.game;
   const module = game ? findGame(game.id) : undefined;
   const caller = pub.cay ? (pub.players.find((p) => p.id === pub.cay?.by)?.name ?? null) : null;
-  const rain = <CayRain cay={pub.cay} callerName={caller} />;
+  const rain = (
+    <>
+      <CayRain cay={pub.cay} callerName={caller} />
+      <RewardsLayer pub={pub} me={view.me} stage />
+    </>
+  );
 
   if (!game || !module) {
     const url = joinUrl(pub.code);

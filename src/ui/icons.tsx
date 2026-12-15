@@ -1,4 +1,5 @@
 import type { ReactNode, SVGProps } from 'react';
+import { GlassG, SaucerUnderGlass } from '../rewards/art';
 
 /**
  * The app's own icon set: one 20px grid, one 1.5px rounded stroke. Icons are decoration next to
@@ -87,10 +88,11 @@ export const IconArrow = (p: P) => (
 );
 
 /**
- * The ince belli tea glass: the product's mark, its loading animation and what rains down on
- * "Çaycııı!". The tea is the one illustrated colour in the interface.
+ * The ince belli tea glass on its kıraathane saucer: the product's mark and what rains down on
+ * "Çaycııı!". The tea and the saucer are the illustrated colours in the interface. `plain` draws
+ * the old single-line saucer, for 14px icons inside buttons where the pattern would be noise.
  */
-export function TeaGlass({ size = 24, steam = false, className }: { size?: number; steam?: boolean; className?: string }) {
+export function TeaGlass({ size = 24, steam = false, plain = false, className }: { size?: number; steam?: boolean; plain?: boolean; className?: string }) {
   return (
     <svg
       width={size}
@@ -101,27 +103,8 @@ export function TeaGlass({ size = 24, steam = false, className }: { size?: numbe
       focusable="false"
       className={className}
     >
-      {steam ? (
-        <g stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity="0.7">
-          <path d="M12 9c-1.500-1.500 1.500-3 0-4.500" className="animate-steam" />
-          <path d="M16 9c-1.500-1.500 1.500-3 0-4.500" className="animate-steam [animation-delay:0.6s]" />
-          <path d="M20 9c-1.500-1.500 1.500-3 0-4.500" className="animate-steam [animation-delay:1.2s]" />
-        </g>
-      ) : null}
-      {/* tea */}
-      <path
-        d="M10.200 17.500h11.600c-.500 2.300-2 3.700-2 6.300 0 3.400 3 4.800 3 8.700a2 2 0 0 1-2 2h-9.600a2 2 0 0 1-2-2c0-3.900 3-5.300 3-8.700 0-2.600-1.500-4-2-6.300z"
-        fill="var(--color-tea)"
-      />
-      {/* glass */}
-      <path
-        d="M9 13h14c0 5-3 6.500-3 10.800 0 3.700 3.200 5 3.200 9a2.700 2.700 0 0 1-2.700 2.700h-9A2.700 2.700 0 0 1 8.800 32.800c0-4 3.200-5.300 3.200-9C12 19.500 9 18 9 13z"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-      {/* saucer */}
-      <path d="M5 38.500h22" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      {plain ? <path d="M5 38.500h22" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /> : <SaucerUnderGlass />}
+      <GlassG steam={steam} />
     </svg>
   );
 }
