@@ -1,4 +1,5 @@
 import { defineGame } from '../types';
+import { fibbageEstimate, FIBBAGE_GUIDE } from './guide';
 import {
   FIBBAGE_DEFAULTS,
   fibbageAddPlayer,
@@ -28,6 +29,8 @@ export const fibbageGame = defineGame<FibbageState, FibbageAction, FibbageSettin
   minPlayers: 2,
   maxPlayers: 16,
   defaultSettings: FIBBAGE_DEFAULTS,
+  guide: FIBBAGE_GUIDE,
+  estimateMinutes: fibbageEstimate,
   SettingsForm: FibbageSettingsForm,
   init: fibbageInit,
   reduce: fibbageReduce,

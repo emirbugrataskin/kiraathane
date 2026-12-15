@@ -1,11 +1,16 @@
 import { useEffect, useState, type FC } from 'react';
+import { defaultPlayTime, formatPlayTime } from '../../games/recommend';
 import { findGame, lobbyGames } from '../../games/registry';
+import type { PlayTime, RegisteredGame } from '../../games/types';
 import { CAY_COOLDOWN_MS, type RoomApi, type RoomView } from '../../room/types';
 import { Avatar } from '../../ui/Avatar';
-import { IconTv, TeaGlass } from '../../ui/icons';
+import { IconClock, IconTv, TeaGlass } from '../../ui/icons';
 import { Scoreboard } from '../../ui/Scoreboard';
 import { rankScores } from '../../ui/scores';
+import { IkramBar } from '../../rewards/ui';
+import { KupaArt } from '../../rewards/art';
 import { CopyLinkButton } from './CopyLinkButton';
+import { QrJoinToggle } from './QrJoin';
 import { tvUrl } from './shared';
 
 /**
@@ -44,9 +49,78 @@ function CayButton({ onCall }: { onCall(): void }) {
         setCooling(true);
       }}
     >
-      <TeaGlass size={14} />
+      <TeaGlass size={14} plain />
       {cooling ? 'Çaylar geliyor' : 'Çaycııı!'}
     </button>
+  );
+}
+
+/** The host closes the kara tahta as a tournament: a confirm step, since the board starts over. */
+function CloseTournament({ onClose }: { onClose(): void }) {
+  const [confirming, setConfirming] = useState(false);
+  return (
+    <div className="flex flex-wrap items-center gap-3 border-t border-line pt-4">
+      <span className="flex -space-x-2" aria-hidden="true">
+        <KupaArt id="demlik" size={36} />
+        <KupaArt id="tabak" size={40} />
+        <KupaArt id="kasik" size={36} />
+      </span>
+      {confirming ? (
+        <div className="btn-row">
+          <span className="text-small">Kupalar dağıtılsın, kara tahta silinsin mi?</span>
+          <button
+            type="button"
+            className="btn btn--secondary btn--sm"
+            onClick={() => {
+              onClose();
+              setConfirming(false);
+            }}
+          >
+            Evet, kupaları dağıt
+          </button>
+          <button type="button" className="btn btn--secondary btn--sm" onClick={() => setConfirming(false)}>
+            Vazgeç
+          </button>
+        </div>
+      ) : (
+        <button type="button" className="btn btn--secondary btn--sm" onClick={() => setConfirming(true)}>
+          Turnuvayı bitir
+        </button>
+      )}
+    </div>
+  );
+}
+
+function PlayTimeLabel({ time }: { time: PlayTime | null }) {
+  if (!time) return null;
+  return (
+    <span className="flex items-center gap-1.5 text-small text-muted" title="Bu masa ve ayarlarla tahmini süre">
+      <IconClock width={16} height={16} />
+      <span className="num">~{formatPlayTime(time)}</span>
+    </span>
+  );
+}
+
+/** The rules of the picked game, folded away until someone asks. Everyone at the table sees it. */
+function HowToPlay({ game }: { game: RegisteredGame }) {
+  const [open, setOpen] = useState(false);
+  const steps = game.guide?.steps ?? [];
+  return (
+    <div className="border-t border-line pt-6">
+      <button type="button" className="btn btn--secondary btn--sm" aria-expanded={open} onClick={() => setOpen(!open)}>
+        {open ? 'Kuralları gizle' : `${game.title} nasıl oynanır?`}
+      </button>
+      {open ? (
+        <ol className="kd-stagger mt-4 flex flex-col gap-3">
+          {steps.map((step, i) => (
+            <li key={step} className="flex items-start gap-3" style={{ '--i': i } as React.CSSProperties}>
+              <span className="kd-step-no text-small">{i + 1}</span>
+              <span className="pt-1.5">{step}</span>
+            </li>
+          ))}
+        </ol>
+      ) : null}
+    </div>
   );
 }
 
@@ -61,6 +135,7 @@ export function Lobby({ view, api }: { view: RoomView; api: RoomApi }) {
   const online = pub.players.filter((p) => p.online).length;
   const hostName = pub.players.find((p) => p.id === pub.hostId)?.name ?? 'Masa sahibi';
   const SettingsForm = selected?.SettingsForm;
+  const selectedTime = selected?.estimateMinutes && pub.settings !== null ? selected.estimateMinutes(pub.settings, Math.max(online, selected.minPlayers)) : null;
 
   const tooFew = selected ? online < selected.minPlayers : true;
   const tooMany = selected ? online > selected.maxPlayers : false;
@@ -88,6 +163,7 @@ export function Lobby({ view, api }: { view: RoomView; api: RoomApi }) {
               <IconTv />
               Kıraathane TV’yi aç
             </a>
+            <QrJoinToggle code={pub.code} />
           </div>
         </div>
 
@@ -113,6 +189,8 @@ export function Lobby({ view, api }: { view: RoomView; api: RoomApi }) {
         <div>
           <CayButton onCall={api.cay} />
         </div>
+
+        <IkramBar pub={pub} me={view.me} api={api} />
       </section>
 
       <div className="flex flex-col gap-6 lg:col-span-7">
@@ -138,16 +216,24 @@ export function Lobby({ view, api }: { view: RoomView; api: RoomApi }) {
                       <span className="font-medium">{g.title}</span>
                       <span className="text-small text-muted">{g.description}</span>
                     </span>
-                    <span className="num shrink-0 text-small text-muted">
-                      {g.minPlayers}–{g.maxPlayers} kişi
+                    <span className="flex shrink-0 flex-col items-end gap-1 text-small text-muted">
+                      <span className="num">
+                        {g.minPlayers}–{g.maxPlayers} kişi
+                      </span>
+                      <PlayTimeLabel time={checked ? selectedTime : defaultPlayTime(g, Math.max(online, 1))} />
                     </span>
                   </label>
                 );
               })}
             </div>
           ) : (
-            <p>{selected?.description}</p>
+            <div className="flex flex-col gap-3">
+              <p>{selected?.description}</p>
+              <PlayTimeLabel time={selectedTime} />
+            </div>
           )}
+
+          {selected?.guide ? <HowToPlay key={selected.id} game={selected} /> : null}
 
           {isHost && selected && SettingsForm ? (
             <fieldset className="flex flex-col gap-4 border-t border-line pt-6">
@@ -181,7 +267,8 @@ export function Lobby({ view, api }: { view: RoomView; api: RoomApi }) {
               Kara tahta
             </h2>
             <Scoreboard rows={rankScores(pub.players, pub.session.totals, pub.session.last?.scores)} me={view.me} />
-            <p className="text-small text-muted">{pub.session.gamesPlayed} oyun oynandı.</p>
+            <p className="text-small text-muted">{pub.session.gamesPlayed} oyun oynandı. Masa sahibi turnuvayı kapatınca ilk üçe kupa ve bonus pul gider.</p>
+            {host ? <CloseTournament onClose={host.closeTournament} /> : null}
           </section>
         ) : null}
       </div>

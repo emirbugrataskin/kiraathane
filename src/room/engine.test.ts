@@ -356,6 +356,43 @@ describe('host engine + client sessions', () => {
     expect(t.host.view().pub?.cay?.by).toBe('p1');
   });
 
+  it('records treats in the ledger, one per player per cooldown, only to someone seated', async () => {
+    const t = await makeTable();
+    const ali = await t.join('p1', 'Ali');
+    await waitFor(() => t.host.view().pub?.players.length === 2, 'seated');
+    ali.session.api.ikram('host', 'simit');
+    await waitFor(() => t.host.view().pub?.ledger?.length === 1, 'first treat');
+    ali.session.api.ikram('host', 'cay');
+    ali.session.api.ikram('nobody', 'cay');
+    await new Promise((resolve) => setTimeout(resolve, 40));
+    expect(t.host.view().pub?.ledger).toEqual([{ n: 1, t: 'ikram', from: 'p1', to: 'host', item: 'simit' }]);
+    t.host.engine.api.ikram('host', 'cay');
+    t.clock.t += 3_000;
+    t.host.engine.api.ikram('p1', 'lokum');
+    await waitFor(() => ali.view().pub?.ledger?.length === 2, 'player sees the host treat');
+    expect(ali.view().pub?.ledger?.[1]).toMatchObject({ from: 'host', to: 'p1', item: 'lokum' });
+  });
+
+  it('pays pul when a game ends and hands out trophies when the tournament closes', async () => {
+    const t = await makeTable();
+    await t.join('p1', 'Ali');
+    await waitFor(() => t.host.view().pub?.players.length === 2, 'seated');
+    const host = t.host.engine.api.host;
+    host?.startGame();
+    await waitFor(() => t.host.view().pub?.game != null, 'started');
+    host?.endGame();
+    await waitFor(() => t.host.view().pub?.game?.finished === true, 'finished');
+    const game = t.host.view().pub?.ledger?.at(-1);
+    expect(game?.t).toBe('oyun');
+    host?.closeTournament();
+    await waitFor(() => t.host.view().pub?.ledger?.at(-1)?.t === 'turnuva', 'tournament');
+    const pub = t.host.view().pub;
+    expect(pub?.session.gamesPlayed).toBe(0);
+    expect(pub?.game).toBeNull();
+    const last = pub?.ledger?.at(-1);
+    expect(last?.t === 'turnuva' ? Object.values(last.kupa) : []).toContain('tabak');
+  });
+
   it('shows the TV everything public and nothing private', async () => {
     const t = await makeTable();
     await t.join('p1', 'Ali');

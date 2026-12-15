@@ -1,0 +1,155 @@
+/*
+ * Motion for game discovery: the catalogue, the recommender and the QR join code.
+ * Only existing tokens; every animation here stops under prefers-reduced-motion (global rule).
+ */
+
+/* Children enter one after another: set --i on each child. */
+.kd-stagger > * {
+  animation: enter 480ms var(--ease-enter) both;
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+/* A catalogue card lifts a little under the pointer, and its tea glass steams. */
+.kd-tile {
+  transition:
+    transform var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    background-color var(--dur) var(--ease-out);
+  border: 1px solid transparent;
+}
+.kd-tile:hover,
+.kd-tile:focus-within {
+  transform: translateY(-4px);
+  border-color: var(--line-strong);
+}
+@media (hover: none) {
+  .kd-tile:hover {
+    transform: none;
+  }
+}
+
+/* The match meter under a recommendation fills from zero. */
+.kd-meter {
+  height: 6px;
+  border-radius: 999px;
+  background: var(--line);
+  overflow: hidden;
+}
+.kd-meter > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--action);
+  transform-origin: left center;
+  animation: kd-fill 900ms var(--ease-enter) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 200ms);
+}
+@keyframes kd-fill {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* The tea rises in the glass while the recommender brews. */
+.kd-brew-tea {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: kd-brew 900ms var(--ease-out) infinite alternate;
+}
+@keyframes kd-brew {
+  from {
+    transform: scaleY(0.15);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+/* Choice chips: a segmented row of radio buttons. */
+.kd-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.kd-chip {
+  position: relative;
+}
+.kd-chip input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.kd-chip span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: var(--btn-h-sm);
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  font-weight: 500;
+  font-size: var(--text-small);
+  transition:
+    background-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out),
+    transform var(--m-press) var(--ease-out);
+}
+.kd-chip input:checked + span {
+  background: var(--action);
+  border-color: var(--action);
+  color: var(--action-ink);
+  animation: pop 320ms var(--ease-enter);
+}
+.kd-chip input:focus-visible + span {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+.kd-chip input:active + span {
+  transform: scale(0.96);
+}
+
+/* A number that bumps when it changes (keyed by value in React). */
+.kd-bump {
+  display: inline-block;
+  animation: pop 320ms var(--ease-enter) both;
+}
+
+/* QR code: the modules ripple in from the centre, then the eyes and the glass pop. */
+.kd-qr-mod {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: kd-qr-in 420ms var(--ease-enter) both;
+}
+@keyframes kd-qr-in {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+}
+.kd-qr-eye {
+  animation: pop 420ms var(--ease-enter) both;
+}
+
+/* A clock face whose hand sweeps once when the play time appears. */
+.kd-clock-hand {
+  transform-origin: 10px 10px;
+  animation: kd-sweep 900ms var(--ease-enter) both;
+}
+@keyframes kd-sweep {
+  from {
+    transform: rotate(-300deg);
+  }
+}
+
+/* The numbered steps of "Nasıl oynanır". */
+.kd-step-no {
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 999px;
+  border: 1px solid var(--line-strong);
+  font-family: var(--font-display);
+}

@@ -1,4 +1,6 @@
 import { defineGame } from '../types';
+import type { GameGuide } from '../types';
+import { ekipEstimate, EKIP_GUIDE, KIM_SOYLEDI_GUIDE } from './guide';
 import {
   EKIP_DEFAULTS,
   QUOTE_DEFAULTS,
@@ -23,7 +25,7 @@ import { EkipPlayerScreen, EkipSettingsForm, EkipStageScreen } from './screens';
 import { WORDS } from './words';
 
 /** Ekipten Kim? and Kim Söyledi? are one game with two kinds of text: only the words differ. */
-function ekipGame(id: string, title: string, description: string, kind: EkipKind) {
+function ekipGame(id: string, title: string, description: string, kind: EkipKind, guide: GameGuide) {
   return defineGame<EkipState, EkipAction, EkipSettings, EkipPublic, EkipPrivate>({
     id,
     title,
@@ -31,6 +33,8 @@ function ekipGame(id: string, title: string, description: string, kind: EkipKind
     minPlayers: 3,
     maxPlayers: 20,
     defaultSettings: kind === 'quotes' ? QUOTE_DEFAULTS : EKIP_DEFAULTS,
+    guide,
+    estimateMinutes: ekipEstimate,
     SettingsForm: EkipSettingsForm,
     init: (ctx) =>
       ekipStart(
@@ -64,6 +68,7 @@ export const ekiptenKimGame = ekipGame(
   'Ekipten Kim?',
   'Herkes kendisi hakkında az bilinen bilgiler yazar. Bilgiler tek tek gelir, kime ait olduğunu tahmin edersin. Seni bilemeyen herkes sana puan kazandırır.',
   'facts',
+  EKIP_GUIDE,
 );
 
 export const kimSoylediGame = ekipGame(
@@ -71,4 +76,5 @@ export const kimSoylediGame = ekipGame(
   'Kim Söyledi?',
   'Retro ısınması: herkes sprint boyunca en çok söylediği cümleyi yazar. Cümleler tek tek gelir, kimin ağzından çıktığını tahmin edersin. Seni bilemeyen herkes sana puan kazandırır.',
   'quotes',
+  KIM_SOYLEDI_GUIDE,
 );

@@ -79,6 +79,15 @@
   --animate-fall: fall 2.6s linear forwards;
   --animate-shake: shake 320ms var(--ease-out);
   --animate-pulse-soft: pulse-soft 1.6s ease-in-out infinite;
+  --animate-spin-slow: spin 9s linear infinite;
+  --animate-spin-rays: spin 14s linear infinite;
+  --animate-rise: rise 900ms var(--ease-enter) both;
+  --animate-drop: drop 900ms cubic-bezier(0.34, 1.56, 0.64, 1) both;
+  --animate-bump: bump 520ms var(--ease-enter);
+  --animate-float: float 3s ease-in-out infinite;
+  --animate-ikram: ikram 2.8s var(--ease-enter) both;
+  --animate-pul-fly: pul-fly 1.3s var(--ease-out) both;
+  --animate-clink: clink 2.4s ease-in-out infinite;
 
   @keyframes steam {
     0% { transform: translateY(3px) scaleX(1); opacity: 0; }
@@ -103,6 +112,44 @@
     25% { transform: translateX(-5px); }
     75% { transform: translateX(5px); }
   }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes rise {
+    0% { transform: scaleY(0); }
+    100% { transform: scaleY(1); }
+  }
+  @keyframes drop {
+    0% { transform: translateY(-140px) rotate(-12deg); opacity: 0; }
+    40% { opacity: 1; }
+    100% { transform: none; opacity: 1; }
+  }
+  @keyframes bump {
+    0%, 100% { transform: none; }
+    40% { transform: scale(1.22) rotate(-4deg); }
+  }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  @keyframes ikram {
+    0% { transform: translateY(40vh) scale(0.4) rotate(-20deg); opacity: 0; }
+    22% { transform: translateY(-8px) scale(1.08) rotate(4deg); opacity: 1; }
+    32% { transform: none; }
+    82% { transform: none; opacity: 1; }
+    100% { transform: translateY(-30px) scale(0.9); opacity: 0; }
+  }
+  @keyframes pul-fly {
+    0% { transform: translate(0, 0) scale(0.5) rotate(0deg); opacity: 0; }
+    15% { opacity: 1; transform: translate(calc(var(--dx) * 0.1), -40px) scale(1.1) rotate(calc(var(--spin, 40deg) * 0.3)); }
+    100% { transform: translate(var(--dx), var(--dy)) scale(0.35) rotate(var(--spin, 40deg)); opacity: 0.2; }
+  }
+  @keyframes clink {
+    0%, 70%, 100% { transform: rotate(0deg); }
+    76% { transform: rotate(-5deg); }
+    82% { transform: rotate(4deg); }
+    88% { transform: rotate(-2deg); }
+  }
   @keyframes pulse-soft {
     0%, 100% { opacity: 1; }
     50% { opacity: 0.5; }
@@ -110,6 +157,20 @@
 }
 
 :root {
+  /* Illustration palette: only inside the drawings in src/rewards/art.tsx and the tea glass.
+     Plain variables, not theme tokens: the drawings read them with var(), never as classes. */
+  --color-saucer: #ffffff;
+  --color-saucer-shade: #e4e2dc;
+  --color-saucer-red: #d1252c;
+  --color-gold: #c99a3c;
+  --color-crust: #b0601f;
+  --color-crust-dark: #7a3d12;
+  --color-sesame: #f4e3b8;
+  --color-lokum: #ee9fae;
+  --color-silver: #c9ced3;
+  --color-silver-dark: #7f888f;
+  --color-copper: #c27a45;
+  --color-stamp: #f6ecd4;
   --nav: 72px;
   --gut: 80px;
   --btn-h: 48px;
@@ -535,4 +596,67 @@
   .btn:active {
     transform: none !important;
   }
+}
+
+/* SVG parts that turn or rock around their own middle (the spinning saucer, the clinking glass). */
+.svg-pivot {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.svg-pivot-bottom {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+/* The kese: a modal sheet on the felt. */
+.sheet {
+  background: var(--color-surface);
+  color: var(--color-ink);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius-lg);
+  padding: 0;
+  width: min(560px, calc(100% - 32px));
+  max-height: calc(100dvh - 48px);
+  margin: auto;
+}
+.sheet::backdrop {
+  background: color-mix(in oklab, var(--color-bg) 70%, transparent);
+}
+.sheet[open] {
+  animation: var(--animate-pop);
+}
+
+/* A treat to pick: the drawing, its name and its price in pul. */
+.ikram-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 12px 8px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+  transition:
+    transform var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out);
+}
+.ikram-tile:hover:not(:disabled) {
+  transform: translateY(-2px);
+  border-color: var(--line-strong);
+}
+.ikram-tile:hover:not(:disabled) svg {
+  animation: var(--animate-bump);
+}
+.ikram-tile:active:not(:disabled) {
+  transform: translateY(1px);
+}
+.ikram-tile:focus-visible {
+  outline: 2px solid var(--action);
+  outline-offset: 2px;
+}
+.ikram-tile:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
 }

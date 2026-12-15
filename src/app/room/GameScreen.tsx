@@ -5,6 +5,7 @@ import { IconPause, IconPlay, IconSkip, IconStop } from '../../ui/icons';
 import { Scoreboard } from '../../ui/Scoreboard';
 import { rankScores } from '../../ui/scores';
 import { Waiting } from '../../ui/Waiting';
+import { IkramBar } from '../../rewards/ui';
 import { useGameClock } from '../clock';
 import { toPlayerInfos } from './shared';
 
@@ -140,6 +141,8 @@ export function GameOver({ view, api }: { view: RoomView; api: RoomApi }) {
         </h2>
         <Scoreboard rows={rankScores(pub.players, pub.session.totals, scores)} me={view.me} />
       </section>
+
+      <IkramBar pub={pub} me={view.me} api={api} suggested={top?.player.id} title={top && top.player.id !== view.me ? `${top.player.name} kazandı, bir çay ısmarla` : 'İkram et'} />
 
       {api.host ? (
         <div className="btn-row">

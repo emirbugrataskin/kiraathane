@@ -1,4 +1,5 @@
 import type { ReactNode, SVGProps } from 'react';
+import { GlassG, SaucerUnderGlass } from '../rewards/art';
 
 /**
  * The app's own icon set: one 20px grid, one 1.5px rounded stroke. Icons are decoration next to
@@ -87,10 +88,11 @@ export const IconArrow = (p: P) => (
 );
 
 /**
- * The ince belli tea glass: the product's mark, its loading animation and what rains down on
- * "Çaycııı!". The tea is the one illustrated colour in the interface.
+ * The ince belli tea glass on its kıraathane saucer: the product's mark and what rains down on
+ * "Çaycııı!". The tea and the saucer are the illustrated colours in the interface. `plain` draws
+ * the old single-line saucer, for 14px icons inside buttons where the pattern would be noise.
  */
-export function TeaGlass({ size = 24, steam = false, className }: { size?: number; steam?: boolean; className?: string }) {
+export function TeaGlass({ size = 24, steam = false, plain = false, className }: { size?: number; steam?: boolean; plain?: boolean; className?: string }) {
   return (
     <svg
       width={size}
@@ -101,27 +103,48 @@ export function TeaGlass({ size = 24, steam = false, className }: { size?: numbe
       focusable="false"
       className={className}
     >
-      {steam ? (
-        <g stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" opacity="0.7">
-          <path d="M12 9c-1.500-1.500 1.500-3 0-4.500" className="animate-steam" />
-          <path d="M16 9c-1.500-1.500 1.500-3 0-4.500" className="animate-steam [animation-delay:0.6s]" />
-          <path d="M20 9c-1.500-1.500 1.500-3 0-4.500" className="animate-steam [animation-delay:1.2s]" />
-        </g>
-      ) : null}
-      {/* tea */}
-      <path
-        d="M10.200 17.500h11.600c-.500 2.300-2 3.700-2 6.300 0 3.400 3 4.800 3 8.700a2 2 0 0 1-2 2h-9.600a2 2 0 0 1-2-2c0-3.900 3-5.300 3-8.700 0-2.600-1.500-4-2-6.300z"
-        fill="var(--color-tea)"
-      />
-      {/* glass */}
-      <path
-        d="M9 13h14c0 5-3 6.500-3 10.800 0 3.700 3.200 5 3.200 9a2.700 2.700 0 0 1-2.700 2.700h-9A2.700 2.700 0 0 1 8.800 32.800c0-4 3.200-5.300 3.200-9C12 19.500 9 18 9 13z"
-        stroke="currentColor"
-        strokeWidth="1.5"
-        strokeLinejoin="round"
-      />
-      {/* saucer */}
-      <path d="M5 38.500h22" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      {plain ? <path d="M5 38.500h22" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" /> : <SaucerUnderGlass />}
+      <GlassG steam={steam} />
     </svg>
   );
 }
+
+/** A clock whose hand sweeps round once when it first appears (see `discover.css`). */
+export const IconClock = (p: P) => (
+  <Icon {...p}>
+    <circle cx="10" cy="10" r="7.25" />
+    <path d="M10 10V6.250" className="kd-clock-hand" />
+    <path d="M10 10l2.500 1.500" />
+  </Icon>
+);
+export const IconPeople = (p: P) => (
+  <Icon {...p}>
+    <circle cx="7.500" cy="7" r="2.750" />
+    <path d="M2.750 16.250c.600-2.600 2.400-4 4.750-4s4.150 1.400 4.750 4" />
+    <path d="M13 4.600a2.600 2.600 0 0 1 0 4.800M14.500 12.600c1.300.500 2.300 1.700 2.750 3.650" />
+  </Icon>
+);
+export const IconQr = (p: P) => (
+  <Icon {...p}>
+    <rect x="3" y="3" width="5" height="5" rx="1" />
+    <rect x="12" y="3" width="5" height="5" rx="1" />
+    <rect x="3" y="12" width="5" height="5" rx="1" />
+    <path d="M12 12h2v2M17 12v.010M12 17h.010M15 17h2v-2" />
+  </Icon>
+);
+export const IconHandshake = (p: P) => (
+  <Icon {...p}>
+    <path d="M2.500 9.500l3-3.500 3 1 2-1.500 2.500.500 4.500 3.500" />
+    <path d="M5.500 6v6.500l3.500 3.250a1.200 1.200 0 0 0 1.700-1.700M9 13l2.500 2.500a1.200 1.200 0 0 0 1.700-1.700L11 11.500M12 12.300l1.500 1.400a1.200 1.200 0 0 0 1.700-1.700L14.500 11.300V9" />
+  </Icon>
+);
+export const IconMinus = (p: P) => (
+  <Icon {...p}>
+    <path d="M5 10h10" />
+  </Icon>
+);
+export const IconPlus = (p: P) => (
+  <Icon {...p}>
+    <path d="M5 10h10M10 5v10" />
+  </Icon>
+);

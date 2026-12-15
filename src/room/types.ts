@@ -1,4 +1,6 @@
 import { isRecord } from '../lib/storage';
+import { IKRAM_IDS, type IkramId } from '../rewards/catalog';
+import type { LedgerEvent } from '../rewards/rules';
 import type { PlayerId, PlayerInfo } from '../games/types';
 import type { TransportKind } from '../net/transport';
 
@@ -38,6 +40,8 @@ export interface HostState {
   session: SessionScores;
   cay: CayEvent | null;
   game: HostGame | null;
+  /** Rewards and treats, newest last (see `src/rewards`). Missing in tables saved before rewards. */
+  ledger?: LedgerEvent[];
 }
 
 export interface HostGame {
@@ -67,6 +71,10 @@ export interface PublicRoomState {
   starting: boolean;
   session: SessionScores;
   cay: CayEvent | null;
+  /** Identifies this table across code reuse, so a kese never applies an entry twice. */
+  tableId?: string;
+  /** The last few rewards and treats; each kese applies the ones meant for it. */
+  ledger?: LedgerEvent[];
   game: PublicGame | null;
   /** Revision of the last private message sent to each player, so a lost one can be re-requested. */
   privRevs: Record<PlayerId, number>;
@@ -87,11 +95,12 @@ export interface PublicGame {
 }
 
 /** Payload of an `action` envelope. Game actions are always sent encrypted. */
-export type WireAction = { k: 'game'; gameId: string; a: unknown } | { k: 'cay' };
+export type WireAction = { k: 'game'; gameId: string; a: unknown } | { k: 'cay' } | { k: 'ikram'; to: PlayerId; item: IkramId };
 
 export function parseWireAction(raw: unknown): WireAction | null {
   if (!isRecord(raw)) return null;
   if (raw.k === 'cay') return { k: 'cay' };
+  if (raw.k === 'ikram' && typeof raw.to === 'string' && IKRAM_IDS.includes(raw.item as IkramId)) return { k: 'ikram', to: raw.to, item: raw.item as IkramId };
   if (raw.k === 'game' && typeof raw.gameId === 'string') return { k: 'game', gameId: raw.gameId, a: raw.a };
   return null;
 }
@@ -134,11 +143,15 @@ export interface HostCommands {
   backToLobby(): void;
   playAgain(): void;
   kick(playerId: PlayerId): void;
+  /** Close the kara tahta as a tournament: trophies to the top three, then a fresh board. */
+  closeTournament(): void;
 }
 
 export interface RoomApi {
   dispatchGame(action: unknown): void;
   cay(): void;
+  /** Send someone at the table a treat, paid from this player's kese. */
+  ikram(to: PlayerId, item: IkramId): void;
   /** Present only in the host's tab. */
   host: HostCommands | null;
 }

@@ -1,4 +1,5 @@
 import { defineGame } from '../types';
+import { tahminEstimate, TAHMIN_GUIDE } from './guide';
 import {
   TAHMIN_DEFAULTS,
   parseTahminAction,
@@ -26,6 +27,8 @@ export const tahminPokeriGame = defineGame<TahminState, TahminAction, TahminSett
   minPlayers: 2,
   maxPlayers: 30,
   defaultSettings: TAHMIN_DEFAULTS,
+  guide: TAHMIN_GUIDE,
+  estimateMinutes: (s) => tahminEstimate(s),
   SettingsForm: TahminSettingsForm,
   init: tahminInit,
   reduce: tahminReduce,
