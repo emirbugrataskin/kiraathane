@@ -6,6 +6,8 @@ import type { Envelope, PlayerId } from '../net/protocol';
 import type { Transport } from '../net/transport';
 import type { ContentLoader, GameCtx, PlayerInfo, RegisteredGame } from '../games/types';
 import type { GameLookup } from '../games/registry';
+import { IKRAM_COOLDOWN_MS, LEDGER_SIZE } from '../rewards/catalog';
+import { gameRewards, tournamentRewards, type LedgerEvent } from '../rewards/rules';
 import { assignColor } from './colors';
 import type { HostStorage } from './hostStorage';
 import type { Identity } from './identity';
@@ -68,6 +70,7 @@ export function createHostState(code: string, host: Identity, color: string, def
     session: { totals: {}, gamesPlayed: 0, last: null },
     cay: null,
     game: null,
+    ledger: [],
   };
 }
 
@@ -109,6 +112,7 @@ export class HostEngine {
   private queue: Promise<void> = Promise.resolve();
   private readonly keys = new Map<PlayerId, Promise<CryptoKey | null>>();
   private readonly lastCayAt = new Map<PlayerId, number>();
+  private readonly lastIkramAt = new Map<PlayerId, number>();
 
   private dirty = false;
   private forceSnapshot = true;
@@ -159,6 +163,7 @@ export class HostEngine {
       });
     },
     cay: () => this.enqueue(() => this.applyAction(this.state.hostId, { k: 'cay' })),
+    ikram: (to, item) => this.enqueue(() => this.applyAction(this.state.hostId, { k: 'ikram', to, item })),
     host: this.buildCommands(),
   };
 
@@ -342,6 +347,16 @@ export class HostEngine {
       return;
     }
 
+    if (action.k === 'ikram') {
+      const now = this.now();
+      if (action.to === from || !this.state.players.some((p) => p.id === action.to)) return;
+      if (now - (this.lastIkramAt.get(from) ?? -Infinity) < IKRAM_COOLDOWN_MS) return;
+      this.lastIkramAt.set(from, now);
+      this.record({ t: 'ikram', from, to: action.to, item: action.item });
+      this.touch();
+      return;
+    }
+
     const running = this.runningGame();
     if (!running || running.game.id !== action.gameId || !running.game.participants.includes(from)) return;
     const { game, module } = running;
@@ -431,7 +446,30 @@ export class HostEngine {
           this.forceSnapshot = true;
           this.touch();
         }),
+      closeTournament: () =>
+        run(() => {
+          const s = this.state;
+          if (this.starting || (s.game && !s.game.finished) || s.session.gamesPlayed < 1) return;
+          const seated = new Set(s.players.map((p) => p.id));
+          const totals = Object.fromEntries(Object.entries(s.session.totals).filter(([id]) => seated.has(id)));
+          const result = tournamentRewards(totals);
+          if (!result) {
+            this.onNotice('Turnuva için kara tahtada en az iki oyuncu olmalı.');
+            return;
+          }
+          this.record({ t: 'turnuva', games: s.session.gamesPlayed, ...result });
+          s.session = { totals: {}, gamesPlayed: 0, last: null };
+          s.game = null;
+          this.touch();
+        }),
     };
+  }
+
+  /** Add an entry to the table's ledger; every kese at the table picks up its own part. */
+  private record(event: DistributiveOmit<LedgerEvent, 'n'>): void {
+    const ledger = this.state.ledger ?? [];
+    const n = (ledger.at(-1)?.n ?? 0) + 1;
+    this.state.ledger = [...ledger, { ...event, n } as LedgerEvent].slice(-LEDGER_SIZE);
   }
 
   private async startGame(): Promise<void> {
@@ -572,6 +610,7 @@ export class HostEngine {
     }
     session.gamesPlayed += 1;
     session.last = { gameId: game.id, scores };
+    this.record({ t: 'oyun', gameId: game.id, ...gameRewards(scores) });
   }
 
   private uniqueName(name: string, ownId: PlayerId): string {
@@ -682,6 +721,8 @@ export class HostEngine {
       starting: this.starting,
       session: s.session,
       cay: s.cay,
+      tableId: `${s.code}-${s.createdAt.toString(36)}`,
+      ledger: s.ledger ?? [],
       game:
         game && module
           ? {
@@ -731,6 +772,8 @@ export class HostEngine {
 function isEcPublicKey(jwk: JsonWebKey): jwk is JsonWebKey & { x: string; y: string } {
   return jwk.kty === 'EC' && jwk.crv === 'P-256' && typeof jwk.x === 'string' && typeof jwk.y === 'string';
 }
+
+type DistributiveOmit<T, K extends PropertyKey> = T extends unknown ? Omit<T, K> : never;
 
 function without<T>(record: Record<string, T>, key: string): Record<string, T> {
   return Object.fromEntries(Object.entries(record).filter(([k]) => k !== key));

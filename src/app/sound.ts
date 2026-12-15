@@ -62,3 +62,23 @@ export function playKnell(): void {
 export function playTick(): void {
   tone(880, 0, 0.07, 0.06);
 }
+
+/** A treat arrives: a light double knock and a sparkle. */
+export function playIkram(): void {
+  tone(784, 0, 0.12, 0.08);
+  tone(1175, 0.1, 0.18, 0.08);
+  tone(1568, 0.22, 0.3, 0.06);
+}
+
+/** Pul into the kese: a few coins. */
+export function playPul(): void {
+  for (let i = 0; i < 4; i++) tone(1760 + i * 220, i * 0.07, 0.12, 0.05);
+}
+
+/** The tournament fanfare. */
+export function playFanfare(): void {
+  tone(523, 0, 0.25, 0.1);
+  tone(659, 0.18, 0.25, 0.1);
+  tone(784, 0.36, 0.25, 0.1);
+  tone(1047, 0.54, 0.9, 0.12);
+}
