@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Soytarı web · Yalancı</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Figtree:wght@400;500;600;700&family=Martian+Mono&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}
+@keyframes msWalk{from{transform:translateX(0)}to{transform:translateX(-300px)}}
+@keyframes msStep{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-3px) rotate(4deg)}}
+@keyframes msPop{0%{transform:scale(0) rotate(-8deg)}70%{transform:scale(1.06) rotate(2deg)}100%{transform:scale(1) rotate(-1deg)}}
+@keyframes msTalk{0%,100%{transform:rotate(0)}30%{transform:rotate(-6deg)}70%{transform:rotate(5deg)}}
+@keyframes msJump{0%{transform:translateY(0)}50%{transform:translateY(-16px) rotate(-5deg)}100%{transform:translateY(-10px) rotate(-3deg)}}
+@keyframes msStamp{0%{transform:scale(3) rotate(-30deg);opacity:0}60%{transform:scale(.92) rotate(-9deg);opacity:1}100%{transform:scale(1) rotate(-9deg)}}
+@keyframes msRoll{0%{transform:translate(-200px,-80px) rotate(-220deg)}70%{transform:translate(6px,4px) rotate(10deg)}100%{transform:rotate(var(--end))}}
+@keyframes msRain{0%{transform:translate(0,-40px) rotate(0)}100%{transform:translate(var(--dx),860px) rotate(500deg)}}
+.ms-walk{animation:msWalk 45s linear infinite}
+.ms-step{animation:msStep .5s ease-in-out infinite}
+.ms-pop{transform-origin:20% 100%;animation:msPop .6s cubic-bezier(.2,.9,.3,1.3) both}
+.ms-talk{transform-box:fill-box;transform-origin:50% 100%;animation:msTalk 1.4s ease-in-out infinite}
+.ms-jump{animation:msJump .45s cubic-bezier(.2,.9,.3,1.3) both}
+.ms-stamp{animation:msStamp .5s cubic-bezier(.2,.9,.3,1.3) 1.1s both}
+.ms-roll{animation:msRoll 1.1s cubic-bezier(.2,.7,.3,1) both}
+.ms-rain{animation:msRain 3.2s linear infinite}
+@keyframes msWalkW{from{transform:translateX(0)}to{transform:translateX(-860px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 1280px; height: 880px; box-sizing: border-box; background: #fff3d6; color: #1b1430; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<header style="height: 72px; flex-shrink: 0; padding: 0 64px; display: flex; align-items: center; justify-content: space-between; border-bottom: 3px solid #1b1430">
+  <span style="display: inline-flex; align-items: center; gap: 8px; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 26px; line-height: 1"><svg width="26" height="24" viewBox="0 12 32 29" fill="none" aria-hidden="true"><ellipse cx="16" cy="36.3" rx="15" ry="3.9" fill="#fff"></ellipse><ellipse cx="16" cy="36.3" rx="11" ry="2.7" fill="none" stroke="#d1252c" stroke-width="1.6" stroke-dasharray="3 1.6"></ellipse><path d="M10.2 17.5h11.6c-.5 2.3-2 3.7-2 6.3 0 3.4 3 4.8 3 8.7a2 2 0 0 1-2 2h-9.6a2 2 0 0 1-2-2c0-3.9 3-5.3 3-8.7 0-2.6-1.5-4-2-6.3z" fill="#c4541c"></path><path d="M9 13h14c0 5-3 6.5-3 10.8 0 3.7 3.2 5 3.2 9a2.7 2.7 0 0 1-2.7 2.7h-9A2.7 2.7 0 0 1 8.8 32.8c0-4 3.2-5.3 3.2-9C12 19.5 9 18 9 13z" stroke="#1b1430" stroke-width="1.8" stroke-linejoin="round"></path></svg>Kıraathane</span>
+  <span style="display: flex; align-items: center; gap: 12px; font-size: 14px; font-weight: 600"><span style="background: #ff4b3e; color: #fff; border: 2px solid #1b1430; border-radius: 8px; padding: 4px 10px; transform: rotate(-2deg)">Yalancı</span><span>Soru 2/5</span><span style="font-family: 'Martian Mono', monospace">1.250 puan</span></span>
+  <span style="font-size: 14px; font-weight: 600">Ses kapalı</span>
+</header>
+<div style="height: 22px; flex-shrink: 0; background: repeating-linear-gradient(90deg, #ff4b3e 0 40px, #fff3d6 40px 80px); border-bottom: 3px solid #1b1430"></div>
+<main style="flex: 1; padding: 22px 64px 28px; display: flex; flex-direction: column; gap: 20px; align-items: center">
+<div style="width: 1000px; border: 3px solid #1b1430; border-radius: 14px; background: #ffc531; padding: 12px">
+  <div style="position: relative; height: 250px; border: 3px solid #1b1430; border-radius: 6px; background: repeating-linear-gradient(0deg, transparent 0 23px, rgba(27,20,48,.07) 23px 24px), repeating-linear-gradient(90deg, transparent 0 23px, rgba(27,20,48,.07) 23px 24px), #ffffff; overflow: hidden">
+    <div style="position: absolute; left: 0; right: 0; top: 30px; height: 3px; background: rgba(27,20,48,.25)"></div>
+    <div class="ms-walk" style="position: absolute; left: 900px; top: 0; display: flex; align-items: flex-end; gap: 4px; animation-name: msWalkW">
+      <svg class="ms-step" width="36" height="30" viewBox="0 0 40 34" aria-hidden="true"><path d="M4 10h18" stroke="#1b1430" stroke-width="3"></path><path d="M8 10l-2-5h8l-2 5z" fill="#c4541c" stroke="#1b1430" stroke-width="1.5"></path><path d="M15 10l-2-5h8l-2 5z" fill="#c4541c" stroke="#1b1430" stroke-width="1.5"></path><circle cx="28" cy="7" r="5" fill="#1b1430"></circle><path d="M28 12v12M28 16l-8-6M28 24l-5 9M28 24l5 9" stroke="#1b1430" stroke-width="3" stroke-linecap="round"></path></svg>
+      <span style="font: 800 13px 'Baloo 2', sans-serif; background: #fff; border: 2px solid #1b1430; border-radius: 6px; padding: 0 5px; margin-bottom: 6px">31 sn</span>
+    </div>
+    <div style="position: absolute; left: 30px; bottom: -4px"><svg class="ms-talk" width="110" height="184" viewBox="0 0 150 250" aria-hidden="true" style="flex-shrink: 0"><g stroke="#1b1430" stroke-width="4" stroke-linecap="round" fill="none" opacity=".6"><path d="M58 40c-8-8 8-16 0-26"></path><path d="M78 40c-8-8 8-16 0-26"></path></g><ellipse cx="72" cy="232" rx="68" ry="14" fill="#fff" stroke="#1b1430" stroke-width="5"></ellipse><ellipse cx="72" cy="232" rx="50" ry="9" fill="none" stroke="#d1252c" stroke-width="6" stroke-dasharray="12 6"></ellipse><g transform="translate(-8 10) scale(5)"><path d="M10.2 17.5h11.6c-.5 2.3-2 3.7-2 6.3 0 3.4 3 4.8 3 8.7a2 2 0 0 1-2 2h-9.6a2 2 0 0 1-2-2c0-3.9 3-5.3 3-8.7 0-2.6-1.5-4-2-6.3z" fill="#c4541c"></path><path d="M9 13h14c0 5-3 6.5-3 10.8 0 3.7 3.2 5 3.2 9a2.7 2.7 0 0 1-2.7 2.7h-9A2.7 2.7 0 0 1 8.8 32.8c0-4 3.2-5.3 3.2-9C12 19.5 9 18 9 13z" fill="none" stroke="#1b1430" stroke-width="1"></path></g><circle cx="58" cy="128" r="9" fill="#fff" stroke="#1b1430" stroke-width="3"></circle><circle cx="86" cy="128" r="9" fill="#fff" stroke="#1b1430" stroke-width="3"></circle><circle cx="60" cy="130" r="4" fill="#1b1430"></circle><circle cx="88" cy="130" r="4" fill="#1b1430"></circle><path d="M58 150q14 14 28 0" stroke="#1b1430" stroke-width="5" fill="#fff" stroke-linecap="round"></path><path d="M112 150l26-38" stroke="#1b1430" stroke-width="7" stroke-linecap="round"></path><circle cx="139" cy="108" r="8" fill="#ffc531" stroke="#1b1430" stroke-width="3"></circle></svg></div>
+    <div class="ms-pop" style="position: absolute; left: 160px; top: 50px; width: 760px; background: #fff; border: 3px solid #1b1430; border-radius: 20px; padding: 16px 22px; box-shadow: 5px 5px 0 #1b1430">
+      <span style="font-size: 13px; font-weight: 700; color: #c8322b">Bardak Bey sorar:</span>
+      <p style="margin: 4px 0 0; font: 800 29px/1.12 'Baloo 2', sans-serif">“Firefox’a adını veren ‘firefox’ sözcüğü İngilizcede aslında ______ için kullanılan bir lakaptır.”</p>
+    </div>
+  </div>
+</div>
+<div style="width: 1000px; display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex: 1">
+
+<div style="flex: 1; display: flex; gap: 14px; padding: 12px 14px 8px; background: #7a4b28; border: 3px solid #1b1430; border-radius: 12px">
+  <sc-for list="{{tiles}}" as="t" hint-placeholder-count="4">
+    <button onClick="{{t.pick}}" class="{{t.cls}}" style="flex: 1; height: 150px; border: 0; cursor: pointer; box-sizing: border-box; border-radius: 12px; background: linear-gradient(180deg, #fdfaf0, #eee8d4); box-shadow: inset 0 1px 0 #fff, inset 0 -3px 0 #e1d9bc, 0 3px 0 #c9bf9d, 0 6px 10px rgba(27,20,48,.2); outline: {{t.ring}}; outline-offset: 3px; display: flex; flex-direction: column; align-items: center; justify-content: space-between; gap: 4px; padding: 10px 8px 9px"><span style="font: 800 40px/1 'Baloo 2', sans-serif; color: {{t.color}}; text-shadow: 0 1px 0 rgba(255,255,255,.8), 0 -1px 0 rgba(0,0,0,.28)">{{t.n}}</span><span style="font: 700 17px/1.1 Figtree, sans-serif; color: #1b1430; text-align: center">{{t.text}}</span><span style="width: 22px; height: 22px; border-radius: 999px; background: radial-gradient(circle at 45% 35%, #fffdf4, #e6dfc4); box-shadow: inset 0 1px 2px rgba(27,20,48,.18), 0 1px 0 #fff; display: flex; align-items: center; justify-content: center"><svg width="11" height="11" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 17.5C4 13 2 10.2 2 7.2 2 4.9 3.8 3 6 3c1.6 0 3 .9 4 2.3C11 3.9 12.4 3 14 3c2.2 0 4 1.9 4 4.2 0 3-2 5.8-8 10.3z" fill="{{t.color}}"></path></svg></span></button>
+  </sc-for>
+</div>
+<button style="height: 72px; padding: 0 32px; border: 3px solid #1b1430; border-radius: 14px; background: #ffc531; color: #1b1430; font: 800 26px 'Baloo 2', sans-serif; box-shadow: 5px 5px 0 #1b1430; flex-shrink: 0">Taşı at!</button>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":880}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const k = this.state && this.state.k != null ? this.state.k : 0;
+    const col = ['#e07a1c', '#d1352b', '#2563c9', '#1f1a17'];
+    const tiles = ['tilki', 'kırmızı panda', 'ateş böceği', 'kızıl kurt'].map((text, i) => ({ text, n: String(i + 1), color: col[i], ring: i === k ? '3px solid #ffc531' : 'none', cls: i === k ? 'ms-jump' : '', pick: () => this.setState({ k: i }) }));
+    return { tiles };
+  }
+}
+</script>
+</body>
+</html>

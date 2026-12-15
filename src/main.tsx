@@ -1,6 +1,6 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import '@fontsource-variable/sora';
+import '@fontsource-variable/baloo-2';
 import '@fontsource-variable/figtree';
 import '@fontsource-variable/martian-mono';
 import './index.css';

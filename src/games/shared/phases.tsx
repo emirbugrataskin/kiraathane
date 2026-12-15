@@ -1,4 +1,6 @@
 import { useId, useState, type FormEvent, type ReactNode } from 'react';
+import { OkeyHeart } from '../../ui/okey';
+import { okeyTone } from '../../ui/okeyTone';
 import { cleanLine } from '../../lib/text';
 import { Avatar } from '../../ui/Avatar';
 import { IconCheck } from '../../ui/icons';
@@ -120,7 +122,8 @@ export function VotePhase({
   legend: string;
   options: readonly VoteOption[];
   submitLabel?: string;
-  layout?: 'list' | 'grid';
+  /** `okey`: every option is a big okey tile on a wooden rack, numbered in okey colours. */
+  layout?: 'list' | 'grid' | 'okey';
   onVote(id: string): void;
 }) {
   const name = useId();
@@ -137,6 +140,31 @@ export function VotePhase({
     >
       <fieldset>
         <legend className="mb-3 text-small font-medium">{legend}</legend>
+        {layout === 'okey' ? (
+          <div className="okey-rack grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fit,minmax(150px,1fr))]">
+            {options.map((o, i) => {
+              const on = choice === o.id;
+              return (
+                <label
+                  key={o.id}
+                  className={`okey okey-choice okey--${okeyTone(i)} has-[:focus-visible]:outline-3 has-[:focus-visible]:outline-offset-3 has-[:focus-visible]:outline-[var(--color-cobalt)] ${
+                    o.disabled ? 'okey--disabled' : on ? 'okey--picked' : ''
+                  }`}
+                >
+                  <input type="radio" name={name} className="sr-only" checked={on} disabled={o.disabled} onChange={() => setPicked(o.id)} />
+                  <span className="okey__face" aria-hidden="true">
+                    {i + 1}
+                  </span>
+                  <span className="okey-choice__text">{o.content}</span>
+                  {o.note ? <span className="text-small font-bold">{o.note}</span> : null}
+                  <span className="okey__dimple" aria-hidden="true">
+                    <OkeyHeart />
+                  </span>
+                </label>
+              );
+            })}
+          </div>
+        ) : (
         <div className={layout === 'grid' ? 'grid gap-3 sm:grid-cols-2' : 'flex flex-col gap-2'}>
           {options.map((o) => {
             const on = choice === o.id;
@@ -160,6 +188,7 @@ export function VotePhase({
             );
           })}
         </div>
+        )}
       </fieldset>
       <button type="submit" className="btn btn--primary" disabled={choice === null}>
         {submitLabel}

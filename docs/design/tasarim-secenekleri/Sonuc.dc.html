@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Doğru cevap anı</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500&family=Figtree:wght@400;500;600&family=Martian+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}
+@keyframes sFlip{0%{transform:rotateX(90deg);opacity:0}60%{transform:rotateX(-12deg);opacity:1}100%{transform:none}}
+@keyframes sBurst{0%{transform:translate(0,0) scale(.4) rotate(0);opacity:0}15%{opacity:1}100%{transform:translate(var(--x),var(--y)) scale(1) rotate(var(--r));opacity:0}}
+@keyframes sRoll{0%,20%{transform:translateY(0)}80%,100%{transform:translateY(-90%)}}
+@keyframes sRow{0%{transform:translateX(-40px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes sUp{0%,40%{transform:translateY(56px)}70%,100%{transform:none}}
+.s-flip{animation:sFlip .9s cubic-bezier(.2,.8,.2,1) both;transform-origin:50% 0}
+.s-burst{animation:sBurst 2.4s cubic-bezier(.1,.7,.3,1) infinite}
+.s-roll{animation:sRoll 2.4s cubic-bezier(.3,.7,.2,1) both}
+.s-row{animation:sRow .5s cubic-bezier(.2,.8,.2,1) both}
+.s-up{animation:sUp 2.4s cubic-bezier(.2,.8,.2,1) both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="width: 1280px; height: 880px; box-sizing: border-box; background: {{t.bg}}; color: {{t.ink}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="height: 72px; flex-shrink: 0; padding: 0 80px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid {{t.line}}">
+    <span style="display: inline-flex; align-items: center; gap: 8px; font-family: Sora, system-ui, sans-serif; font-size: 20px; letter-spacing: -0.035em">
+      <svg width="26" height="24" viewBox="0 12 32 29" fill="none" aria-hidden="true"><ellipse cx="16" cy="36.3" rx="15" ry="3.9" fill="#fff" stroke="#e4e2dc"></ellipse><ellipse cx="16" cy="36.3" rx="11" ry="2.7" fill="none" stroke="#d1252c" stroke-width="1.6" stroke-dasharray="3 1.6"></ellipse><path d="M10.2 17.5h11.6c-.5 2.3-2 3.7-2 6.3 0 3.4 3 4.8 3 8.7a2 2 0 0 1-2 2h-9.6a2 2 0 0 1-2-2c0-3.9 3-5.3 3-8.7 0-2.6-1.5-4-2-6.3z" fill="#c4541c"></path><path d="M9 13h14c0 5-3 6.5-3 10.8 0 3.7 3.2 5 3.2 9a2.7 2.7 0 0 1-2.7 2.7h-9A2.7 2.7 0 0 1 8.8 32.8c0-4 3.2-5.3 3.2-9C12 19.5 9 18 9 13z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+      Kıraathane
+    </span>
+    <span style="font-size: 14px"><span>Pasaparola</span> <span style="color: {{t.muted}}">· Soru 7/29 sonucu</span></span>
+    <span style="font-size: 14px; color: {{t.muted}}">Ses kapalı</span>
+  </header>
+
+  <main style="flex: 1; padding: 48px 80px; display: grid; grid-template-columns: 640px minmax(0, 1fr); gap: 48px; align-items: start">
+    <div style="position: relative; perspective: 900px">
+      <div class="s-flip" style="background: {{t.paper}}; color: {{t.paperInk}}; border-radius: 20px; padding: 36px; display: flex; flex-direction: column; gap: 18px">
+        <span style="font-size: 14px; color: {{t.paperMuted}}">Cevap</span>
+        <span style="font-family: Sora, system-ui, sans-serif; font-size: 88px; line-height: 1; letter-spacing: -0.04em">Çaycı</span>
+        <p style="margin: 0; font-size: 18px; line-height: 1.45; color: {{t.paperMuted}}">Kıraathanede çayı ocaktan masaya taşıyan, “Çaycııı!” diye çağrılan kişi.</p>
+        <div style="display: flex; align-items: center; gap: 16px; padding-top: 18px; border-top: 1px solid {{t.paperLine}}">
+          <span style="font-size: 20px; font-weight: 600">Bildin</span>
+          <span style="display: inline-flex; height: 56px; overflow: hidden; font-family: 'Martian Mono', monospace; font-size: 44px; line-height: 56px">
+            <span>+</span>
+            <span class="s-roll" style="display: flex; flex-direction: column"><span>1</span><span>3</span><span>5</span><span>6</span><span>7</span><span>8</span><span>8</span><span>8</span><span>8</span><span>8</span></span>
+            <span class="s-roll" style="display: flex; flex-direction: column; animation-delay: .1s"><span>0</span><span>7</span><span>2</span><span>9</span><span>1</span><span>4</span><span>6</span><span>5</span><span>5</span><span>5</span></span>
+            <span class="s-roll" style="display: flex; flex-direction: column; animation-delay: .2s"><span>0</span><span>3</span><span>8</span><span>1</span><span>6</span><span>2</span><span>9</span><span>0</span><span>0</span><span>0</span></span>
+          </span>
+          <span style="font-size: 18px; color: {{t.paperMuted}}">puan · 4. saniyede</span>
+        </div>
+      </div>
+      <sc-for list="{{coins}}" as="c" hint-placeholder-count="12">
+        <svg class="s-burst" width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" style="position: absolute; left: 230px; top: 300px; --x: {{c.x}}px; --y: {{c.y}}px; --r: {{c.r}}deg; animation-delay: {{c.delay}}">
+          <circle cx="15" cy="15" r="13" fill="#c99a3c"></circle><circle cx="15" cy="15" r="9" fill="none" stroke="#fff3cf" stroke-width="1.5" stroke-dasharray="3 2"></circle>
+        </svg>
+      </sc-for>
+      <p style="margin: 20px 0 0; font-size: 14px; color: {{t.muted}}">Kart ters dönüp cevabı gösterir, puan sayaç gibi döner, çay pulları kartın arkasından fışkırıp keseye uçar. Yanlışta kart sallanır ve pul düşmez.</p>
+    </div>
+
+    <section style="background: {{t.raised}}; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 6px">
+      <h2 style="margin: 0 0 10px; font-family: Sora, system-ui, sans-serif; font-weight: 400; font-size: 24px; letter-spacing: -0.03em">Kara tahta</h2>
+      <sc-for list="{{rows}}" as="r" hint-placeholder-count="5">
+        <div class="s-row" style="display: flex; align-items: center; gap: 14px; height: 60px; border-bottom: 1px solid {{t.line}}; animation-delay: {{r.delay}}">
+          <span style="width: 22px; font-family: 'Martian Mono', monospace; color: {{t.muted}}">{{r.rank}}</span>
+          <span style="width: 34px; height: 34px; border-radius: 999px; background: {{r.color}}; color: #0f1f10; display: inline-flex; align-items: center; justify-content: center; font-weight: 600">{{r.initial}}</span>
+          <span style="flex: 1; font-size: 17px">{{r.name}}</span>
+          <span style="font-size: 13px; color: {{r.moveColor}}">{{r.move}}</span>
+          <span style="font-family: 'Martian Mono', monospace; font-size: 17px; width: 70px; text-align: right">{{r.score}}</span>
+        </div>
+      </sc-for>
+      <p style="margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: {{t.muted}}">Sıralama değişince satırlar yer değiştirerek kayar; öne geçen “2 basamak yükseldi” der.</p>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"palet":{"editor":"enum","options":["Çuha","Demli çay","Çini","Lokum"],"default":"Çuha"},"$preview":{"width":1280,"height":880}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const T = {
+      'Çuha': { bg: '#0f1f10', raised: '#162a17', ink: '#ffffff', muted: '#9aa39a', line: 'rgba(255,255,255,0.12)', accent: '#c6f19d', paper: '#ffffff', paperInk: '#0f1f10', paperMuted: '#606c60', paperLine: '#dfe3df' },
+      'Demli çay': { bg: '#1a0e0a', raised: '#26150f', ink: '#fbefe1', muted: '#c2a995', line: 'rgba(251,239,225,0.13)', accent: '#f0a04b', paper: '#fbf3e6', paperInk: '#2a140c', paperMuted: '#7a5a46', paperLine: '#ead9c3' },
+      'Çini': { bg: '#0b1830', raised: '#12233f', ink: '#f4f7fb', muted: '#9fb2cc', line: 'rgba(244,247,251,0.13)', accent: '#5fd4c4', paper: '#f7f2e8', paperInk: '#0b1830', paperMuted: '#5b6a80', paperLine: '#e3dccd' },
+      'Lokum': { bg: '#f7efe3', raised: '#efe3d1', ink: '#2b1d16', muted: '#6e5a4c', line: 'rgba(43,29,22,0.14)', accent: '#4e7a12', paper: '#ffffff', paperInk: '#2b1d16', paperMuted: '#6e5a4c', paperLine: '#ecdfcf' }
+    };
+    const t = T[this.props.palet] || T['Çuha'];
+    const coins = Array.from({ length: 12 }, (_, i) => {
+      const a = (i / 12) * Math.PI * 2;
+      return { x: Math.round(Math.cos(a) * (220 + (i % 3) * 50)), y: Math.round(Math.sin(a) * (160 + (i % 2) * 60) - 80), r: (i % 2 ? 1 : -1) * (180 + i * 20), delay: (0.6 + (i % 4) * 0.08) + 's' };
+    });
+    const rows = [['1', 'Emir', '#ff8a70', '2 basamak yükseldi', '3.240', true], ['2', 'Ayşe', '#6db7ff', '', '2.990'], ['3', 'Can', '#f2b84b', '1 düştü', '2.750'], ['4', 'Deniz', '#5fd3b0', '1 düştü', '2.100'], ['5', 'Selin', '#ff9ec0', '', '1.480']];
+    return {
+      t, coins,
+      rows: rows.map(([rank, name, color, move, score, up], i) => ({ rank, name, color, move, score, initial: name[0], moveColor: up ? t.accent : t.muted, delay: (1 + i * 0.12) + 's' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

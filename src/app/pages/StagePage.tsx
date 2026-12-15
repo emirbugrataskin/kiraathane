@@ -42,10 +42,10 @@ export function StagePage() {
 function Frame({ code, children, status }: { code: string; children: React.ReactNode; status?: React.ReactNode }) {
   return (
     <div className="flex min-h-screen flex-col">
-      <header className="border-b border-line">
+      <header className="awning">
         <div className="wrap flex h-[var(--nav)] items-center justify-between gap-6">
           <span className="wordmark">
-            <TeaGlass size={20} />
+            <TeaGlass size={26} tight />
             <span>Kıraathane TV</span>
           </span>
           <div className="flex items-center gap-6 text-lead">{status}</div>

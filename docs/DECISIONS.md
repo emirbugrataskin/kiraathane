@@ -15,6 +15,7 @@ Belirsiz kalan noktalarda verilen kararlar. Her satır: **ne** seçildi, kısaca
 ## Tasarım
 
 - **Palet ve font PLAN.md'den değil, taste-skill'den:** Kullanıcı kararı. Dağıtılan sistem: palet `forest-pale-lime` (koyu orman yeşili zemin, açık lime aksiyon rengi), yazı `Sora` (başlık) + `Figtree` (metin) + `Martian Mono` (sayılar), köşe `soft`, buton `block`, marka `wordmark`. PLAN.md'deki çay kırmızısı/krem palet ve tebeşir fontu kullanılmıyor. Ayrıntı: `DESIGN.md`.
+- **Soytarı · Karagözsüz tema (2026-12-15):** Kullanıcı kararı. Keçe yeşili + lime sistemi yerine krem çay ocağı duvarı, sarı aksiyon, kalın mürekkep kenarlı sticker kartlar, Baloo 2 başlıklar; Pasaparola harfleri ve Yalancı cevapları okey taşı, tur sonunda tavla Düşeş/Mars anı, ana sayfada Bardak Bey maskotu. Diğer tasarım yönleri `docs/design/tasarim-secenekleri/` içinde saklı. Ayrıntı: `DESIGN.md`.
 - **Kıraathane teması metinde ve küçük dokunuşlarda:** Terimler (Masa, Masa sahibi, Kara tahta, Kıraathane TV, Çaycııı!) PLAN.md'deki gibi. "Kara tahta" tebeşir fontu yerine aynı sistemle çizilen bir skor tablosu.
 - **Emoji yerine elle çizilmiş SVG:** taste-skill kuralı (emoji ikon olmaz). "Çaycııı!" yağmuru ☕ emojisi yerine ince belli çay bardağı SVG'si yağdırır; anlam aynı.
 - **Ekran başına tek odak kartı beyaz zeminde:** Oyun kartı / skor tablosu koyu masanın üstünde beyaz bir kart; her ekranda tek dolu (primary) buton.

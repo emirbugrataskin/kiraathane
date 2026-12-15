@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Üç arketip, üç yön</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Baloo+2:wght@500;800&family=Figtree:wght@400;500;600&family=Martian+Mono&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}
+@keyframes yNeedle{0%,100%{transform:rotate(-25deg)}50%{transform:rotate(35deg)}}
+@keyframes yTwinkle{0%,100%{opacity:.2;transform:scale(.6)}50%{opacity:1;transform:scale(1)}}
+@keyframes yWobble{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg) translateY(-6px)}}
+.y-needle{transform-origin:50% 50%;transform-box:fill-box;animation:yNeedle 3s ease-in-out infinite}
+.y-star{animation:yTwinkle 2.2s ease-in-out infinite}
+.y-wobble{animation:yWobble 1.2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 1200px; box-sizing: border-box; padding: 64px; background: #101010; color: #f4f1ea; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; gap: 40px">
+  <div style="display: flex; flex-direction: column; gap: 12px; max-width: 980px">
+    <p style="margin: 0; font-size: 14px; color: #a7a29a">Kıraathane · ikinci tur · Jung arketipleri</p>
+    <h1 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 56px; line-height: 1.04; letter-spacing: -0.03em">Kaşif, Büyücü, Soytarı: aynı masa, üç ayrı karakter</h1>
+    <p style="margin: 0; font-size: 18px; line-height: 1.5; color: #d2cdc4">Her yön; renk, yazı, hareket ve dil olarak bir bütün. İlk turdaki iyi fikirler dağıtıldı: harita ve ıstaka Kaşif’e, çay buharı ve ters kart Büyücü’ye, kara tahta ve pul patlaması Soytarı’ya geçti. Çay bardağı ve tabak üçünde de logo olarak kalıyor.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px">
+    <!-- Kaşif -->
+    <article style="background: #0f2a2e; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 22px; color: #f6f1e3">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 13px; color: #9cc2bd">Arketip 1</span>
+          <h2 style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 44px; letter-spacing: -0.03em">Kaşif</h2>
+        </div>
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true"><circle cx="32" cy="32" r="28" stroke="#e6a83a" stroke-width="2"></circle><circle cx="32" cy="32" r="21" stroke="#e6a83a" stroke-dasharray="2 4"></circle><g class="y-needle"><path d="M32 10l5 22h-10z" fill="#c8452f"></path><path d="M32 54l5-22h-10z" fill="#f2e6c8"></path></g></svg>
+      </div>
+      <p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-size: 22px; line-height: 1.3">“Her soru yeni bir durak.” Oyun bir yolculuk, masa bir kervansaray.</p>
+      <div style="display: flex; gap: 6px">
+        <span style="flex: 1; height: 56px; border-radius: 8px; background: #0f2a2e; border: 1px solid #2f5b5c"></span><span style="flex: 1; height: 56px; border-radius: 8px; background: #2f7d7a"></span><span style="flex: 1; height: 56px; border-radius: 8px; background: #f2e6c8"></span><span style="flex: 1; height: 56px; border-radius: 8px; background: #e6a83a"></span><span style="flex: 1; height: 56px; border-radius: 8px; background: #c8452f"></span>
+      </div>
+      <p style="margin: -12px 0 0; font-size: 12px; color: #9cc2bd; font-family: 'Martian Mono', monospace">Gece denizi · Okyanus · Harita · Pusula pirinci · Rota</p>
+      <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 16px; border-top: 1px solid #2f5b5c">
+        <span style="font-size: 13px; color: #9cc2bd">Yazı: Bricolage Grotesque + Figtree</span>
+        <span style="font-family: 'Bricolage Grotesque', sans-serif; font-weight: 800; font-size: 34px; letter-spacing: -0.03em">Durak 7 · K</span>
+      </div>
+      <ul style="margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.45">
+        <li>Pasaparola harfleri haritada duraklar; bildikçe kesik çizgili rota uzar.</li>
+        <li>Süre, dönen bir pusula iğnesi ve kuma işleyen ayak izleri.</li>
+        <li>Doğru cevapta bayrak dikilir, yeni bölge sisten çıkar.</li>
+      </ul>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 14px">
+        <span style="background: #e6a83a; color: #1b1406; padding: 8px 14px; border-radius: 4px; font-weight: 600">Rotayı çiz</span>
+        <span style="border: 1px solid #2f5b5c; padding: 8px 14px; border-radius: 4px">Bu durağı atla</span>
+      </div>
+    </article>
+
+    <!-- Büyücü -->
+    <article style="background: #0c0f1f; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 22px; color: #f3eee2; position: relative; overflow: hidden">
+      <span class="y-star" style="position: absolute; right: 120px; top: 40px; width: 6px; height: 6px; border-radius: 9px; background: #e2be6a"></span>
+      <span class="y-star" style="position: absolute; right: 60px; top: 110px; width: 4px; height: 4px; border-radius: 9px; background: #5fd4c4; animation-delay: .7s"></span>
+      <span class="y-star" style="position: absolute; right: 180px; top: 90px; width: 3px; height: 3px; border-radius: 9px; background: #fff1d6; animation-delay: 1.3s"></span>
+      <div style="display: flex; justify-content: space-between; align-items: flex-start">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 13px; color: #a9aac4">Arketip 2</span>
+          <h2 style="margin: 0; font-family: Fraunces, serif; font-weight: 400; font-style: italic; font-size: 48px; letter-spacing: -0.02em">Büyücü</h2>
+        </div>
+        <svg width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M18 14h28l-10 18 10 18H18l10-18z" stroke="#e2be6a" stroke-width="2" stroke-linejoin="round"></path><path d="M24 46h16l-8-10z" fill="#e2be6a"></path></svg>
+      </div>
+      <p style="margin: 0; font-family: Fraunces, serif; font-size: 22px; line-height: 1.3">“Cevap fincanın dibinde.” Her soru bir fal, her doğru cevap bir dönüşüm.</p>
+      <div style="display: flex; gap: 6px">
+        <span style="flex: 1; height: 56px; border-radius: 8px; background: #0c0f1f; border: 1px solid #2a2f52"></span><span style="flex: 1; height: 56px; border-radius: 8px; background: #1a1f38"></span><span style="flex: 1; height: 56px; border-radius: 8px; background: #fff1d6"></span><span style="flex: 1; height: 56px; border-radius: 8px; background: #e2be6a"></span><span style="flex: 1; height: 56px; border-radius: 8px; background: #5fd4c4"></span>
+      </div>
+      <p style="margin: -12px 0 0; font-size: 12px; color: #a9aac4; font-family: 'Martian Mono', monospace">Gece yarısı · Duman · Mum ışığı · Yaldız · Fal turkuazı</p>
+      <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 16px; border-top: 1px solid #2a2f52">
+        <span style="font-size: 13px; color: #a9aac4">Yazı: Fraunces + Figtree</span>
+        <span style="font-family: Fraunces, serif; font-style: italic; font-size: 34px">Yedinci fal · K</span>
+      </div>
+      <ul style="margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.45">
+        <li>Soru çay buharından harf harf belirir (bulanıklıktan netliğe).</li>
+        <li>Seçenekler yüzü kapalı fal kartları; üstüne gelince hafifçe parlar.</li>
+        <li>Süre bir kum saati; doğru cevapta kart altın tozuyla döner.</li>
+      </ul>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 14px">
+        <span style="background: #e2be6a; color: #1a1406; padding: 8px 14px; border-radius: 999px; font-weight: 600">Mühürle</span>
+        <span style="border: 1px solid #2a2f52; padding: 8px 14px; border-radius: 999px">Falı kapat</span>
+      </div>
+    </article>
+
+    <!-- Soytarı -->
+    <article style="background: #fff3d6; border-radius: 20px; padding: 32px; display: flex; flex-direction: column; gap: 22px; color: #1b1430; border: 3px solid #1b1430">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start">
+        <div style="display: flex; flex-direction: column; gap: 6px">
+          <span style="font-size: 13px; color: #5a4f6b">Arketip 3</span>
+          <h2 style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 50px; line-height: 1; letter-spacing: -0.01em">Soytarı</h2>
+        </div>
+        <svg class="y-wobble" width="64" height="64" viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M8 40c6-22 14-28 24-28s18 6 24 28" stroke="#1b1430" stroke-width="3"></path><path d="M8 40c4-14 12-20 16-26M56 40c-4-14-12-20-16-26" stroke="#1b1430" stroke-width="3"></path><path d="M10 40h44v8H10z" fill="#ff4b3e" stroke="#1b1430" stroke-width="3"></path><circle cx="8" cy="40" r="5" fill="#ffc531" stroke="#1b1430" stroke-width="3"></circle><circle cx="56" cy="40" r="5" fill="#2747d6" stroke="#1b1430" stroke-width="3"></circle><circle cx="32" cy="10" r="5" fill="#39c59a" stroke="#1b1430" stroke-width="3"></circle></svg>
+      </div>
+      <p style="margin: 0; font-family: 'Baloo 2', sans-serif; font-weight: 500; font-size: 22px; line-height: 1.3">“Yanlış cevap da şov.” Karagöz perdesi gibi: gürültülü, şakacı, kahkahalı.</p>
+      <div style="display: flex; gap: 6px">
+        <span style="flex: 1; height: 56px; border-radius: 8px; background: #fff3d6; border: 3px solid #1b1430"></span><span style="flex: 1; height: 56px; border-radius: 8px; background: #ffc531; border: 3px solid #1b1430"></span><span style="flex: 1; height: 56px; border-radius: 8px; background: #ff4b3e; border: 3px solid #1b1430"></span><span style="flex: 1; height: 56px; border-radius: 8px; background: #2747d6; border: 3px solid #1b1430"></span><span style="flex: 1; height: 56px; border-radius: 8px; background: #39c59a; border: 3px solid #1b1430"></span>
+      </div>
+      <p style="margin: -12px 0 0; font-size: 12px; color: #5a4f6b; font-family: 'Martian Mono', monospace">Kaymak · Ayçiçeği · Domates · Kobalt · Nane</p>
+      <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 16px; border-top: 3px solid #1b1430">
+        <span style="font-size: 13px; color: #5a4f6b">Yazı: Baloo 2 + Figtree</span>
+        <span style="font-family: 'Baloo 2', sans-serif; font-weight: 800; font-size: 34px; line-height: 1.1">Soru 7! K ile!</span>
+      </div>
+      <ul style="margin: 0; padding: 0 0 0 18px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.45">
+        <li>Kartlar çıkartma gibi kalın çizgili ve hafif eğik; her şey zıplayarak gelir.</li>
+        <li>Süre, yanan bir fitil; son 5 saniyede ekran sallanır.</li>
+        <li>Doğruda “BİLDİN!” damgası çakılır, konfeti ve pul yağar; yanlışta korna.</li>
+      </ul>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap; font-size: 14px">
+        <span style="background: #ffc531; color: #1b1430; padding: 8px 14px; border-radius: 10px; font-weight: 700; border: 3px solid #1b1430; box-shadow: 3px 3px 0 #1b1430">Patlat!</span>
+        <span style="padding: 8px 14px; border-radius: 10px; border: 3px solid #1b1430">Pas, sonra gülerim</span>
+      </div>
+    </article>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1200}}'>
+class Component extends DCLogic {
+  renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
