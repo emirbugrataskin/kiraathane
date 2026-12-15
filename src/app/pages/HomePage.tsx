@@ -8,6 +8,7 @@ import { listHostedTables } from '../../room/hostStorage';
 import { cleanName } from '../../room/identity';
 import { MAX_NAME_LENGTH } from '../../room/types';
 import { AppHeader, SoundToggle } from '../../ui/AppHeader';
+import { BardakBey } from '../../ui/BardakBey';
 import { IconArrow, IconClock } from '../../ui/icons';
 import { Waiting } from '../../ui/Waiting';
 import { checkConnection, type ConnectionResult } from '../connectionCheck';
@@ -92,9 +93,13 @@ export function HomePage() {
       <main id="top" className="pt-[var(--nav)]">
         <section className="wrap grid min-h-[calc(100vh-var(--nav))] items-center gap-12 py-12 lg:grid-cols-12 lg:gap-6">
           <div className="flex animate-enter flex-col gap-6 lg:col-span-7">
+            <div className="flex items-end gap-4">
+              <BardakBey size={110} />
+              <p className="bubble mb-10 text-lead">{slogan}</p>
+            </div>
             <h1>Ekibinle çay molasında oynanan parti oyunları</h1>
             <p className="max-w-[52ch] text-lead">
-              {slogan} Hesap açmadan, kurulum yapmadan oynanır: bir kişi masa açar, diğerleri dört harfli kodla oturur.
+              Hesap açmadan, kurulum yapmadan oynanır: bir kişi masa açar, diğerleri dört harfli kodla oturur.
             </p>
             <p className="text-muted">
               {ready.length > 0

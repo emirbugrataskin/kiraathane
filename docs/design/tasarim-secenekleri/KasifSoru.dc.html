@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kaşif: soru ekranı</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Figtree:wght@400;500;600&family=Martian+Mono&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}
+@keyframes kRoute{from{stroke-dashoffset:1400}to{stroke-dashoffset:0}}
+@keyframes kPulse{0%{r:14;opacity:.8}100%{r:34;opacity:0}}
+@keyframes kNeedle{0%{transform:rotate(-40deg)}100%{transform:rotate(320deg)}}
+@keyframes kFlag{0%{transform:translateY(-30px) scaleY(.2);opacity:0}70%{transform:translateY(3px) scaleY(1.05);opacity:1}100%{transform:none}}
+@keyframes kFog{0%,100%{transform:translateX(0)}50%{transform:translateX(-18px)}}
+.k-route{stroke-dasharray:1400;animation:kRoute 2.4s ease-out both}
+.k-pulse{animation:kPulse 1.6s ease-out infinite}
+.k-needle{transform-box:fill-box;transform-origin:50% 50%;animation:kNeedle 30s linear infinite}
+.k-flag{transform-box:fill-box;transform-origin:50% 100%;animation:kFlag .6s cubic-bezier(.2,.8,.2,1) both}
+.k-fog{animation:kFog 8s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="width: 1280px; height: 880px; box-sizing: border-box; background: #0f2a2e; color: #f6f1e3; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="height: 72px; flex-shrink: 0; padding: 0 64px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #2f5b5c">
+    <span style="display: inline-flex; align-items: center; gap: 8px; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 21px; letter-spacing: -0.02em">
+      <svg width="26" height="24" viewBox="0 12 32 29" fill="none" aria-hidden="true"><ellipse cx="16" cy="36.3" rx="15" ry="3.9" fill="#fff" stroke="#e4e2dc"></ellipse><ellipse cx="16" cy="36.3" rx="11" ry="2.7" fill="none" stroke="#d1252c" stroke-width="1.6" stroke-dasharray="3 1.6"></ellipse><path d="M10.2 17.5h11.6c-.5 2.3-2 3.7-2 6.3 0 3.4 3 4.8 3 8.7a2 2 0 0 1-2 2h-9.6a2 2 0 0 1-2-2c0-3.9 3-5.3 3-8.7 0-2.6-1.5-4-2-6.3z" fill="#c4541c"></path><path d="M9 13h14c0 5-3 6.5-3 10.8 0 3.7 3.2 5 3.2 9a2.7 2.7 0 0 1-2.7 2.7h-9A2.7 2.7 0 0 1 8.8 32.8c0-4 3.2-5.3 3.2-9C12 19.5 9 18 9 13z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+      Kıraathane
+    </span>
+    <span style="display: flex; align-items: center; gap: 16px; font-size: 14px">
+      <span style="border: 1px solid #2f5b5c; border-radius: 4px; padding: 6px 12px">Kervan <b style="font-family: 'Martian Mono', monospace; font-weight: 400">RZQR</b></span>
+      <span>Pasaparola</span><span style="color: #9cc2bd">Durak 7/29</span>
+      <span style="font-family: 'Martian Mono', monospace; color: #e6a83a">1.250 puan</span>
+    </span>
+    <span style="font-size: 14px; color: #9cc2bd">Ses kapalı</span>
+  </header>
+
+  <main style="flex: 1; padding: 28px 64px 36px; display: flex; flex-direction: column; gap: 20px">
+    <div style="position: relative; height: 330px; border-radius: 16px; background: #f2e6c8; overflow: hidden">
+      <svg width="1152" height="330" viewBox="0 0 1152 330" fill="none" role="img" aria-label="Rota haritası: 6 durak geçildi, şu an K durağı" style="position: absolute; inset: 0">
+        <path d="M0 250c120-30 160 40 300 10s200-90 320-60 220 100 340 60 140-80 192-70v140H0z" fill="#e6d6ae"></path>
+        <path d="M0 60c90 20 150-30 260-10s120 60 220 40" stroke="#c9b68a" stroke-width="1.5" stroke-dasharray="1 6" stroke-linecap="round"></path>
+        <path d="{{trail}}" stroke="#c9b68a" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"></path>
+        <path class="k-route" d="{{done}}" stroke="#c8452f" stroke-width="4" stroke-dasharray="10 8" stroke-linecap="round"></path>
+        <sc-for list="{{stops}}" as="s" hint-placeholder-count="12">
+          <g>
+            <sc-if value="{{s.current}}" hint-placeholder-val="{{ false }}"><circle class="k-pulse" cx="{{s.x}}" cy="{{s.y}}" r="14" stroke="#c8452f" stroke-width="3"></circle></sc-if>
+            <circle cx="{{s.x}}" cy="{{s.y}}" r="{{s.r}}" fill="{{s.fill}}" stroke="#0f2a2e" stroke-width="2"></circle>
+            <text x="{{s.x}}" y="{{s.ty}}" text-anchor="middle" font-family="Bricolage Grotesque, sans-serif" font-weight="800" font-size="{{s.fs}}" fill="{{s.ink}}">{{s.ch}}</text>
+          </g>
+        </sc-for>
+        <sc-if value="{{flag}}" hint-placeholder-val="{{ false }}">
+          <g class="k-flag"><path d="M{{fx}} {{fy}}v-46" stroke="#0f2a2e" stroke-width="3"></path><path d="M{{fx}} {{fyTop}}h30l-8 9 8 9h-30z" fill="#e6a83a" stroke="#0f2a2e" stroke-width="2"></path></g>
+        </sc-if>
+        <g transform="translate(1070 70)"><circle r="40" fill="#f6eed6" stroke="#0f2a2e" stroke-width="2"></circle><circle r="31" stroke="#0f2a2e" stroke-dasharray="2 5"></circle><g class="k-needle"><path d="M0-28l6 28h-12z" fill="#c8452f"></path><path d="M0 28l6-28h-12z" fill="#0f2a2e"></path></g><text y="-46" text-anchor="middle" font-family="Figtree" font-weight="600" font-size="12" fill="#0f2a2e">K</text></g>
+      </svg>
+      <div class="k-fog" style="position: absolute; right: -40px; top: 0; bottom: 0; width: 360px; background: linear-gradient(90deg, rgba(242,230,200,0), #f2e6c8 55%)"></div>
+      <span style="position: absolute; left: 20px; bottom: 14px; font-size: 13px; color: #5b4a2a">Bildikçe rota uzar, sis açılır. Pas geçilen durak gri kalır.</span>
+    </div>
+
+    <div style="display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 24px; flex: 1">
+      <div style="background: #f6f1e3; color: #10282b; border-radius: 16px; padding: 26px 28px; display: flex; flex-direction: column; gap: 16px">
+        <span style="font-size: 13px; color: #4d6a68">Durak 7 · K ile başlar</span>
+        <p style="margin: 0; font-family: 'Bricolage Grotesque', sans-serif; font-weight: 600; font-size: 30px; line-height: 1.15; letter-spacing: -0.02em">Kıraathanede çayı ocaktan masaya taşıyan, “Çaycııı!” diye çağrılan kişi</p>
+        <div style="display: flex; gap: 12px; margin-top: auto">
+          <label style="flex: 1; display: flex"><span style="position: absolute; width: 1px; height: 1px; overflow: hidden">Cevap</span><input placeholder="K ile başlar…" style="flex: 1; height: 52px; box-sizing: border-box; border-radius: 6px; border: 2px solid #10282b; padding: 0 16px; font: 18px Figtree, sans-serif; background: transparent; color: #10282b"></label>
+          <button onClick="{{answer}}" style="height: 52px; padding: 0 26px; border: 2px solid #10282b; border-radius: 6px; background: #e6a83a; color: #1b1406; font: 600 16px Figtree, sans-serif; cursor: pointer">{{cta}}</button>
+        </div>
+      </div>
+      <aside style="border: 1px solid #2f5b5c; border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px">
+        <span style="font-size: 13px; color: #9cc2bd">Kervandakiler</span>
+        <sc-for list="{{players}}" as="p" hint-placeholder-count="5">
+          <div style="display: flex; align-items: center; gap: 10px; font-size: 15px">
+            <span style="width: 24px; height: 24px; border-radius: 999px; background: {{p.color}}; color: #0f2a2e; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700">{{p.i}}</span>
+            <span style="flex: 1">{{p.name}}</span>
+            <span style="font-family: 'Martian Mono', monospace; font-size: 12px; color: #9cc2bd">{{p.km}}</span>
+          </div>
+        </sc-for>
+      </aside>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":880}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const letters = ['A', 'B', 'C', 'Ç', 'D', 'E', 'K', 'L', 'M', 'N', 'O', 'P'];
+    const pts = [[40, 200], [130, 150], [220, 190], [300, 120], [390, 160], [470, 110], [560, 170], [650, 230], [740, 190], [830, 240], [920, 200], [1010, 250]];
+    const cur = 6, solved = !!(this.state && this.state.solved);
+    const at = solved ? cur + 1 : cur;
+    const line = (arr) => 'M' + arr.map((p) => p.join(' ')).join(' L');
+    const stops = pts.map(([x, y], i) => {
+      const past = i < at, current = i === at, skipped = i === 3;
+      return { x, y, ch: letters[i], current, r: current ? 22 : 16, fs: current ? 20 : 15, ty: y + (current ? 7 : 5),
+        fill: current ? '#c8452f' : past ? (skipped ? '#c9b68a' : '#0f2a2e') : '#f6eed6', ink: current || (past && !skipped) ? '#f6f1e3' : '#5b4a2a' };
+    });
+    const [fx, fy] = pts[cur];
+    return {
+      stops, flag: solved, fx, fy: fy - 18, fyTop: fy - 64,
+      trail: line(pts), done: line(pts.slice(0, at + 1)),
+      cta: solved ? 'Yeni durak!' : 'Rotayı çiz',
+      answer: () => this.setState({ solved: !solved }),
+      players: [['Emir', '#ff8a70', '7 durak'], ['Ayşe', '#6db7ff', '8 durak'], ['Can', '#f2b84b', '5 durak'], ['Deniz', '#5fd3b0', '6 durak'], ['Selin', '#ff9ec0', '4 durak']].map(([name, color, km]) => ({ name, color, km, i: name[0] }))
+    };
+  }
+}
+</script>
+</body>
+</html>

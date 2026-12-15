@@ -1,237 +1,116 @@
 ---
 name: Kıraathane
-description: Party games for a team's tea break, played at a dark green table with one lime accent.
+description: Party games for a team's tea break, in the Soytarı look: a çay ocağı tile wall, cream ground, sticker cards, okey tiles and Bardak Bey.
 colors:
-  felt: "#0f1f10"
-  felt-raised: "#162a17"
-  ink: "#ffffff"
-  ink-muted: "#9aa39a"
-  lime: "#c6f19d"
-  lime-ink: "#0f1f10"
-  paper: "#ffffff"
-  paper-raised: "#ecedec"
-  paper-ink: "#0f1f10"
-  paper-muted: "#606c60"
-  danger: "#ff9b87"
-  danger-on-paper: "#a3271a"
+  bg: "#fff3d6"
+  surface: "#ffffff"
+  ink: "#1b1430"
+  muted: "#5a4f6b"
+  accent: "#ffc531"
+  accent-ink: "#1b1430"
+  tomato: "#ff4b3e"
+  mint: "#39c59a"
+  cobalt: "#2747d6"
+  ivory: "#fbf7ea"
+  danger: "#c8322b"
   tea: "#c4541c"
+  okey-orange: "#e07a1c"
+  okey-red: "#d1352b"
+  okey-blue: "#2563c9"
+  okey-black: "#1f1a17"
+  vk-night: "#241a3d"
 typography:
-  h1:
-    fontFamily: "Sora Variable, system-ui, sans-serif"
-    fontSize: "clamp(38px, 3.24vw + 25.4px, 72px)"
-    fontWeight: 400
-    lineHeight: 1.04
-    letterSpacing: "-0.035em"
-  h2:
-    fontFamily: "Sora Variable, system-ui, sans-serif"
-    fontSize: "clamp(30px, 1.72vw + 23.3px, 48px)"
-    fontWeight: 400
-    lineHeight: 1.1
-    letterSpacing: "-0.035em"
-  h3:
-    fontFamily: "Sora Variable, system-ui, sans-serif"
-    fontSize: "24px"
-    fontWeight: 400
-    lineHeight: 1.2
-    letterSpacing: "-0.035em"
-  lead:
-    fontFamily: "Figtree Variable, system-ui, sans-serif"
-    fontSize: "18px"
-    fontWeight: 400
-    lineHeight: 1.5
+  display:
+    fontFamily: "Baloo 2 Variable, system-ui, sans-serif"
+    fontWeight: 800
+    letterSpacing: "-0.01em"
   body:
     fontFamily: "Figtree Variable, system-ui, sans-serif"
     fontSize: "16px"
     fontWeight: 400
     lineHeight: 1.55
-  small:
-    fontFamily: "Figtree Variable, system-ui, sans-serif"
-    fontSize: "14px"
-    fontWeight: 400
-    lineHeight: 1.5
-  label:
-    fontFamily: "Figtree Variable, system-ui, sans-serif"
-    fontSize: "13px"
-    fontWeight: 500
-    lineHeight: 1.4
-    letterSpacing: "0.01em"
   num:
     fontFamily: "Martian Mono Variable, ui-monospace, monospace"
-    fontWeight: 400
-    letterSpacing: "-0.02em"
     fontFeature: "tnum"
-  tv:
-    fontFamily: "Sora Variable, system-ui, sans-serif"
-    fontSize: "clamp(48px, 5vw, 96px)"
-    fontWeight: 400
-    lineHeight: 1.04
-    letterSpacing: "-0.035em"
 rounded:
-  btn: "2px"
-  sm: "8px"
-  md: "12px"
-  lg: "20px"
+  btn: "14px"
+  sm: "10px"
+  md: "14px"
+  lg: "22px"
   full: "999px"
-spacing:
-  "1": "4px"
-  "2": "8px"
-  "3": "12px"
-  "4": "16px"
-  "6": "24px"
-  "8": "32px"
-  "12": "48px"
-  "16": "64px"
-  "24": "96px"
-  "32": "128px"
-components:
-  button-primary:
-    backgroundColor: "{colors.lime}"
-    textColor: "{colors.lime-ink}"
-    rounded: "{rounded.btn}"
-    height: "48px"
-    padding: "0 24px"
-  button-primary-on-paper:
-    backgroundColor: "{colors.paper-ink}"
-    textColor: "{colors.paper}"
-    rounded: "{rounded.btn}"
-    height: "48px"
-    padding: "0 24px"
-  button-secondary:
-    backgroundColor: "transparent"
-    textColor: "{colors.ink}"
-    height: "48px"
-    padding: "0 8px"
-  card:
-    backgroundColor: "{colors.felt-raised}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.lg}"
-    padding: "24px"
-  card-focal:
-    backgroundColor: "{colors.paper}"
-    textColor: "{colors.paper-ink}"
-    rounded: "{rounded.lg}"
-    padding: "24px"
-  input:
-    backgroundColor: "{colors.felt}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.sm}"
-    height: "48px"
-    padding: "0 16px"
-  pill:
-    backgroundColor: "transparent"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.full}"
-    height: "32px"
-    padding: "0 12px"
+edges:
+  edge: "3px solid ink"
+  pop-shadow: "5px 5px 0 ink"
+  pop-shadow-sm: "3px 3px 0 ink"
 ---
 
 # Kıraathane design system
 
 The source of truth is `src/index.css` (`@theme` tokens and the component classes). This file explains it. If the two disagree, fix this file.
 
+The look is **Soytarı · Karagözsüz**, chosen by the owner on 2026-12-15 from the options kept in `docs/design/tasarim-secenekleri/` (the canvas files `WebT*` and `MobT*`). The earlier felt-green and lime system is retired; its rules below were rewritten for the new look. The other directions (Kaşif, Büyücü, Karagöz perdesi, the first palettes) are kept there so we can come back to them.
+
 ## Overview
 
-A table in a kıraathane, seen from a seat: a dark green ground like card-table felt, and one white card on it holding whatever the player has to act on right now. One lime accent marks the single main action of each view. Everything else is quiet.
+The çay ocağı of a kıraathane drawn like a sticker book: a warm cream wall, a red-and-cream awning under the top bar, white cards with a thick ink outline and a hard offset shadow, and one yellow action per view. The game pieces are real table objects: Pasaparola letters and Yalancı answers are ivory **okey taşları** with embossed numbers and the heart dimple, and a round ends with a **tavla** moment: two sixes and a "DÜŞEŞ!" stamp when you win, "MARS OLDUN!" when you lose. **Bardak Bey**, a talking tea glass on its saucer, greets players on the home page.
 
-The system was dealt by the [taste-skill](https://github.com/leonxlnx/taste-skill) dealers for a game site and then applied to an app rather than a landing page: palette `forest-pale-lime`, type pairing `sora`, radius family `soft`, button style `block`, mark `wordmark`. The owner chose this over the tea-red and cream palette in PLAN.md. The kıraathane theme lives in the words (Masa, Masa sahibi, Kara tahta, Kıraathane TV, Çaycııı!) and in one drawn object, the tulip tea glass.
-
-What was not taken from taste-skill, because it is written for marketing pages: hero recipes, section templates, imagery rules and its page gate script.
-
-The app is used at a desk during a ten-minute break, mostly on a work laptop, often next to a Zoom window. It has to be readable at a glance and never make a player hunt for what to do next. Mode: operate, not browse.
+The app is still used at a desk during a ten-minute break, often next to a Zoom window, so it must read at a glance. Mode: operate, not browse.
 
 ## Colors
 
-Two grounds, one accent.
+- **Cream** (`bg #fff3d6`) is the page, **white** (`surface`) is the card. Text is the deep **ink** (`#1b1430`), secondary text `muted`.
+- **Yellow** (`accent #ffc531`) is the action: the primary button, the time bar, the current okey tile outline. Text on it is ink.
+- **Tomato** is the awning stripe. **Mint** marks a right answer, **danger** (`#c8322b`) a wrong one or an error, **tea** a pass. **Cobalt** is the focus ring.
+- **Okey colours** (orange, red, blue, black) are only the numbers and hearts on okey tiles, cycled by position (`src/ui/okeyTone.ts`).
+- **Vampir Köylü night** (`--vk-night`) is the one dark place: inside a night frame the ink tokens turn cream (`vampir.css`).
+- The saucer and treat palette in `:root` still belongs only to the drawings in `src/rewards/art.tsx`.
 
-- **Felt** (`#0f1f10`) is the page. **Felt raised** (`#162a17`) is the one card surface on it. Text is white; secondary text is `ink-muted`.
-- **Paper** (`#ffffff`) is the inverse ground, applied with `.ground-inverse`. It is used for exactly one object per screen: the thing in play (the question card, the reveal, the final ranking). Inside it the action colour becomes the dark ink, so a primary button on paper is dark green with white text.
-- **Lime** (`#c6f19d`) is the action colour on felt: the primary button, the focus ring, the time bar, the current letter, "solved" ticks, the answer on Kıraathane TV. It is never a decoration, a background wash or a text highlight.
-- **Danger** means something was lost or went wrong (a wrong answer, a penalty, a form error): `#ff9b87` on felt, `#a3271a` on paper. Never red for emphasis.
-- **Tea** (`#c4541c`) appears only inside the tea glass drawing.
-- **The illustration palette** (`--color-saucer-*`, `gold`, `crust`, `sesame`, `lokum`, `silver`, `copper`, `stamp` in `:root`) belongs to the drawings in `src/rewards/art.tsx` and nowhere else: the classic kıraathane saucer (white, ten red panels, gold sprigs, a black flower in the middle), çay pulu, simit, üçgen peynir, lokum and the three trophies. The owner asked for the real tea saucer in the brand, so these colours exist; they are never used for text, buttons or surfaces.
-- **Player colours** are a separate set of twelve (`src/room/colors.ts`), handed out by the host in an order that keeps neighbours apart. They appear only in avatars. There is no violet in the set or anywhere else.
-
-Components read CSS variables (`--bg`, `--card`, `--ink`, `--muted`, `--action`, `--action-ink`, `--line`, `--bad`), not the raw colours, so the same markup works on both grounds. Lines are the ink at 11% (hairline) and 20% (strong).
-
-Contrast (WCAG ratio): white on felt 17.2, muted on felt 6.6 (5.9 on a card), lime on felt 13.5, dark ink on lime 13.5, paper-muted on paper 5.5, danger on felt 8.4, danger on paper 7.3.
+Components read CSS variables (`--bg`, `--card`, `--ink`, `--muted`, `--action`, `--action-ink`, `--line`), so `.ground-inverse` and scenes can swap them.
 
 ## Typography
 
-- **Sora** at weight 400 with tight tracking (−0.035em) for headings, the wordmark and the letters in discs. Never bold.
-- **Figtree** for everything read as text and for controls. 500 for labels and buttons.
-- **Martian Mono** (`.num`) for anything that is a figure: scores, seconds, table codes, guesses. Always tabular, so numbers do not jump as they change.
+- **Baloo 2** at 800 for headings, the wordmark, buttons, okey numbers and stamps: round and friendly.
+- **Figtree** for text and controls. **Martian Mono** (`.num`) for every figure.
+- Sentence case, correct Turkish i/İ. Okey answer text is upper-cased with `toLocaleUpperCase('tr')`.
 
-The scale in the frontmatter is the whole scale. Text is never smaller than 13px, and 13px is only for labels and pills; body copy is 16px. Sentence case everywhere, in Turkish with correct dotted and dotless i (`toLocaleUpperCase('tr')` when code upper-cases). No all-caps labels, no letter-spaced eyebrows above headings.
+## Shapes, edges and depth
 
-`tv` is for Kıraathane TV only, where the answer has to be read through a Zoom share.
-
-**Anton** is not part of the interface. It exists only to paint meme captions onto a canvas in Meme Quiplash (white, black outline, upper case): that look is the genre, and the picture is content, not chrome. Never use it for headings, labels or buttons.
-
-## Layout
-
-- One content column: `.wrap`, 1280px wide with 80px gutters (24px on a phone). The header and every screen share its edges.
-- The player's seat: `.seat`, 720px, centred. A running game is one column in the seat: the focal card, then who has answered, then the host's row.
-- The lobby and the TV use the 12-column grid inside `.wrap` (5 + 7, 8 + 4).
-- A fixed, opaque 72px header (56px on a phone) with a hairline under it: wordmark left, table and game status in the middle, at most two quiet actions right.
-- Spacing comes only from the scale: 4, 8, 12, 16, 24, 32, 48, 64, 96, 128.
-- Desktop first. Everything must still work at 390px wide: rows wrap, the header drops its text labels, the grid becomes one column.
-
-## Elevation & Depth
-
-There are no shadows. Depth is the two grounds: felt, the slightly lighter card on it, and the white card that sits brightest. Lists inside a card are separated by hairlines (`.rows`), not by boxes. A card never contains another card.
-
-Motion is short and means something: a card enters when the question changes (`enter`, 420ms), a pill pops when a player sits down (`pop`), the input shakes on a wrong answer (`shake`), the last five seconds of a countdown pulse, tea glasses fall on "Çaycııı!", a treat flies to the middle of every screen, earned pul fly into the kese, and a closed tournament raises a podium with trophies dropping onto it under a shower of pul, simit and tea. Reward moments are the one place where the app is allowed to be loud, because the player caused them and they are rare. Buttons step up 1px on hover and sink on press. Nothing animates on scroll. `prefers-reduced-motion` turns all of it off.
-
-## Shapes
-
-- Buttons are blocks: 2px corners, 48px tall (36px small).
-- Inputs: 8px. Cards: 20px. Pills and avatars: fully round.
-- Icons are drawn for this app in `src/ui/icons.tsx`: 1.5px strokes, round caps, 20px box. No emoji as icons, anywhere.
-- The illustrations are the tea glass on its saucer (`TeaGlass`, also the wordmark) and the tea-table drawings in `src/rewards/art.tsx`. The saucer is drawn once, top-down (`TabakG`), and squashed into perspective under the glass. Waiting screens use `TabakLoader`: a steaming glass on a slowly turning saucer that rocks now and then as if stirred.
+- Every card, input, sheet, pill and button has an ink outline (`--edge`, 3px; pills 2px). Focal cards and the primary button carry a hard offset shadow (`--pop-shadow`), never a blur.
+- The primary button lifts on hover and sinks into its shadow on press.
+- Radii: buttons and inputs 14px, cards 22px, pills round.
+- Okey tiles (`.okey`, `OkeyTile`) are ivory with a soft bevel; that bevel and the wood rack (`.okey-rack`) are the only gradients, because they draw a physical object.
 
 ## Components
 
-All in `src/index.css` under `@layer components`, used by class name.
-
-- **`.btn.btn--primary`**: the filled block. **One per view.** It is the thing the person most likely wants to do next: Masa aç, oyunu başlat, Cevapla, Tahmini kilitle.
-- **`.btn.btn--secondary`**: every other action, as an underlined text button. There is no third button style. `.btn--sm` for dense rows, `.btn--wide` for full width.
-- **`.card`**: the one container. Add `.ground-inverse` for the focal card of the screen.
-- **`.rows`**: a list whose items are a line each with a hairline between them: players, scores, results, choices.
-- **`.pill`**: a small rounded label for a status or a person in a crowd ("Masa ABCD", who has answered).
-- **`.field` + `.input`**: a visible label above a 48px field; help or error text (`.field__error`) below it. Selects use `.input` too (`ui/SelectField`).
-- **`.label`**: the 13px muted line above a heading inside a card ("Soru 3/15 · K ile başlar"). It carries real information, never a decorative kicker.
-- **`.num`**, **`.stat`**: figures.
-- **Rewards** (`src/rewards/`): `KeseButton` in the header (pul count, bumps when it changes), `KeseSheet` (a `<dialog class="sheet">`: pul, trophy shelf, treats received, latest lines), `IkramBar` (pick a person, then a `.ikram-tile`), and `RewardsLayer`, which plays the treat flight, the pul burst into the kese and the tournament ceremony on every screen including the TV.
-- React pieces in `src/ui/`: `Avatar`, `Countdown`, `TimeBar`, `Scoreboard`, `SelectField`, `Notices`, `Waiting`, `CayRain`, `AppHeader`.
-
-A game screen is built from these and nothing else. See `docs/ADDING_A_GAME.md`.
+- `.btn--primary` (one per view), `.btn--secondary` (underlined text), `.card`, `.rows`, `.pill`, `.field` + `.input`, `.sheet`, `.bubble` (Bardak Bey's speech).
+- `.nav` and `.awning`: the top bar with the striped awning; the TV header uses `.awning`.
+- `OkeyTile` (`src/ui/okey.tsx`): states `current` (yellow outline, lifts), `done`, `blank`; `--okey-dimple` colours the heart for a result.
+- `VotePhase layout="okey"` (`src/games/shared/phases.tsx`): answer choices as big okey tiles on a rack.
+- `TavlaMoment` (`src/ui/Tavla.tsx`): dice roll plus DÜŞEŞ / MARS stamp on a round's reveal.
+- `BardakBey` (`src/ui/BardakBey.tsx`): the mascot, sways and steams.
+- `TimeBar` (`src/ui/Countdown.tsx`): the çaycı timer. The tea boy walks the bar with two glasses on his tray as time runs out, hurries (and the tray wobbles) for the last five seconds, and stops at zero.
+- Rewards, avatars, countdowns, Notices, CayRain, TabakLoader: unchanged in role.
 
 ### Game scenes
 
-A game may bring its own scene when the fiction needs one. Vampir Köylü does: a sky that turns from night to day, a moon, a sun, bats, and one house per player on the TV. The rules for such a scene:
+A game may bring its own scene (Vampir Köylü's sky). Styles stay next to the game under one prefix, motion tells the story, and the scene never carries information that is not also written as text.
 
-- Only existing tokens. Night is the dark ground, day is the paper ground, the sun is `tea`, lit windows are `accent`, boarded windows are `danger`. No new colours, no image files.
-- Scene styles live next to the game (`src/games/vampir-koylu/vampir.css`) under one prefix (`vk-`), not in the global sheet.
-- Motion tells the story (night falls, a house shudders when its owner dies, votes turn over one at a time) and all of it stops under `prefers-reduced-motion`.
-- The scene never carries information on its own: every death, vote and role is also written out in text.
+## Motion
+
+Eye-catching but caused by the player: cards enter, the current okey tile bobs, dice roll and the stamp slams on a reveal, Bardak Bey sways, treats fly, the tournament podium rises. Nothing animates on scroll. `prefers-reduced-motion` turns all of it off.
 
 ## Do's and Don'ts
 
 Do:
 
-- Put the one thing to act on in the white card, and the one main action in a primary button.
-- Say what happened in a sentence the player would say: "Bildin: +850 puan", "En uzak tahmin seninkiydi".
-- Use the table's own words: masa, masa sahibi, masadan kaldır, Kara tahta, çay almaya gitti.
-- Show numbers in `.num` and format them for Turkish (`1.500`, `2,5`).
-- Keep the focus ring. Every control is reachable by keyboard and has a visible label.
+- Keep one yellow primary action per view, and the thing in play in the white sticker card.
+- Use table objects (okey taşı, tavla zarı, çay bardağı) for game pieces instead of abstract chips.
+- Say what happened in a sentence the player would say, and use the table's own words.
+- Keep the focus ring and visible labels; okey tiles are `aria-hidden` and the real text sits beside them.
 
 Don't:
 
-- Add a colour, a font size, a radius or a button style that is not in the tokens.
-- Use lime for decoration, or red for anything but loss and error.
-- Use violet, gradients, glows, glass blur or drop shadows.
-- Use emoji as icons or bullets.
-- Nest cards, or mark a card with a coloured bar on one side.
-- Write all-caps labels or eyebrow text above headings.
-- Fade things in on scroll, or animate anything that the player did not cause and does not need to notice.
-- Show the host anything a player cannot see. The host's row changes the flow only.
+- Bring back Karagöz or Hacivat figures in the app (the owner chose the Karagöz-free version).
+- Use blurred shadows, glass blur or decorative gradients.
+- Use emoji as icons, or yellow for anything but the action.
+- Nest cards, or show the host anything a player cannot see.

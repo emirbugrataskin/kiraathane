@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Seçenek C: Okey ıstakası</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600&family=Figtree:wght@400;500;600&family=Martian+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}
+@keyframes cIn{0%{transform:translateY(-120px) rotate(-12deg);opacity:0}70%{transform:translateY(6px) rotate(1deg);opacity:1}100%{transform:none}}
+@keyframes cLift{from{transform:translateY(0)}to{transform:translateY(-22px) rotate(-2deg)}}
+@keyframes cFlip{0%,35%{transform:rotateY(180deg)}55%,100%{transform:rotateY(0)}}
+@keyframes cSeg{0%,70%{opacity:1;transform:none}100%{opacity:0;transform:translateY(10px)}}
+.c-in{animation:cIn .6s cubic-bezier(.2,.8,.2,1) both}
+.c-tile{transition:transform .25s cubic-bezier(.2,.8,.2,1)}
+.c-tile:hover{transform:translateY(-8px)}
+.c-picked{animation:cLift .35s cubic-bezier(.2,.8,.2,1) both}
+.c-flip{animation:cFlip 4s ease-in-out infinite;backface-visibility:hidden}
+.c-seg{animation:cSeg 1s ease-in both}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 1280px; height: 880px; box-sizing: border-box; background: {{t.bg}}; color: {{t.ink}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="height: 72px; flex-shrink: 0; padding: 0 80px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid {{t.line}}">
+    <span style="display: inline-flex; align-items: center; gap: 8px; font-family: Sora, system-ui, sans-serif; font-size: 20px; letter-spacing: -0.035em">
+      <svg width="26" height="24" viewBox="0 12 32 29" fill="none" aria-hidden="true"><ellipse cx="16" cy="36.3" rx="15" ry="3.9" fill="#fff" stroke="#e4e2dc"></ellipse><ellipse cx="16" cy="36.3" rx="11" ry="2.7" fill="none" stroke="#d1252c" stroke-width="1.6" stroke-dasharray="3 1.6"></ellipse><path d="M10.2 17.5h11.6c-.5 2.3-2 3.7-2 6.3 0 3.4 3 4.8 3 8.7a2 2 0 0 1-2 2h-9.6a2 2 0 0 1-2-2c0-3.9 3-5.3 3-8.7 0-2.6-1.5-4-2-6.3z" fill="#c4541c"></path><path d="M9 13h14c0 5-3 6.5-3 10.8 0 3.7 3.2 5 3.2 9a2.7 2.7 0 0 1-2.7 2.7h-9A2.7 2.7 0 0 1 8.8 32.8c0-4 3.2-5.3 3.2-9C12 19.5 9 18 9 13z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+      Kıraathane
+    </span>
+    <span style="display: flex; align-items: center; gap: 16px; font-size: 14px">
+      <span>Yalancı</span><span style="color: {{t.muted}}">Tur 2/5 · doğruyu bul</span>
+      <span style="font-family: 'Martian Mono', monospace">900 puan</span>
+    </span>
+    <span style="font-size: 14px; color: {{t.muted}}">Ses kapalı</span>
+  </header>
+
+  <main style="flex: 1; display: flex; flex-direction: column; align-items: center; gap: 28px; padding: 40px 80px 0">
+    <div style="width: 880px; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; justify-content: space-between; align-items: center">
+        <span style="font-size: 14px; color: {{t.muted}}">Hangisi gerçek? Bir taş çek.</span>
+        <div style="display: flex; gap: 4px" role="img" aria-label="Süre: 9 taştan 6’sı kaldı">
+          <sc-for list="{{segs}}" as="s" hint-placeholder-count="9">
+            <span class="{{s.cls}}" style="width: 14px; height: 20px; border-radius: 3px; background: {{s.fill}}; animation-delay: {{s.delay}}"></span>
+          </sc-for>
+        </div>
+      </div>
+      <p style="margin: 0; font-family: Sora, system-ui, sans-serif; font-size: 40px; line-height: 1.1; letter-spacing: -0.035em">Firefox’a adını veren “firefox” sözcüğü, İngilizcede aslında ______ için kullanılan bir lakaptır.</p>
+    </div>
+
+    <div style="width: 1000px; display: flex; flex-direction: column; align-items: center">
+      <div style="display: flex; gap: 18px; padding: 0 30px; align-items: flex-end; height: 230px">
+        <sc-for list="{{tiles}}" as="tile" hint-placeholder-count="5">
+          <button onClick="{{tile.pick}}" class="c-in" style="all: unset; cursor: pointer; animation-delay: {{tile.delay}}">
+            <span class="{{tile.cls}}" style="display: flex; width: 160px; height: 200px; box-sizing: border-box; border-radius: 12px; background: #f6efdf; border: 1px solid #e2d6bd; box-shadow: inset 0 -6px 0 #dccfb2; padding: 18px 14px; flex-direction: column; align-items: center; justify-content: space-between; color: {{tile.color}}">
+              <span style="font-family: Sora, system-ui, sans-serif; font-weight: 600; font-size: 44px; line-height: 1">{{tile.n}}</span>
+              <span style="font: 600 19px/1.2 Figtree, sans-serif; text-align: center; color: #2b2118">{{tile.text}}</span>
+              <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 2a9 9 0 1 0 0 18 7 7 0 1 1 0-18z" fill="{{tile.color}}"></path></svg>
+            </span>
+          </button>
+        </sc-for>
+      </div>
+      <div style="width: 100%; height: 34px; background: #7a4b28; border-radius: 6px 6px 14px 14px; box-shadow: inset 0 4px 0 #9a6338"></div>
+      <span style="margin-top: 10px; font-size: 13px; color: {{t.muted}}">Istaka: taşlar masaya teker teker dağıtılır, seçtiğin taş yukarı kalkar.</span>
+    </div>
+
+    <div style="width: 1000px; display: flex; align-items: center; justify-content: space-between; padding-top: 6px; border-top: 1px solid {{t.line}}">
+      <div style="display: flex; flex-direction: column; gap: 8px; padding-top: 18px">
+        <span style="font-size: 14px; color: {{t.muted}}">Pasaparola’da aynı ıstaka: cevabın harfleri ters taş</span>
+        <div style="display: flex; gap: 6px; perspective: 600px">
+          <sc-for list="{{word}}" as="w" hint-placeholder-count="5">
+            <span class="{{w.cls}}" style="width: 40px; height: 52px; border-radius: 6px; background: {{w.bg}}; color: #2b2118; display: inline-flex; align-items: center; justify-content: center; font-family: Sora, system-ui, sans-serif; font-size: 24px; animation-delay: {{w.delay}}">{{w.ch}}</span>
+          </sc-for>
+        </div>
+      </div>
+      <button style="margin-top: 18px; height: 52px; padding: 0 28px; border: 0; border-radius: 2px; background: {{t.accent}}; color: {{t.accentInk}}; font: 500 16px Figtree, sans-serif">Bu taşı oyna</button>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"palet":{"editor":"enum","options":["Çuha","Demli çay","Çini","Lokum"],"default":"Çuha"},"$preview":{"width":1280,"height":880}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const T = {
+      'Çuha': { bg: '#0f1f10', ink: '#ffffff', muted: '#9aa39a', line: 'rgba(255,255,255,0.12)', accent: '#c6f19d', accentInk: '#0f1f10' },
+      'Demli çay': { bg: '#1a0e0a', ink: '#fbefe1', muted: '#c2a995', line: 'rgba(251,239,225,0.13)', accent: '#f0a04b', accentInk: '#1a0e0a' },
+      'Çini': { bg: '#0b1830', ink: '#f4f7fb', muted: '#9fb2cc', line: 'rgba(244,247,251,0.13)', accent: '#5fd4c4', accentInk: '#0b1830' },
+      'Lokum': { bg: '#f7efe3', ink: '#2b1d16', muted: '#6e5a4c', line: 'rgba(43,29,22,0.14)', accent: '#9cc94a', accentInk: '#1f2a10' }
+    };
+    const t = T[this.props.palet] || T['Çuha'];
+    const picked = this.state && this.state.picked != null ? this.state.picked : 2;
+    const colors = ['#c8322b', '#2a5bd7', '#b7860b', '#1d1a16', '#c8322b'];
+    const answers = ['tilki', 'kırmızı panda', 'ateş böceği', 'sincap', 'kızıl kurt'];
+    return {
+      t,
+      tiles: answers.map((text, i) => ({ text, n: String(i + 1), color: colors[i], delay: (i * 0.12) + 's', cls: i === picked ? 'c-picked' : 'c-tile', pick: () => this.setState({ picked: i }) })),
+      segs: Array.from({ length: 9 }, (_, i) => ({ fill: i < 6 ? t.ink : t.line, cls: i === 6 ? 'c-seg' : '', delay: '1.2s' })),
+      word: 'ÇAYCI'.split('').map((ch, i) => ({ ch: i === 0 ? ch : '', bg: i === 0 ? '#f6efdf' : '#d9c9a6', cls: i === 0 ? 'c-flip' : '', delay: '0s' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

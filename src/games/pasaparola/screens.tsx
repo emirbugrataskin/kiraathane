@@ -4,6 +4,9 @@ import { Avatar } from '../../ui/Avatar';
 import { Countdown, TimeBar } from '../../ui/Countdown';
 import { IconCheck } from '../../ui/icons';
 import { formatScore } from '../../ui/scores';
+import { OkeyTile } from '../../ui/okey';
+import { okeyTone } from '../../ui/okeyTone';
+import { TavlaMoment } from '../../ui/Tavla';
 import { SelectField } from '../../ui/SelectField';
 import { upperTr } from '../../lib/text';
 import type { PlayerId, PlayerInfo, PlayerScreenProps, StageScreenProps } from '../types';
@@ -26,17 +29,9 @@ const seconds = (ms: number): string => `${(ms / 1000).toLocaleString('tr-TR', {
 
 const signed = (n: number): string => `${n > 0 ? '+' : n < 0 ? '−' : ''}${formatScore(Math.abs(n))}`;
 
-/** The letter of the question, as the round disc of the TV show. */
-function Letter({ letter, size }: { letter: string; size: number }) {
-  return (
-    <span
-      aria-hidden="true"
-      className="inline-flex shrink-0 items-center justify-center rounded-full bg-[var(--action)] font-display text-[var(--action-ink)]"
-      style={{ width: size, height: size, fontSize: Math.round(size * 0.5), lineHeight: 1 }}
-    >
-      {letter}
-    </span>
-  );
+/** The letter of the question, as an okey tile in the colour it has in the row. */
+function Letter({ letter, index, size }: { letter: string; index: number; size: number }) {
+  return <OkeyTile face={letter} tone={okeyTone(index)} height={size} className="okey--current" />;
 }
 
 /** The answer with the letter of the question marked in it: the first one, or the one inside. */
@@ -53,31 +48,38 @@ function Answer({ pub, answer }: { pub: Pick<PasaPublic, 'letter' | 'mode'>; ans
   );
 }
 
-const MARK_CLASS: Record<PasaMark, string> = {
-  right: 'border-transparent bg-accent text-accent-ink',
-  wrong: 'border-transparent bg-danger text-accent-ink',
-  passed: 'border-transparent bg-tea text-white',
-  away: 'border-line text-muted',
+/** The heart in the tile's dimple says how the letter went. */
+const MARK_DIMPLE: Record<PasaMark, string> = {
+  right: 'var(--color-mint)',
+  wrong: 'var(--color-danger)',
+  passed: 'var(--color-tea)',
+  away: '#d8d0b4',
 };
 const MARK_TEXT: Record<PasaMark, string> = { right: 'bildin', wrong: 'bilemedin', passed: 'pas', away: 'masada değildin' };
 
-/** Your own ring, as on the show: green for right, red for wrong, tea for a pass. */
+/**
+ * Your own row of okey tiles: the heart in a played tile's dimple turns mint for right, red for
+ * wrong and tea for a pass; a passed tile is turned face down.
+ */
 function MyRing({ pub, marks }: { pub: PasaPublic; marks: readonly PasaMark[] }) {
   return (
-    <ol className="flex flex-wrap justify-center gap-1" aria-label="Harflerin">
+    <ol className="flex flex-wrap justify-center gap-x-1.5 gap-y-2.5 pb-1" aria-label="Harflerin">
       {pub.letters.map((letter, i) => {
         const mark = marks[i];
         const current = i === pub.index && mark === undefined;
         return (
-          <li
-            key={i}
-            aria-current={current ? 'step' : undefined}
-            className={`flex h-7 w-7 items-center justify-center rounded-full border font-display text-small leading-none ${
-              mark ? MARK_CLASS[mark] : current ? 'border-ink text-ink' : 'border-line text-muted'
-            }`}
-          >
-            {letter}
-            {mark ? <span className="sr-only">: {MARK_TEXT[mark]}</span> : null}
+          <li key={i} aria-current={current ? 'step' : undefined} className="flex">
+            <OkeyTile
+              face={letter}
+              tone={okeyTone(i)}
+              height={40}
+              state={current ? 'current' : mark === 'passed' ? 'blank' : mark ? 'done' : undefined}
+              dimple={mark ? MARK_DIMPLE[mark] : undefined}
+            />
+            <span className="sr-only">
+              {letter}
+              {mark ? `: ${MARK_TEXT[mark]}` : ''}
+            </span>
           </li>
         );
       })}
@@ -88,7 +90,7 @@ function MyRing({ pub, marks }: { pub: PasaPublic; marks: readonly PasaMark[] })
 function Clue({ pub }: { pub: PasaPublic }) {
   return (
     <div className="flex items-start gap-4">
-      <Letter letter={pub.letter} size={56} />
+      <Letter letter={pub.letter} index={pub.index} size={72} />
       <div className="flex min-w-0 flex-col gap-1">
         <p className="label">
           Soru {pub.index + 1}/{pub.total} · {rule(pub)}
@@ -235,7 +237,7 @@ export function PasaPlayerScreen({ pub, priv, me, players, dispatch, clock }: Pl
         {priv ? <MyRing pub={pub} marks={priv.marks} /> : null}
         <div key={pub.index} className="ground-inverse card flex animate-enter flex-col gap-6">
           <div className="flex items-start gap-4">
-            <Letter letter={pub.letter} size={56} />
+            <Letter letter={pub.letter} index={pub.index} size={72} />
             <div className="flex min-w-0 flex-col gap-1">
               <p className="label">
                 Soru {pub.index + 1}/{pub.total} · {rule(pub)}
@@ -246,6 +248,7 @@ export function PasaPlayerScreen({ pub, priv, me, players, dispatch, clock }: Pl
               <p className="text-[var(--muted)]">{pub.question}</p>
             </div>
           </div>
+          {priv ? <TavlaMoment key={`t${pub.index}`} win={priv.status === 'solved'} /> : null}
           {mine ? <p className="font-medium">{mine}</p> : null}
           <RevealRows reveal={pub.reveal} players={players} me={me} />
         </div>
@@ -287,24 +290,19 @@ export function PasaPlayerScreen({ pub, priv, me, players, dispatch, clock }: Pl
   );
 }
 
-/** The letters of the round in a row: done ones filled, the current one in the accent. */
+/** The letters of the round as a row of okey tiles: played ones fade, the current one lifts. */
 function LetterRing({ pub }: { pub: PasaPublic }) {
   // The whole alphabet has to sit on one line of the TV.
   const dense = pub.letters.length > 24;
   return (
-    <ol className={`flex flex-wrap ${dense ? 'gap-1.5' : 'gap-2'}`} aria-label={`Soru ${pub.index + 1}/${pub.total}`}>
+    <ol className={`flex flex-wrap pt-3 ${dense ? 'gap-1.5' : 'gap-2'}`} aria-label={`Soru ${pub.index + 1}/${pub.total}`}>
       {pub.letters.map((letter, i) => {
         const current = i === pub.index;
         const done = i < pub.index;
         return (
-          <li
-            key={i}
-            aria-current={current ? 'step' : undefined}
-            className={`flex items-center justify-center rounded-full border font-display leading-none ${dense ? 'h-9 w-9 text-body' : 'h-10 w-10 text-lead'} ${
-              current ? 'border-transparent bg-accent text-accent-ink' : done ? 'border-transparent bg-surface text-muted' : 'border-line-strong text-ink'
-            }`}
-          >
-            {letter}
+          <li key={i} aria-current={current ? 'step' : undefined} className="flex">
+            <OkeyTile face={letter} tone={okeyTone(i)} height={dense ? 44 : 58} state={current ? 'current' : done ? 'done' : undefined} />
+            <span className="sr-only">{letter}</span>
           </li>
         );
       })}
@@ -322,7 +320,7 @@ export function PasaStageScreen({ pub, players, clock }: StageScreenProps<PasaPu
       <div className="grid gap-10 lg:grid-cols-12 lg:gap-6">
         <div className="flex flex-col gap-6 lg:col-span-8">
           <div className="flex items-center gap-5">
-            <Letter letter={pub.letter} size={88} />
+            <Letter letter={pub.letter} index={pub.index} size={112} />
             <p className="text-h3 text-muted">{rule(pub)}</p>
           </div>
           <h1 className="text-h2">{pub.question}</h1>

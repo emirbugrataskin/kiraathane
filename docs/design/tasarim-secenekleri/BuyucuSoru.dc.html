@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Büyücü: soru ekranı</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Figtree:wght@400;500;600&family=Martian+Mono&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}
+@keyframes bwWord{0%{filter:blur(12px);opacity:0;transform:translateY(14px)}100%{filter:blur(0);opacity:1;transform:none}}
+@keyframes bwSteam{0%{opacity:0;transform:translateY(10px) scaleX(1)}40%{opacity:.8}100%{opacity:0;transform:translateY(-60px) scaleX(1.6)}}
+@keyframes bwSand{from{transform:scaleY(1)}to{transform:scaleY(.1)}}
+@keyframes bwFall{from{transform:scaleY(.1)}to{transform:scaleY(1)}}
+@keyframes bwFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes bwStar{0%,100%{opacity:.15}50%{opacity:1}}
+.bw-word{display:inline-block;animation:bwWord .9s ease-out both}
+.bw-steam{transform-box:fill-box;transform-origin:50% 100%;animation:bwSteam 3.2s ease-out infinite}
+.bw-top{transform-box:fill-box;transform-origin:50% 100%;animation:bwSand 40s linear infinite}
+.bw-bot{transform-box:fill-box;transform-origin:50% 100%;animation:bwFall 40s linear infinite}
+.bw-card{transition:transform .8s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.bw-float{animation:bwFloat 4s ease-in-out infinite}
+.bw-star{animation:bwStar 3s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 1280px; height: 880px; box-sizing: border-box; background: #0c0f1f; color: #f3eee2; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden; position: relative">
+  <sc-for list="{{stars}}" as="s" hint-placeholder-count="14">
+    <span class="bw-star" style="position: absolute; left: {{s.x}}px; top: {{s.y}}px; width: {{s.r}}px; height: {{s.r}}px; border-radius: 9px; background: {{s.c}}; animation-delay: {{s.d}}"></span>
+  </sc-for>
+  <header style="height: 72px; flex-shrink: 0; padding: 0 64px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #2a2f52; position: relative">
+    <span style="display: inline-flex; align-items: center; gap: 8px; font-family: Fraunces, serif; font-style: italic; font-size: 23px">
+      <svg width="26" height="24" viewBox="0 12 32 29" fill="none" aria-hidden="true"><ellipse cx="16" cy="36.3" rx="15" ry="3.9" fill="#fff" stroke="#e4e2dc"></ellipse><ellipse cx="16" cy="36.3" rx="11" ry="2.7" fill="none" stroke="#d1252c" stroke-width="1.6" stroke-dasharray="3 1.6"></ellipse><path d="M10.2 17.5h11.6c-.5 2.3-2 3.7-2 6.3 0 3.4 3 4.8 3 8.7a2 2 0 0 1-2 2h-9.6a2 2 0 0 1-2-2c0-3.9 3-5.3 3-8.7 0-2.6-1.5-4-2-6.3z" fill="#c4541c"></path><path d="M9 13h14c0 5-3 6.5-3 10.8 0 3.7 3.2 5 3.2 9a2.7 2.7 0 0 1-2.7 2.7h-9A2.7 2.7 0 0 1 8.8 32.8c0-4 3.2-5.3 3.2-9C12 19.5 9 18 9 13z" stroke="#e2be6a" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+      Kıraathane
+    </span>
+    <span style="display: flex; align-items: center; gap: 16px; font-size: 14px">
+      <span>Yalancı</span><span style="color: #a9aac4">İkinci fal · doğruyu seç</span>
+      <span style="font-family: 'Martian Mono', monospace; color: #e2be6a">900 puan</span>
+    </span>
+    <span style="font-size: 14px; color: #a9aac4">Ses kapalı</span>
+  </header>
+
+  <main style="flex: 1; padding: 36px 64px 40px; display: flex; flex-direction: column; gap: 30px; position: relative">
+    <div style="display: grid; grid-template-columns: 120px minmax(0, 1fr) 90px; gap: 32px; align-items: center">
+      <svg width="120" height="170" viewBox="0 0 32 46" fill="none" aria-hidden="true">
+        <g stroke="#a9aac4" stroke-width=".8" stroke-linecap="round"><path class="bw-steam" d="M12 14c-2-2 2-4 0-6"></path><path class="bw-steam" style="animation-delay: 1s" d="M16 14c-2-2 2-4 0-6"></path><path class="bw-steam" style="animation-delay: 2s" d="M20 14c-2-2 2-4 0-6"></path></g>
+        <ellipse cx="16" cy="42.3" rx="15" ry="3.4" fill="#fff1d6"></ellipse><ellipse cx="16" cy="42.3" rx="11" ry="2.4" stroke="#d1252c" stroke-width="1.2" stroke-dasharray="2.4 1.2"></ellipse>
+        <path d="M10.2 23.5h11.6c-.5 2.3-2 3.7-2 6.3 0 3.4 3 4.8 3 8.7a2 2 0 0 1-2 2h-9.6a2 2 0 0 1-2-2c0-3.9 3-5.3 3-8.7 0-2.6-1.5-4-2-6.3z" fill="#c4541c"></path>
+        <path d="M9 19h14c0 5-3 6.5-3 10.8 0 3.7 3.2 5 3.2 9a2.7 2.7 0 0 1-2.7 2.7h-9A2.7 2.7 0 0 1 8.8 38.8c0-4 3.2-5.3 3.2-9C12 25.5 9 24 9 19z" stroke="#e2be6a" stroke-width=".9" stroke-linejoin="round"></path>
+      </svg>
+      <div style="display: flex; flex-direction: column; gap: 10px">
+        <span style="font-size: 14px; color: #a9aac4">Buhardan bir soru yükseliyor…</span>
+        <p style="margin: 0; font-family: Fraunces, serif; font-size: 38px; line-height: 1.18">
+          <sc-for list="{{words}}" as="w" hint-placeholder-count="16"><span class="bw-word" style="animation-delay: {{w.d}}">{{w.t}}&nbsp;</span></sc-for>
+        </p>
+      </div>
+      <div style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+        <svg width="56" height="90" viewBox="0 0 28 46" fill="none" role="img" aria-label="Kum saati: 24 saniye kaldı">
+          <path d="M3 2h22M3 44h22" stroke="#e2be6a" stroke-width="2" stroke-linecap="round"></path>
+          <path d="M6 3c0 10 8 12 8 20s-8 10-8 20h16c0-10-8-12-8-20s8-10 8-20z" stroke="#e2be6a" stroke-width="1.4"></path>
+          <path class="bw-top" d="M8 6h12c-1 7-6 10-6 14-0-4-5-7-6-14z" fill="#5fd4c4"></path>
+          <path class="bw-bot" d="M7 42c1-6 5-9 7-12 2 3 6 6 7 12z" fill="#5fd4c4"></path>
+        </svg>
+        <span style="font-family: 'Martian Mono', monospace; font-size: 18px">24 sn</span>
+      </div>
+    </div>
+
+    <div style="display: flex; gap: 24px; justify-content: center; perspective: 1200px">
+      <sc-for list="{{cards}}" as="c" hint-placeholder-count="4">
+        <button onClick="{{c.pick}}" class="bw-float" style="all: unset; cursor: pointer; width: 210px; height: 300px; animation-delay: {{c.delay}}" aria-label="{{c.label}}">
+          <span class="bw-card" style="display: block; position: relative; width: 100%; height: 100%; transform: {{c.rot}}">
+            <span style="position: absolute; inset: 0; backface-visibility: hidden; border-radius: 16px; background: #1a1f38; border: 1.5px solid #e2be6a; display: flex; align-items: center; justify-content: center">
+              <svg width="150" height="230" viewBox="0 0 150 230" fill="none" aria-hidden="true"><rect x="8" y="8" width="134" height="214" rx="10" stroke="#e2be6a" stroke-opacity=".5"></rect><circle cx="75" cy="115" r="38" stroke="#e2be6a"></circle><path d="M75 77v76M37 115h76M48 88l54 54M102 88l-54 54" stroke="#e2be6a" stroke-opacity=".5"></path><circle cx="75" cy="115" r="8" fill="#5fd4c4"></circle><text x="75" y="200" text-anchor="middle" font-family="Fraunces, serif" font-style="italic" font-size="22" fill="#e2be6a">{{c.n}}</text></svg>
+            </span>
+            <span style="position: absolute; inset: 0; backface-visibility: hidden; transform: rotateY(180deg); border-radius: 16px; background: #fff1d6; color: #1a1430; border: 1.5px solid #e2be6a; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 20px; box-sizing: border-box; text-align: center">
+              <span style="font-size: 13px; color: #6b5a3a">Senin seçimin</span>
+              <span style="font-family: Fraunces, serif; font-size: 30px; line-height: 1.1">{{c.text}}</span>
+              <span style="font-size: 13px; color: #6b5a3a">Mühürlendi. Fal açılınca göreceğiz.</span>
+            </span>
+          </span>
+        </button>
+      </sc-for>
+    </div>
+    <p style="margin: 0; text-align: center; font-size: 15px; color: #a9aac4">Kartlar yüzü kapalı gelir; birine dokununca dönüp seçimini gösterir. Herkes mühürleyince bütün kartlar aynı anda açılır.</p>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":880}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const q = 'Firefox’a adını veren “firefox” sözcüğü, İngilizcede aslında ______ için kullanılan bir lakaptır.';
+    const picked = this.state && this.state.picked != null ? this.state.picked : -1;
+    const answers = ['tilki', 'kırmızı panda', 'ateş böceği', 'kızıl kurt'];
+    const roman = ['I', 'II', 'III', 'IV'];
+    const stars = Array.from({ length: 14 }, (_, i) => ({ x: (i * 173) % 1260, y: 90 + ((i * 97) % 760), r: i % 3 === 0 ? 4 : 2, c: i % 2 ? '#e2be6a' : '#5fd4c4', d: (i * 0.37) + 's' }));
+    return {
+      stars,
+      words: q.split(' ').map((t, i) => ({ t, d: (0.2 + i * 0.12) + 's' })),
+      cards: answers.map((text, i) => ({ text, n: roman[i], label: 'Kart ' + roman[i], delay: (i * 0.5) + 's', rot: i === picked ? 'rotateY(180deg)' : 'none', pick: () => this.setState({ picked: i === picked ? -1 : i }) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

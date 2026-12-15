@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Lobi: yuvarlak masa</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500&family=Figtree:wght@400;500;600&family=Martian+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}
+@keyframes mSit{0%{transform:translate(-50%,-50%) scale(0);opacity:0}70%{transform:translate(-50%,-50%) scale(1.15);opacity:1}100%{transform:translate(-50%,-50%) scale(1)}}
+@keyframes mSlide{0%{transform:translate(var(--dx),var(--dy));opacity:0}100%{transform:none;opacity:1}}
+@keyframes mSpin{to{transform:rotate(360deg)}}
+@keyframes mGlow{0%,100%{opacity:.35}50%{opacity:.9}}
+.m-seat{animation:mSit .6s cubic-bezier(.2,.8,.2,1) both}
+.m-glass{animation:mSlide .7s cubic-bezier(.2,.8,.2,1) both}
+.m-spin{animation:mSpin 40s linear infinite;transform-origin:50% 50%}
+.m-empty{animation:mGlow 2s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="width: 1280px; height: 880px; box-sizing: border-box; background: {{t.bg}}; color: {{t.ink}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="height: 72px; flex-shrink: 0; padding: 0 80px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid {{t.line}}">
+    <span style="display: inline-flex; align-items: center; gap: 8px; font-family: Sora, system-ui, sans-serif; font-size: 20px; letter-spacing: -0.035em">
+      <svg width="26" height="24" viewBox="0 12 32 29" fill="none" aria-hidden="true"><ellipse cx="16" cy="36.3" rx="15" ry="3.9" fill="#fff" stroke="#e4e2dc"></ellipse><ellipse cx="16" cy="36.3" rx="11" ry="2.7" fill="none" stroke="#d1252c" stroke-width="1.6" stroke-dasharray="3 1.6"></ellipse><path d="M10.2 17.5h11.6c-.5 2.3-2 3.7-2 6.3 0 3.4 3 4.8 3 8.7a2 2 0 0 1-2 2h-9.6a2 2 0 0 1-2-2c0-3.9 3-5.3 3-8.7 0-2.6-1.5-4-2-6.3z" fill="#c4541c"></path><path d="M9 13h14c0 5-3 6.5-3 10.8 0 3.7 3.2 5 3.2 9a2.7 2.7 0 0 1-2.7 2.7h-9A2.7 2.7 0 0 1 8.8 32.8c0-4 3.2-5.3 3.2-9C12 19.5 9 18 9 13z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+      Kıraathane
+    </span>
+    <span style="border: 1px solid {{t.line}}; border-radius: 999px; padding: 6px 12px; font-size: 14px">Masa <b style="font-family: 'Martian Mono', monospace; font-weight: 400">RZQR</b> · 5 kişi</span>
+    <span style="font-size: 14px; color: {{t.muted}}">Ses kapalı</span>
+  </header>
+
+  <main style="flex: 1; padding: 40px 80px; display: grid; grid-template-columns: 600px minmax(0, 1fr); gap: 48px; align-items: center">
+    <div style="position: relative; width: 600px; height: 600px">
+      <div style="position: absolute; left: 90px; top: 90px; width: 420px; height: 420px; border-radius: 999px; background: #7a4b28; padding: 16px; box-sizing: border-box">
+        <div style="width: 100%; height: 100%; border-radius: 999px; background: {{t.raised}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; position: relative; overflow: hidden">
+          <svg class="m-spin" width="300" height="300" viewBox="0 0 300 300" fill="none" aria-hidden="true" style="position: absolute; opacity: .18">
+            <circle cx="150" cy="150" r="140" stroke="{{t.ink}}" stroke-dasharray="2 10" stroke-width="2"></circle>
+            <circle cx="150" cy="150" r="110" stroke="{{t.ink}}" stroke-dasharray="14 8"></circle>
+          </svg>
+          <span style="font-size: 14px; color: {{t.muted}}">Masa kodu</span>
+          <span style="font-family: 'Martian Mono', monospace; font-size: 56px; letter-spacing: 0.12em">RZQR</span>
+          <span style="font-size: 14px; color: {{t.muted}}">Sıradaki: <b style="color: {{t.ink}}; font-weight: 500">Pasaparola</b></span>
+        </div>
+      </div>
+      <sc-for list="{{seats}}" as="s" hint-placeholder-count="8">
+        <div class="{{s.cls}}" style="position: absolute; left: {{s.x}}px; top: {{s.y}}px; transform: translate(-50%,-50%); animation-delay: {{s.delay}}; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 110px">
+          <span style="width: 56px; height: 56px; border-radius: 999px; background: {{s.color}}; border: 2px dashed {{s.edge}}; box-sizing: border-box; color: #0f1f10; display: inline-flex; align-items: center; justify-content: center; font-family: Sora, system-ui, sans-serif; font-size: 22px">{{s.initial}}</span>
+          <span style="font-size: 14px; text-align: center">{{s.label}}</span>
+        </div>
+      </sc-for>
+      <sc-for list="{{glasses}}" as="g" hint-placeholder-count="5">
+        <svg class="m-glass" width="22" height="28" viewBox="0 0 32 40" fill="none" aria-hidden="true" style="position: absolute; left: {{g.x}}px; top: {{g.y}}px; --dx: {{g.dx}}px; --dy: {{g.dy}}px; animation-delay: {{g.delay}}">
+          <ellipse cx="16" cy="36.6" rx="14" ry="3.4" fill="#fff"></ellipse>
+          <ellipse cx="16" cy="36.6" rx="10.5" ry="2.4" fill="none" stroke="#d1252c" stroke-width="1.6" stroke-dasharray="2.4 1.2"></ellipse>
+          <path d="M10.2 17.5h11.6c-.5 2.3-2 3.7-2 6.3 0 3.4 3 4.8 3 8.7a2 2 0 0 1-2 2h-9.6a2 2 0 0 1-2-2c0-3.9 3-5.3 3-8.7 0-2.6-1.5-4-2-6.3z" fill="#c4541c"></path>
+          <path d="M9 13h14c0 5-3 6.5-3 10.8 0 3.7 3.2 5 3.2 9a2.7 2.7 0 0 1-2.7 2.7h-9A2.7 2.7 0 0 1 8.8 32.8c0-4 3.2-5.3 3.2-9C12 19.5 9 18 9 13z" stroke="#ffffff" stroke-width="1.6"></path>
+        </svg>
+      </sc-for>
+    </div>
+
+    <section style="display: flex; flex-direction: column; gap: 20px">
+      <h1 style="margin: 0; font-family: Sora, system-ui, sans-serif; font-weight: 400; font-size: 44px; line-height: 1.08; letter-spacing: -0.035em">Masa kuruldu. Çaylar geliyor.</h1>
+      <p style="margin: 0; font-size: 18px; line-height: 1.5; color: {{t.muted}}">Lobi, liste yerine yukarıdan bakılan yuvarlak bir masa olur. Biri oturunca sandalyesi “pop” diye belirir ve önüne çay bardağı kayar. Boş sandalyeler yanıp söner, kodu paylaşmaya davet eder. Masa sahibinin yerinde küçük bir demlik durur.</p>
+      <div style="display: flex; flex-direction: column; gap: 0; border-top: 1px solid {{t.line}}">
+        <sc-for list="{{notes}}" as="n" hint-placeholder-count="3">
+          <div style="display: flex; gap: 12px; padding: 12px 0; border-bottom: 1px solid {{t.line}}; font-size: 15px"><span style="color: {{t.accent}}; font-family: 'Martian Mono', monospace">{{n.k}}</span><span>{{n.v}}</span></div>
+        </sc-for>
+      </div>
+      <div style="display: flex; gap: 16px; align-items: center">
+        <button style="height: 52px; padding: 0 28px; border: 0; border-radius: 2px; background: {{t.accent}}; color: {{t.accentInk}}; font: 500 16px Figtree, sans-serif">Pasaparola oyununu başlat</button>
+        <a href="#" style="font-size: 16px">Kodu kopyala</a>
+      </div>
+    </section>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"palet":{"editor":"enum","options":["Çuha","Demli çay","Çini","Lokum"],"default":"Çuha"},"$preview":{"width":1280,"height":880}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const T = {
+      'Çuha': { bg: '#0f1f10', raised: '#162a17', ink: '#ffffff', muted: '#9aa39a', line: 'rgba(255,255,255,0.12)', accent: '#c6f19d', accentInk: '#0f1f10' },
+      'Demli çay': { bg: '#1a0e0a', raised: '#26150f', ink: '#fbefe1', muted: '#c2a995', line: 'rgba(251,239,225,0.13)', accent: '#f0a04b', accentInk: '#1a0e0a' },
+      'Çini': { bg: '#0b1830', raised: '#12233f', ink: '#f4f7fb', muted: '#9fb2cc', line: 'rgba(244,247,251,0.13)', accent: '#5fd4c4', accentInk: '#0b1830' },
+      'Lokum': { bg: '#f7efe3', raised: '#e6d5bd', ink: '#2b1d16', muted: '#6e5a4c', line: 'rgba(43,29,22,0.14)', accent: '#9cc94a', accentInk: '#1f2a10' }
+    };
+    const t = T[this.props.palet] || T['Çuha'];
+    const people = [['Emir', '#ff8a70', 'Emir · masa sahibi'], ['Ayşe', '#6db7ff'], ['Can', '#f2b84b'], ['Deniz', '#5fd3b0'], ['Selin', '#ff9ec0'], null, null, null];
+    const seats = [], glasses = [];
+    people.forEach((p, i) => {
+      const a = (-90 + i * 45) * Math.PI / 180;
+      const x = 300 + Math.cos(a) * 262, y = 300 + Math.sin(a) * 262;
+      if (p) {
+        seats.push({ x: Math.round(x), y: Math.round(y), color: p[1], edge: 'transparent', initial: p[0][0], label: p[2] || p[0], cls: 'm-seat', delay: (i * 0.25) + 's' });
+        const gx = 300 + Math.cos(a) * 170 - 11, gy = 300 + Math.sin(a) * 170 - 14;
+        glasses.push({ x: Math.round(gx), y: Math.round(gy), dx: Math.round(Math.cos(a) * 60), dy: Math.round(Math.sin(a) * 60), delay: (i * 0.25 + 0.4) + 's' });
+      } else {
+        seats.push({ x: Math.round(x), y: Math.round(y), color: 'transparent', edge: t.muted, initial: '+', label: 'Boş sandalye', cls: 'm-empty', delay: '0s' });
+      }
+    });
+    return {
+      t, seats, glasses,
+      notes: [{ k: '01', v: 'Oturan herkes masada yerini görür; kim geldi, kim çay almaya gitti bir bakışta.' }, { k: '02', v: 'Kıraathane TV’de aynı masa büyük çizilir, Zoom’da çok iyi okunur.' }, { k: '03', v: 'Oyun başlayınca bardaklar ortaya kayar ve soru kartı dağıtılır.' }]
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Büyücü mobil · Tahmin Pokeri</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Figtree:wght@400;500;600;700&family=Martian+Mono&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}
+@keyframes mbWord{0%{filter:blur(8px);opacity:0;transform:translateY(8px)}100%{filter:blur(0);opacity:1;transform:none}}
+@keyframes mbDrain{from{transform:scaleX(1)}to{transform:scaleX(.1)}}
+@keyframes mbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes mbFlip{0%{transform:rotateY(180deg)}100%{transform:none}}
+@keyframes mbCup{0%{transform:translateY(0) rotate(0)}35%{transform:translateY(-30px) rotate(180deg)}60%{transform:rotate(180deg)}100%{transform:translate(90px,-140px) rotate(200deg);opacity:0}}
+@keyframes mbShow{0%,62%{opacity:0}100%{opacity:1}}
+@keyframes mbGold{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-50px)}}
+.mb-word{display:inline-block;animation:mbWord .8s ease-out both}
+.mb-drain{transform-origin:left center;animation:mbDrain 30s linear infinite}
+.mb-float{animation:mbFloat 4s ease-in-out infinite}
+.mb-card{transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.mb-cup{transform-box:fill-box;transform-origin:50% 50%;animation:mbCup 3s cubic-bezier(.4,.1,.2,1) both}
+.mb-show{animation:mbShow 3.2s ease-out both}
+.mb-gold{animation:mbGold 2.4s ease-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 390px; height: 844px; box-sizing: border-box; background: #0c0f1f; color: #f3eee2; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<svg width="390" height="10" aria-hidden="true" style="display:block;flex-shrink:0"><defs><pattern id="mc" width="20" height="10" patternUnits="userSpaceOnUse"><rect width="20" height="10" fill="#f3ead6"></rect><path d="M10 1l2.5 4-2.5 4-2.5-4z" fill="#1f4fa8"></path><path d="M0 5l3-3v6zM20 5l-3-3v6z" fill="#2aa198"></path></pattern></defs><rect width="390" height="10" fill="url(#mc)"></rect></svg>
+<header style="height: 52px; flex-shrink: 0; padding: 0 20px; display: flex; align-items: center; justify-content: space-between">
+  <span style="display: inline-flex; align-items: center; gap: 6px; font-family: Fraunces, serif; font-style: italic; font-size: 19px"><svg width="22" height="20" viewBox="0 12 32 29" fill="none" aria-hidden="true"><ellipse cx="16" cy="36.3" rx="15" ry="3.9" fill="#fff"></ellipse><ellipse cx="16" cy="36.3" rx="11" ry="2.7" fill="none" stroke="#d1252c" stroke-width="1.6" stroke-dasharray="3 1.6"></ellipse><path d="M10.2 17.5h11.6c-.5 2.3-2 3.7-2 6.3 0 3.4 3 4.8 3 8.7a2 2 0 0 1-2 2h-9.6a2 2 0 0 1-2-2c0-3.9 3-5.3 3-8.7 0-2.6-1.5-4-2-6.3z" fill="#c4541c"></path><path d="M9 13h14c0 5-3 6.5-3 10.8 0 3.7 3.2 5 3.2 9a2.7 2.7 0 0 1-2.7 2.7h-9A2.7 2.7 0 0 1 8.8 32.8c0-4 3.2-5.3 3.2-9C12 19.5 9 18 9 13z" stroke="#e2be6a" stroke-width="1.8" stroke-linejoin="round"></path></svg>Kıraathane</span>
+  <span style="font-size: 12px; color: #a9aac4">Tahmin Pokeri · <span style="color: #e2be6a; font-family: 'Martian Mono', monospace">3/8</span></span>
+</header>
+<div style="height: 3px; background: #2a2f52; margin: 0 20px"><div class="mb-drain" style="height: 100%; background: #e2be6a"></div></div>
+<main style="flex: 1; padding: 20px; display: flex; flex-direction: column; gap: 18px; min-height: 0">
+<div style="position: relative; border: 1.5px solid #e2be6a; border-radius: 6px; padding: 18px; background: #12162c">
+  <span style="position: absolute; left: -6px; top: -6px; width: 10px; height: 10px; background: #e2be6a; transform: rotate(45deg)"></span><span style="position: absolute; right: -6px; top: -6px; width: 10px; height: 10px; background: #e2be6a; transform: rotate(45deg)"></span><span style="position: absolute; left: -6px; bottom: -6px; width: 10px; height: 10px; background: #e2be6a; transform: rotate(45deg)"></span><span style="position: absolute; right: -6px; bottom: -6px; width: 10px; height: 10px; background: #e2be6a; transform: rotate(45deg)"></span>
+  <span style="font-size: 12px; color: #e2be6a">Sayıyla tahmin</span>
+  <p style="margin: 8px 0 0; font-family: Fraunces, serif; font-size: 23px; line-height: 1.22"><sc-for list="{{words}}" as="w" hint-placeholder-count="12"><span class="mb-word" style="animation-delay: {{w.d}}">{{w.t}}&nbsp;</span></sc-for></p>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-size: 13px; color: #a9aac4">Tahminin (gram)<input value="110" style="height: 64px; box-sizing: border-box; border: 0; border-bottom: 1.5px solid #e2be6a; background: transparent; color: #f3eee2; padding: 0 4px; font: 400 40px Fraunces, serif"></label>
+<div style="display: flex; flex-direction: column; gap: 8px">
+  <span style="font-size: 13px; color: #a9aac4">Ne kadar eminsin?</span>
+  <div style="display: flex; gap: 10px">
+    <sc-for list="{{chips}}" as="c" hint-placeholder-count="3">
+      <button onClick="{{c.pick}}" style="flex: 1; height: 74px; border-radius: 14px; border: 1.5px solid {{c.edge}}; background: {{c.bg}}; color: {{c.ink}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer"><span style="font: italic 24px Fraunces, serif">{{c.x}}</span><span style="font: 500 11px Figtree, sans-serif">{{c.l}}</span></button>
+    </sc-for>
+  </div>
+</div>
+
+</main>
+<div style="padding: 0 20px 28px"><button style="width: 100%; height: 54px; border: 0; border-radius: 999px; background: #e2be6a; color: #1a1406; font: 600 17px Figtree, sans-serif">Niyet ettim, mühürle</button></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const q = "Bir çay bardağı kaç gram çay alır? Ağzına kadar dolu.";
+    const words = q.split(' ').map((t, i) => ({ t, d: (0.15 + i * 0.09) + 's' }));
+    const p = this.state && this.state.p != null ? this.state.p : 1;
+    const chips = [['1x', 'Temkinli'], ['2x', 'Eminim'], ['3x', 'Çok eminim']].map(([x, l], i) => ({ x, l, edge: '#e2be6a', bg: i === p ? '#e2be6a' : 'transparent', ink: i === p ? '#1a1406' : '#f3eee2', pick: () => this.setState({ p: i }) }));
+    return { words, chips };
+  }
+}
+</script>
+</body>
+</html>

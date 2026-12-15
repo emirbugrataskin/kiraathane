@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Seçenek B: Kara tahta</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500&family=Figtree:wght@400;500;600&family=Martian+Mono:wght@400&family=Caveat:wght@500;700&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}
+@keyframes bWrite{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes bRing{from{stroke-dashoffset:0}to{stroke-dashoffset:276}}
+@keyframes bTick{0%,40%{stroke-dashoffset:30}55%,100%{stroke-dashoffset:0}}
+@keyframes bChip{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px) rotate(-3deg)}}
+@keyframes bDust{0%{opacity:0;transform:translate(0,0)}30%{opacity:.7}100%{opacity:0;transform:translate(14px,24px)}}
+.b-write{animation:bWrite 2.6s steps(48,end) both}
+.b-ring{stroke-dasharray:276;animation:bRing 45s linear infinite}
+.b-tick{stroke-dasharray:30;animation:bTick 5s ease-out infinite}
+.b-chip{animation:bChip 1.6s ease-in-out infinite}
+.b-dust{animation:bDust 1.8s ease-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="width: 1280px; height: 880px; box-sizing: border-box; background: {{t.bg}}; color: {{t.ink}}; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="height: 72px; flex-shrink: 0; padding: 0 80px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid {{t.line}}">
+    <span style="display: inline-flex; align-items: center; gap: 8px; font-family: Sora, system-ui, sans-serif; font-size: 20px; letter-spacing: -0.035em">
+      <svg width="26" height="24" viewBox="0 12 32 29" fill="none" aria-hidden="true"><ellipse cx="16" cy="36.3" rx="15" ry="3.9" fill="#fff" stroke="#e4e2dc"></ellipse><ellipse cx="16" cy="36.3" rx="11" ry="2.7" fill="none" stroke="#d1252c" stroke-width="1.6" stroke-dasharray="3 1.6"></ellipse><path d="M10.2 17.5h11.6c-.5 2.3-2 3.7-2 6.3 0 3.4 3 4.8 3 8.7a2 2 0 0 1-2 2h-9.6a2 2 0 0 1-2-2c0-3.9 3-5.3 3-8.7 0-2.6-1.5-4-2-6.3z" fill="#c4541c"></path><path d="M9 13h14c0 5-3 6.5-3 10.8 0 3.7 3.2 5 3.2 9a2.7 2.7 0 0 1-2.7 2.7h-9A2.7 2.7 0 0 1 8.8 32.8c0-4 3.2-5.3 3.2-9C12 19.5 9 18 9 13z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+      Kıraathane
+    </span>
+    <span style="display: flex; align-items: center; gap: 16px; font-size: 14px">
+      <span>Tahmin Pokeri</span><span style="color: {{t.muted}}">Soru 3/8</span>
+      <span style="font-family: 'Martian Mono', monospace">2.100 puan</span>
+    </span>
+    <span style="font-size: 14px; color: {{t.muted}}">Ses kapalı</span>
+  </header>
+
+  <main style="flex: 1; padding: 40px 80px 48px; display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 32px">
+    <section style="background: #6b4423; border-radius: 20px; padding: 14px; display: flex">
+      <div style="flex: 1; background: #22302a; border-radius: 10px; padding: 36px 40px; display: flex; flex-direction: column; gap: 22px; color: #f1efe6; position: relative">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 24px">
+          <div style="display: flex; flex-direction: column; gap: 8px">
+            <span style="font-family: Caveat, cursive; font-size: 24px; color: #c9d1c4">3. soru · sayıyla tahmin</span>
+            <p class="b-write" style="margin: 0; font-family: Caveat, cursive; font-weight: 700; font-size: 46px; line-height: 1.08">Bir çay bardağı kaç gram çay alır? Dolu bardak, ağzına kadar.</p>
+          </div>
+          <div style="position: relative; width: 100px; height: 100px; flex-shrink: 0">
+            <svg width="100" height="100" viewBox="0 0 100 100" fill="none" role="img" aria-label="31 saniye kaldı">
+              <circle cx="50" cy="50" r="44" stroke="rgba(241,239,230,.18)" stroke-width="5"></circle>
+              <circle class="b-ring" cx="50" cy="50" r="44" stroke="#f1efe6" stroke-width="5" stroke-linecap="round" transform="rotate(-90 50 50)"></circle>
+            </svg>
+            <span style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; font-family: Caveat, cursive; font-weight: 700; font-size: 38px">31</span>
+          </div>
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <label for="bGuess" style="font-family: Caveat, cursive; font-size: 26px; color: #c9d1c4">Tahminin (gram)</label>
+          <input id="bGuess" value="110" style="height: 72px; box-sizing: border-box; background: transparent; border: 0; border-bottom: 3px dashed rgba(241,239,230,.55); color: #f1efe6; font-family: Caveat, cursive; font-weight: 700; font-size: 60px; padding: 0 4px">
+        </div>
+
+        <div style="display: flex; flex-direction: column; gap: 10px">
+          <span style="font-family: Caveat, cursive; font-size: 26px; color: #c9d1c4">Güven fişin</span>
+          <div style="display: flex; gap: 20px">
+            <sc-for list="{{chips}}" as="c" hint-placeholder-count="3">
+              <button onClick="{{c.pick}}" class="{{c.cls}}" style="width: 96px; height: 96px; border-radius: 999px; border: 6px dashed {{c.edge}}; background: {{c.fill}}; color: {{c.ink}}; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: Sora, system-ui, sans-serif; cursor: pointer">
+                <span style="font-size: 26px">{{c.x}}</span><span style="font: 500 12px Figtree, sans-serif">{{c.label}}</span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="margin-top: auto; display: flex; align-items: center; justify-content: space-between">
+          <span style="font-family: Caveat, cursive; font-size: 22px; color: #c9d1c4">Süre bitince tahta silinir, cevap tebeşirle yazılır.</span>
+          <button style="height: 52px; padding: 0 28px; border: 0; border-radius: 2px; background: {{t.accent}}; color: {{t.accentInk}}; font: 500 16px Figtree, sans-serif">Tahmini kilitle</button>
+        </div>
+        <div style="position: absolute; right: 56px; bottom: -6px; width: 120px; height: 12px; background: #e9e4d6; border-radius: 3px"></div>
+        <span class="b-dust" style="position: absolute; right: 120px; bottom: 6px; width: 4px; height: 4px; border-radius: 9px; background: #f1efe6"></span>
+        <span class="b-dust" style="position: absolute; right: 90px; bottom: 8px; width: 3px; height: 3px; border-radius: 9px; background: #f1efe6; animation-delay: .7s"></span>
+      </div>
+    </section>
+
+    <aside style="background: {{t.raised}}; border-radius: 20px; padding: 24px; display: flex; flex-direction: column; gap: 16px">
+      <h2 style="margin: 0; font-family: Sora, system-ui, sans-serif; font-weight: 400; font-size: 22px; letter-spacing: -0.03em">Kim kilitledi</h2>
+      <sc-for list="{{players}}" as="p" hint-placeholder-count="5">
+        <div style="display: flex; align-items: center; gap: 12px; height: 44px; border-bottom: 1px solid {{t.line}}">
+          <span style="width: 28px; height: 28px; border-radius: 999px; background: {{p.color}}; color: #0f1f10; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600">{{p.initial}}</span>
+          <span style="flex: 1">{{p.name}}</span>
+          <sc-if value="{{p.done}}" hint-placeholder-val="{{ true }}">
+            <svg width="26" height="20" viewBox="0 0 26 20" fill="none" aria-label="Kilitledi" role="img"><path class="b-tick" style="animation-delay: {{p.delay}}" d="M3 11l6 6L23 3" stroke="{{t.accent}}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+          </sc-if>
+          <sc-if value="{{p.waiting}}" hint-placeholder-val="{{ false }}">
+            <span style="font-size: 13px; color: {{t.muted}}">düşünüyor</span>
+          </sc-if>
+        </div>
+      </sc-for>
+      <p style="margin: 0; font-size: 14px; line-height: 1.5; color: {{t.muted}}">Tahta, çay ocağının üstündeki kara tahta. Puan tablosu da aynı tahtada kalır, böylece oyun ile skor tek bir yer olur.</p>
+    </aside>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"palet":{"editor":"enum","options":["Çuha","Demli çay","Çini","Lokum"],"default":"Çuha"},"$preview":{"width":1280,"height":880}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const T = {
+      'Çuha': { bg: '#0f1f10', raised: '#162a17', ink: '#ffffff', muted: '#9aa39a', line: 'rgba(255,255,255,0.12)', accent: '#c6f19d', accentInk: '#0f1f10' },
+      'Demli çay': { bg: '#1a0e0a', raised: '#26150f', ink: '#fbefe1', muted: '#c2a995', line: 'rgba(251,239,225,0.13)', accent: '#f0a04b', accentInk: '#1a0e0a' },
+      'Çini': { bg: '#0b1830', raised: '#12233f', ink: '#f4f7fb', muted: '#9fb2cc', line: 'rgba(244,247,251,0.13)', accent: '#5fd4c4', accentInk: '#0b1830' },
+      'Lokum': { bg: '#f7efe3', raised: '#efe3d1', ink: '#2b1d16', muted: '#6e5a4c', line: 'rgba(43,29,22,0.14)', accent: '#9cc94a', accentInk: '#1f2a10' }
+    };
+    const t = T[this.props.palet] || T['Çuha'];
+    const picked = (this.state && this.state.chip) || 1;
+    const chips = [[0, '1x', 'Temkinli'], [1, '2x', 'Eminim'], [2, '3x', 'Çok eminim']].map(([i, x, label]) => ({
+      x, label, pick: () => this.setState({ chip: i }), cls: i === picked ? 'b-chip' : '',
+      fill: i === picked ? '#d1252c' : 'transparent', edge: i === picked ? '#ffffff' : 'rgba(241,239,230,.5)', ink: '#f1efe6'
+    }));
+    const ps = [['Emir', '#ff8a70', true], ['Ayşe', '#6db7ff', true], ['Can', '#f2b84b', false], ['Deniz', '#5fd3b0', true], ['Selin', '#ff9ec0', false]];
+    return {
+      t, chips,
+      players: ps.map(([name, color, done], i) => ({ name, color, done, waiting: !done, initial: name[0], delay: (i * 0.4) + 's' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

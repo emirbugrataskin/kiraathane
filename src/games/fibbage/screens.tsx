@@ -1,4 +1,7 @@
 import { useEffect } from 'react';
+import { OkeyHeart } from '../../ui/okey';
+import { okeyTone } from '../../ui/okeyTone';
+import { TavlaMoment } from '../../ui/Tavla';
 import { playCorrect } from '../../app/sound';
 import { Avatar } from '../../ui/Avatar';
 import { Countdown, TimeBar } from '../../ui/Countdown';
@@ -148,6 +151,7 @@ export function FibbagePlayerScreen({ pub, priv, me, players, dispatch, clock }:
           ) : null}
           {reveal.points ? (
             <>
+              {priv ? <TavlaMoment key={`t${pub.round}`} win={found} /> : null}
               {line ? <p className="font-medium">{line}</p> : null}
               <PointRows points={reveal.points} players={players} me={me} />
             </>
@@ -165,7 +169,7 @@ export function FibbagePlayerScreen({ pub, priv, me, players, dispatch, clock }:
   if (pub.phase === 'vote') {
     const options = pub.options.map((o) => ({
       id: o.id,
-      content: <span className="font-medium">{o.text}</span>,
+      content: o.text,
       disabled: o.id === priv?.own,
       ...(o.id === priv?.own ? { note: 'Senin yalanın' } : {}),
     }));
@@ -186,7 +190,7 @@ export function FibbagePlayerScreen({ pub, priv, me, players, dispatch, clock }:
           ) : picked ? (
             <Locked>Seçimin kilitlendi: {picked.text}. Diğerleri bekleniyor.</Locked>
           ) : (
-            <VotePhase key={pub.round} legend="Hangisi gerçek?" options={options} onVote={(option) => dispatch({ type: 'vote', option })} />
+            <VotePhase key={pub.round} legend="Hangisi gerçek? Bir taş çek." layout="okey" submitLabel="Taşı at!" options={options} onVote={(option) => dispatch({ type: 'vote', option })} />
           )}
         </div>
         <DoneList players={inGame} done={pub.voted} label="Kimler seçti" />
@@ -257,10 +261,16 @@ export function FibbageStageScreen({ pub, players, clock }: StageScreenProps<Fib
       <TimeBar startedAt={pub.startedAt} deadline={pub.deadline} clock={clock} />
       {pub.phase === 'vote' ? (
         <>
-          <ul className="grid gap-3 sm:grid-cols-2">
-            {pub.options.map((o) => (
-              <li key={o.id} className="animate-pop rounded-md border border-line-strong px-6 py-4 font-display text-h3 tracking-[-0.035em]">
-                {o.text}
+          <ul className="okey-rack grid gap-4 sm:grid-cols-[repeat(auto-fit,minmax(200px,1fr))]">
+            {pub.options.map((o, i) => (
+              <li key={o.id} className={`okey okey-choice okey--${okeyTone(i)} animate-pop`} style={{ animationDelay: `${i * 90}ms`, cursor: 'default' }}>
+                <span className="okey__face" aria-hidden="true">
+                  {i + 1}
+                </span>
+                <span className="okey-choice__text font-display text-h3">{o.text}</span>
+                <span className="okey__dimple" aria-hidden="true">
+                  <OkeyHeart />
+                </span>
               </li>
             ))}
           </ul>

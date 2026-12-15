@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Büyücü: doğru cevap anı</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Figtree:wght@400;500;600&family=Martian+Mono&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}
+@keyframes bsFlip{0%{transform:rotateY(180deg)}100%{transform:rotateY(0)}}
+@keyframes bsRise{0%,40%{transform:translateY(0) scale(1)}100%{transform:translateY(-24px) scale(1.08)}}
+@keyframes bsSmoke{0%,45%{opacity:1;filter:blur(0)}100%{opacity:.25;filter:blur(3px);transform:translateY(10px)}}
+@keyframes bsRays{to{transform:rotate(360deg)}}
+@keyframes bsLine{from{stroke-dashoffset:400}to{stroke-dashoffset:0}}
+@keyframes bsDust{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-70px)}}
+.bs-flip{animation:bsFlip .9s cubic-bezier(.2,.8,.2,1) both;backface-visibility:hidden}
+.bs-rise{animation:bsRise 1.8s cubic-bezier(.2,.8,.2,1) both}
+.bs-smoke{animation:bsSmoke 2s ease-out both}
+.bs-rays{animation:bsRays 18s linear infinite;transform-origin:50% 50%}
+.bs-line{stroke-dasharray:400;animation:bsLine 1.2s ease-out 1.6s both}
+.bs-dust{animation:bsDust 2.4s ease-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="width: 1280px; height: 880px; box-sizing: border-box; background: #0c0f1f; color: #f3eee2; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+  <header style="height: 72px; flex-shrink: 0; padding: 0 64px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #2a2f52">
+    <span style="display: inline-flex; align-items: center; gap: 8px; font-family: Fraunces, serif; font-style: italic; font-size: 23px">
+      <svg width="26" height="24" viewBox="0 12 32 29" fill="none" aria-hidden="true"><ellipse cx="16" cy="36.3" rx="15" ry="3.9" fill="#fff" stroke="#e4e2dc"></ellipse><ellipse cx="16" cy="36.3" rx="11" ry="2.7" fill="none" stroke="#d1252c" stroke-width="1.6" stroke-dasharray="3 1.6"></ellipse><path d="M10.2 17.5h11.6c-.5 2.3-2 3.7-2 6.3 0 3.4 3 4.8 3 8.7a2 2 0 0 1-2 2h-9.6a2 2 0 0 1-2-2c0-3.9 3-5.3 3-8.7 0-2.6-1.5-4-2-6.3z" fill="#c4541c"></path><path d="M9 13h14c0 5-3 6.5-3 10.8 0 3.7 3.2 5 3.2 9a2.7 2.7 0 0 1-2.7 2.7h-9A2.7 2.7 0 0 1 8.8 32.8c0-4 3.2-5.3 3.2-9C12 19.5 9 18 9 13z" stroke="#e2be6a" stroke-width="1.5" stroke-linejoin="round"></path></svg>
+      Kıraathane
+    </span>
+    <span style="font-size: 14px">Yalancı <span style="color: #a9aac4">· Fal açıldı</span></span>
+    <span style="font-size: 14px; color: #a9aac4">Ses kapalı</span>
+  </header>
+  <main style="flex: 1; padding: 40px 64px; display: flex; flex-direction: column; gap: 22px; align-items: center">
+    <p style="margin: 0; font-family: Fraunces, serif; font-style: italic; font-size: 34px; text-align: center">Fal açıldı: <span style="color: #e2be6a">tilki</span> gerçekti.</p>
+    <div style="position: relative; width: 1100px; height: 380px">
+      <svg class="bs-rays" width="380" height="380" viewBox="0 0 380 380" aria-hidden="true" style="position: absolute; left: 150px; top: 0; opacity: .35"><g stroke="#e2be6a" stroke-width="2"><path d="M190 0v80M190 300v80M0 190h80M300 190h80M56 56l56 56M268 268l56 56M324 56l-56 56M112 268l-56 56"></path></g></svg>
+      <sc-for list="{{cards}}" as="c" hint-placeholder-count="4">
+        <div class="{{c.wrap}}" style="position: absolute; left: {{c.x}}px; top: 50px; width: 200px; height: 290px; animation-delay: {{c.d}}">
+          <div class="bs-flip" style="width: 100%; height: 100%; border-radius: 16px; background: {{c.bg}}; color: {{c.ink}}; border: 2px solid {{c.edge}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 18px; box-sizing: border-box; text-align: center; animation-delay: {{c.fd}}">
+            <span style="font-family: Fraunces, serif; font-style: italic; font-size: 18px; color: {{c.sub}}">{{c.n}}</span>
+            <span style="font-family: Fraunces, serif; font-size: 30px; line-height: 1.1">{{c.text}}</span>
+            <span style="font-size: 13px; color: {{c.sub}}">{{c.who}}</span>
+          </div>
+        </div>
+      </sc-for>
+      <sc-for list="{{dust}}" as="g" hint-placeholder-count="8">
+        <span class="bs-dust" style="position: absolute; left: {{g.x}}px; top: {{g.y}}px; width: 5px; height: 5px; border-radius: 9px; background: #e2be6a; animation-delay: {{g.d}}"></span>
+      </sc-for>
+    </div>
+    <div style="display: flex; gap: 40px; align-items: center; padding: 18px 28px; border: 1px solid #2a2f52; border-radius: 999px">
+      <span style="font-size: 15px">Emir · <b style="font-family: 'Martian Mono', monospace; font-weight: 400; color: #e2be6a">+1.000</b> doğruyu buldu</span>
+      <span style="font-size: 15px">Can · <b style="font-family: 'Martian Mono', monospace; font-weight: 400; color: #5fd4c4">+500</b> Ayşe’yi yalanına kandırdı</span>
+      <span style="font-size: 15px; color: #a9aac4">Yalanlar dumana dönüşüp söner</span>
+    </div>
+  </main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":880}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const data = [['I', 'kırmızı panda', 'Ayşe’nin yalanı · 1 kişi kandı', false], ['II', 'tilki', 'Gerçek · Emir buldu', true], ['III', 'ateş böceği', 'Can’ın yalanı · Ayşe kandı', false], ['IV', 'kızıl kurt', 'Kıraathane’nin yalanı', false]];
+    const xs = [0, 190, 520, 820];
+    return {
+      cards: data.map(([n, text, who, truth], i) => ({ n, text, who, x: [0, 240, 520, 800][i], d: '0s', fd: (i * 0.15) + 's',
+        wrap: truth ? 'bs-rise' : 'bs-smoke', bg: truth ? '#fff1d6' : '#1a1f38', ink: truth ? '#1a1430' : '#f3eee2', edge: truth ? '#e2be6a' : '#2a2f52', sub: truth ? '#6b5a3a' : '#a9aac4' })),
+      dust: Array.from({ length: 8 }, (_, i) => ({ x: 260 + (i * 23) % 170, y: 300 - (i % 3) * 30, d: (i * 0.3) + 's' }))
+    };
+  }
+}
+</script>
+</body>
+</html>

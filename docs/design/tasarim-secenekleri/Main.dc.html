@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Kıraathane renk paleti adayları</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500&family=Figtree:wght@400;500;600&family=Martian+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:#c6f19d}a:hover{color:#fff}
+@keyframes kdBar{from{transform:scaleX(1)}to{transform:scaleX(.08)}}
+@keyframes kdDeal{0%{transform:translateY(-24px) rotate(-5deg);opacity:0}60%{transform:translateY(3px) rotate(1deg);opacity:1}100%{transform:none}}
+@keyframes kdSteam{0%{opacity:0;transform:translateY(4px)}50%{opacity:.8}100%{opacity:0;transform:translateY(-6px)}}
+.kd-bar{transform-origin:left center;animation:kdBar 9s linear infinite}
+.kd-deal{animation:kdDeal .7s cubic-bezier(.2,.8,.2,1) both}
+.kd-steam{animation:kdSteam 2.4s ease-in-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 1160px; box-sizing: border-box; padding: 64px; background: #0b140c; color: #ffffff; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; gap: 40px">
+  <div style="display: flex; flex-direction: column; gap: 12px; max-width: 900px">
+    <p style="margin: 0; font-size: 14px; color: #9aa39a">Seçenekler · 15 Aralık</p>
+    <h1 style="margin: 0; font-family: Sora, system-ui, sans-serif; font-weight: 400; font-size: 56px; line-height: 1.05; letter-spacing: -0.035em">Kıraathane için renk paleti adayları</h1>
+    <p style="margin: 0; font-size: 18px; line-height: 1.5; color: #c9d0c9">Soldaki bugünkü çuha yeşili. Yanındaki üçü yeni adaylar. Her kartta aynı Pasaparola sorusu o paletle çizildi; birini seçince bütün ekranlar ona geçer. Çay tabağı (beyaz, kırmızı dilim, altın motif) her paletle kalır.</p>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px">
+    <sc-for list="{{palettes}}" as="p" hint-placeholder-count="4">
+      <article style="display: flex; flex-direction: column; gap: 16px">
+        <div style="display: flex; flex-direction: column; gap: 4px">
+          <h2 style="margin: 0; font-family: Sora, system-ui, sans-serif; font-weight: 400; font-size: 26px; letter-spacing: -0.03em">{{p.name}}</h2>
+          <p style="margin: 0; font-size: 14px; color: #9aa39a">{{p.tag}}</p>
+        </div>
+
+        <div style="border-radius: 16px; overflow: hidden; background: {{p.bg}}; border: 1px solid {{p.line}}; display: flex; flex-direction: column">
+          <div style="height: 48px; padding: 0 16px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid {{p.line}}">
+            <span style="display: inline-flex; align-items: center; gap: 8px; font-family: Sora, system-ui, sans-serif; font-size: 16px; letter-spacing: -0.03em; color: {{p.ink}}">
+              <svg width="22" height="20" viewBox="0 12 32 29" fill="none" aria-hidden="true">
+                <ellipse cx="16" cy="36.3" rx="15" ry="3.9" fill="#ffffff" stroke="#e4e2dc"></ellipse>
+                <ellipse cx="16" cy="36.3" rx="11" ry="2.7" fill="none" stroke="#d1252c" stroke-width="1.6" stroke-dasharray="3 1.6"></ellipse>
+                <path d="M10.2 17.5h11.6c-.5 2.3-2 3.7-2 6.3 0 3.4 3 4.8 3 8.7a2 2 0 0 1-2 2h-9.6a2 2 0 0 1-2-2c0-3.9 3-5.3 3-8.7 0-2.6-1.5-4-2-6.3z" fill="{{p.tea}}"></path>
+                <path d="M9 13h14c0 5-3 6.5-3 10.8 0 3.7 3.2 5 3.2 9a2.7 2.7 0 0 1-2.7 2.7h-9A2.7 2.7 0 0 1 8.8 32.8c0-4 3.2-5.3 3.2-9C12 19.5 9 18 9 13z" stroke="{{p.ink}}" stroke-width="1.5" stroke-linejoin="round"></path>
+              </svg>
+              Kıraathane
+            </span>
+            <span style="font-family: 'Martian Mono', monospace; font-size: 13px; color: {{p.ink}}">14 sn</span>
+          </div>
+
+          <div style="padding: 20px 16px 24px; display: flex; flex-direction: column; gap: 14px">
+            <div style="display: flex; gap: 4px; flex-wrap: wrap">
+              <sc-for list="{{letters}}" as="l" hint-placeholder-count="8">
+                <span style="width: 24px; height: 24px; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-family: Sora, system-ui, sans-serif; border: 1px solid {{p.line}}; color: {{p.muted}}">{{l}}</span>
+              </sc-for>
+            </div>
+            <div class="kd-deal" style="background: {{p.paper}}; color: {{p.paperInk}}; border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 12px; border: 1px solid {{p.paperLine}}">
+              <span style="font-size: 12px; color: {{p.paperMuted}}">Soru 7/29 · K ile başlar</span>
+              <p style="margin: 0; font-family: Sora, system-ui, sans-serif; font-size: 17px; line-height: 1.25; letter-spacing: -0.02em">Kıraathanede çayı ocaktan masaya taşıyan kişi</p>
+              <div style="height: 4px; border-radius: 4px; background: {{p.paperLine}}; overflow: hidden">
+                <div class="kd-bar" style="height: 100%; background: {{p.paperInk}}"></div>
+              </div>
+              <div style="display: flex; gap: 8px">
+                <div style="flex: 1; height: 40px; border-radius: 8px; border: 1px solid {{p.paperLine}}; padding: 0 12px; display: flex; align-items: center; font-size: 14px; color: {{p.paperMuted}}">K ile başlar…</div>
+                <span style="height: 40px; padding: 0 14px; border-radius: 2px; background: {{p.paperInk}}; color: {{p.paper}}; display: inline-flex; align-items: center; font-size: 14px; font-weight: 500">Cevapla</span>
+              </div>
+            </div>
+            <span style="align-self: stretch; height: 44px; border-radius: 2px; background: {{p.accent}}; color: {{p.accentInk}}; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; font-weight: 500">Çaycııı!</span>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">
+          <sc-for list="{{p.swatches}}" as="s" hint-placeholder-count="6">
+            <div style="display: flex; flex-direction: column; gap: 4px">
+              <div style="height: 36px; border-radius: 8px; background: {{s.hex}}; border: 1px solid rgba(255,255,255,0.14)"></div>
+              <span style="font-size: 12px; color: #c9d0c9">{{s.name}}</span>
+              <span style="font-family: 'Martian Mono', monospace; font-size: 11px; color: #9aa39a">{{s.hex}}</span>
+            </div>
+          </sc-for>
+        </div>
+        <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #c9d0c9">{{p.note}}</p>
+      </article>
+    </sc-for>
+  </div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1160}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const P = [
+      { name: 'Bugünkü: Çuha', tag: 'Koyu yeşil masa örtüsü, tek limon yeşili vurgu', bg: '#0f1f10', ink: '#ffffff', muted: '#9aa39a', line: 'rgba(255,255,255,0.12)', accent: '#c6f19d', accentInk: '#0f1f10', paper: '#ffffff', paperInk: '#0f1f10', paperMuted: '#606c60', paperLine: '#dfe3df', tea: '#c4541c',
+        swatches: [['Çuha', '#0f1f10'], ['Yükselti', '#162a17'], ['Limon', '#c6f19d'], ['Kâğıt', '#ffffff'], ['Çay', '#c4541c'], ['Kayıp', '#ff9b87']],
+        note: 'Sakin ve okunaklı. Çay tabağının kırmızı-altını bu yeşille biraz yabancı kalıyor.' },
+      { name: 'Demli çay', tag: 'Maun masa, demli çay kehribarı, tabak kırmızısı', bg: '#1a0e0a', ink: '#fbefe1', muted: '#c2a995', line: 'rgba(251,239,225,0.13)', accent: '#f0a04b', accentInk: '#1a0e0a', paper: '#fbf3e6', paperInk: '#2a140c', paperMuted: '#7a5a46', paperLine: '#ead9c3', tea: '#d9661f',
+        swatches: [['Maun', '#1a0e0a'], ['Yükselti', '#26150f'], ['Kehribar', '#f0a04b'], ['Kaymak', '#fbf3e6'], ['Tabak kırmızı', '#c8322b'], ['Altın', '#c99a3c']],
+        note: 'En sıcak ve en “kıraathane” olanı. Çay tabağıyla aynı aileden, akşam ışığı hissi verir.' },
+      { name: 'Çini', tag: 'İznik mavisi zemin, turkuaz vurgu, mercan', bg: '#0b1830', ink: '#f4f7fb', muted: '#9fb2cc', line: 'rgba(244,247,251,0.13)', accent: '#5fd4c4', accentInk: '#0b1830', paper: '#f7f2e8', paperInk: '#0b1830', paperMuted: '#5b6a80', paperLine: '#e3dccd', tea: '#c4541c',
+        swatches: [['Lacivert', '#0b1830'], ['Yükselti', '#12233f'], ['Turkuaz', '#5fd4c4'], ['Fildişi', '#f7f2e8'], ['Kobalt', '#2a5bd7'], ['Mercan', '#ff8a6b']],
+        note: 'Ferah ve canlı. Zoom ekran paylaşımında en net okunan; kırmızı tabak mavi zeminde çok güzel parlar.' },
+      { name: 'Lokum', tag: 'Açık tema: kaymak zemin, fıstık yeşili, gül lokumu', bg: '#f7efe3', ink: '#2b1d16', muted: '#6e5a4c', line: 'rgba(43,29,22,0.14)', accent: '#9cc94a', accentInk: '#1f2a10', paper: '#ffffff', paperInk: '#2b1d16', paperMuted: '#6e5a4c', paperLine: '#ecdfcf', tea: '#c4541c',
+        swatches: [['Kaymak', '#f7efe3'], ['Yükselti', '#efe3d1'], ['Fıstık', '#9cc94a'], ['Kâğıt', '#ffffff'], ['Gül lokumu', '#f2a5b8'], ['Kahve', '#2b1d16']],
+        note: 'Gündüz, açık ofis ışığına uygun ve en neşelisi. Koyu temayı seçenek olarak tutup bunu ekleyebiliriz.' }
+    ];
+    return {
+      letters: ['A', 'B', 'C', 'Ç', 'D', 'E', 'F', 'G', 'H', 'I', 'K'],
+      palettes: P.map((p) => ({ ...p, swatches: p.swatches.map(([name, hex]) => ({ name, hex })) }))
+    };
+  }
+}
+</script>
+</body>
+</html>

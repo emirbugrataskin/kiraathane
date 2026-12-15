@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>Büyücü web · Kim Söyledi?</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;1,9..144,400&family=Figtree:wght@400;500;600;700&family=Martian+Mono&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+a{color:inherit}
+@keyframes mbWord{0%{filter:blur(8px);opacity:0;transform:translateY(8px)}100%{filter:blur(0);opacity:1;transform:none}}
+@keyframes mbDrain{from{transform:scaleX(1)}to{transform:scaleX(.1)}}
+@keyframes mbFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes mbFlip{0%{transform:rotateY(180deg)}100%{transform:none}}
+@keyframes mbCup{0%{transform:translateY(0) rotate(0)}35%{transform:translateY(-30px) rotate(180deg)}60%{transform:rotate(180deg)}100%{transform:translate(90px,-140px) rotate(200deg);opacity:0}}
+@keyframes mbShow{0%,62%{opacity:0}100%{opacity:1}}
+@keyframes mbGold{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-50px)}}
+.mb-word{display:inline-block;animation:mbWord .8s ease-out both}
+.mb-drain{transform-origin:left center;animation:mbDrain 30s linear infinite}
+.mb-float{animation:mbFloat 4s ease-in-out infinite}
+.mb-card{transition:transform .7s cubic-bezier(.2,.8,.2,1);transform-style:preserve-3d}
+.mb-cup{transform-box:fill-box;transform-origin:50% 50%;animation:mbCup 3s cubic-bezier(.4,.1,.2,1) both}
+.mb-show{animation:mbShow 3.2s ease-out both}
+.mb-gold{animation:mbGold 2.4s ease-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 1280px; height: 880px; box-sizing: border-box; background: #0c0f1f; color: #f3eee2; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; overflow: hidden">
+<svg width="1280" height="16" aria-hidden="true" style="display:block;flex-shrink:0"><defs><pattern id="mc" width="32" height="16" patternUnits="userSpaceOnUse"><rect width="32" height="16" fill="#f3ead6"></rect><path d="M16 1l4 7-4 7-4-7z" fill="#1f4fa8"></path><circle cx="16" cy="8" r="1.8" fill="#d1252c"></circle><path d="M0 8l4-4v8zM32 8l-4-4v8z" fill="#2aa198"></path></pattern></defs><rect width="1280" height="16" fill="url(#mc)"></rect></svg>
+<header style="height: 64px; flex-shrink: 0; padding: 0 64px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #2a2f52">
+  <span style="display: inline-flex; align-items: center; gap: 8px; font-family: Fraunces, serif; font-style: italic; font-size: 23px"><svg width="26" height="24" viewBox="0 12 32 29" fill="none" aria-hidden="true"><ellipse cx="16" cy="36.3" rx="15" ry="3.9" fill="#fff"></ellipse><ellipse cx="16" cy="36.3" rx="11" ry="2.7" fill="none" stroke="#d1252c" stroke-width="1.6" stroke-dasharray="3 1.6"></ellipse><path d="M10.2 17.5h11.6c-.5 2.3-2 3.7-2 6.3 0 3.4 3 4.8 3 8.7a2 2 0 0 1-2 2h-9.6a2 2 0 0 1-2-2c0-3.9 3-5.3 3-8.7 0-2.6-1.5-4-2-6.3z" fill="#c4541c"></path><path d="M9 13h14c0 5-3 6.5-3 10.8 0 3.7 3.2 5 3.2 9a2.7 2.7 0 0 1-2.7 2.7h-9A2.7 2.7 0 0 1 8.8 32.8c0-4 3.2-5.3 3.2-9C12 19.5 9 18 9 13z" stroke="#e2be6a" stroke-width="1.8" stroke-linejoin="round"></path></svg>Kıraathane</span>
+  <span style="font-size: 14px">Kim Söyledi? <span style="color: #a9aac4">· retro ısınması</span> <span style="font-family: 'Martian Mono', monospace; color: #e2be6a; margin-left: 10px">1.250 puan</span></span>
+  <span style="font-size: 14px; color: #a9aac4">Ses kapalı</span>
+</header>
+<div style="height: 3px; background: #2a2f52"><div class="mb-drain" style="height: 100%; background: #e2be6a"></div></div>
+<main style="flex: 1; padding: 40px 64px 36px; display: flex; flex-direction: column; gap: 28px; align-items: center">
+<div style="width: 860px; display: flex; flex-direction: column; gap: 26px">
+<div style="position: relative; border: 1.5px solid #e2be6a; border-radius: 6px; padding: 26px 32px; background: #12162c">
+  <span style="position: absolute; left: -9px; top: -9px; width: 14px; height: 14px; background: #e2be6a; transform: rotate(45deg)"></span><span style="position: absolute; right: -9px; top: -9px; width: 14px; height: 14px; background: #e2be6a; transform: rotate(45deg)"></span><span style="position: absolute; left: -9px; bottom: -9px; width: 14px; height: 14px; background: #e2be6a; transform: rotate(45deg)"></span><span style="position: absolute; right: -9px; bottom: -9px; width: 14px; height: 14px; background: #e2be6a; transform: rotate(45deg)"></span>
+  <span style="font-size: 14px; color: #e2be6a">Bu sözü sprintte kim söyledi?</span>
+  <p style="margin: 10px 0 0; font-family: Fraunces, serif; font-style: italic; font-size: 36px; line-height: 1.18"><sc-for list="{{words}}" as="w" hint-placeholder-count="12"><span class="mb-word" style="animation-delay: {{w.d}}">{{w.t}}&nbsp;</span></sc-for></p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px">
+  <sc-for list="{{people}}" as="p" hint-placeholder-count="4">
+    <button onClick="{{p.pick}}" style="all: unset; cursor: pointer; height: 150px; border-radius: 16px; border: 1.5px solid {{p.edge}}; background: {{p.bg}}; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px">
+      <svg width="40" height="50" viewBox="0 0 32 40" aria-hidden="true"><path d="M10.2 17.5h11.6c-.5 2.3-2 3.7-2 6.3 0 3.4 3 4.8 3 8.7a2 2 0 0 1-2 2h-9.6a2 2 0 0 1-2-2c0-3.9 3-5.3 3-8.7 0-2.6-1.5-4-2-6.3z" fill="{{p.tea}}"></path><path d="M9 13h14c0 5-3 6.5-3 10.8 0 3.7 3.2 5 3.2 9a2.7 2.7 0 0 1-2.7 2.7h-9A2.7 2.7 0 0 1 8.8 32.8c0-4 3.2-5.3 3.2-9C12 19.5 9 18 9 13z" fill="none" stroke="#e2be6a" stroke-width="1.6"></path></svg>
+      <span style="font: 22px Fraunces, serif">{{p.name}}</span>
+    </button>
+  </sc-for>
+</div>
+</div>
+<div style="width: 860px; margin-top: auto; display: flex; align-items: center; justify-content: space-between; gap: 20px">
+<div style="display: flex; align-items: flex-end; gap: 12px; padding: 8px 16px 6px; border-radius: 999px; background: linear-gradient(90deg, #e9e4f2, #d8eef0, #f3e7d8, #e9e4f2)">
+  <sc-for list="{{tray}}" as="p" hint-placeholder-count="5"><div style="display: flex; flex-direction: column; align-items: center"><svg width="22" height="28" viewBox="0 0 32 40" aria-hidden="true"><path d="M10.2 17.5h11.6c-.5 2.3-2 3.7-2 6.3 0 3.4 3 4.8 3 8.7a2 2 0 0 1-2 2h-9.6a2 2 0 0 1-2-2c0-3.9 3-5.3 3-8.7 0-2.6-1.5-4-2-6.3z" fill="{{p.tea}}"></path><path d="M9 13h14c0 5-3 6.5-3 10.8 0 3.7 3.2 5 3.2 9a2.7 2.7 0 0 1-2.7 2.7h-9A2.7 2.7 0 0 1 8.8 32.8c0-4 3.2-5.3 3.2-9C12 19.5 9 18 9 13z" fill="none" stroke="#1a1430" stroke-width="1.8"></path></svg><span style="font-size: 11px; font-weight: 600; color: #1a1430">{{p.name}}</span></div></sc-for>
+</div>
+<span style="font-size: 14px; color: #a9aac4">Seçtiğinin bardağı dolar.</span>
+<button style="height: 54px; padding: 0 28px; border: 0; border-radius: 999px; background: #e2be6a; color: #1a1406; font: 600 17px Figtree, sans-serif">Mühürle</button>
+</div>
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1280,"height":880}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const q = "“Bu sprintte cuma günü deploy yapan, çayları ısmarlar.”";
+    const words = q.split(' ').map((t, i) => ({ t, d: (0.15 + i * 0.09) + 's' }));
+    const tray = [['Emir', 1], ['Ayşe', 1], ['Can', 0], ['Deniz', 1], ['Selin', 0]].map(([name, d]) => ({ name, tea: d ? '#c4541c' : 'transparent' }));
+    const s = this.state && this.state.s != null ? this.state.s : 2;
+    const people = ['Ayşe', 'Can', 'Deniz', 'Selin'].map((name, i) => ({ name, tea: i === s ? '#c4541c' : 'transparent', edge: i === s ? '#e2be6a' : '#2a2f52', bg: i === s ? '#1a1f38' : 'transparent', pick: () => this.setState({ s: i }) }));
+    return { words, tray, people };
+  }
+}
+</script>
+</body>
+</html>
