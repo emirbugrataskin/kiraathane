@@ -88,6 +88,7 @@ Components read CSS variables (`--bg`, `--card`, `--ink`, `--muted`, `--action`,
 - `VotePhase layout="okey"` (`src/games/shared/phases.tsx`): answer choices as big okey tiles on a rack.
 - `TavlaMoment` (`src/ui/Tavla.tsx`): dice roll plus DÜŞEŞ / MARS stamp on a round's reveal.
 - `BardakBey` (`src/ui/BardakBey.tsx`): the mascot, sways and steams.
+- `TimeBar` (`src/ui/Countdown.tsx`): the çaycı timer. The tea boy walks the bar with two glasses on his tray as time runs out, hurries (and the tray wobbles) for the last five seconds, and stops at zero.
 - Rewards, avatars, countdowns, Notices, CayRain, TabakLoader: unchanged in role.
 
 ### Game scenes

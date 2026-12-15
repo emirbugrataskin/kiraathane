@@ -892,3 +892,66 @@
   border-bottom: var(--edge);
   transform: rotate(45deg);
 }
+
+/* The çaycı timer: the tea boy walks the time bar with his tray. */
+.cayci-track {
+  position: relative;
+  width: 100%;
+  padding-top: 46px;
+}
+.cayci-track__bar {
+  height: 8px;
+  overflow: hidden;
+  border: 2px solid var(--color-ink);
+  border-radius: 999px;
+  background: var(--color-surface);
+}
+.cayci {
+  position: absolute;
+  top: -2px;
+  transform: translateX(-38px);
+  pointer-events: none;
+}
+.cayci__figure {
+  display: block;
+  overflow: visible;
+}
+.cayci__leg {
+  transform-box: view-box;
+  transform-origin: 28px 24px;
+}
+.cayci--walk .cayci__figure {
+  animation: cayci-bob 0.5s ease-in-out infinite;
+}
+.cayci--walk .cayci__leg--a {
+  animation: cayci-leg 0.5s ease-in-out infinite alternate;
+}
+.cayci--walk .cayci__leg--b {
+  animation: cayci-leg 0.5s ease-in-out infinite alternate-reverse;
+}
+.cayci--hurry .cayci__figure {
+  animation: cayci-bob 0.22s ease-in-out infinite;
+}
+.cayci--hurry .cayci__leg--a {
+  animation: cayci-leg 0.22s ease-in-out infinite alternate;
+}
+.cayci--hurry .cayci__leg--b {
+  animation: cayci-leg 0.22s ease-in-out infinite alternate-reverse;
+}
+.cayci--hurry .cayci__tray {
+  transform-box: view-box;
+  transform-origin: 28px 12px;
+  animation: cayci-wobble 0.44s ease-in-out infinite;
+}
+@keyframes cayci-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+@keyframes cayci-leg {
+  from { transform: rotate(-22deg); }
+  to { transform: rotate(22deg); }
+}
+@keyframes cayci-wobble {
+  0%, 100% { transform: rotate(-4deg); }
+  50% { transform: rotate(4deg); }
+}
