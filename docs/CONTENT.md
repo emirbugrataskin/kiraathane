@@ -7,6 +7,7 @@ Oyunların soruları ve görselleri `public/content/` altındadır. Soru eklemek
 | Pasaparola | `public/content/pasaparola.json` | 349 soru |
 | Tahmin Pokeri | `public/content/tahmin-pokeri.json` | 156 soru (53'ü `turkiye`) |
 | Yalancı | `public/content/fibbage.json` | 103 soru (31'i `turkiye`) |
+| İsim Şehir | `public/content/isim-sehir.json` | 5 sütunda yaklaşık 2.100 kelime |
 | Meme Quiplash | `public/content/memes/` (görseller ve `index.json`) | 14 görsel |
 | Ekipten Kim? | Dosya yok; bilgileri oyuncular masada yazar | |
 
@@ -56,6 +57,19 @@ Cevaplar karşılaştırılırken büyük/küçük harf, Türkçe karakter (`ı/
 - **Herkese uygundur.** Ekip içi şaka güzeldir; kimseyi hedef alan soru yazma.
 
 Varsayılan tur bütün alfabedir: A'dan Z'ye 29 harf, her harften bir soru. Bu yüzden **her kategoride her harften en az beş soru** bulunmalı: Ğ'de `contains`, diğer harflerde `starts` (denetim buna bakar). Şu an her harfte kategori başına altı soru var. Bir harfin sorusu azsa o harf sık sık aynı soruyla gelir; soru eklerken harfleri dengeli tut. Kelime bulması en zor harfler Ğ, I, J, Ö ve Ü'dür.
+
+## İsim Şehir
+
+Dosya bir soru listesi değil, **sistemin oylamasız kabul ettiği kelimelerdir**. Beş liste vardır: `isim`, `sehir` (il, ilçe, ülke ve dünya şehirleri), `hayvan`, `bitki` ve `unlu`.
+
+```json
+{ "categories": { "isim": ["Ahmet", "Ayşe"], "sehir": ["Adana"], "hayvan": ["Arı"], "bitki": ["Ayva"], "unlu": ["Ajda Pekkan"] } }
+```
+
+- Oyuncunun cevabı listede varsa (büyük/küçük harf, Türkçe karakter ve beş harften uzun kelimelerde tek harflik yazım hatası fark etmez) puan alır. Listede yoksa masaya oylamaya düşer: oyuncular "Geçer" ya da "Geçmez" der, eşitlikte en az bir "Geçer" varsa kabul edilir.
+- Bir kelime yalnızca listedeki **ilk harfi** turun harfiyse sayılır: C turunda "Corum" "Çorum" sayılmaz. `I` ve `İ` ayrı harflerdir; iki türlü yazılan kelimeyi ("Ihlamur" ve "İhlamur") iki kez yazabilirsin.
+- Oyun sonunda "Masanın öğrettiği kelimeler" kutusu masanın kabul ettiği kelimeleri gösterir; masa sahibi "Listeye eklemek için kopyala" ile JSON olarak alıp bu dosyaya ekleyebilir. Böylece liste her oyunla büyür.
+- Denetim (`npm run content:check`): boş ya da çok uzun kelime, aynı sütunda iki kez yazılmış kelime ve oynanan her harf için en az iki kelimesi olmayan sütun hata verir. Ğ ve J ile tur oynanmaz.
 
 ## Tahmin Pokeri
 
