@@ -26,6 +26,7 @@ const q = (letter: string, answer: string, extra: Partial<PasaQuestion> = {}): P
   letter,
   mode: 'starts',
   category: 'tech',
+  difficulty: 1,
   question: `${letter} ile başlayan deneme sorusu`,
   answers: [answer],
   ...extra,
@@ -37,7 +38,7 @@ const POOL: PasaQuestion[] = [
   q('A', 'Ankara', { category: 'general' }),
 ];
 
-const settings: PasaSettings = { questions: 3, secondsPerQuestion: 20, category: 'mixed' };
+const settings: PasaSettings = { questions: 3, secondsPerQuestion: 20, category: 'mixed', difficulty: 'mixed' };
 const ctx = (now: number) => ({ now, rng: createRng(7) });
 const start = (ids = ['a', 'b', 'c'], s = settings) => pasaStart(POOL, ids, s, ctx(0));
 const guess = (state: PasaState, playerId: string, text: string, now: number) => pasaReduce(state, { type: 'guess', text, playerId }, ctx(now));
@@ -66,9 +67,12 @@ describe('pasaparola: setup', () => {
     expect(pasaPublic(state).letters).toEqual(['A', 'İ', 'K']);
   });
 
-  it('respects the category and never asks for more questions than exist', () => {
-    const general = pickQuestions(POOL, { ...settings, category: 'general' }, createRng(1));
+  it('prefers the category, borrows only for letters it cannot fill, and never asks for more questions than exist', () => {
+    const general = pickQuestions(POOL, { ...settings, category: 'general', questions: 2 }, createRng(1));
     expect(general.map((x) => x.letter)).toEqual(['A', 'İ']);
+    // A letter the category has no question for is borrowed from another category.
+    const borrowed = pickQuestions(POOL, { ...settings, category: 'general' }, createRng(1));
+    expect(borrowed.map((x) => x.letter)).toEqual(['A', 'İ', 'K']);
     const few = pickQuestions(POOL, { ...settings, questions: 2 }, createRng(1));
     expect(few).toHaveLength(2);
     // Repeated letters are used only when the distinct ones run out.
@@ -143,8 +147,14 @@ describe('pasaparola: setup', () => {
   });
 
   it('clamps settings and validates actions', () => {
-    expect(parsePasaSettings({ questions: 999, secondsPerQuestion: 1, category: 'x' })).toEqual({ questions: 29, secondsPerQuestion: 8, category: 'mixed' });
-    expect(parsePasaSettings(null)).toEqual({ questions: 29, secondsPerQuestion: 20, category: 'mixed' });
+    expect(parsePasaSettings({ questions: 999, secondsPerQuestion: 1, category: 'x', difficulty: 'x' })).toEqual({
+      questions: 29,
+      secondsPerQuestion: 8,
+      category: 'mixed',
+      difficulty: 'mixed',
+    });
+    expect(parsePasaSettings(null)).toEqual({ questions: 29, secondsPerQuestion: 20, category: 'mixed', difficulty: 'mixed' });
+    expect(parsePasaSettings({ category: 'spor', difficulty: 'hard' })).toMatchObject({ category: 'spor', difficulty: 'hard' });
     expect(parsePasaAction({ type: 'guess', text: '  kafka  ' })).toEqual({ type: 'guess', text: 'kafka' });
     expect(parsePasaAction({ type: 'guess', text: '   ' })).toBeNull();
     expect(parsePasaAction({ type: 'guess', text: 5 })).toBeNull();

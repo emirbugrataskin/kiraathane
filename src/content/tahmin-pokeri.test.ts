@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import raw from '../../public/content/tahmin-pokeri.json';
 import { parseTahminContent, tahminQuestionProblems } from '../games/tahmin-pokeri/content';
+import { QUESTION_CATEGORIES } from '../games/shared/questionBank';
 import { normalizeTr } from '../lib/text';
 
 /**
@@ -15,11 +16,14 @@ describe('content: tahmin-pokeri.json', () => {
     expect(problems).toEqual([]);
   });
 
-  it('has at least 100 questions, with every category represented', () => {
+  it('has at least 250 questions, with every category and difficulty represented', () => {
     const questions = parseTahminContent(raw);
-    expect(questions.length).toBeGreaterThanOrEqual(100);
-    for (const category of ['tech', 'general', 'turkiye'] as const) {
+    expect(questions.length).toBeGreaterThanOrEqual(250);
+    for (const category of QUESTION_CATEGORIES) {
       expect(questions.filter((q) => q.category === category).length, category).toBeGreaterThanOrEqual(20);
+    }
+    for (const level of [1, 2, 3] as const) {
+      expect(questions.filter((q) => q.difficulty === level).length, `zorluk ${level}`).toBeGreaterThanOrEqual(40);
     }
   });
 

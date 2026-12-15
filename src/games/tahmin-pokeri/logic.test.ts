@@ -12,6 +12,7 @@ import {
   tahminAddPlayer,
   tahminInit,
   tahminPrivate,
+  pickTahminQuestions,
   tahminPublic,
   tahminReduce,
   tahminSetOnline,
@@ -22,6 +23,7 @@ import {
   type TahminSettings,
   type TahminState,
 } from './logic';
+import { questionKey } from '../shared/questionBank';
 
 const q = (answer: number, extra: Partial<TahminQuestion> = {}): TahminQuestion => ({
   question: `Cevabı ${answer} olan deneme sorusu`,
@@ -29,11 +31,12 @@ const q = (answer: number, extra: Partial<TahminQuestion> = {}): TahminQuestion 
   unit: 'adet',
   source: 'Deneme kaynağı',
   category: 'tech',
+  difficulty: 2,
   ...extra,
 });
 
 const POOL = [q(100), q(1000, { category: 'general' }), q(64)];
-const settings: TahminSettings = { questions: 3, secondsPerQuestion: 45, category: 'mixed' };
+const settings: TahminSettings = { questions: 3, secondsPerQuestion: 45, category: 'mixed', difficulty: 'mixed' };
 const ctx = (now: number) => ({ now, rng: createRng(11) });
 const start = (ids = ['a', 'b', 'c'], s = settings) => tahminStart(POOL, ids, s, ctx(0));
 const guess = (state: TahminState, playerId: string, value: number, chip: Chip, now: number) =>
@@ -69,8 +72,14 @@ describe('tahmin pokeri: content and input', () => {
   });
 
   it('clamps settings and validates actions', () => {
-    expect(parseTahminSettings({ questions: 99, secondsPerQuestion: 1, category: '?' })).toEqual({ questions: 20, secondsPerQuestion: 15, category: 'mixed' });
-    expect(parseTahminSettings(undefined)).toEqual({ questions: 8, secondsPerQuestion: 45, category: 'mixed' });
+    expect(parseTahminSettings({ questions: 99, secondsPerQuestion: 1, category: '?' })).toEqual({
+      questions: 20,
+      secondsPerQuestion: 15,
+      category: 'mixed',
+      difficulty: 'mixed',
+    });
+    expect(parseTahminSettings(undefined)).toEqual({ questions: 8, secondsPerQuestion: 45, category: 'mixed', difficulty: 'mixed' });
+    expect(parseTahminSettings({ category: 'sanat', difficulty: 'easy' })).toMatchObject({ category: 'sanat', difficulty: 'easy' });
     expect(parseTahminAction({ type: 'guess', value: 12.5, chip: 2 })).toEqual({ type: 'guess', value: 12.5, chip: 2 });
     for (const bad of [
       { type: 'guess', value: 0, chip: 1 },
@@ -149,9 +158,23 @@ describe('tahmin pokeri: flow', () => {
     const state = await tahminInit({ players, settings: { ...settings, questions: 2 }, content, ...ctx(100) });
     expect(state.questions).toHaveLength(2);
     expect(state.deadline).toBe(100 + 45_000);
-    const general = tahminStart(POOL, ['a'], { ...settings, category: 'general' }, ctx(0));
+    const general = tahminStart(POOL, ['a'], { ...settings, category: 'general', questions: 1 }, ctx(0));
     expect(general.questions.map((x) => x.answer)).toEqual([1000]);
     await expect(tahminInit({ players, settings, content: { load: () => Promise.resolve(null) }, ...ctx(0) })).rejects.toThrow();
+  });
+
+  it('ramps a mixed game from easy to hard, keeps a chosen level and puts recent questions last', () => {
+    const pool = [q(1, { difficulty: 3 }), q(2, { difficulty: 1 }), q(3, { difficulty: 2 }), q(4, { difficulty: 3 }), q(5, { difficulty: 1 })];
+    const mixed = pickTahminQuestions(pool, { ...settings, questions: 5 }, ctx(0));
+    expect(mixed.map((x) => x.difficulty)).toEqual([1, 1, 2, 3, 3]);
+    const hard = pickTahminQuestions(pool, { ...settings, questions: 2, difficulty: 'hard' }, ctx(0));
+    expect(hard.map((x) => x.answer).sort()).toEqual([1, 4]);
+    // Short of hard questions, the medium one comes before the easy ones.
+    const topped = pickTahminQuestions(pool, { ...settings, questions: 3, difficulty: 'hard' }, ctx(0));
+    expect(topped.map((x) => x.answer).sort()).toEqual([1, 3, 4]);
+    const recent = new Set([pool[1], pool[4]].flatMap((x) => (x ? [questionKey(x)] : [])));
+    const fresh = pickTahminQuestions(pool, { ...settings, questions: 3 }, ctx(0), recent);
+    expect(fresh.map((x) => x.answer).sort()).toEqual([1, 3, 4]);
   });
 
   it('plays a full game', () => {

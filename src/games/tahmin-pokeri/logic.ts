@@ -1,4 +1,15 @@
 import { isRecord } from '../../lib/storage';
+import {
+  browserStore,
+  isQuestionCategory,
+  parseDifficultySetting,
+  questionKey,
+  rankPool,
+  recentQuestions,
+  rememberQuestions,
+  type DifficultySetting,
+  type QuestionCategory,
+} from '../shared/questionBank';
 import type { GameCtx, InitCtx, PlayerId } from '../types';
 import { MAX_VALUE, parseTahminContent, type TahminQuestion } from './content';
 
@@ -10,12 +21,14 @@ import { MAX_VALUE, parseTahminContent, type TahminQuestion } from './content';
  */
 
 export type Chip = 1 | 2 | 3;
-export type TahminCategory = 'mixed' | 'tech' | 'general' | 'turkiye';
+export type TahminCategory = 'mixed' | QuestionCategory;
 
 export interface TahminSettings {
   questions: number;
   secondsPerQuestion: number;
   category: TahminCategory;
+  /** `mixed` plays from easy to hard: the game warms up, then the chips get brave. */
+  difficulty: DifficultySetting;
 }
 
 export interface Guess {
@@ -68,7 +81,9 @@ export interface TahminPrivate {
   guess: Guess | null;
 }
 
-export const TAHMIN_DEFAULTS: TahminSettings = { questions: 8, secondsPerQuestion: 45, category: 'mixed' };
+export const TAHMIN_DEFAULTS: TahminSettings = { questions: 8, secondsPerQuestion: 45, category: 'mixed', difficulty: 'mixed' };
+/** Name of this game's recent-questions memory. */
+export const TAHMIN_RECENT = 'tahmin-pokeri';
 export const TAHMIN_CONTENT_PATH = 'tahmin-pokeri.json';
 
 export const RANK_POINTS = [1000, 700, 500, 300, 100] as const;
@@ -81,11 +96,12 @@ const clampInt = (v: unknown, min: number, max: number, fallback: number): numbe
 
 export function parseTahminSettings(raw: unknown): TahminSettings {
   const r = isRecord(raw) ? raw : {};
-  const category = r.category === 'tech' || r.category === 'general' || r.category === 'turkiye' || r.category === 'mixed' ? r.category : TAHMIN_DEFAULTS.category;
+  const category = isQuestionCategory(r.category) ? r.category : TAHMIN_DEFAULTS.category;
   return {
     questions: clampInt(r.questions, 3, 20, TAHMIN_DEFAULTS.questions),
     secondsPerQuestion: clampInt(r.secondsPerQuestion, 15, 120, TAHMIN_DEFAULTS.secondsPerQuestion),
     category,
+    difficulty: parseDifficultySetting(r.difficulty),
   };
 }
 
@@ -170,9 +186,28 @@ function startQuestion(state: TahminState, index: number, now: number): TahminSt
   };
 }
 
-export function tahminStart(pool: readonly TahminQuestion[], players: PlayerId[], settings: TahminSettings, ctx: GameCtx): TahminState {
-  const inCategory = settings.category === 'mixed' ? pool : pool.filter((q) => q.category === settings.category);
-  const questions = ctx.rng.shuffle(inCategory.length > 0 ? inCategory : pool).slice(0, settings.questions);
+/**
+ * The questions of one game: the chosen category and difficulty first (topped up from the
+ * closest others when they run short), recently asked ones last. A mixed-difficulty game is
+ * a ramp from easy to hard.
+ */
+export function pickTahminQuestions(pool: readonly TahminQuestion[], settings: TahminSettings, ctx: GameCtx, recent: ReadonlySet<string> = new Set()): TahminQuestion[] {
+  const picked = rankPool(pool, settings, ctx.rng, recent).slice(0, settings.questions);
+  if (settings.difficulty !== 'mixed') return picked;
+  return picked
+    .map((q, i) => ({ q, i }))
+    .sort((a, b) => a.q.difficulty - b.q.difficulty || a.i - b.i)
+    .map((x) => x.q);
+}
+
+export function tahminStart(
+  pool: readonly TahminQuestion[],
+  players: PlayerId[],
+  settings: TahminSettings,
+  ctx: GameCtx,
+  recent: ReadonlySet<string> = new Set(),
+): TahminState {
+  const questions = pickTahminQuestions(pool, settings, ctx, recent);
   if (questions.length === 0) throw new Error('tahmin-pokeri: soru yok');
   const base: TahminState = {
     settings,
@@ -192,12 +227,16 @@ export function tahminStart(pool: readonly TahminQuestion[], players: PlayerId[]
 
 export async function tahminInit(ctx: InitCtx<TahminSettings>): Promise<TahminState> {
   const pool = parseTahminContent(await ctx.content.load(TAHMIN_CONTENT_PATH));
-  return tahminStart(
+  const store = browserStore();
+  const state = tahminStart(
     pool,
     ctx.players.map((p) => p.id),
     ctx.settings,
     ctx,
+    recentQuestions(store, TAHMIN_RECENT),
   );
+  rememberQuestions(store, TAHMIN_RECENT, state.questions.map(questionKey));
+  return state;
 }
 
 function toReveal(state: TahminState, now: number): TahminState {

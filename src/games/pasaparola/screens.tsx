@@ -8,6 +8,7 @@ import { OkeyTile } from '../../ui/okey';
 import { okeyTone } from '../../ui/okeyTone';
 import { TavlaMoment } from '../../ui/Tavla';
 import { SelectField } from '../../ui/SelectField';
+import { CATEGORY_LABELS, DIFFICULTY_OPTIONS, QUESTION_CATEGORIES } from '../shared/questionBank';
 import { upperTr } from '../../lib/text';
 import type { PlayerId, PlayerInfo, PlayerScreenProps, StageScreenProps } from '../types';
 import {
@@ -380,13 +381,12 @@ const QUESTION_OPTIONS = [
 const SECOND_OPTIONS = [10, 15, 20, 30, 45].map((n) => ({ value: n, label: `${n} saniye` }));
 const CATEGORY_OPTIONS: { value: PasaCategory; label: string }[] = [
   { value: 'mixed', label: 'Karışık' },
-  { value: 'tech', label: 'Yazılım ve teknoloji' },
-  { value: 'general', label: 'Genel kültür' },
+  ...QUESTION_CATEGORIES.map((value) => ({ value, label: CATEGORY_LABELS[value] })),
 ];
 
 export function PasaSettingsForm({ value, onChange }: { value: PasaSettings; onChange(v: PasaSettings): void }) {
   return (
-    <div className="grid gap-4 sm:grid-cols-3">
+    <div className="grid gap-4 sm:grid-cols-2">
       <SelectField label="Tur" value={value.questions} options={QUESTION_OPTIONS} onChange={(questions) => onChange({ ...value, questions })} />
       <SelectField
         label="Soru süresi"
@@ -394,7 +394,8 @@ export function PasaSettingsForm({ value, onChange }: { value: PasaSettings; onC
         options={SECOND_OPTIONS}
         onChange={(secondsPerQuestion) => onChange({ ...value, secondsPerQuestion })}
       />
-      <SelectField label="Sorular" value={value.category} options={CATEGORY_OPTIONS} onChange={(category) => onChange({ ...value, category })} />
+      <SelectField label="Kategori" value={value.category} options={CATEGORY_OPTIONS} onChange={(category) => onChange({ ...value, category })} />
+      <SelectField label="Zorluk" value={value.difficulty} options={DIFFICULTY_OPTIONS} onChange={(difficulty) => onChange({ ...value, difficulty })} />
     </div>
   );
 }

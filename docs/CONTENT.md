@@ -4,8 +4,8 @@ Oyunların soruları ve görselleri `public/content/` altındadır. Soru eklemek
 
 | Oyun | Dosya | Şu an |
 | --- | --- | --- |
-| Pasaparola | `public/content/pasaparola.json` | 349 soru |
-| Tahmin Pokeri | `public/content/tahmin-pokeri.json` | 156 soru (53'ü `turkiye`) |
+| Pasaparola | `public/content/pasaparola.json` | 545 soru (238'i orta ya da zor) |
+| Tahmin Pokeri | `public/content/tahmin-pokeri.json` | 279 soru (226'sı orta ya da zor) |
 | Yalancı | `public/content/fibbage.json` | 103 soru (31'i `turkiye`) |
 | Meme Quiplash | `public/content/memes/` (görseller ve `index.json`) | 14 görsel |
 | Ekipten Kim? | Dosya yok; bilgileri oyuncular masada yazar | |
@@ -25,6 +25,36 @@ Oyunların soruları ve görselleri `public/content/` altındadır. Soru eklemek
 
 Kod ortamı kurmak istemiyorsan GitHub'da dosyayı tarayıcıdan düzenleyip PR açabilirsin; denetim yine çalışır. Ya da **Issues → New issue → Soru önerisi** formunu doldur.
 
+## Kategoriler ve zorluk (Pasaparola, Tahmin Pokeri)
+
+| Kimlik | Oyunda görünen |
+| --- | --- |
+| `tech` | Yazılım ve teknoloji |
+| `general` | Genel kültür (yemek, dünya, gündelik hayat) |
+| `turkiye` | Türkiye (şehirler, tarih, yerler) |
+| `bilim` | Bilim ve doğa (uzay, canlılar, elementler) |
+| `spor` | Spor |
+| `sanat` | Sanat, sinema, edebiyat, müzik |
+
+Zorluk sorunun kendisine göredir: `1` ekipte çoğu kişinin bileceği, `3` ancak birkaç kişinin bileceği soru. Masa sahibi kategori ve zorluk seçer; seçime uyan soru azsa oyun en yakın sorularla tamamlar. Aynı cihazda yakın zamanda sorulan sorular (son 400) önce sona bırakılır, yani aynı ekip art arda oynarken tekrar az görür.
+
+## Toplu ekleme (CSV, Google E-Tablolar)
+
+Çok soru toplamak için bir e-tablo aç, ilk satıra başlıkları yaz, ekipten herkes satır eklesin. Sonra **Dosya → İndir → CSV** ile indir ve:
+
+```bash
+npm run content:import -- pasaparola sorular.csv
+npm run content:import -- tahmin-pokeri sorular.csv
+npm run content:check
+```
+
+| Oyun | Sütunlar |
+| --- | --- |
+| Pasaparola | `harf`, `kural` (`başlar` ya da `içerir`, boşsa `başlar`), `kategori`, `zorluk`, `ipucu`, `cevaplar` (birden çok yazım `\|` ile: `Kafka\|Apache Kafka`) |
+| Tahmin Pokeri | `soru`, `cevap` (`1.355` ya da `27,8` yazılabilir), `birim`, `kaynak`, `kategori`, `zorluk` |
+
+`kategori` kimlik ya da Türkçe ad olabilir (`spor`, `Bilim ve doğa`); `zorluk` `1/2/3` ya da `kolay/orta/zor`. Virgül de noktalı virgül de ayraç olarak çalışır. Metni aynı olan sorular atlanır. Komut dosyaya ekler, asıl denetimi `content:check` yapar; hata çıkan satırı düzeltip tekrar dene.
+
 ## Pasaparola
 
 ```json
@@ -32,6 +62,7 @@ Kod ortamı kurmak istemiyorsan GitHub'da dosyayı tarayıcıdan düzenleyip PR 
   "letter": "K",
   "mode": "starts",
   "category": "tech",
+  "difficulty": 2,
   "question": "LinkedIn'de doğan, dağıtık mesaj kuyruğu ve akış platformu",
   "answers": ["Kafka", "Apache Kafka"]
 }
@@ -41,7 +72,8 @@ Kod ortamı kurmak istemiyorsan GitHub'da dosyayı tarayıcıdan düzenleyip PR 
 | --- | --- |
 | `letter` | Tek bir **büyük** harf. Türk alfabesinin 29 harfi; teknik terimler için Q, W, X de geçerli. `I` ve `İ` ayrı harflerdir. |
 | `mode` | `"starts"`: cevap bu harfle başlar. `"contains"`: harf cevabın içinde geçer. Oyun bir harfi, o harfle başlayan soru varken hep `starts` ile sorar; `contains` yalnızca hiçbir kelimenin başlamadığı harfler (Ğ) içindir. Yeni soruyu `starts` yaz. |
-| `category` | `"tech"` (yazılım ve teknoloji) ya da `"general"` (genel kültür). Masa sahibi oyunu tek kategoriyle açabilir. |
+| `category` | Kategori kimliği; tablo aşağıda. Masa sahibi oyunu tek kategoriyle açabilir. |
+| `difficulty` | `1` kolay, `2` orta, `3` zor. Masa sahibi zorluk seçebilir. |
 | `question` | Ekranda görünen ipucu. Cevabın kendisini içermemeli. |
 | `answers` | Kabul edilen cevaplar. **İlki** asıl cevaptır: harf kuralına uymak zorundadır ve cevap açıklanırken o gösterilir. Diğerleri eş anlamlılar ve yaygın yazımlardır; harf kuralına uymaları gerekmez. |
 
@@ -55,7 +87,7 @@ Cevaplar karşılaştırılırken büyük/küçük harf, Türkçe karakter (`ı/
 - **İki dili de düşün.** Teknik terimlerde hem Türkçesini hem İngilizcesini kabul et: `["Önbellek", "Cache"]` (ilk sıradaki, harfle uyuşan olmalı).
 - **Herkese uygundur.** Ekip içi şaka güzeldir; kimseyi hedef alan soru yazma.
 
-Varsayılan tur bütün alfabedir: A'dan Z'ye 29 harf, her harften bir soru. Bu yüzden **her kategoride her harften en az beş soru** bulunmalı: Ğ'de `contains`, diğer harflerde `starts` (denetim buna bakar). Şu an her harfte kategori başına altı soru var. Bir harfin sorusu azsa o harf sık sık aynı soruyla gelir; soru eklerken harfleri dengeli tut. Kelime bulması en zor harfler Ğ, I, J, Ö ve Ü'dür.
+Varsayılan tur bütün alfabedir: A'dan Z'ye 29 harf, her harften bir soru. Bu yüzden her harften **en az beş `tech` ve beş başka kategoride** soru, ayrıca **en az dört orta ya da zor** soru bulunmalı: Ğ'de `contains`, diğer harflerde `starts` (denetim buna bakar). Seçilen kategoride ya da zorlukta sorusu olmayan bir harf, en yakın başka sorudan doldurulur; o yüzden küçük bir kategori de bütün alfabeyi oynatır. Bir harfin sorusu azsa o harf sık sık aynı soruyla gelir; soru eklerken harfleri dengeli tut. Kelime bulması en zor harfler Ğ, I, J, Ö ve Ü'dür.
 
 ## Tahmin Pokeri
 
@@ -65,7 +97,8 @@ Varsayılan tur bütün alfabedir: A'dan Z'ye 29 harf, her harften bir soru. Bu 
   "answer": 1355,
   "unit": "km",
   "source": "Wikipedia — Kızılırmak — https://tr.wikipedia.org/wiki/Kızılırmak",
-  "category": "general"
+  "category": "turkiye",
+  "difficulty": 3
 }
 ```
 
@@ -75,7 +108,8 @@ Varsayılan tur bütün alfabedir: A'dan Z'ye 29 harf, her harften bir soru. Bu 
 | `answer` | Gerçek değer, `unit` cinsinden. **Tırnaksız**, sıfırdan büyük. Ondalık için nokta: `27.8`. |
 | `unit` | Sayının yanında görünen birim: `"km"`, `"yıl"`, `"milyon satır"`, `"%"`. |
 | `source` | Sayının kaynağı. Sonunda bir bağlantı varsa oyunda tıklanabilir olur. |
-| `category` | `"tech"`, `"general"` ya da `"turkiye"`. |
+| `category` | Kategori kimliği; tablo aşağıda. |
+| `difficulty` | `1` kolay (çoğu kişi yakın tahmin eder), `2` orta, `3` zor (tahminler çok dağılır). "Karışık" zorlukta oyun kolaydan zora doğru ilerler. |
 
 Büyük sayıları birime taşı: `27800000` ve `"satır"` yerine `27.8` ve `"milyon satır"`. Oyuncu o birimde yazar, kimse sıfır saymak zorunda kalmaz.
 
@@ -156,7 +190,7 @@ Masada oyuncuların kendi görselini yüklemesi ayrı bir şeydir (lobide "Oyunc
 - Aynı soru ya da aynı harf ve cevap ikilisi tekrar ediyor mu
 - Yalancı'da tek boşluk var mı, cevap cümlede geçiyor mu, hazır yalanlar birbirinden ve gerçekten farklı mı
 - Meme görsellerinde liste ile klasör birbirini tutuyor mu, SVG'ler tuvale çizilebilir mi
-- Alt sınırlar: Pasaparola en az 300 (her kategoride her harften en az 5), Tahmin Pokeri ve Yalancı en az 100 soru, en az 10 meme görseli; her kategoride yeterince soru var mı (Tahmin Pokeri ve Yalancı'da kategori başına en az 20)
+- Alt sınırlar: Pasaparola en az 500 (her harften en az 5 `tech`, 5 başka kategori, 4 orta ya da zor; her kategoride en az 30), Tahmin Pokeri en az 250 (her kategoride 20, her zorlukta 40), Yalancı en az 100 soru, en az 10 meme görseli; her kategoride yeterince soru var mı (Tahmin Pokeri ve Yalancı'da kategori başına en az 20)
 
 Dosya bozuksa (eksik virgül, kapanmamış tırnak) oyun başlamaz ve masa sahibi "içerik yüklenemedi" uyarısı görür; denetim bunu yayına çıkmadan yakalar.
 

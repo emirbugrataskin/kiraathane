@@ -36,6 +36,20 @@ body:
       options:
         - Yazılım ve teknoloji
         - Genel kültür
+        - Türkiye
+        - Bilim ve doğa
+        - Spor
+        - Sanat, sinema, edebiyat
+    validations:
+      required: true
+  - type: dropdown
+    id: difficulty
+    attributes:
+      label: Zorluk
+      options:
+        - Kolay
+        - Orta
+        - Zor
     validations:
       required: true
   - type: input
