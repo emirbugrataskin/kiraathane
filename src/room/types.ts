@@ -42,6 +42,8 @@ export interface HostState {
   game: HostGame | null;
   /** Rewards and treats, newest last (see `src/rewards`). Missing in tables saved before rewards. */
   ledger?: LedgerEvent[];
+  /** The host's snapshot signing key for this table; made on first start, kept across refreshes. */
+  signKey?: { publicJwk: JsonWebKey; privateJwk: JsonWebKey };
 }
 
 export interface HostGame {
@@ -62,6 +64,8 @@ export interface PublicRoomState {
   code: string;
   hostId: PlayerId;
   hostPubKey: JsonWebKey;
+  /** Verifies the host's snapshot signatures. Players pin the first one they see. */
+  hostSignKey: JsonWebKey;
   players: PublicPlayer[];
   kicked: PlayerId[];
   selectedGameId: string;
@@ -165,6 +169,7 @@ export const MAX_PLAYERS_AT_TABLE = 30;
 export function parsePublicRoomState(raw: unknown): PublicRoomState | null {
   if (!isRecord(raw)) return null;
   if (typeof raw.code !== 'string' || typeof raw.hostId !== 'string' || !isRecord(raw.hostPubKey)) return null;
+  if (!isRecord(raw.hostSignKey)) return null;
   if (!Array.isArray(raw.players) || !Array.isArray(raw.kicked) || !isRecord(raw.session) || !isRecord(raw.privRevs)) return null;
   if (typeof raw.selectedGameId !== 'string') return null;
   for (const p of raw.players) {

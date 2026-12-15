@@ -22,11 +22,52 @@ export interface StrokeMeta {
  * Everything that travels over the realtime channel. The channel is a broadcast: every
  * participant (and anyone watching the network tab) sees every envelope, so anything
  * personal goes in `private` / `action.enc`, encrypted per player.
+ *
+ * Nothing here proves who sent it: `from` is just text. So:
+ *   - `snapshot.body` is the JSON text of a `SnapshotBody`, signed by the host (`sig`, ECDSA).
+ *   - every player action travels in `enc` (AES-GCM with the player's key), holding `ActionBody`
+ *     with the same `seq`, so it can be neither forged nor replayed under a new number.
+ *   - a `private` decrypts to `PrivateBody` with the same `rev`, for the same reason.
+ *   - `hello.proof` lets a known player rename themselves; without it only the first hello counts.
  */
+export interface SnapshotBody {
+  rev: number;
+  hostNow: number;
+  public: unknown;
+}
+
+export interface ActionBody {
+  s: number;
+  a: unknown;
+}
+
+export interface PrivateBody {
+  r: number;
+  v: unknown;
+}
+
+export interface HelloProof {
+  n: string;
+  c: string;
+}
+
+/** Largest snapshot text we accept (a public state is a few KB). */
+const MAX_SNAPSHOT = 512 * 1024;
+
+export function parseSnapshotBody(text: string): SnapshotBody | null {
+  let raw: unknown;
+  try {
+    raw = JSON.parse(text);
+  } catch {
+    return null;
+  }
+  if (!isRecord(raw) || !isNum(raw.rev) || !isNum(raw.hostNow) || !isRecord(raw.public)) return null;
+  return { rev: raw.rev, hostNow: raw.hostNow, public: raw.public };
+}
 export type Envelope =
-  | { t: 'hello'; from: PlayerId; name: string; color: string; pubKey: JsonWebKey; role: 'player' | 'stage' }
+  | { t: 'hello'; from: PlayerId; name: string; color: string; pubKey: JsonWebKey; role: 'player' | 'stage'; proof?: Cipher }
   | { t: 'action'; from: PlayerId; seq: number; action?: unknown; enc?: Cipher }
-  | { t: 'snapshot'; from: HostId; rev: number; hostNow: number; public: unknown }
+  | { t: 'snapshot'; from: HostId; body: string; sig: string }
   | { t: 'private'; from: HostId; to: PlayerId; rev: number; iv: string; data: string }
   | { t: 'blob'; from: PlayerId; id: string; chunk: number; total: number; data: string }
   | { t: 'stroke'; from: PlayerId; points: number[]; meta: StrokeMeta };
@@ -51,7 +92,9 @@ export function parseEnvelope(raw: unknown): Envelope | null {
     case 'hello': {
       if (!isStr(raw.name) || !isStr(raw.color) || !isRecord(raw.pubKey)) return null;
       if (raw.role !== 'player' && raw.role !== 'stage') return null;
-      return { t: 'hello', from, name: raw.name, color: raw.color, pubKey: raw.pubKey as JsonWebKey, role: raw.role };
+      const hello: Envelope = { t: 'hello', from, name: raw.name, color: raw.color, pubKey: raw.pubKey as JsonWebKey, role: raw.role };
+      if (isCipher(raw.proof)) hello.proof = { iv: raw.proof.iv, data: raw.proof.data };
+      return hello;
     }
     case 'action': {
       if (!isNum(raw.seq)) return null;
@@ -62,8 +105,8 @@ export function parseEnvelope(raw: unknown): Envelope | null {
       return { t: 'action', from, seq: raw.seq, action: raw.action };
     }
     case 'snapshot': {
-      if (!isNum(raw.rev) || !isNum(raw.hostNow) || !isRecord(raw.public)) return null;
-      return { t: 'snapshot', from, rev: raw.rev, hostNow: raw.hostNow, public: raw.public };
+      if (!isStr(raw.body) || raw.body.length > MAX_SNAPSHOT || !isStr(raw.sig) || raw.sig.length > 200) return null;
+      return { t: 'snapshot', from, body: raw.body, sig: raw.sig };
     }
     case 'private': {
       if (!isId(raw.to) || !isNum(raw.rev) || !isStr(raw.iv) || !isStr(raw.data)) return null;

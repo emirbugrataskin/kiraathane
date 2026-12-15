@@ -73,6 +73,58 @@ export async function decryptJson(key: CryptoKey, cipher: Cipher): Promise<unkno
   return JSON.parse(new TextDecoder().decode(plain)) as unknown;
 }
 
+/**
+ * Host signatures (ECDSA P-256). The channel is public, so anyone could broadcast a snapshot that
+ * claims to come from the host (the `from` field is just text). The host signs the exact JSON
+ * text of every snapshot; players pin the first valid signing key they see and drop anything
+ * signed by another key. The text is signed, not the object, so a relay that reorders JSON keys
+ * cannot break it.
+ */
+const SIGN_CURVE: EcKeyGenParams = { name: 'ECDSA', namedCurve: 'P-256' };
+const SIGN_ALG: EcdsaParams = { name: 'ECDSA', hash: 'SHA-256' };
+
+export async function generateSigningKeyPair(): Promise<KeyPairJwk> {
+  const pair = await crypto.subtle.generateKey(SIGN_CURVE, true, ['sign', 'verify']);
+  const [publicJwk, privateJwk] = await Promise.all([
+    crypto.subtle.exportKey('jwk', pair.publicKey),
+    crypto.subtle.exportKey('jwk', pair.privateKey),
+  ]);
+  return { publicJwk: { kty: publicJwk.kty, crv: publicJwk.crv, x: publicJwk.x, y: publicJwk.y }, privateJwk };
+}
+
+export async function importSigningKey(privateJwk: JsonWebKey): Promise<CryptoKey> {
+  return crypto.subtle.importKey('jwk', privateJwk, SIGN_CURVE, false, ['sign']);
+}
+
+export async function importVerifyKey(publicJwk: JsonWebKey): Promise<CryptoKey> {
+  return crypto.subtle.importKey(
+    'jwk',
+    { kty: publicJwk.kty, crv: publicJwk.crv, x: publicJwk.x, y: publicJwk.y, ext: true },
+    SIGN_CURVE,
+    false,
+    ['verify'],
+  );
+}
+
+export async function signText(key: CryptoKey, text: string): Promise<string> {
+  const sig = await crypto.subtle.sign(SIGN_ALG, key, new TextEncoder().encode(text));
+  return toBase64(new Uint8Array(sig));
+}
+
+/** False for a bad signature, a malformed one, or the wrong key. Never throws. */
+export async function verifyText(key: CryptoKey, text: string, signature: string): Promise<boolean> {
+  try {
+    return await crypto.subtle.verify(SIGN_ALG, key, fromBase64(signature), new TextEncoder().encode(text));
+  } catch {
+    return false;
+  }
+}
+
+/** Stable identity of an EC public key, for pinning. */
+export function keyFingerprint(jwk: JsonWebKey | undefined): string {
+  return jwk ? `${jwk.crv ?? ''}.${jwk.x ?? ''}.${jwk.y ?? ''}` : '';
+}
+
 export function toBase64(bytes: Uint8Array): string {
   let binary = '';
   const CHUNK = 0x8000;
