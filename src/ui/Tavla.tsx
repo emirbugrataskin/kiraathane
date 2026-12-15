@@ -2,7 +2,7 @@
 function Six({ end }: { end: string }) {
   return (
     <svg className="zar" width="64" height="64" viewBox="0 0 92 92" aria-hidden="true" focusable="false" style={{ ['--end' as string]: end }}>
-      <rect x="3" y="3" width="86" height="86" rx="16" fill="#fff" stroke="var(--color-ink)" strokeWidth="5" />
+      <rect x="3" y="3" width="86" height="86" rx="16" fill="#fff" stroke="var(--color-edge)" strokeWidth="5" />
       <g fill="var(--okey-red)">
         <circle cx="28" cy="24" r="8" />
         <circle cx="28" cy="46" r="8" />
@@ -19,9 +19,9 @@ function Six({ end }: { end: string }) {
 function Low({ n, end }: { n: 1 | 2; end: string }) {
   return (
     <svg className="zar" width="64" height="64" viewBox="0 0 92 92" aria-hidden="true" focusable="false" style={{ ['--end' as string]: end }}>
-      <rect x="3" y="3" width="86" height="86" rx="16" fill="#fff" stroke="var(--color-ink)" strokeWidth="5" />
-      {n === 1 ? <circle cx="46" cy="46" r="9" fill="var(--color-ink)" /> : (
-        <g fill="var(--color-ink)">
+      <rect x="3" y="3" width="86" height="86" rx="16" fill="#fff" stroke="var(--color-edge)" strokeWidth="5" />
+      {n === 1 ? <circle cx="46" cy="46" r="9" fill="var(--color-edge)" /> : (
+        <g fill="var(--color-edge)">
           <circle cx="28" cy="28" r="8" />
           <circle cx="64" cy="64" r="8" />
         </g>

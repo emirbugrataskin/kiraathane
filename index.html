@@ -1,10 +1,19 @@
 <!doctype html>
-<html lang="tr" class="dark">
+<html lang="tr">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#0f1f10" />
+    <meta name="theme-color" content="#fff8ef" />
+    <script>
+      // Set the theme before the first paint, so a dark-theme player never sees a cream flash.
+      try {
+        var p = JSON.parse(localStorage.getItem('kiraathane:prefs') || '{}');
+        var t = p.theme === 'dark' || p.theme === 'light' ? p.theme : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.dataset.theme = t;
+        document.documentElement.dataset.palette = ['seftali', 'limon', 'nane', 'lavanta'].indexOf(p.palette) >= 0 ? p.palette : 'seftali';
+      } catch (e) {}
+    </script>
     <meta name="description" content="Kıraathane — ekip çay molası için çok oyunculu oyunlar" />
     <title>Kıraathane</title>
   </head>

@@ -2,15 +2,23 @@
 name: Kıraathane
 description: Party games for a team's tea break, in the Soytarı look: a çay ocağı tile wall, cream ground, sticker cards, okey tiles and Bardak Bey.
 colors:
-  bg: "#fff3d6"
+  bg: "#fff8ef"
   surface: "#ffffff"
-  ink: "#1b1430"
-  muted: "#5a4f6b"
-  accent: "#ffc531"
-  accent-ink: "#1b1430"
-  tomato: "#ff4b3e"
-  mint: "#39c59a"
-  cobalt: "#2747d6"
+  ink: "#2b2240"
+  muted: "#6b6180"
+  accent: "#ff8c78"
+  accent-ink: "#2b2240"
+  lemon: "#ffc94d"
+  mint: "#5ccfa8"
+  cobalt: "#5b3fc4"
+  lavender: "#9f86f5"
+  line: "#efe4d6"
+  dark-bg: "#1d1829"
+  dark-surface: "#2a2438"
+  dark-ink: "#f5efff"
+  dark-muted: "#b3a9c9"
+  dark-line: "#3b3350"
+  edge-dark: "#0e0a16"
   ivory: "#fbf7ea"
   danger: "#c8322b"
   tea: "#c4541c"
@@ -58,9 +66,13 @@ The app is still used at a desk during a ten-minute break, often next to a Zoom 
 
 ## Colors
 
-- **Cream** (`bg #fff3d6`) is the page, **white** (`surface`) is the card. Text is the deep **ink** (`#1b1430`), secondary text `muted`.
-- **Yellow** (`accent #ffc531`) is the action: the primary button, the time bar, the current okey tile outline. Text on it is ink.
-- **Tomato** is the awning stripe. **Mint** marks a right answer, **danger** (`#c8322b`) a wrong one or an error, **tea** a pass. **Cobalt** is the focus ring.
+**Renk paleti ve tema (Ayarlar).** The top bar has an Ayarlar button. Its sheet lets each player pick one of the four Soft Neşe accents (Şeftali Mercan `#ff8c78`, the default; Limon Şerbeti `#ffc94d`; Nane Likörü `#5ccfa8`; Lavanta Erik `#9f86f5`) and Açık or Koyu. The choice lives in the player's localStorage (`kiraathane:prefs`), defaults to the device's colour scheme, and is set on `<html>` as `data-palette` and `data-theme` before the first paint (inline script in `index.html`). The accent becomes the action colour and the awning stripe. The light ground is tinted from the accent's 50 tone. The dark ground is the palette's Gece (`#1d1829`, tinted per accent) with ay ışığı ink `#f5efff`, lila-gri muted `#b3a9c9` and `#3b3350` lines. Sticker outlines and hard shadows use `--color-edge`, which stays near-black in dark so cards read as cut paper. Okey tiles, dice and the saucer keep their printed colours in both themes. Source palette: https://claude.ai/artifact/WMLSQiAkvbWYVCuWz5GBGa.
+
+The values below are the default Şeftali, açık.
+
+- **Krem** (`bg #fff8ef`) is the page, **white** (`surface`) is the card. Text is the deep purple **mürekkep** (`#2b2240`), secondary text **sis moru** (`#6b6180`), hairlines `#efe4d6`.
+- **Şeftali** (`accent #ff8c78`, or the player's palette) is the action: the primary button and the awning. Text on it is mürekkep.
+- **Limon** outlines the current or picked okey tile. **Nane** fills the çaycı time bar and marks a right answer, **danger** a wrong one or an error, **tea** a pass. **Lavanta 700** (`#5b3fc4`; `#c4b2fa` in dark) is the focus ring.
 - **Okey colours** (orange, red, blue, black) are only the numbers and hearts on okey tiles, cycled by position (`src/ui/okeyTone.ts`).
 - **Vampir Köylü night** (`--vk-night`) is the one dark place: inside a night frame the ink tokens turn cream (`vampir.css`).
 - The saucer and treat palette in `:root` still belongs only to the drawings in `src/rewards/art.tsx`.
