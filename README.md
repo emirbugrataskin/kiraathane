@@ -34,6 +34,7 @@ Ekibinle çay molasında oynanan, sunucusuz çok oyunculu parti oyunları. Bir k
 | **Kim Söyledi?** | Hazır | 3–20 | Retro ısınması, Ekipten Kim?'in sprint hali. Herkes sprint boyunca en çok söylediği cümleyi yazar; cümleler tek tek konuşma balonunda gelir, kimin ağzından çıktığı tahmin edilir. |
 | **Meme Quiplash** | Hazır | 3–16 | Her tur bir görsel. Herkes üstüne ve altına yazı yazar, en iyi meme oylanır. Kimse kendine oy veremez; turların birincileri sonunda PNG olarak indirilir. |
 | **Sprint Caps'i** | Hazır | 3–16 | Retro ısınması, Meme Quiplash'in sprint hali. Herkes aynı görsele sprintte yaşadığı bir olayı tek satır altyazı olarak yazar, en iyisi oylanır. Kazanan altyazıya "Retroya!" damgası basılır; tek tuşla kopyalanıp retro panosunun açıklamasına yapıştırılır. |
+| **İsim Şehir** | Hazır | 1–20 | Çocukluğun kâğıt oyunu. Torbadan bir harf çıkar, herkes İsim, Şehir, Hayvan, Bitki ve Ünlü yazar; beşini dolduran "DUR!" der, diğerlerine 5 saniye kalır. Listedeki kelimeleri sistem kabul eder, olmayanları masa oylar. Tek doğru cevap 20, kendine özgü 10, ortak cevap 5 puan. |
 | **Vampir Köylü** | Hazır | 5–20 | Gizli roller. Gece vampirler fısıldaşıp kurban seçer, gündüz köy tartışıp birini asar. Roller masadaki kişi sayısına göre çoğalır: 5 kişide sade, kalabalıkta Avcı, Soytarı, Muhtar… |
 | Telefon | Yolda (M5) | | Yaz, çiz, tarif et: cümle neye dönüşecek? |
 | Çiz & Bil | Yolda (M5) | | Biri çizer, diğerleri canlı tahmin eder. |

@@ -1,5 +1,6 @@
 import { ekiptenKimGame, kimSoylediGame } from './ekipten-kim';
 import { fibbageGame } from './fibbage';
+import { isimSehirGame } from './isim-sehir';
 import { memeQuiplashGame, sprintCapsGame } from './meme-quiplash';
 import { pasaparolaGame } from './pasaparola';
 import { pingGame } from './ping';
@@ -11,7 +12,7 @@ import { vampirKoyluGame } from './vampir-koylu';
  * Every game module the app knows, in the order the lobby shows them.
  * Adding a game = a folder under `src/games/` + one line here.
  */
-export const GAMES: readonly RegisteredGame[] = [pasaparolaGame, tahminPokeriGame, fibbageGame, ekiptenKimGame, kimSoylediGame, memeQuiplashGame, sprintCapsGame, vampirKoyluGame, pingGame];
+export const GAMES: readonly RegisteredGame[] = [pasaparolaGame, tahminPokeriGame, fibbageGame, ekiptenKimGame, kimSoylediGame, memeQuiplashGame, sprintCapsGame, isimSehirGame, vampirKoyluGame, pingGame];
 
 export type GameLookup = (id: string) => RegisteredGame | undefined;
 
@@ -34,6 +35,7 @@ export const PLANNED_GAMES: readonly { id: string; title: string; summary: strin
   { id: 'kim-soyledi', title: 'Kim Söyledi?', summary: 'Retro ısınması: sprintin en çok tekrarlanan cümlesi kimin ağzından çıktı?' },
   { id: 'meme-quiplash', title: 'Meme Quiplash', summary: 'Görsele en iyi altyazıyı yaz, favorine oy ver.' },
   { id: 'sprint-caps', title: "Sprint Caps'i", summary: 'Retro ısınması: sprintten bir anıyı görsele altyazı yaz, kazanan retronun açıklaması olsun.' },
+  { id: 'isim-sehir', title: 'İsim Şehir', summary: 'Harf çıkar, beş sütunu ilk dolduran "DUR!" der; listede olmayanı masa oylar.' },
   { id: 'vampir-koylu', title: 'Vampir Köylü', summary: 'Gizli roller, gece ve gündüz: köy vampirleri bulabilecek mi?' },
   { id: 'telefon', title: 'Telefon', summary: 'Yaz, çiz, tarif et: cümle zincirin sonunda neye dönüşecek?' },
   { id: 'ciz-bil', title: 'Çiz & Bil', summary: 'Biri çizer, diğerleri canlı izleyip tahmin eder.' },

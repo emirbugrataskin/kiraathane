@@ -1,0 +1,428 @@
+/*
+ * İsim Şehir: the okey bag the letter comes out of, the ruled notebook paper everyone writes on,
+ * the "DUR!" stamp, the itiraz masası and the column-by-column reveal. Everything is prefixed
+ * `ish-`; the global reduced-motion rule stops all of it.
+ */
+
+/* --- The draw: a tile flicks through letters on top of the bag, then lands. --- */
+.ish-draw {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+.ish-draw__tile {
+  position: relative;
+  z-index: 1;
+  margin-bottom: -18%;
+}
+.ish-draw__tile--shuffle {
+  animation: ish-jiggle 140ms ease-in-out infinite alternate;
+}
+.ish-draw__tile--landed {
+  animation: ish-land 760ms cubic-bezier(0.2, 0.9, 0.3, 1.35) both;
+}
+.ish-torba {
+  display: block;
+  overflow: visible;
+}
+.ish-draw__tile--shuffle + .ish-torba {
+  animation: ish-shake-bag 220ms ease-in-out infinite;
+  transform-origin: 50% 100%;
+}
+@keyframes ish-jiggle {
+  from { transform: translateY(6px) rotate(-6deg); }
+  to { transform: translateY(-4px) rotate(5deg); }
+}
+@keyframes ish-land {
+  0% { transform: translateY(40%) scale(0.7); opacity: 0.4; }
+  55% { transform: translateY(-22%) scale(1.12) rotate(-6deg); opacity: 1; }
+  80% { transform: translateY(2%) scale(0.98) rotate(2deg); }
+  100% { transform: none; }
+}
+@keyframes ish-shake-bag {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(3deg); }
+}
+
+/* --- The paper: ruled lines, a red margin, one line per column. --- */
+.ish-paper {
+  position: relative;
+  padding: 8px 14px 8px 30px;
+  border: var(--edge);
+  border-radius: var(--radius-md);
+  background-color: var(--card);
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 51px, var(--line) 51px, var(--line) 53px);
+  background-position: 0 6px;
+  box-shadow: var(--pop-shadow-sm);
+}
+.ish-paper::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 18px;
+  width: 2px;
+  background: color-mix(in oklab, var(--okey-red) 55%, transparent);
+}
+.ish-paper--reveal {
+  padding: 16px 16px 12px 30px;
+}
+.ish-paper--stage {
+  padding: 18px 22px 18px 40px;
+  background-image: none;
+  overflow-x: auto;
+}
+.ish-paper--stage::before {
+  left: 24px;
+}
+.ish-line {
+  display: grid;
+  grid-template-columns: 74px minmax(0, 1fr) 56px;
+  align-items: center;
+  gap: 8px;
+  min-height: 53px;
+}
+.ish-line__label {
+  font-family: var(--font-display);
+  font-weight: 800;
+  color: var(--muted);
+}
+.ish-line__input {
+  width: 100%;
+  min-height: 44px;
+  padding: 6px 4px 2px;
+  border: 0;
+  border-bottom: 2px dashed transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+  outline: none;
+}
+.ish-line__input:focus-visible {
+  border-bottom-color: var(--color-cobalt);
+}
+.ish-line__input::placeholder {
+  color: var(--muted);
+  opacity: 0.55;
+  font-weight: 500;
+  font-size: 16px;
+}
+.ish-line__input--wrong {
+  color: var(--bad);
+}
+.ish-line__text {
+  font-family: var(--font-display);
+  font-size: 20px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+.ish-line__mark {
+  display: flex;
+  justify-content: flex-end;
+}
+.ish-line__ok {
+  color: var(--color-mint);
+  animation: var(--animate-pop);
+}
+
+/* Five dots: how far someone has got, without the words. */
+.ish-dots {
+  display: inline-flex;
+  gap: 3px;
+}
+.ish-dots > span {
+  width: 7px;
+  height: 7px;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  transition: background-color var(--dur) var(--ease-out);
+}
+.ish-dots > .ish-dots__on {
+  background: var(--color-mint);
+  animation: var(--animate-pop);
+}
+
+/* --- "DUR!" --- */
+.ish-dur-btn {
+  animation: ish-ready 1.1s ease-in-out infinite;
+}
+@keyframes ish-ready {
+  0%, 100% { transform: none; }
+  50% { transform: scale(1.03) rotate(-0.6deg); }
+}
+.ish-stop {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+.ish-dur {
+  display: inline-block;
+  padding: 2px 18px 0;
+  border: 5px solid var(--color-danger);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-danger);
+  font: 800 40px / 1.15 var(--font-display);
+  letter-spacing: 0.02em;
+  animation: ish-slam 560ms cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+}
+.ish-stop--large .ish-dur {
+  font-size: clamp(56px, 6vw, 96px);
+  border-width: 7px;
+}
+@keyframes ish-slam {
+  0% { transform: scale(3) rotate(-24deg); opacity: 0; }
+  60% { transform: scale(0.9) rotate(-7deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-7deg); opacity: 1; }
+}
+/* The table jolts when the stamp lands. */
+.ish-quake {
+  animation: ish-quake 420ms ease-out 380ms;
+}
+@keyframes ish-quake {
+  0%, 100% { transform: none; }
+  20% { transform: translate(-6px, 2px); }
+  40% { transform: translate(5px, -2px); }
+  60% { transform: translate(-3px, 1px); }
+  80% { transform: translate(2px, 0); }
+}
+
+/* --- The itiraz masası --- */
+.ish-judge {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border: var(--edge);
+  border-radius: var(--radius-md);
+  background: var(--card);
+}
+.ish-judge--stage {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+  padding: 18px 20px;
+  box-shadow: var(--pop-shadow-sm);
+}
+.ish-judge__word {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.ish-judge--stage .ish-judge__word {
+  font-size: 34px;
+  line-height: 1.15;
+}
+.ish-vote {
+  min-height: 44px;
+  padding: 0 14px;
+  border: 2px solid var(--color-edge);
+  border-radius: var(--radius-sm);
+  background: var(--card);
+  color: var(--ink);
+  font-family: var(--font-display);
+  font-weight: 800;
+  cursor: pointer;
+  transition:
+    transform var(--dur) var(--ease-out),
+    background-color var(--dur) var(--ease-out);
+}
+.ish-vote:hover {
+  transform: translateY(-2px);
+}
+.ish-vote:focus-visible {
+  outline: 3px solid var(--color-cobalt);
+  outline-offset: 2px;
+}
+.ish-vote--yes.ish-vote--on {
+  background: var(--color-mint);
+  color: #2b2240;
+  animation: var(--animate-bump);
+}
+.ish-vote--no.ish-vote--on {
+  background: var(--color-danger);
+  color: #fff;
+  animation: var(--animate-bump);
+}
+
+/* --- The reveal --- */
+.ish-tab {
+  padding: 2px 10px;
+  border: 2px solid var(--line);
+  border-radius: 999px;
+  font-family: var(--font-display);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--muted);
+}
+.ish-tab--big {
+  padding: 4px 16px;
+  border-color: var(--color-edge);
+  color: var(--ink);
+  font-size: 20px;
+}
+.ish-tab--done {
+  border-color: var(--color-mint);
+  color: var(--ink);
+}
+.ish-tab--on {
+  border-color: var(--color-edge);
+  background: var(--color-lemon);
+  color: #2b2240;
+  animation: var(--animate-bump);
+}
+.ish-row {
+  display: grid;
+  grid-template-columns: 24px 72px minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  min-height: 53px;
+}
+.ish-row__name {
+  overflow: hidden;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 14px;
+}
+.ish-cell {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 8px;
+  padding: 4px 8px;
+  border-radius: var(--radius-sm);
+  transform-origin: 50% 0;
+  animation: ish-flip 520ms cubic-bezier(0.2, 0.9, 0.3, 1.2) both;
+}
+.ish-cell__text {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 800;
+  overflow-wrap: anywhere;
+}
+.ish-cell--large .ish-cell__text {
+  font-size: 24px;
+}
+.ish-cell__text--bad {
+  color: var(--muted);
+  text-decoration: line-through 3px var(--color-danger);
+}
+.ish-cell__note {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--muted);
+}
+.ish-cell__pts {
+  margin-left: auto;
+  font-weight: 700;
+  color: var(--ink);
+}
+.ish-cell__pts--zero {
+  color: var(--muted);
+}
+.ish-cell--alone {
+  border: 2px solid var(--color-edge);
+  background: var(--color-lemon);
+  color: #2b2240;
+  box-shadow: var(--pop-shadow-sm);
+}
+.ish-cell--alone .ish-cell__pts,
+.ish-cell--alone .ish-cell__note {
+  color: #2b2240;
+}
+.ish-cell--alone::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(110deg, transparent 35%, rgb(255 255 255 / 0.75) 50%, transparent 65%);
+  background-size: 250% 100%;
+  animation: ish-shine 1.6s ease-in-out 0.5s 2 both;
+  pointer-events: none;
+}
+.ish-tek {
+  position: absolute;
+  top: -12px;
+  right: -8px;
+  padding: 0 8px;
+  border: 2px solid var(--color-edge);
+  border-radius: 8px;
+  background: var(--color-danger);
+  color: #fff;
+  font: 800 13px / 1.5 var(--font-display);
+  animation: ish-slam 520ms cubic-bezier(0.2, 0.9, 0.3, 1.3) 0.35s both;
+}
+@keyframes ish-flip {
+  0% { transform: perspective(600px) rotateX(-90deg); opacity: 0; }
+  60% { transform: perspective(600px) rotateX(12deg); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes ish-shine {
+  0% { background-position: 120% 0; opacity: 1; }
+  90% { background-position: -120% 0; opacity: 1; }
+  100% { background-position: -120% 0; opacity: 0; }
+}
+.ish-bump {
+  display: inline-block;
+  animation: ish-bump 620ms cubic-bezier(0.2, 0.9, 0.3, 1.5) both;
+}
+@keyframes ish-bump {
+  0% { transform: scale(0.3); opacity: 0; }
+  60% { transform: scale(1.25); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+
+/* The TV's paper: a table with a column per category. */
+.ish-table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.ish-table th,
+.ish-table td {
+  padding: 8px 8px;
+  border-bottom: 2px solid var(--line);
+  text-align: left;
+  vertical-align: middle;
+}
+.ish-table thead th {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--ink);
+}
+.ish-table thead th:first-child,
+.ish-table tbody th {
+  width: 16%;
+}
+.ish-table tbody th {
+  font-weight: 600;
+  font-size: 18px;
+}
+.ish-th--on {
+  color: var(--ink);
+  text-decoration: underline 4px var(--color-lemon);
+  text-underline-offset: 6px;
+}
+.ish-table thead th.ish-th--later {
+  color: var(--muted);
+  opacity: 0.6;
+}
+.ish-hidden {
+  display: block;
+  height: 26px;
+  border-radius: 8px;
+  background: repeating-linear-gradient(-45deg, var(--line) 0 8px, transparent 8px 16px);
+  opacity: 0.8;
+}
