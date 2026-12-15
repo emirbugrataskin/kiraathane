@@ -14,29 +14,34 @@
   --color-*: initial;
 
   /* The ground and what sits on it */
-  --color-bg: #fff3d6;
+  --color-bg: #fff8ef;
   --color-surface: #ffffff;
-  --color-ink: #1b1430;
-  --color-muted: #5a4f6b;
-  --color-accent: #ffc531;
-  --color-accent-ink: #1b1430;
-  --color-line: color-mix(in oklab, #1b1430 16%, transparent);
-  --color-line-strong: #1b1430;
+  --color-ink: #2b2240;
+  --color-muted: #6b6180;
+  --color-accent: #ff8c78;
+  --color-accent-ink: #2b2240;
+  --color-line: #efe4d6;
+  --color-line-strong: #2b2240;
+  /* Outlines and hard shadows of the stickers */
+  --color-edge: #2b2240;
 
   /* The focal object of a screen: a white sticker card with an ink outline and a hard shadow */
   --color-paper: #ffffff;
-  --color-paper-surface: #fff3d6;
-  --color-paper-ink: #1b1430;
-  --color-paper-muted: #5a4f6b;
-  --color-paper-line: color-mix(in oklab, #1b1430 16%, transparent);
+  --color-paper-surface: #fff8ef;
+  --color-paper-ink: #2b2240;
+  --color-paper-muted: #6b6180;
+  --color-paper-line: #efe4d6;
 
   /* State (never decoration) and the illustrated objects */
   --color-danger: #c8322b;
   --color-danger-ink: #c8322b;
   --color-tea: #c4541c;
-  --color-tomato: #ff4b3e;
-  --color-mint: #39c59a;
-  --color-cobalt: #2747d6;
+  /* Soft Neşe accents: şeftali mercan is the action; limon, nane and lavanta support it */
+  --color-tomato: #ff8c78;
+  --color-lemon: #ffc94d;
+  --color-mint: #5ccfa8;
+  --color-cobalt: #5b3fc4;
+  --color-lavender: #9f86f5;
   --color-ivory: #fbf7ea;
 
   --color-white: #ffffff;
@@ -186,9 +191,9 @@
   --m-out: 120ms;
   --m-press: 90ms;
   --display-tracking: -0.01em;
-  --edge: 3px solid var(--color-ink);
-  --pop-shadow: 5px 5px 0 var(--color-ink);
-  --pop-shadow-sm: 3px 3px 0 var(--color-ink);
+  --edge: 3px solid var(--color-edge);
+  --pop-shadow: 5px 5px 0 var(--color-edge);
+  --pop-shadow-sm: 3px 3px 0 var(--color-edge);
   /* Okey tile colours, as on a real set */
   --okey-orange: #e07a1c;
   --okey-red: #d1352b;
@@ -211,6 +216,80 @@
     --nav: 56px;
     --gut: 24px;
   }
+}
+
+/*
+ * Koyu tema: the same tea house after dark. Gece ground, a slightly lifted surface, ay ışığı
+ * ink, and the same şeftali action. Stickers keep a near-black outline and shadow, so they read
+ * as cut paper on the night ground instead of glowing outlines.
+ */
+:root[data-theme='dark'] {
+  --color-bg: #1d1829;
+  --color-surface: #2a2438;
+  --color-ink: #f5efff;
+  --color-muted: #b3a9c9;
+  --color-line: #3b3350;
+  --color-line-strong: #b3a9c9;
+  --color-edge: #0e0a16;
+  --color-paper: #2a2438;
+  --color-paper-surface: #1d1829;
+  --color-paper-ink: #f5efff;
+  --color-paper-muted: #b3a9c9;
+  --color-paper-line: #3b3350;
+  --color-danger: #ff9b87;
+  --color-danger-ink: #ff9b87;
+  --color-cobalt: #c4b2fa;
+}
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/*
+ * The four accents of the Soft Neşe palette (Ayarlar › Renk paleti). Each sets the action
+ * colour, a light ground tinted from its 50 tone and a dark ground tinted from its 700 tone.
+ * Şeftali is the default and is what :root already holds.
+ */
+:root[data-palette='limon'] {
+  --color-accent: #ffc94d;
+  --color-tomato: #ffc94d;
+  --color-bg: #fff9e6;
+  --color-paper-surface: #fff9e6;
+}
+:root[data-palette='nane'] {
+  --color-accent: #5ccfa8;
+  --color-tomato: #5ccfa8;
+  --color-bg: #effaf5;
+  --color-paper-surface: #effaf5;
+}
+:root[data-palette='lavanta'] {
+  --color-accent: #9f86f5;
+  --color-tomato: #9f86f5;
+  --color-bg: #f6f2fe;
+  --color-paper-surface: #f6f2fe;
+}
+:root[data-theme='dark'][data-palette='seftali'] {
+  --color-bg: #211a2a;
+  --color-surface: #2e2539;
+  --color-paper: #2e2539;
+  --color-paper-surface: #211a2a;
+}
+:root[data-theme='dark'][data-palette='limon'] {
+  --color-bg: #211c27;
+  --color-surface: #2e2834;
+  --color-paper: #2e2834;
+  --color-paper-surface: #211c27;
+}
+:root[data-theme='dark'][data-palette='nane'] {
+  --color-bg: #18202a;
+  --color-surface: #232d38;
+  --color-paper: #232d38;
+  --color-paper-surface: #18202a;
+}
+:root[data-theme='dark'][data-palette='lavanta'] {
+  --color-bg: #1d1830;
+  --color-surface: #2a2441;
+  --color-paper: #2a2441;
+  --color-paper-surface: #1d1830;
 }
 
 .ground-inverse {
@@ -771,7 +850,7 @@
 .okey--done { opacity: 0.45; }
 .okey--blank .okey__face { visibility: hidden; }
 .okey--current {
-  outline: 3px solid var(--color-accent);
+  outline: 3px solid var(--color-lemon);
   outline-offset: 3px;
   animation: okey-lift 520ms cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
 }
@@ -798,12 +877,12 @@
 .okey-choice__text {
   font: 700 var(--text-lead) / 1.15 var(--font-sans);
   text-align: center;
-  color: var(--color-ink);
+  color: #2b2240; /* printed on the ivory tile, whatever the theme */
   overflow-wrap: anywhere;
 }
 .okey-choice:hover:not(.okey--disabled) { transform: translateY(-5px) rotate(-1.5deg); }
 .okey-choice.okey--picked {
-  outline: 3px solid var(--color-accent);
+  outline: 3px solid var(--color-lemon);
   outline-offset: 3px;
   transform: translateY(-10px) rotate(-2deg);
 }
@@ -954,4 +1033,48 @@
 @keyframes cayci-wobble {
   0%, 100% { transform: rotate(-4deg); }
   50% { transform: rotate(4deg); }
+}
+
+/* A choice in Ayarlar: a sticker tile that lifts when it is the one picked. */
+.palette-pick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 10px 14px;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition:
+    transform var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out);
+}
+.palette-pick:hover {
+  border-color: var(--color-ink);
+}
+.palette-pick--on {
+  border: 3px solid var(--color-accent);
+  box-shadow: var(--pop-shadow-sm);
+  transform: translate(-2px, -2px);
+}
+.palette-pick:has(:focus-visible) {
+  outline: 3px solid var(--color-cobalt);
+  outline-offset: 2px;
+}
+.palette-pick__swatch {
+  display: flex;
+  flex-shrink: 0;
+  overflow: hidden;
+  width: 44px;
+  height: 44px;
+  border: 2px solid var(--color-edge);
+  border-radius: 12px;
+  transform: rotate(-6deg);
+}
+.palette-pick__swatch > span {
+  flex: 1;
+}
+.palette-pick--on .palette-pick__swatch {
+  animation: var(--animate-bump);
 }

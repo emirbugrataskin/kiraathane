@@ -31,7 +31,7 @@ export function TimeBar({ startedAt, deadline, clock }: { startedAt: number; dea
     <div className="cayci-track" aria-hidden="true">
       <div className="cayci-track__bar">
         <div
-          className="h-full origin-left rounded-full bg-[var(--action)]"
+          className="h-full origin-left rounded-full bg-mint"
           style={{ transform: `scaleX(${ratio})`, transition: 'transform 100ms linear' }}
         />
       </div>
@@ -47,14 +47,14 @@ function Cayci() {
   return (
     <svg className="cayci__figure" width="54" height="46" viewBox="0 0 40 34">
       <g className="cayci__tray">
-        <path d="M4 10h18" stroke="#1b1430" strokeWidth="3" strokeLinecap="round" />
-        <path d="M8 10l-2-5h8l-2 5z" fill="#c4541c" stroke="#1b1430" strokeWidth="1.5" />
-        <path d="M15 10l-2-5h8l-2 5z" fill="#c4541c" stroke="#1b1430" strokeWidth="1.5" />
+        <path d="M4 10h18" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+        <path d="M8 10l-2-5h8l-2 5z" fill="#c4541c" stroke="currentColor" strokeWidth="1.5" />
+        <path d="M15 10l-2-5h8l-2 5z" fill="#c4541c" stroke="currentColor" strokeWidth="1.5" />
       </g>
-      <circle cx="28" cy="7" r="5" fill="#1b1430" />
-      <path d="M28 12v12M28 16l-8-6" stroke="#1b1430" strokeWidth="3" strokeLinecap="round" fill="none" />
-      <path className="cayci__leg cayci__leg--a" d="M28 24l-5 9" stroke="#1b1430" strokeWidth="3" strokeLinecap="round" />
-      <path className="cayci__leg cayci__leg--b" d="M28 24l5 9" stroke="#1b1430" strokeWidth="3" strokeLinecap="round" />
+      <circle cx="28" cy="7" r="5" fill="currentColor" />
+      <path d="M28 12v12M28 16l-8-6" stroke="currentColor" strokeWidth="3" strokeLinecap="round" fill="none" />
+      <path className="cayci__leg cayci__leg--a" d="M28 24l-5 9" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
+      <path className="cayci__leg cayci__leg--b" d="M28 24l5 9" stroke="currentColor" strokeWidth="3" strokeLinecap="round" />
     </svg>
   );
 }
