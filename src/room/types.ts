@@ -42,6 +42,11 @@ export interface HostState {
   game: HostGame | null;
   /** Rewards and treats, newest last (see `src/rewards`). Missing in tables saved before rewards. */
   ledger?: LedgerEvent[];
+  /**
+   * A "TV masası": the host's tab is only the shared screen and the remote for the game flow. The
+   * host takes no seat, so games never deal it in or wait for its answer.
+   */
+  screen?: boolean;
   /** The host's snapshot signing key for this table; made on first start, kept across refreshes. */
   signKey?: { publicJwk: JsonWebKey; privateJwk: JsonWebKey };
 }
@@ -68,6 +73,8 @@ export interface PublicRoomState {
   hostSignKey: JsonWebKey;
   players: PublicPlayer[];
   kicked: PlayerId[];
+  /** True when the host runs the table from the TV screen and has no seat (see `HostState.screen`). */
+  screen?: boolean;
   selectedGameId: string;
   /** Settings of the selected game. */
   settings: unknown;

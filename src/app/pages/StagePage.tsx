@@ -3,8 +3,7 @@ import { findGame } from '../../games/registry';
 import { isRoomCode, sanitizeRoomCode } from '../../lib/id';
 import { upperTr } from '../../lib/text';
 import type { Identity } from '../../room/identity';
-import type { RoomView } from '../../room/types';
-import { Avatar } from '../../ui/Avatar';
+import type { HostCommands, RoomView } from '../../room/types';
 import { CayRain } from '../../ui/CayRain';
 import { Countdown } from '../../ui/Countdown';
 import { QrCode } from '../../ui/QrCode';
@@ -14,6 +13,8 @@ import { rankScores } from '../../ui/scores';
 import { Waiting } from '../../ui/Waiting';
 import { RewardsLayer } from '../../rewards/RewardsLayer';
 import { useGameClock } from '../clock';
+import { RoundTable } from '../room/RoundTable';
+import { ScreenControls } from '../room/ScreenControls';
 import { joinUrl, toPlayerInfos } from '../room/shared';
 import { useRoomStore } from '../roomStore';
 import { useStageIdentity } from '../useIdentity';
@@ -75,7 +76,11 @@ function Stage({ code, identity }: { code: string; identity: Identity }) {
   return <StageContent view={view} />;
 }
 
-function StageContent({ view }: { view: RoomView }) {
+/**
+ * What the TV shows. With `host`, this is a TV masası: the host's own tab is the screen, and
+ * the remote panel in its corner drives the game flow.
+ */
+export function StageContent({ view, host }: { view: RoomView; host?: HostCommands }) {
   const clock = useGameClock(view);
   const pub = view.pub;
   if (!pub) return null;
@@ -86,6 +91,7 @@ function StageContent({ view }: { view: RoomView }) {
     <>
       <CayRain cay={pub.cay} callerName={caller} />
       <RewardsLayer pub={pub} me={view.me} stage />
+      {host ? <ScreenControls view={view} host={host} /> : null}
     </>
   );
 
@@ -93,29 +99,31 @@ function StageContent({ view }: { view: RoomView }) {
     const url = joinUrl(pub.code);
     return (
       <Frame code={pub.code}>
-        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-6">
-          <div className="flex flex-col gap-8 lg:col-span-7">
-            <h1 className="text-h2">Telefonla okut ya da kodu yaz</h1>
-            <div className="flex flex-wrap items-center gap-10">
-              <div className="ground-inverse animate-pop rounded-lg p-4">
-                <QrCode value={url} size={260} label={`${pub.code} masasına katılma bağlantısının QR kodu`} />
-              </div>
-              <div className="flex flex-col gap-4">
-                <p className="num text-tv leading-none tracking-[0.12em] text-accent">{pub.code}</p>
-                <p className="max-w-[32ch] break-all text-lead">{url.replace(/^https?:\/\//, '')}</p>
-              </div>
-            </div>
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+          <div className="lg:col-span-7">
+            <RoundTable
+              large
+              players={pub.players}
+              hostId={pub.hostId}
+              onKick={host?.kick}
+              label={`Masada ${pub.players.length} kişi`}
+              centre={
+                <>
+                  <span className="text-lead text-muted">Masa kodu</span>
+                  <span className="rt__code text-accent">{pub.code}</span>
+                  <span className="text-lead text-muted">
+                    {pub.players.length === 0 ? 'Masa boş, ilk çay senin' : `Masada ${pub.players.length} kişi`}
+                  </span>
+                </>
+              }
+            />
           </div>
           <div className="flex flex-col gap-6 lg:col-span-5">
-            <h2 className="text-h3">Masada {pub.players.length} kişi var</h2>
-            <ul className="flex flex-wrap gap-3">
-              {pub.players.map((p) => (
-                <li key={p.id} className="flex animate-pop items-center gap-3 rounded-full border border-line py-2 pl-2 pr-5 text-lead">
-                  <Avatar name={p.name} color={p.color} size={36} dim={!p.online} />
-                  <span className={p.online ? '' : 'text-muted'}>{p.name}</span>
-                </li>
-              ))}
-            </ul>
+            <h1 className="text-h2">Telefonla okut ya da kodu yaz</h1>
+            <div className="ground-inverse w-fit animate-pop rounded-lg p-4">
+              <QrCode value={url} size={220} label={`${pub.code} masasına katılma bağlantısının QR kodu`} />
+            </div>
+            <p className="max-w-[32ch] break-all text-lead">{url.replace(/^https?:\/\//, '')}</p>
             {pub.session.gamesPlayed > 0 ? (
               <div className="card">
                 <h2 className="mb-4 text-h3">Kara tahta</h2>

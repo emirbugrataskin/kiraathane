@@ -1,6 +1,7 @@
 import { Link, Navigate, useParams } from 'react-router';
 import { findGame } from '../../games/registry';
 import { isRoomCode, sanitizeRoomCode } from '../../lib/id';
+import { HostStorage } from '../../room/hostStorage';
 import type { Identity } from '../../room/identity';
 import type { RoomView } from '../../room/types';
 import { AppHeader, SoundToggle } from '../../ui/AppHeader';
@@ -14,6 +15,7 @@ import { KeseButton } from '../../rewards/ui';
 import { useGameClock } from '../clock';
 import { GameOver, GameScreen } from '../room/GameScreen';
 import { Lobby } from '../room/Lobby';
+import { StageContent } from './StagePage';
 import { NameGate } from '../room/NameGate';
 import { useRoomStore } from '../roomStore';
 import { usePlayerIdentity } from '../useIdentity';
@@ -34,7 +36,7 @@ export function RoomPage() {
       </Shell>
     );
   }
-  if (identity.name === '') {
+  if (identity.name === '' && !isOwnScreen(code, identity)) {
     return (
       <Shell>
         <NameGate code={code} onName={rename} />
@@ -42,6 +44,12 @@ export function RoomPage() {
     );
   }
   return <Table code={code} identity={identity} />;
+}
+
+/** A TV masası opened in this browser: its screen takes no seat, so it needs no name. */
+function isOwnScreen(code: string, identity: Identity): boolean {
+  const state = new HostStorage(window.localStorage).load(code);
+  return state?.screen === true && state.hostId === identity.id;
 }
 
 function Shell({ children, header, actions }: { children: React.ReactNode; header?: React.ReactNode; actions?: React.ReactNode }) {
@@ -154,6 +162,16 @@ function Table({ code, identity }: { code: string; identity: Identity }) {
     );
   }
 
+  // TV masası: this tab is the table's screen, with the host's remote in a corner.
+  if (view.role === 'host' && pub.screen && api.host) {
+    return (
+      <>
+        <StageContent view={view} host={api.host} />
+        <Notices />
+      </>
+    );
+  }
+
   const caller = pub.cay ? (pub.players.find((p) => p.id === pub.cay?.by)?.name ?? null) : null;
   const game = pub.game;
 
@@ -161,7 +179,7 @@ function Table({ code, identity }: { code: string; identity: Identity }) {
     <Shell header={<TableStatus view={view} />} actions={<KeseButton />}>
       {view.role !== 'host' && !view.hostOnline ? (
         <p className="ground-inverse seat mb-6 rounded-md px-4 py-3 text-center font-medium" role="status">
-          Masa sahibi bekleniyor… Bağlantısı gelince oyun kaldığı yerden sürer.
+          {pub.screen ? 'TV ekranı bekleniyor…' : 'Masa sahibi bekleniyor…'} Bağlantısı gelince oyun kaldığı yerden sürer.
         </p>
       ) : null}
       {!game ? <Lobby view={view} api={api} /> : game.finished ? <GameOver view={view} api={api} /> : <GameScreen view={view} api={api} />}

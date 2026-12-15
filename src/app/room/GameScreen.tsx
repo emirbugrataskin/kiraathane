@@ -10,7 +10,7 @@ import { useGameClock } from '../clock';
 import { toPlayerInfos } from './shared';
 
 /** The host's extra row under the game: it changes the flow, never what the host can see. */
-function HostBar({ host, paused, canSkip }: { host: HostCommands; paused: boolean; canSkip: boolean }) {
+export function HostBar({ host, paused, canSkip }: { host: HostCommands; paused: boolean; canSkip: boolean }) {
   const [confirming, setConfirming] = useState(false);
   return (
     <div className="flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
@@ -154,7 +154,7 @@ export function GameOver({ view, api }: { view: RoomView; api: RoomApi }) {
           </button>
         </div>
       ) : (
-        <p className="text-muted">Sıradaki oyunu {hostName} seçecek.</p>
+        <p className="text-muted">{pub.screen ? 'Sıradaki oyun TV ekranından seçilecek.' : `Sıradaki oyunu ${hostName} seçecek.`}</p>
       )}
     </div>
   );
