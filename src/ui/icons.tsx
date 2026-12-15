@@ -91,13 +91,28 @@ export const IconArrow = (p: P) => (
  * The ince belli tea glass on its kıraathane saucer: the product's mark and what rains down on
  * "Çaycııı!". The tea and the saucer are the illustrated colours in the interface. `plain` draws
  * the old single-line saucer, for 14px icons inside buttons where the pattern would be noise.
+ * `tight` crops the empty room kept above the glass for steam, so the drawing's own middle is
+ * the box's middle and it centres on a line of text (the wordmark).
  */
-export function TeaGlass({ size = 24, steam = false, plain = false, className }: { size?: number; steam?: boolean; plain?: boolean; className?: string }) {
+export function TeaGlass({
+  size = 24,
+  steam = false,
+  plain = false,
+  tight = false,
+  className,
+}: {
+  size?: number;
+  steam?: boolean;
+  plain?: boolean;
+  tight?: boolean;
+  className?: string;
+}) {
+  const crop = tight && !steam;
   return (
     <svg
       width={size}
-      height={size * 1.25}
-      viewBox="0 0 32 40"
+      height={crop ? size * (29 / 32) : size * 1.25}
+      viewBox={crop ? '0 12 32 29' : '0 0 32 40'}
       fill="none"
       aria-hidden="true"
       focusable="false"

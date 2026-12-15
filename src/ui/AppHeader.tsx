@@ -24,7 +24,7 @@ export function AppHeader({ children, actions }: { children?: ReactNode; actions
     <header className="nav">
       <div className="wrap">
         <Link to="/" className="wordmark" aria-label="Kıraathane ana sayfa">
-          <TeaGlass size={22} />
+          <TeaGlass size={26} tight />
           <span>Kıraathane</span>
         </Link>
         <div className="flex min-w-0 flex-1 items-center justify-center gap-3 text-small">{children}</div>
