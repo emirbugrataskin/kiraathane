@@ -295,6 +295,8 @@ Bu bir ekip içi eğlence aracıdır, turnuva sistemi değil. Açıkça:
 
 - **Masa sahibinin tarayıcısı her şeyi bilir** (cevaplar, ileride roller). Arayüz bunları host'a göstermez, ama geliştirici araçlarını açan bir host görebilir. Masa sahibini güvendiğin biri yap.
 - **Oyuncular birbirinin gizli bilgisini göremez:** kişiye özel her şey uçtan uca şifrelidir.
+- **Kimse başkasının yerine geçemez.** Kanal herkese açık olduğu için mesajdaki "gönderen" alanı tek başına bir şey kanıtlamaz. Bu yüzden: masa sahibinin her anlık görüntüsü masaya özel bir ECDSA anahtarıyla imzalıdır ve oyuncu ilk gördüğü masa sahibinin anahtarını sabitler; sahte "masa durumu" yayınları yok sayılır. Oyuncunun her aksiyonu (çay ve ikram dahil) kendi anahtarıyla şifrelidir ve sıra numarası şifrenin içindedir, yani başkasının adına ya da eski bir mesajı tekrar göndererek aksiyon yapılamaz. Bir koltuk ilk oturan anahtara aittir: aynı oyuncu kimliğiyle başka anahtar gelirse reddedilir, ad değişikliği de anahtarın kanıtını ister.
+- **Masa sahibi komutları** (oyun başlatma, duraklatma, oyuncu kaldırma, turnuvayı kapatma) ağdan hiç gelmez; yalnızca masa sahibinin kendi sekmesinde çalışır.
 - **Masa kodunu bilen herkes oturabilir.** Kod dört harflidir; masa sahibi istemediği birini **Masadan kaldır** ile çıkarır, o kişi aynı masaya geri oturamaz.
 - **Kalıcı veri yoktur.** Puanlar ve oyun durumu masa sahibinin tarayıcısında durur ve 24 saat sonra silinir. Supabase'e hiçbir şey kaydedilmez; mesajlar sadece o an bağlı olanlara iletilir.
 

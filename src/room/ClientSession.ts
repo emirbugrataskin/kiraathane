@@ -1,5 +1,6 @@
-import { decryptJson, deriveSharedKey, encryptJson } from '../net/crypto';
-import type { Envelope, PlayerId } from '../net/protocol';
+import { decryptJson, deriveSharedKey, encryptJson, importVerifyKey, keyFingerprint, verifyText } from '../net/crypto';
+import { isRecord } from '../lib/storage';
+import { parseSnapshotBody, type Envelope, type PlayerId } from '../net/protocol';
 import type { Transport } from '../net/transport';
 import { NO_COLOR_PREFERENCE } from './colors';
 import type { Identity } from './identity';
@@ -35,6 +36,9 @@ export class ClientSession {
   private disposed = false;
 
   private hostId: PlayerId | null = null;
+  /** The host's signing key, pinned from the first validly signed snapshot. */
+  private hostSign: { fp: string; key: CryptoKey } | null = null;
+  private renameSent = false;
   private pub: PublicRoomState | null = null;
   private pubRev = -1;
   private priv: unknown = null;
@@ -67,13 +71,13 @@ export class ClientSession {
     dispatchGame: (action) => {
       const game = this.pub?.game;
       if (this.role !== 'player' || !game) return;
-      this.sendAction({ k: 'game', gameId: game.id, a: action }, true);
+      this.sendAction({ k: 'game', gameId: game.id, a: action });
     },
     cay: () => {
-      if (this.role === 'player') this.sendAction({ k: 'cay' }, false);
+      if (this.role === 'player') this.sendAction({ k: 'cay' });
     },
     ikram: (to, item) => {
-      if (this.role === 'player') this.sendAction({ k: 'ikram', to, item }, false);
+      if (this.role === 'player') this.sendAction({ k: 'ikram', to, item });
     },
     host: null,
   };
@@ -133,14 +137,28 @@ export class ClientSession {
   }
 
   private sendHello(): void {
-    this.transport.send({
-      t: 'hello',
+    const hello = {
+      t: 'hello' as const,
       from: this.identity.id,
       name: this.identity.name,
       color: NO_COLOR_PREFERENCE,
       pubKey: this.identity.publicJwk,
       role: this.role,
-    });
+    };
+    const hostPubKey = this.pub?.hostPubKey;
+    if (this.role !== 'player' || !hostPubKey) {
+      this.transport.send(hello);
+      return;
+    }
+    // Once we know the host, prove the hello is ours: only then may it rename our seat.
+    this.outbox = this.outbox
+      .then(async () => {
+        const proof = await encryptJson(await this.keyWithHost(hostPubKey), { n: this.identity.name, c: this.code });
+        if (!this.disposed) this.transport.send({ ...hello, proof });
+      })
+      .catch(() => {
+        if (!this.disposed) this.transport.send(hello);
+      });
   }
 
   /** The host does not know us yet, or a private message for us got lost on the way. */
@@ -160,21 +178,40 @@ export class ClientSession {
     if (msg.t === 'private') return this.onPrivate(msg);
   }
 
-  private onSnapshot(msg: Extract<Envelope, { t: 'snapshot' }>): void | Promise<void> {
+  private async onSnapshot(msg: Extract<Envelope, { t: 'snapshot' }>): Promise<void> {
     // The first host we hear on this code is the host; later impostors are ignored.
     if (this.hostId !== null && msg.from !== this.hostId) return;
-    const pub = parsePublicRoomState(msg.public);
+    const body = parseSnapshotBody(msg.body);
+    if (!body) return;
+    const pub = parsePublicRoomState(body.public);
     if (!pub || pub.code !== this.code || pub.hostId !== msg.from) return;
+
+    // Anyone on the channel can write `from: <host>`; only the host can sign. The first valid
+    // signature pins the key, after which a snapshot signed with any other key is dropped.
+    const fp = keyFingerprint(pub.hostSignKey);
+    if (this.hostSign && this.hostSign.fp !== fp) return;
+    let key = this.hostSign?.key;
+    if (!key) {
+      try {
+        key = await importVerifyKey(pub.hostSignKey);
+      } catch {
+        return;
+      }
+    }
+    if (!(await verifyText(key, msg.body, msg.sig))) return;
+    if (!this.hostSign) this.hostSign = { fp, key };
     this.hostId = msg.from;
+    const rev = body.rev;
+    const hostNow = body.hostNow;
 
     // A message can only arrive late, never early, so the largest offset seen is the best estimate.
-    const measured = msg.hostNow - this.now();
+    const measured = hostNow - this.now();
     this.clockOffset = this.clockOffset === null ? measured : Math.max(this.clockOffset, measured);
 
-    if (msg.rev < this.pubRev) return;
-    if (msg.rev > this.pubRev) {
+    if (rev < this.pubRev) return;
+    if (rev > this.pubRev) {
       this.pub = pub;
-      this.pubRev = msg.rev;
+      this.pubRev = rev;
     }
 
     if (this.pendingPriv && this.pendingPriv.rev <= this.pubRev) {
@@ -191,6 +228,14 @@ export class ClientSession {
     else if (this.role === 'stage' || pub.players.some((p) => p.id === me)) this.status = 'joined';
     else this.status = 'searching';
     this.emitView();
+
+    // Seated under another name (we renamed ourselves): the first hello could not prove our key
+    // yet, now that we know the host it can. Once per session is enough.
+    const seat = pub.players.find((p) => p.id === me);
+    if (seat && this.role === 'player' && !this.renameSent && seat.name !== this.identity.name.trim()) {
+      this.renameSent = true;
+      this.sendHello();
+    }
 
     const early = this.earlyPrivate;
     if (early) {
@@ -210,7 +255,10 @@ export class ClientSession {
 
     let value: unknown;
     try {
-      value = await decryptJson(await this.keyWithHost(this.pub.hostPubKey), { iv: msg.iv, data: msg.data });
+      // The revision is inside the ciphertext too: an old private cannot pose as a newer one.
+      const body = await decryptJson(await this.keyWithHost(this.pub.hostPubKey), { iv: msg.iv, data: msg.data });
+      if (!isRecord(body) || body.r !== msg.rev) return;
+      value = body.v;
     } catch {
       return;
     }
@@ -227,25 +275,19 @@ export class ClientSession {
     }
   }
 
-  private sendAction(action: WireAction, encrypt: boolean): void {
+  private sendAction(action: WireAction): void {
     // Time-based, so the numbering keeps increasing across page reloads.
     this.seq = Math.max(this.seq + 1, this.now());
     const seq = this.seq;
     const from = this.identity.id;
 
-    if (!encrypt) {
-      this.outbox = this.outbox.then(() => {
-        if (!this.disposed) this.transport.send({ t: 'action', from, seq, action });
-      });
-      return;
-    }
-
+    // Always encrypted: that is how the host knows the action is really ours (see protocol.ts).
     const hostPubKey = this.pub?.hostPubKey;
     if (!hostPubKey) return;
     // Chained so actions leave in the order they were made, even though encryption is async.
     this.outbox = this.outbox
       .then(async () => {
-        const enc = await encryptJson(await this.keyWithHost(hostPubKey), action);
+        const enc = await encryptJson(await this.keyWithHost(hostPubKey), { s: seq, a: action });
         if (!this.disposed) this.transport.send({ t: 'action', from, seq, enc });
       })
       .catch((err: unknown) => {

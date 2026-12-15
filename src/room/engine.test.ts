@@ -4,7 +4,7 @@ import type { PingPrivate, PingPublic, PingState } from '../games/ping/logic';
 import type { ContentLoader } from '../games/types';
 import { createMemoryStore } from '../lib/storage';
 import { startIntervalTicker } from '../lib/ticker';
-import { generateKeyPair } from '../net/crypto';
+import { generateKeyPair, generateSigningKeyPair, importSigningKey, signText } from '../net/crypto';
 import { MemoryHub, type MemoryTransport } from '../net/MemoryTransport';
 import { ClientSession } from './ClientSession';
 import { createHostState, HostEngine } from './HostEngine';
@@ -223,6 +223,103 @@ describe('host engine + client sessions', () => {
     mallory.transport.send({ t: 'action', from: 'p1', seq: t.clock.t + 9, enc: { iv: 'AAAAAAAAAAAAAAAA', data: 'AAAA' } });
     await new Promise((resolve) => setTimeout(resolve, 40));
     expect(pingPub(t.host.view()).pressed).toEqual([]);
+  });
+
+  it('drops snapshots that claim to be the host but are not signed by it', async () => {
+    const t = await makeTable();
+    const ali = await t.join('p1', 'Ali');
+    const genuine = t.hub.log.filter((m) => m.t === 'snapshot').pop();
+    if (!genuine || genuine.t !== 'snapshot') throw new Error('no snapshot');
+    const body = JSON.parse(genuine.body) as { rev: number; hostNow: number; public: Record<string, unknown> };
+
+    // Mallory copies the host's id and key, bumps the revision and empties the table.
+    const forged = JSON.stringify({ ...body, rev: body.rev + 1000, public: { ...body.public, players: [] } });
+    const mallory = t.hub.transport();
+    await mallory.connect(CODE, 'p9');
+    mallory.send({ t: 'snapshot', from: 'host', body: forged, sig: genuine.sig });
+    // ...and with her own signing key, published as if it were the host's.
+    const own = await generateSigningKeyPair();
+    const withOwnKey = JSON.stringify({ ...body, rev: body.rev + 1000, public: { ...body.public, players: [], hostSignKey: own.publicJwk } });
+    mallory.send({ t: 'snapshot', from: 'host', body: withOwnKey, sig: await signText(await importSigningKey(own.privateJwk), withOwnKey) });
+    await new Promise((resolve) => setTimeout(resolve, 40));
+    await ali.session.idle();
+    expect(ali.view().pub?.players.length).toBe(2);
+
+    // The real host still gets through.
+    t.host.engine.api.host?.startGame();
+    await waitFor(() => ali.view().pub?.game != null, 'game start after forgery');
+  });
+
+  it('keeps a seat with the key that first took it', async () => {
+    const t = await makeTable();
+    const ali = await t.join('p1', 'Ali');
+    await waitFor(() => t.host.view().pub?.players.length === 2, 'ali seated');
+
+    // Same id, another key: would hand Mallory Ali's private view. Ignored.
+    const mallory = t.hub.transport();
+    await mallory.connect(CODE, 'p1');
+    const keys = await generateKeyPair();
+    mallory.send({ t: 'hello', from: 'p1', name: 'Mallory', color: '#fff', pubKey: keys.publicJwk, role: 'player' });
+    // Same id and Ali's (public) key, but no proof: may not rename the seat either.
+    mallory.send({ t: 'hello', from: 'p1', name: 'Mallory', color: '#fff', pubKey: ali.view().pub ? (t.storage.load(CODE)?.pubKeys.p1 ?? {}) : {}, role: 'player' });
+    await new Promise((resolve) => setTimeout(resolve, 40));
+    await t.host.engine.idle();
+    expect(t.host.view().pub?.players.map((p) => p.name)).toEqual(['Emir', 'Ali']);
+    expect(t.storage.load(CODE)?.pubKeys.p1?.x).not.toBe(keys.publicJwk.x);
+  });
+
+  it('ignores clear-text and replayed actions', async () => {
+    const t = await makeTable();
+    const ali = await t.join('p1', 'Ali');
+    await waitFor(() => t.host.view().pub?.players.filter((p) => p.online).length === 2, 'presence');
+
+    // Çay in someone else's name, in clear text.
+    const mallory = t.hub.transport();
+    await mallory.connect(CODE, 'p9');
+    mallory.send({ t: 'action', from: 'p1', seq: t.clock.t + 50, action: { k: 'cay' } });
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    await t.host.engine.idle();
+    expect(t.host.view().pub?.cay).toBeNull();
+
+    // Ali's real çay, then the same ciphertext replayed under a higher number.
+    ali.session.api.cay();
+    await waitFor(() => t.host.view().pub?.cay?.by === 'p1', 'ali çay');
+    const sent = t.hub.log.filter((m) => m.t === 'action' && m.from === 'p1').pop();
+    if (!sent || sent.t !== 'action' || !sent.enc) throw new Error('no encrypted action');
+    const before = t.host.view().pub?.cay?.n;
+    t.clock.t += 60_000; // past the çay cooldown
+    mallory.send({ ...sent, seq: sent.seq + 1_000_000 });
+    await new Promise((resolve) => setTimeout(resolve, 30));
+    await t.host.engine.idle();
+    expect(t.host.view().pub?.cay?.n).toBe(before);
+    // ...and it did not push Ali's numbering out of reach.
+    ali.session.api.cay();
+    await waitFor(() => t.host.view().pub?.cay?.n === (before ?? 0) + 1, 'ali çay again');
+  });
+
+  it('renames a seat when the hello proves the key', async () => {
+    const t = await makeTable();
+    const identity = await makeIdentity('p1', 'Ali');
+    const open = async (name: string) => {
+      let view: RoomView | null = null;
+      const session = new ClientSession({
+        code: CODE,
+        identity: { ...identity, name },
+        role: 'player',
+        transport: t.hub.transport(),
+        onView: (v) => (view = v),
+        now: () => t.clock.t,
+        helloRetryMs: 20,
+      });
+      disposers.push(() => session.dispose());
+      await session.start();
+      await waitFor(() => view?.status === 'joined', `${name} joined`);
+      return session;
+    };
+    const first = await open('Ali');
+    first.dispose();
+    await open('Ali Can');
+    await waitFor(() => t.host.view().pub?.players.some((p) => p.name === 'Ali Can') === true, 'renamed with proof');
   });
 
   it('advances on deadlines, and a pause stops the clock', async () => {

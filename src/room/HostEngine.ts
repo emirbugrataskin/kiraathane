@@ -1,8 +1,9 @@
 import { createRng, type Rng } from '../lib/rng';
 import { cleanLine, normalizeTr } from '../lib/text';
+import { isRecord } from '../lib/storage';
 import { startTicker, type StartTicker, type StopTicker } from '../lib/ticker';
-import { decryptJson, deriveSharedKey, encryptJson } from '../net/crypto';
-import type { Envelope, PlayerId } from '../net/protocol';
+import { decryptJson, deriveSharedKey, encryptJson, generateSigningKeyPair, importSigningKey, signText } from '../net/crypto';
+import type { Envelope, PlayerId, SnapshotBody } from '../net/protocol';
 import type { Transport } from '../net/transport';
 import type { ContentLoader, GameCtx, PlayerInfo, RegisteredGame } from '../games/types';
 import type { GameLookup } from '../games/registry';
@@ -110,6 +111,9 @@ export class HostEngine {
   private disposed = false;
 
   private queue: Promise<void> = Promise.resolve();
+  /** Outgoing messages, in order: signing and encrypting are async, but nothing may overtake. */
+  private outbox: Promise<void> = Promise.resolve();
+  private signer: CryptoKey | null = null;
   private readonly keys = new Map<PlayerId, Promise<CryptoKey | null>>();
   private readonly lastCayAt = new Map<PlayerId, number>();
   private readonly lastIkramAt = new Map<PlayerId, number>();
@@ -169,6 +173,22 @@ export class HostEngine {
 
   async start(): Promise<void> {
     this.emitView(null);
+    try {
+      const saved = this.state.signKey;
+      this.signer = saved ? await importSigningKey(saved.privateJwk).catch(() => null) : null;
+      if (!this.signer) {
+        // New table, or the saved key is unreadable: a new key (players re-pin on their next join).
+        const fresh = await generateSigningKeyPair();
+        this.state.signKey = fresh;
+        this.signer = await importSigningKey(fresh.privateJwk);
+        this.persist();
+      }
+    } catch {
+      this.status = 'error';
+      this.error = 'Bu tarayıcı imza anahtarı üretemedi (güvenli bağlantı gerekir).';
+      this.emitView(null);
+      return;
+    }
     this.unsubscribe.push(
       this.transport.onMessage((msg) => this.enqueue(() => this.handle(msg))),
       this.transport.onPresence((ids) => this.enqueue(() => this.setPresence(ids))),
@@ -222,7 +242,7 @@ export class HostEngine {
 
   /** Resolves once everything queued so far has been processed (used by tests). */
   idle(): Promise<void> {
-    return this.queue;
+    return this.queue.then(() => this.outbox);
   }
 
   // ---------------------------------------------------------------------------------------------
@@ -248,7 +268,7 @@ export class HostEngine {
     // Snapshots and privates only ever come from a host; another host on this code is ignored.
   }
 
-  private onHello(msg: Extract<Envelope, { t: 'hello' }>): void {
+  private async onHello(msg: Extract<Envelope, { t: 'hello' }>): Promise<void> {
     const s = this.state;
     if (msg.role === 'stage' || s.kicked.includes(msg.from)) {
       this.forceSnapshot = true;
@@ -259,9 +279,15 @@ export class HostEngine {
     const name = cleanLine(msg.name, MAX_NAME_LENGTH);
     if (name === '' || !isEcPublicKey(msg.pubKey)) return;
 
+    // The first key we hear for a seat is that seat's key. A hello with another key is someone
+    // else claiming the seat: taking it would hand them this player's private view and votes.
+    const known = s.pubKeys[msg.from];
+    if (known && (known.x !== msg.pubKey.x || known.y !== msg.pubKey.y)) return;
+
     const existing = s.players.find((p) => p.id === msg.from);
     if (existing) {
-      existing.name = this.uniqueName(name, msg.from);
+      // Anyone can repeat a seat's hello (the key is public). Renaming needs proof of the key.
+      if (existing.name !== name && (await this.provesName(msg, name))) existing.name = this.uniqueName(name, msg.from);
     } else {
       if (s.players.length >= MAX_PLAYERS_AT_TABLE) return;
       s.players.push({
@@ -275,8 +301,7 @@ export class HostEngine {
       });
     }
 
-    const known = s.pubKeys[msg.from];
-    if (!known || known.x !== msg.pubKey.x || known.y !== msg.pubKey.y) {
+    if (!known) {
       s.pubKeys[msg.from] = { kty: 'EC', crv: 'P-256', x: msg.pubKey.x, y: msg.pubKey.y };
       this.keys.delete(msg.from);
     }
@@ -287,26 +312,41 @@ export class HostEngine {
     this.touch();
   }
 
+  /** The hello carries `{ n: name, c: code }` encrypted with this seat's key. */
+  private async provesName(msg: Extract<Envelope, { t: 'hello' }>, name: string): Promise<boolean> {
+    if (!msg.proof) return false;
+    const key = await this.keyFor(msg.from);
+    if (!key) return false;
+    try {
+      const proof = await decryptJson(key, msg.proof);
+      return isRecord(proof) && proof.c === this.state.code && typeof proof.n === 'string' && cleanLine(proof.n, MAX_NAME_LENGTH) === name;
+    } catch {
+      return false;
+    }
+  }
+
   private async onAction(msg: Extract<Envelope, { t: 'action' }>): Promise<void> {
     const from = msg.from;
     if (!this.state.players.some((p) => p.id === from)) return;
     if (msg.seq <= (this.state.lastSeq[from] ?? 0)) return;
 
-    let payload: unknown = msg.action;
-    if (msg.enc) {
-      const key = await this.keyFor(from);
-      if (!key) return;
-      try {
-        payload = await decryptJson(key, msg.enc);
-      } catch {
-        return;
-      }
+    // Every action is encrypted with the sender's key: that is what proves who sent it (the
+    // `from` field is just text). The sequence number is inside too, so an old message cannot be
+    // replayed under a new number.
+    if (!msg.enc) return;
+    const key = await this.keyFor(from);
+    if (!key) return;
+    let body: unknown;
+    try {
+      body = await decryptJson(key, msg.enc);
+    } catch {
+      return;
     }
+    if (!isRecord(body) || body.s !== msg.seq) return;
+    if (msg.seq <= (this.state.lastSeq[from] ?? 0)) return;
 
-    const action = parseWireAction(payload);
+    const action = parseWireAction(body.a);
     if (!action) return;
-    // Answers and votes must never travel in clear text on the shared channel.
-    if (action.k === 'game' && !msg.enc) return;
 
     this.state.lastSeq[from] = msg.seq;
     this.applyAction(from, action);
@@ -698,10 +738,11 @@ export class HostEngine {
     this.dirty = false;
 
     if (changed || this.forceSnapshot) {
-      this.transport.send({ t: 'snapshot', from: s.hostId, rev: s.rev, hostNow: this.now(), public: pub });
+      const snapshot: SnapshotBody = { rev: s.rev, hostNow: this.now(), public: pub };
+      this.sendSnapshot(s.hostId, JSON.stringify(snapshot));
     }
     this.forceSnapshot = false;
-    for (const out of outgoing) void this.sendPrivate(out.id, rev, out.value);
+    for (const out of outgoing) this.sendPrivate(out.id, rev, out.value);
 
     this.emitView(pub, hostPriv);
   }
@@ -714,6 +755,7 @@ export class HostEngine {
       code: s.code,
       hostId: s.hostId,
       hostPubKey: this.identity.publicJwk,
+      hostSignKey: s.signKey?.publicJwk ?? {},
       players: s.players.map((p) => ({ id: p.id, name: p.name, color: p.color, online: this.online.has(p.id) })),
       kicked: s.kicked,
       selectedGameId: s.selectedGameId,
@@ -739,12 +781,31 @@ export class HostEngine {
     };
   }
 
-  private async sendPrivate(to: PlayerId, rev: number, value: unknown): Promise<void> {
-    const key = await this.keyFor(to);
-    if (!key) return;
-    const cipher = await encryptJson(key, value ?? null);
-    if (this.disposed) return;
-    this.transport.send({ t: 'private', from: this.state.hostId, to, rev, iv: cipher.iv, data: cipher.data });
+  private send(job: () => Promise<Envelope | null>): void {
+    this.outbox = this.outbox
+      .then(async () => {
+        const msg = await job();
+        if (msg && !this.disposed) this.transport.send(msg);
+      })
+      .catch((err: unknown) => {
+        console.error('[kiraathane] could not send', err);
+      });
+  }
+
+  private sendSnapshot(from: PlayerId, body: string): void {
+    const signer = this.signer;
+    if (!signer) return;
+    this.send(async () => ({ t: 'snapshot', from, body, sig: await signText(signer, body) }));
+  }
+
+  private sendPrivate(to: PlayerId, rev: number, value: unknown): void {
+    const from = this.state.hostId;
+    this.send(async () => {
+      const key = await this.keyFor(to);
+      if (!key) return null;
+      const cipher = await encryptJson(key, { r: rev, v: value ?? null });
+      return { t: 'private', from, to, rev, iv: cipher.iv, data: cipher.data };
+    });
   }
 
   private persist(): void {

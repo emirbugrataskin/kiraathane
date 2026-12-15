@@ -8,7 +8,7 @@ describe('parseEnvelope', () => {
     ).not.toBeNull();
     expect(parseEnvelope({ t: 'action', from: 'p1', seq: 1, action: { k: 'cay' } })).not.toBeNull();
     expect(parseEnvelope({ t: 'action', from: 'p1', seq: 2, enc: { iv: 'a', data: 'b' } })).not.toBeNull();
-    expect(parseEnvelope({ t: 'snapshot', from: 'h', rev: 3, hostNow: 1, public: {} })).not.toBeNull();
+    expect(parseEnvelope({ t: 'snapshot', from: 'h', body: '{"rev":3}', sig: 'c2ln' })).not.toBeNull();
     expect(parseEnvelope({ t: 'private', from: 'h', to: 'p1', rev: 3, iv: 'a', data: 'b' })).not.toBeNull();
     expect(
       parseEnvelope({ t: 'stroke', from: 'p1', points: [1, 2, 3, 4], meta: { color: '#000', size: 4, id: 's1' } }),
@@ -26,8 +26,9 @@ describe('parseEnvelope', () => {
       { t: 'hello', from: 'p1', name: 'A', color: 'c', pubKey: {}, role: 'admin' },
       { t: 'action', from: 'p1', seq: 'one' },
       { t: 'action', from: 'p1', seq: 1, enc: { iv: 1 } },
-      { t: 'snapshot', from: 'h', rev: NaN, hostNow: 1, public: {} },
-      { t: 'snapshot', from: 'h', rev: 1, hostNow: 1, public: [] },
+      { t: 'snapshot', from: 'h', rev: 1, hostNow: 1, public: {} },
+      { t: 'snapshot', from: 'h', body: '{}' },
+      { t: 'snapshot', from: 'h', body: 1, sig: 'x' },
       { t: 'private', from: 'h', rev: 1, iv: 'a', data: 'b' },
       { t: 'stroke', from: 'p', points: ['x'], meta: { color: '#000', size: 1, id: 's' } },
       { t: 'nope', from: 'p1' },
