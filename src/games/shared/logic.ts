@@ -25,3 +25,12 @@ export function addScores(scores: Record<PlayerId, number>, points: Record<Playe
   for (const [id, p] of Object.entries(points)) next[id] = (next[id] ?? 0) + p;
   return next;
 }
+
+/**
+ * Turns a brisk and a slow run of a game, in seconds, into whole minutes for the catalogue.
+ * Never less than one minute, and the slow end is never below the brisk one.
+ */
+export function playTime(minSeconds: number, maxSeconds: number): { min: number; max: number } {
+  const min = Math.max(1, Math.round(minSeconds / 60));
+  return { min, max: Math.max(min, Math.ceil(maxSeconds / 60)) };
+}

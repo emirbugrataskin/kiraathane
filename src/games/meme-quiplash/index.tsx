@@ -1,4 +1,5 @@
 import { defineGame } from '../types';
+import { memeEstimate, MEME_GUIDE } from './guide';
 import {
   MEME_DEFAULTS,
   memeAddPlayer,
@@ -28,6 +29,8 @@ export const memeQuiplashGame = defineGame<MemeState, MemeAction, MemeSettings, 
   minPlayers: 3,
   maxPlayers: 16,
   defaultSettings: MEME_DEFAULTS,
+  guide: MEME_GUIDE,
+  estimateMinutes: (s) => memeEstimate(s),
   SettingsForm: MemeSettingsForm,
   init: memeInit,
   reduce: memeReduce,

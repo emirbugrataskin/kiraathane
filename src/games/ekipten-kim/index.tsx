@@ -1,4 +1,5 @@
 import { defineGame } from '../types';
+import { ekipEstimate, EKIP_GUIDE } from './guide';
 import {
   EKIP_DEFAULTS,
   ekipAddPlayer,
@@ -26,6 +27,8 @@ export const ekiptenKimGame = defineGame<EkipState, EkipAction, EkipSettings, Ek
   minPlayers: 3,
   maxPlayers: 20,
   defaultSettings: EKIP_DEFAULTS,
+  guide: EKIP_GUIDE,
+  estimateMinutes: ekipEstimate,
   SettingsForm: EkipSettingsForm,
   init: (ctx) =>
     ekipStart(
