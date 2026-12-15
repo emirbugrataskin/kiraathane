@@ -24,3 +24,17 @@ export function ekipEstimate(settings: EkipSettings, players: number): PlayTime 
     settings.secondsToWrite + facts * (settings.secondsToGuess + reveal),
   );
 }
+
+export const KIM_SOYLEDI_GUIDE: GameGuide = {
+  tagline: 'Sprintin en çok tekrarlanan cümlesi kimin ağzından çıktı?',
+  steps: [
+    'Herkes sprint boyunca en çok söylediği cümleyi yazar.',
+    'Cümleler tek tek, isimsiz ve konuşma balonunda ekrana gelir.',
+    'Cümleyi kimin söylediğini tahmin et; doğru bilen puan alır.',
+    'Seni bilemeyen herkes sana puan kazandırır: seni ele vermeyen bir cümle seç.',
+  ],
+  tags: ['Retro', 'Sosyal', 'Tahmin'],
+  bestPlayers: [4, 12],
+  familiarity: { az: 0, orta: 2, cok: 3 },
+  pitch: 'Retroya gülerek girmek için: sprintin klasik lafları ve sahipleri ortaya çıkar.',
+};

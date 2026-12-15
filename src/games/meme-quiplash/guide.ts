@@ -24,3 +24,17 @@ export function memeEstimate(settings: MemeSettings): PlayTime {
     collect + settings.rounds * (settings.secondsToWrite + settings.secondsToVote + reveal),
   );
 }
+
+export const SPRINT_CAPS_GUIDE: GameGuide = {
+  tagline: 'Sprintten bir anıyı görsele altyazı yaz, kazanan retronun açıklaması olsun.',
+  steps: [
+    'Herkes aynı komik görseli görür.',
+    'Altına sprintte yaşadığın bir olayı tek satır altyazı olarak yaz.',
+    'Altyazılar isimsiz gösterilir, en yaratıcısına oy ver. Kendine oy veremezsin.',
+    'Kazanan altyazıya "Retroya!" damgası basılır; kopyalayıp retro panosunun açıklamasına yapıştır.',
+  ],
+  tags: ['Retro', 'Yaratıcı', 'Mizah'],
+  bestPlayers: [4, 12],
+  familiarity: { az: 1, orta: 3, cok: 3 },
+  pitch: 'Retroya kısa ve komik bir giriş; sprintin hikâyesi tek bir altyazıya sığar.',
+};

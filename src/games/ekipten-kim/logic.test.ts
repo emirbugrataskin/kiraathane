@@ -21,7 +21,7 @@ import {
   type EkipState,
 } from './logic';
 
-const settings: EkipSettings = { factsPerPlayer: 2, secondsToWrite: 120, secondsToGuess: 25 };
+const settings: EkipSettings = { kind: 'facts', factsPerPlayer: 2, secondsToWrite: 120, secondsToGuess: 25 };
 const ctx = (now: number) => ({ now, rng: createRng(3) });
 const start = (ids = ['a', 'b', 'c'], s = settings) => ekipStart(ids, s, ctx(0));
 const write = (state: EkipState, playerId: string, texts = [`${playerId} bilgisi bir`, `${playerId} bilgisi iki`], now = 1000) =>
@@ -36,10 +36,31 @@ function collected(ids = ['a', 'b', 'c'], s = settings): EkipState {
   return state;
 }
 
+describe('kim söyledi: the same game with sprint quotes', () => {
+  it('takes its kind from the game, never from the table', () => {
+    expect(parseEkipSettings({ kind: 'facts', factsPerPlayer: 2 }, 'quotes')).toEqual({ kind: 'quotes', factsPerPlayer: 2, secondsToWrite: 90, secondsToGuess: 25 });
+    expect(parseEkipSettings('x', 'quotes')).toEqual({ kind: 'quotes', factsPerPlayer: 1, secondsToWrite: 90, secondsToGuess: 25 });
+    expect(parseEkipSettings({ kind: 'quotes' })).toMatchObject({ kind: 'facts' });
+  });
+
+  it('plays a whole round with one sentence each and tells the screens which words to use', () => {
+    const quotes: EkipSettings = { kind: 'quotes', factsPerPlayer: 1, secondsToWrite: 90, secondsToGuess: 25 };
+    let s = start(['a', 'b', 'c'], quotes);
+    expect(ekipPublic(s).kind).toBe('quotes');
+    for (const id of ['a', 'b', 'c']) s = write(s, id, [`${id}: bende çalışıyordu`]);
+    expect(s.phase).toBe('guess');
+    expect(s.deck).toHaveLength(3);
+    const o = owner(s);
+    for (const id of others(s)) s = guess(s, id, o);
+    expect(s.phase).toBe('reveal');
+    expect(s.scores[others(s)[0] ?? '']).toBe(GUESS_POINTS);
+  });
+});
+
 describe('ekipten kim: input', () => {
   it('clamps settings and validates actions', () => {
-    expect(parseEkipSettings({ factsPerPlayer: 9, secondsToWrite: 1, secondsToGuess: 999 })).toEqual({ factsPerPlayer: 3, secondsToWrite: 30, secondsToGuess: 90 });
-    expect(parseEkipSettings('x')).toEqual({ factsPerPlayer: 2, secondsToWrite: 120, secondsToGuess: 25 });
+    expect(parseEkipSettings({ factsPerPlayer: 9, secondsToWrite: 1, secondsToGuess: 999 })).toEqual({ kind: 'facts', factsPerPlayer: 3, secondsToWrite: 30, secondsToGuess: 90 });
+    expect(parseEkipSettings('x')).toEqual({ kind: 'facts', factsPerPlayer: 2, secondsToWrite: 120, secondsToGuess: 25 });
     expect(parseEkipAction({ type: 'facts', texts: ['  Lisede   rock grubum vardı ', 'Üç dil biliyorum'] })).toEqual({
       type: 'facts',
       texts: ['Lisede rock grubum vardı', 'Üç dil biliyorum'],

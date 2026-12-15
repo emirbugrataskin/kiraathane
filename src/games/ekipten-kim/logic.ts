@@ -10,7 +10,14 @@ import type { GameCtx, PlayerId } from '../types';
  * wrong guess pays the owner, so obscure facts are rewarded.
  */
 
+/**
+ * What the players write. `facts`: something little-known about themselves (Ekipten Kim?).
+ * `quotes`: the sentence they said most during the sprint (Kim Söyledi?). Same game, other words.
+ */
+export type EkipKind = 'facts' | 'quotes';
+
 export interface EkipSettings {
+  kind: EkipKind;
   factsPerPlayer: number;
   secondsToWrite: number;
   secondsToGuess: number;
@@ -42,6 +49,7 @@ export interface EkipState {
 }
 
 export interface EkipPublic {
+  kind: EkipKind;
   phase: EkipState['phase'];
   factsPerPlayer: number;
   startedAt: number;
@@ -75,7 +83,9 @@ export interface EkipPrivate {
   guess: PlayerId | null;
 }
 
-export const EKIP_DEFAULTS: EkipSettings = { factsPerPlayer: 2, secondsToWrite: 120, secondsToGuess: 25 };
+export const EKIP_DEFAULTS: EkipSettings = { kind: 'facts', factsPerPlayer: 2, secondsToWrite: 120, secondsToGuess: 25 };
+/** Kim Söyledi?: one sentence each is enough, and a sentence is quicker to write than a fact. */
+export const QUOTE_DEFAULTS: EkipSettings = { kind: 'quotes', factsPerPlayer: 1, secondsToWrite: 90, secondsToGuess: 25 };
 
 export const GUESS_POINTS = 500;
 export const OWNER_POINTS = 200;
@@ -86,12 +96,15 @@ export const MAX_FACT_LENGTH = 140;
 export const PICKS_MS = 4000;
 export const OWNER_MS = 8000;
 
-export function parseEkipSettings(raw: unknown): EkipSettings {
+/** `kind` comes from the game, not from the table: each registered game parses with its own. */
+export function parseEkipSettings(raw: unknown, kind: EkipKind = 'facts'): EkipSettings {
   const r = isRecord(raw) ? raw : {};
+  const defaults = kind === 'quotes' ? QUOTE_DEFAULTS : EKIP_DEFAULTS;
   return {
-    factsPerPlayer: clampInt(r.factsPerPlayer, 1, 3, EKIP_DEFAULTS.factsPerPlayer),
-    secondsToWrite: clampInt(r.secondsToWrite, 30, 300, EKIP_DEFAULTS.secondsToWrite),
-    secondsToGuess: clampInt(r.secondsToGuess, 10, 90, EKIP_DEFAULTS.secondsToGuess),
+    kind,
+    factsPerPlayer: clampInt(r.factsPerPlayer, 1, 3, defaults.factsPerPlayer),
+    secondsToWrite: clampInt(r.secondsToWrite, 30, 300, defaults.secondsToWrite),
+    secondsToGuess: clampInt(r.secondsToGuess, 10, 90, defaults.secondsToGuess),
   };
 }
 
@@ -279,6 +292,7 @@ export function ekipPublic(state: EkipState): EkipPublic {
   const revealing = asking && state.phase !== 'guess';
   const ownerOpen = revealing && state.step >= 1;
   return {
+    kind: state.settings.kind ?? 'facts',
     phase: state.phase,
     factsPerPlayer: state.settings.factsPerPlayer,
     startedAt: state.startedAt,

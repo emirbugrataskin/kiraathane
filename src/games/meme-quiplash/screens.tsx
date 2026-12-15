@@ -193,7 +193,7 @@ export function MemePlayerScreen({ pub, priv, me, players, dispatch, clock }: Pl
     return (
       <div className="flex flex-col gap-6">
         <div className="ground-inverse card flex flex-col gap-6">
-          {head('En iyi meme hangisi?')}
+          {head(pub.style === 'sprint' ? 'Sprintin en iyi altyazısı hangisi?' : 'En iyi meme hangisi?')}
           <TimeBar startedAt={pub.startedAt} deadline={pub.deadline} clock={clock} />
           {priv !== null && !picked && canVote ? (
             <VotePhase
@@ -223,10 +223,11 @@ export function MemePlayerScreen({ pub, priv, me, players, dispatch, clock }: Pl
   }
 
   const image = priv?.image ?? pub.image;
+  const sprint = pub.style === 'sprint';
   return (
     <div className="flex flex-col gap-6">
       <div className="ground-inverse card flex flex-col gap-6">
-        {head(pub.imageMode === 'same' ? 'Bu görsele yazı yaz' : 'Senin görseline yazı yaz')}
+        {head(sprint ? 'Bu görsele sprintten bir anı yaz' : pub.imageMode === 'same' ? 'Bu görsele yazı yaz' : 'Senin görseline yazı yaz')}
         <TimeBar startedAt={pub.startedAt} deadline={pub.deadline} clock={clock} />
         {priv === null ? (
           image ? (
@@ -241,6 +242,16 @@ export function MemePlayerScreen({ pub, priv, me, players, dispatch, clock }: Pl
           </>
         ) : priv.caption ? (
           <Locked>Meme’in hazır. Diğerleri bekleniyor.</Locked>
+        ) : image && sprint ? (
+          <WritePhase
+            key={pub.round}
+            fields={[{ key: 'bottom', label: 'Altyazı', placeholder: 'Cuma 17:59, prod deploy', maxLength: MAX_CAPTION_LENGTH, minLength: 3 }]}
+            submitLabel="Altyazıyı gönder"
+            preview={(values) => <MemeCanvas image={image} caption={{ top: '', bottom: values.bottom ?? '' }} />}
+            onSubmit={(values) => dispatch({ type: 'caption', top: '', bottom: values.bottom ?? '' })}
+          >
+            <p className="text-small text-[var(--muted)]">Sprintte gerçekten yaşanan bir şey olsun. Kazanan altyazı retro panosunun açıklaması olur.</p>
+          </WritePhase>
         ) : image ? (
           <WritePhase
             key={pub.round}
@@ -315,7 +326,7 @@ export function MemeStageScreen({ pub, players, clock }: StageScreenProps<MemePu
     return (
       <div className="flex flex-col gap-8">
         <div className="flex items-baseline justify-between gap-6">
-          <h1 className="text-h2">En iyi meme hangisi?</h1>
+          <h1 className="text-h2">{pub.style === 'sprint' ? 'Sprintin en iyi altyazısı hangisi?' : 'En iyi meme hangisi?'}</h1>
           <p className="text-h3 text-muted">Herkes kendi ekranından oy veriyor.</p>
         </div>
         <TimeBar startedAt={pub.startedAt} deadline={pub.deadline} clock={clock} />
@@ -338,7 +349,13 @@ export function MemeStageScreen({ pub, players, clock }: StageScreenProps<MemePu
     <div className="grid gap-10 lg:grid-cols-12 lg:gap-6">
       <div className="lg:col-span-7">{pub.image ? <MemeCanvas image={pub.image} caption={{ top: '', bottom: '' }} /> : <h1 className="text-h2">Herkesin önünde başka bir görsel var</h1>}</div>
       <div className="flex flex-col gap-8 lg:col-span-5">
-        <p className="text-h3">{pub.image ? 'Herkes bu görsele bir üst, bir alt yazı yazıyor.' : 'Herkes kendi görseline bir üst, bir alt yazı yazıyor.'}</p>
+        <p className="text-h3">
+          {pub.style === 'sprint'
+            ? 'Herkes bu görsele sprintte yaşadığı bir olayı altyazı olarak yazıyor.'
+            : pub.image
+              ? 'Herkes bu görsele bir üst, bir alt yazı yazıyor.'
+              : 'Herkes kendi görseline bir üst, bir alt yazı yazıyor.'}
+        </p>
         <TimeBar startedAt={pub.startedAt} deadline={pub.deadline} clock={clock} />
         <DoneList players={inGame} done={pub.wrote} label="Kimler yazdı" size="stage" />
       </div>
@@ -383,6 +400,7 @@ function GalleryItem({ meme, players, stage }: { meme: MemeWinner; players: Play
 /** After the game: the winning meme of every round, to keep. */
 export function MemeSummary({ pub, players, stage }: { pub: MemePublic; players: PlayerInfo[]; stage: boolean }) {
   if (pub.gallery.length === 0) return null;
+  if (pub.style === 'sprint') return <SprintCapsSummary pub={pub} players={players} stage={stage} />;
   return (
     <section className={stage ? 'flex flex-col gap-6' : 'card flex flex-col gap-4'} aria-labelledby="meme-gallery">
       <h2 id="meme-gallery" className="text-h3">
@@ -392,6 +410,76 @@ export function MemeSummary({ pub, players, stage }: { pub: MemePublic; players:
         {pub.gallery.map((meme, i) => (
           <GalleryItem key={`${meme.round}-${i}`} meme={meme} players={players} stage={stage} />
         ))}
+      </div>
+    </section>
+  );
+}
+
+/**
+ * Sprint Caps'i's ending: the winning caption types itself in and a "Retroya!" stamp lands on
+ * the picture. The caption is what goes into the retro board's description, so it copies in one
+ * press; the picture downloads like any meme.
+ */
+function SprintCapsSummary({ pub, players, stage }: { pub: MemePublic; players: PlayerInfo[]; stage: boolean }) {
+  const best = [...pub.gallery].sort((a, b) => b.votes - a.votes)[0];
+  const [copied, setCopied] = useState<'idle' | 'done' | 'failed'>('idle');
+  const [saving, setSaving] = useState<'idle' | 'busy' | 'failed'>('idle');
+  if (!best) return null;
+  const text = best.bottom;
+  const copy = () => {
+    navigator.clipboard.writeText(text).then(
+      () => setCopied('done'),
+      () => setCopied('failed'),
+    );
+  };
+  const save = () => {
+    setSaving('busy');
+    downloadMeme(best.image, best, 'kiraathane-sprint-capsi.png').then(
+      () => setSaving('idle'),
+      () => setSaving('failed'),
+    );
+  };
+  return (
+    <section className={stage ? 'flex flex-col gap-6' : 'card flex flex-col gap-4'} aria-labelledby="sprint-caps">
+      <h2 id="sprint-caps" className="text-h3">
+        Retronun açıklaması
+      </h2>
+      <div className={`grid items-center gap-6 ${stage ? 'lg:grid-cols-12' : 'sm:grid-cols-2'}`}>
+        <div className={`relative ${stage ? 'lg:col-span-7' : ''}`}>
+          <MemeCanvas image={best.image} caption={best} {...(stage ? { maxHeight: '34vh' } : {})} />
+          <span className="stamp animate-stamp" aria-hidden="true">
+            Retroya!
+          </span>
+        </div>
+        <div className={`flex flex-col gap-4 ${stage ? 'lg:col-span-5' : ''}`}>
+          <p className={`font-display tracking-[-0.035em] ${stage ? 'text-h2' : 'text-h3'}`}>
+            <span className="animate-type">“{text}”</span>
+          </p>
+          <p className={stage ? 'text-lead text-muted' : 'text-small text-[var(--muted)]'}>
+            {nameOf(best.author, players)} · <span className="num">{best.votes}</span> oy
+          </p>
+          {stage ? null : (
+            <div className="flex flex-wrap gap-3">
+              <button type="button" className="btn btn--primary btn--sm" onClick={copy}>
+                {copied === 'done' ? 'Kopyalandı' : 'Altyazıyı kopyala'}
+              </button>
+              <button type="button" className="btn btn--secondary btn--sm" disabled={saving === 'busy'} onClick={save}>
+                {saving === 'busy' ? 'Hazırlanıyor…' : 'PNG indir'}
+              </button>
+            </div>
+          )}
+          {copied === 'failed' ? (
+            <p className="field__error" role="alert">
+              Kopyalanamadı. Altyazıyı seçip elle kopyalayabilirsin.
+            </p>
+          ) : null}
+          {saving === 'failed' ? (
+            <p className="field__error" role="alert">
+              İndirilemedi. Görsele sağ tıklayıp “Resmi farklı kaydet” ile alabilirsin.
+            </p>
+          ) : null}
+          {stage ? null : <p className="text-small text-[var(--muted)]">Retro panosunda başlığın altındaki açıklama alanına yapıştır.</p>}
+        </div>
       </div>
     </section>
   );
@@ -410,6 +498,15 @@ const UPLOAD_OPTIONS = [
 ];
 
 export function MemeSettingsForm({ value, onChange }: { value: MemeSettings; onChange(v: MemeSettings): void }) {
+  if (value.style === 'sprint') {
+    return (
+      <div className="grid gap-4 sm:grid-cols-3">
+        <SelectField label="Tur sayısı" value={value.rounds} options={ROUND_OPTIONS.slice(0, 3)} onChange={(rounds) => onChange({ ...value, rounds })} />
+        <SelectField label="Yazma süresi" value={value.secondsToWrite} options={WRITE_OPTIONS} onChange={(secondsToWrite) => onChange({ ...value, secondsToWrite })} />
+        <SelectField label="Oylama süresi" value={value.secondsToVote} options={VOTE_OPTIONS} onChange={(secondsToVote) => onChange({ ...value, secondsToVote })} />
+      </div>
+    );
+  }
   return (
     <div className="grid gap-4 sm:grid-cols-2">
       <SelectField label="Tur sayısı" value={value.rounds} options={ROUND_OPTIONS} onChange={(rounds) => onChange({ ...value, rounds })} />

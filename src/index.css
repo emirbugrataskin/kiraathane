@@ -503,6 +503,86 @@
   }
 }
 
+/*
+ * Sprint retro games. Kim Söyledi?: the sentence comes in a speech bubble that pops from its
+ * tail, and the owner's face jumps once when it is revealed. Meme Quiplash sprint mode: the
+ * winning caption types onto the picture and a stamp lands on it.
+ */
+@layer components {
+  .speech {
+    position: relative;
+    align-self: flex-start;
+    max-width: 100%;
+    padding: 20px 28px;
+    border-radius: var(--radius-lg);
+    background: var(--card);
+    color: var(--ink);
+  }
+  .speech::after {
+    content: '';
+    position: absolute;
+    left: 36px;
+    bottom: -14px;
+    border-width: 14px 14px 0 0;
+    border-style: solid;
+    border-color: var(--card) transparent transparent transparent;
+  }
+  .speech--large {
+    padding: 32px 44px;
+  }
+  .animate-speech {
+    transform-origin: 36px 100%;
+    animation: speech-in 520ms var(--ease-enter) both;
+  }
+  .animate-crown {
+    animation: crown 700ms var(--ease-enter) both;
+  }
+  .animate-type {
+    display: inline-block;
+    animation: type-in 900ms steps(24, end) both;
+  }
+  .stamp {
+    position: absolute;
+    top: 8%;
+    right: 6%;
+    padding: 6px 16px;
+    border: 3px solid var(--color-accent-ink);
+    border-radius: var(--radius-sm);
+    background: var(--color-accent);
+    color: var(--color-accent-ink);
+    font-family: var(--font-display);
+    font-size: var(--text-h3);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    text-transform: uppercase;
+    pointer-events: none;
+  }
+  .animate-stamp {
+    animation: stamp 520ms var(--ease-enter) 700ms both;
+  }
+}
+
+@keyframes speech-in {
+  0% { transform: scale(0.6) rotate(-3deg); opacity: 0; }
+  60% { transform: scale(1.04) rotate(0.5deg); opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes crown {
+  0% { transform: scale(0.4); opacity: 0; }
+  55% { transform: scale(1.18) translateY(-6px); opacity: 1; }
+  80% { transform: scale(0.96); }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes type-in {
+  0% { clip-path: inset(0 100% 0 0); }
+  100% { clip-path: inset(0 0 0 0); }
+}
+@keyframes stamp {
+  0% { transform: scale(2.4) rotate(-14deg); opacity: 0; }
+  70% { transform: scale(0.94) rotate(-8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(-8deg); opacity: 1; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
