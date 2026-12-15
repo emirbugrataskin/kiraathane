@@ -25,7 +25,7 @@ import {
 } from './logic';
 
 const TEMPLATES: MemeTemplate[] = ['kedi', 'ordek', 'kablo', 'toplanti'].map((name) => ({ file: `${name}.svg`, alt: `${name} görseli, deneme için` }));
-const settings: MemeSettings = { rounds: 2, secondsToWrite: 75, secondsToVote: 40, imageMode: 'same', uploads: false };
+const settings: MemeSettings = { style: 'meme', rounds: 2, secondsToWrite: 75, secondsToVote: 40, imageMode: 'same', uploads: false };
 const ctx = (now: number) => ({ now, rng: createRng(9) });
 const start = (ids = ['a', 'b', 'c'], s: Partial<MemeSettings> = {}) => memeStart(TEMPLATES, ids, { ...settings, ...s }, ctx(0));
 const caption = (state: MemeState, playerId: string, top = `${playerId} üst`, bottom = `${playerId} alt`, now = state.startedAt + 1) =>
@@ -40,6 +40,38 @@ function allCaption(state: MemeState, ids = state.players): MemeState {
   for (const id of ids) s = caption(s, id);
   return s;
 }
+
+describe('sprint caps: one caption on one shared picture', () => {
+  it('keeps the sprint shape whatever the table sends', () => {
+    expect(parseMemeSettings({ rounds: 9, imageMode: 'different', uploads: true }, 'sprint')).toEqual({
+      style: 'sprint',
+      rounds: 3,
+      secondsToWrite: 90,
+      secondsToVote: 40,
+      imageMode: 'same',
+      uploads: false,
+    });
+    expect(parseMemeSettings({ style: 'sprint' })).toMatchObject({ style: 'meme' });
+  });
+
+  it('drops a top line and crowns the best sprint caption', () => {
+    let s = start(['a', 'b', 'c'], { style: 'sprint', rounds: 1 });
+    expect(memePublic(s).style).toBe('sprint');
+    s = caption(s, 'a', 'üst satır', 'Prod cuma 17:59');
+    expect(s.captions.a).toEqual({ top: '', bottom: 'Prod cuma 17:59' });
+    expect(caption(s, 'b', 'yalnız üst', '')).toBe(s);
+    s = caption(s, 'b', '', 'Toplantı toplantıyı doğurdu');
+    s = caption(s, 'c', '', 'Bende çalışıyordu');
+    expect(s.phase).toBe('vote');
+    s = vote(s, 'b', entryOf(s, 'a'));
+    s = vote(s, 'c', entryOf(s, 'a'));
+    s = vote(s, 'a', entryOf(s, 'b'));
+    expect(s.phase).toBe('reveal');
+    s = memeTick(s, ctx(s.deadline));
+    expect(s.phase).toBe('done');
+    expect(memePublic(s).gallery[0]).toMatchObject({ author: 'a', bottom: 'Prod cuma 17:59', votes: 2 });
+  });
+});
 
 describe('meme quiplash: content and input', () => {
   it('accepts a good template list and explains a bad one', () => {
@@ -74,6 +106,7 @@ describe('meme quiplash: content and input', () => {
 
   it('clamps settings and validates actions', () => {
     expect(parseMemeSettings({ rounds: 99, secondsToWrite: 1, secondsToVote: 999, imageMode: 'x', uploads: 'yes' })).toEqual({
+      style: 'meme',
       rounds: 6,
       secondsToWrite: 30,
       secondsToVote: 120,

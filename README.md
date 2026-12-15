@@ -31,7 +31,9 @@ Ekibinle çay molasında oynanan, sunucusuz çok oyunculu parti oyunları. Bir k
 | **Tahmin Pokeri** | Hazır | 2–30 | Sayısal bir soru. Herkes bir sayı yazar ve 1x, 2x ya da 3x güven fişi basar. En yakın kazanır, en uzak blöf yaptıysa kaybeder. |
 | **Yalancı** (Fibbage) | Hazır | 2–16 | Boşluklu bir ilginç bilgi. Herkes boşluğa inandırıcı bir yalan yazar, sonra gerçeği yalanların arasından seçer. Gerçeği bulan 1.000, kandırdığı her kişi için yalancı 500 puan alır. |
 | **Ekipten Kim?** | Hazır | 3–20 | Herkes kendisi hakkında az bilinen bilgiler yazar. Bilgiler tek tek gelir, kime ait olduğu tahmin edilir. Bilen 500, bilgi sahibi her yanlış tahmin için 200 puan alır. |
+| **Kim Söyledi?** | Hazır | 3–20 | Retro ısınması, Ekipten Kim?'in sprint hali. Herkes sprint boyunca en çok söylediği cümleyi yazar; cümleler tek tek konuşma balonunda gelir, kimin ağzından çıktığı tahmin edilir. |
 | **Meme Quiplash** | Hazır | 3–16 | Her tur bir görsel. Herkes üstüne ve altına yazı yazar, en iyi meme oylanır. Kimse kendine oy veremez; turların birincileri sonunda PNG olarak indirilir. |
+| **Sprint Caps'i** | Hazır | 3–16 | Retro ısınması, Meme Quiplash'in sprint hali. Herkes aynı görsele sprintte yaşadığı bir olayı tek satır altyazı olarak yazar, en iyisi oylanır. Kazanan altyazıya "Retroya!" damgası basılır; tek tuşla kopyalanıp retro panosunun açıklamasına yapıştırılır. |
 | **Vampir Köylü** | Hazır | 5–20 | Gizli roller. Gece vampirler fısıldaşıp kurban seçer, gündüz köy tartışıp birini asar. Roller masadaki kişi sayısına göre çoğalır: 5 kişide sade, kalabalıkta Avcı, Soytarı, Muhtar… |
 | Telefon | Yolda (M5) | | Yaz, çiz, tarif et: cümle neye dönüşecek? |
 | Çiz & Bil | Yolda (M5) | | Biri çizer, diğerleri canlı tahmin eder. |

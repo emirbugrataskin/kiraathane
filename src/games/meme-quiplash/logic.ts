@@ -12,7 +12,15 @@ import { MEME_CONTENT_PATH, parseMemeContent, type MemeTemplate } from './conten
 
 export type ImageMode = 'same' | 'different';
 
+/**
+ * `meme`: Meme Quiplash, two lines on any picture. `sprint`: Sprint Caps'i, a retro warm-up:
+ * everyone puts one caption under the same picture, telling something that happened in the
+ * sprint; the winner becomes the retro board's description. Set by the game, not the table.
+ */
+export type MemeStyle = 'meme' | 'sprint';
+
 export interface MemeSettings {
+  style: MemeStyle;
   rounds: number;
   secondsToWrite: number;
   secondsToVote: number;
@@ -90,6 +98,7 @@ export interface MemePublicEntry extends MemeCaption {
 }
 
 export interface MemePublic {
+  style: MemeStyle;
   phase: MemeState['phase'];
   round: number;
   rounds: number;
@@ -121,7 +130,8 @@ export interface MemePrivate {
   own: string | null;
 }
 
-export const MEME_DEFAULTS: MemeSettings = { rounds: 3, secondsToWrite: 75, secondsToVote: 40, imageMode: 'same', uploads: false };
+export const SPRINT_DEFAULTS: MemeSettings = { style: 'sprint', rounds: 1, secondsToWrite: 90, secondsToVote: 40, imageMode: 'same', uploads: false };
+export const MEME_DEFAULTS: MemeSettings = { style: 'meme', rounds: 3, secondsToWrite: 75, secondsToVote: 40, imageMode: 'same', uploads: false };
 
 export const VOTE_POINTS = 100;
 export const WINNER_BONUS = 300;
@@ -140,9 +150,19 @@ export function isUploadUrl(url: string): boolean {
   return url.length <= 300 && STORAGE_URL.test(url) && !url.includes('..');
 }
 
-export function parseMemeSettings(raw: unknown): MemeSettings {
+export function parseMemeSettings(raw: unknown, style: MemeStyle = 'meme'): MemeSettings {
   const r = isRecord(raw) ? raw : {};
+  if (style === 'sprint') {
+    // One shared picture from our own templates: the whole team tells its story on the same one.
+    return {
+      ...SPRINT_DEFAULTS,
+      rounds: clampInt(r.rounds, 1, 3, SPRINT_DEFAULTS.rounds),
+      secondsToWrite: clampInt(r.secondsToWrite, 30, 180, SPRINT_DEFAULTS.secondsToWrite),
+      secondsToVote: clampInt(r.secondsToVote, 15, 120, SPRINT_DEFAULTS.secondsToVote),
+    };
+  }
   return {
+    style: 'meme',
     rounds: clampInt(r.rounds, 1, 6, MEME_DEFAULTS.rounds),
     secondsToWrite: clampInt(r.secondsToWrite, 30, 180, MEME_DEFAULTS.secondsToWrite),
     secondsToVote: clampInt(r.secondsToVote, 15, 120, MEME_DEFAULTS.secondsToVote),
@@ -325,7 +345,10 @@ export function memeReduce(state: MemeState, action: MemeAction & { playerId: Pl
 
   if (action.type === 'caption') {
     if (state.phase !== 'write' || id in state.captions || !(id in state.assigned)) return state;
-    const next = { ...state, captions: { ...state.captions, [id]: { top: action.top, bottom: action.bottom } } };
+    // Sprint Caps'i has one line, under the picture: a top line sent anyway is dropped.
+    const caption = state.settings.style === 'sprint' ? { top: '', bottom: action.bottom } : { top: action.top, bottom: action.bottom };
+    if (caption.bottom === '' && caption.top === '') return state;
+    const next = { ...state, captions: { ...state.captions, [id]: caption } };
     return everyoneWrote(next) ? toVote(next, ctx) : next;
   }
 
@@ -385,6 +408,7 @@ export function memePublic(state: MemeState): MemePublic {
   const used = showEntries ? [...new Set(state.entries.map((e) => e.image))] : [];
   const sharedId = state.settings.imageMode === 'same' ? Object.values(state.assigned)[0] : undefined;
   return {
+    style: state.settings.style,
     phase: state.phase,
     round: state.round,
     rounds: state.settings.rounds,

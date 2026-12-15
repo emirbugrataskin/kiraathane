@@ -1,6 +1,6 @@
-import { ekiptenKimGame } from './ekipten-kim';
+import { ekiptenKimGame, kimSoylediGame } from './ekipten-kim';
 import { fibbageGame } from './fibbage';
-import { memeQuiplashGame } from './meme-quiplash';
+import { memeQuiplashGame, sprintCapsGame } from './meme-quiplash';
 import { pasaparolaGame } from './pasaparola';
 import { pingGame } from './ping';
 import { tahminPokeriGame } from './tahmin-pokeri';
@@ -11,7 +11,7 @@ import { vampirKoyluGame } from './vampir-koylu';
  * Every game module the app knows, in the order the lobby shows them.
  * Adding a game = a folder under `src/games/` + one line here.
  */
-export const GAMES: readonly RegisteredGame[] = [pasaparolaGame, tahminPokeriGame, fibbageGame, ekiptenKimGame, memeQuiplashGame, vampirKoyluGame, pingGame];
+export const GAMES: readonly RegisteredGame[] = [pasaparolaGame, tahminPokeriGame, fibbageGame, ekiptenKimGame, kimSoylediGame, memeQuiplashGame, sprintCapsGame, vampirKoyluGame, pingGame];
 
 export type GameLookup = (id: string) => RegisteredGame | undefined;
 
@@ -25,13 +25,15 @@ export function lobbyGames(dev: boolean): readonly RegisteredGame[] {
 
 export const DEFAULT_GAME_ID = (GAMES.find((g) => g.debug !== true) ?? GAMES[0])?.id ?? '';
 
-/** The eight games of PLAN.md, for the home page. `id` matches the module's id once it exists. */
+/** The games of PLAN.md plus the sprint retro games, for the home page. `id` matches the module's id once it exists. */
 export const PLANNED_GAMES: readonly { id: string; title: string; summary: string }[] = [
   { id: 'pasaparola', title: 'Pasaparola', summary: 'Harfi verilen kelimeyi en hızlı kim bulacak?' },
   { id: 'tahmin-pokeri', title: 'Tahmin Pokeri', summary: 'Sayıyı tahmin et, kendine ne kadar güvendiğini fişle göster.' },
   { id: 'fibbage', title: 'Yalancı', summary: 'İnandırıcı bir yalan yaz, gerçeği diğerlerinin yalanları arasından seç.' },
   { id: 'ekipten-kim', title: 'Ekipten Kim?', summary: 'Az bilinen bilgi kime ait: ekibini ne kadar tanıyorsun?' },
+  { id: 'kim-soyledi', title: 'Kim Söyledi?', summary: 'Retro ısınması: sprintin en çok tekrarlanan cümlesi kimin ağzından çıktı?' },
   { id: 'meme-quiplash', title: 'Meme Quiplash', summary: 'Görsele en iyi altyazıyı yaz, favorine oy ver.' },
+  { id: 'sprint-caps', title: "Sprint Caps'i", summary: 'Retro ısınması: sprintten bir anıyı görsele altyazı yaz, kazanan retronun açıklaması olsun.' },
   { id: 'vampir-koylu', title: 'Vampir Köylü', summary: 'Gizli roller, gece ve gündüz: köy vampirleri bulabilecek mi?' },
   { id: 'telefon', title: 'Telefon', summary: 'Yaz, çiz, tarif et: cümle zincirin sonunda neye dönüşecek?' },
   { id: 'ciz-bil', title: 'Çiz & Bil', summary: 'Biri çizer, diğerleri canlı izleyip tahmin eder.' },
