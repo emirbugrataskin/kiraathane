@@ -54,7 +54,16 @@ export interface HostEngineOptions {
   presenceGraceMs?: number;
 }
 
-export function createHostState(code: string, host: Identity, color: string, defaultGameId: string, now: number, seed: number): HostState {
+export function createHostState(
+  code: string,
+  host: Identity,
+  color: string,
+  defaultGameId: string,
+  now: number,
+  seed: number,
+  options: { screen?: boolean } = {},
+): HostState {
+  const screen = options.screen === true;
   return {
     v: 1,
     code,
@@ -62,7 +71,9 @@ export function createHostState(code: string, host: Identity, color: string, def
     createdAt: now,
     rngState: seed >>> 0,
     rev: 0,
-    players: [{ id: host.id, name: cleanLine(host.name, MAX_NAME_LENGTH) || 'Masa sahibi', color, joinedAt: now }],
+    // A TV masası host is the screen, not a seat: nobody to deal into games or wait for.
+    players: screen ? [] : [{ id: host.id, name: cleanLine(host.name, MAX_NAME_LENGTH) || 'Masa sahibi', color, joinedAt: now }],
+    ...(screen ? { screen: true } : {}),
     pubKeys: {},
     kicked: [],
     lastSeq: {},
@@ -758,6 +769,7 @@ export class HostEngine {
       hostSignKey: s.signKey?.publicJwk ?? {},
       players: s.players.map((p) => ({ id: p.id, name: p.name, color: p.color, online: this.online.has(p.id) })),
       kicked: s.kicked,
+      ...(s.screen ? { screen: true } : {}),
       selectedGameId: s.selectedGameId,
       settings: selected ? selected.parseSettings(s.settings[selected.id] ?? selected.defaultSettings) : null,
       starting: this.starting,

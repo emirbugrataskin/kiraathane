@@ -44,14 +44,14 @@ afterEach(() => {
   for (const dispose of disposers.splice(0)) dispose();
 });
 
-async function makeTable(): Promise<Table> {
+async function makeTable(options: { screen?: boolean } = {}): Promise<Table> {
   const hub = new MemoryHub();
   const store = createMemoryStore();
   const storage = new HostStorage(store);
   const clock = { t: 1_000_000 };
   const hostIdentity = await makeIdentity('host', 'Emir');
   const notices: string[] = [];
-  storage.save(createHostState(CODE, hostIdentity, '#ff8a70', 'ping', clock.t, 42));
+  storage.save(createHostState(CODE, hostIdentity, '#ff8a70', 'ping', clock.t, 42, options));
 
   const startHost = async () => {
     const state = storage.load(CODE);
@@ -500,6 +500,20 @@ describe('host engine + client sessions', () => {
     await new Promise((resolve) => setTimeout(resolve, 40));
     expect(tv.view().priv).toBeNull();
     expect(tv.view().pub?.players.map((p) => p.id)).toEqual(['host', 'p1']);
+  });
+
+  it('runs a TV masası without seating the host, so games never wait for it', async () => {
+    const t = await makeTable({ screen: true });
+    const ali = await t.join('p1', 'Ali');
+    await t.join('p2', 'Ayşe');
+    await waitFor(() => t.host.view().pub?.players.filter((p) => p.online).length === 2, 'presence');
+    expect(ali.view().pub?.screen).toBe(true);
+    expect(ali.view().pub?.players.map((p) => p.id)).toEqual(['p1', 'p2']);
+
+    t.host.engine.api.host?.startGame();
+    await waitFor(() => ali.view().pub?.game != null, 'game started');
+    expect(ali.view().pub?.game?.participants).toEqual(['p1', 'p2']);
+    expect(t.host.view().priv).toBeNull();
   });
 
   it('refuses to start without enough players and tells the host why', async () => {

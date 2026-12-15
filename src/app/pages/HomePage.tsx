@@ -9,7 +9,7 @@ import { cleanName } from '../../room/identity';
 import { MAX_NAME_LENGTH } from '../../room/types';
 import { AppHeader, SoundToggle } from '../../ui/AppHeader';
 import { BardakBey } from '../../ui/BardakBey';
-import { IconArrow, IconClock } from '../../ui/icons';
+import { IconArrow, IconClock, IconTv } from '../../ui/icons';
 import { Waiting } from '../../ui/Waiting';
 import { checkConnection, type ConnectionResult } from '../connectionCheck';
 import { createTable } from '../openTable';
@@ -60,6 +60,12 @@ export function HomePage() {
   const openTable = async () => {
     if (!identity || !(await requireName())) return;
     void navigate(`/m/${createTable(identity, name, DEFAULT_GAME_ID)}`);
+  };
+
+  // A TV masası needs no name: this screen takes no seat, people join from their phones.
+  const openScreen = () => {
+    if (!identity) return;
+    void navigate(`/m/${createTable(identity, name, DEFAULT_GAME_ID, undefined, { screen: true })}`);
   };
 
   const sitDown = async (event: FormEvent) => {
@@ -139,6 +145,13 @@ export function HomePage() {
               <button type="button" className="btn btn--primary btn--wide" disabled={!identity} onClick={() => void openTable()}>
                 Masa aç
               </button>
+              <div className="-mt-3 flex flex-col gap-2">
+                <button type="button" className="btn btn--secondary btn--wide" disabled={!identity} onClick={openScreen}>
+                  <IconTv />
+                  TV masası aç
+                </button>
+                <p className="text-small text-muted">Bu ekranı televizyona yansıt: masa burada görünür, herkes telefonundan katılır, bu ekran oyuna katılmaz.</p>
+              </div>
 
               <form className="flex flex-col gap-3 border-t border-line pt-6" onSubmit={(e) => void sitDown(e)} noValidate>
                 <div className="field">

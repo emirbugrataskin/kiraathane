@@ -3,7 +3,6 @@ import { defaultPlayTime, formatPlayTime } from '../../games/recommend';
 import { findGame, lobbyGames } from '../../games/registry';
 import type { PlayTime, RegisteredGame } from '../../games/types';
 import { CAY_COOLDOWN_MS, type RoomApi, type RoomView } from '../../room/types';
-import { Avatar } from '../../ui/Avatar';
 import { IconClock, IconTv, TeaGlass } from '../../ui/icons';
 import { Scoreboard } from '../../ui/Scoreboard';
 import { rankScores } from '../../ui/scores';
@@ -11,6 +10,7 @@ import { IkramBar } from '../../rewards/ui';
 import { KupaArt } from '../../rewards/art';
 import { CopyLinkButton } from './CopyLinkButton';
 import { QrJoinToggle } from './QrJoin';
+import { RoundTable } from './RoundTable';
 import { tvUrl } from './shared';
 
 /**
@@ -18,7 +18,7 @@ import { tvUrl } from './shared';
  * the form shows what was just picked, so a second change made right away builds on the first
  * instead of on the old values.
  */
-function HostSettings({ Form, value, onChange }: { Form: FC<{ value: unknown; onChange(v: unknown): void }>; value: unknown; onChange(v: unknown): void }) {
+export function HostSettings({ Form, value, onChange }: { Form: FC<{ value: unknown; onChange(v: unknown): void }>; value: unknown; onChange(v: unknown): void }) {
   const [draft, setDraft] = useState<{ base: unknown; value: unknown } | null>(null);
   const shown = draft !== null && draft.base === value ? draft.value : value;
   return (
@@ -56,7 +56,7 @@ function CayButton({ onCall }: { onCall(): void }) {
 }
 
 /** The host closes the kara tahta as a tournament: a confirm step, since the board starts over. */
-function CloseTournament({ onClose }: { onClose(): void }) {
+export function CloseTournament({ onClose }: { onClose(): void }) {
   const [confirming, setConfirming] = useState(false);
   return (
     <div className="flex flex-wrap items-center gap-3 border-t border-line pt-4">
@@ -91,7 +91,7 @@ function CloseTournament({ onClose }: { onClose(): void }) {
   );
 }
 
-function PlayTimeLabel({ time }: { time: PlayTime | null }) {
+export function PlayTimeLabel({ time }: { time: PlayTime | null }) {
   if (!time) return null;
   return (
     <span className="flex items-center gap-1.5 text-small text-muted" title="Bu masa ve ayarlarla tahmini süre">
@@ -167,24 +167,25 @@ export function Lobby({ view, api }: { view: RoomView; api: RoomApi }) {
           </div>
         </div>
 
-        <ul className="rows">
-          {pub.players.map((p) => (
-            <li key={p.id}>
-              <Avatar name={p.name} color={p.color} dim={!p.online} />
-              <span className="min-w-0 flex-1 truncate">
-                <span className={p.online ? '' : 'text-muted'}>{p.name}</span>
-                {p.id === view.me ? <span className="text-muted"> (sen)</span> : null}
-                {!p.online ? <span className="text-small text-muted"> çay almaya gitti…</span> : null}
-              </span>
-              {p.id === pub.hostId ? <span className="pill">Masa sahibi</span> : null}
-              {host && p.id !== pub.hostId ? (
-                <button type="button" className="btn btn--secondary btn--sm" onClick={() => host.kick(p.id)}>
-                  Masadan kaldır
-                </button>
+        <RoundTable
+          players={pub.players}
+          me={view.me}
+          hostId={pub.hostId}
+          onKick={host ? host.kick : undefined}
+          label={`Masada ${pub.players.length} kişi`}
+          centre={
+            <>
+              <span className="text-small text-muted">Masa kodu</span>
+              <span className="rt__code">{pub.code}</span>
+              {selected ? (
+                <span className="text-small text-muted">
+                  Sıradaki: <b className="font-semibold text-ink">{selected.title}</b>
+                </span>
               ) : null}
-            </li>
-          ))}
-        </ul>
+            </>
+          }
+        />
+        {host && pub.players.length > 1 ? <p className="-mt-4 text-center text-small text-muted">Birini masadan kaldırmak için sandalyesine dokun.</p> : null}
 
         <div>
           <CayButton onCall={api.cay} />
@@ -256,7 +257,11 @@ export function Lobby({ view, api }: { view: RoomView; api: RoomApi }) {
             </div>
           ) : (
             <p className="border-t border-line pt-6 text-muted">
-              {pub.starting ? 'Oyun başlıyor.' : `${hostName} oyunu başlatınca burada açılacak.`}
+              {pub.starting
+                ? 'Oyun başlıyor.'
+                : pub.screen
+                  ? 'Oyun TV ekranından başlatılınca burada açılacak.'
+                  : `${hostName} oyunu başlatınca burada açılacak.`}
             </p>
           )}
         </section>
