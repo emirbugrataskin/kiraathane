@@ -62,6 +62,30 @@ export interface StageScreenProps<Pub> {
   clock: Clock;
 }
 
+/** How well the people at the table know each other. */
+export type Familiarity = 'az' | 'orta' | 'cok';
+
+export interface PlayTime {
+  min: number;
+  max: number;
+}
+
+/** Catalogue text for a game: everything needed to pick it without opening a table. */
+export interface GameGuide {
+  /** One line, shown under the title in lists. */
+  tagline: string;
+  /** How a game goes, in order, one sentence each. */
+  steps: readonly string[];
+  /** A few words for what kind of game it is: "Bilgi", "Blöf", "Yaratıcı". */
+  tags: readonly string[];
+  /** The player count where the game is at its best (inside min/maxPlayers). */
+  bestPlayers: readonly [number, number];
+  /** How well it works at each level of acquaintance: 0 poorly, 1 fine, 2 well, 3 at its best. */
+  familiarity: Readonly<Record<Familiarity, 0 | 1 | 2 | 3>>;
+  /** One sentence for why to pick it, shown by the recommender. */
+  pitch: string;
+}
+
 /**
  * A game is a folder under `src/games/<id>/` exporting one of these, plus a line in `registry.ts`.
  *
@@ -118,6 +142,14 @@ export interface GameModule<S, A, Settings, Pub, Priv> {
    * Lower case, no full stop; null falls back to "the top scorer won".
    */
   resultTitle?(pub: Pub): string | null;
+
+  /** What the game catalogue and the recommender show before anyone opens a table. */
+  guide?: GameGuide;
+  /**
+   * How long one game takes with these settings and this many players, in whole minutes.
+   * `max` is every timer running out; `min` is a table that answers briskly. Pure.
+   */
+  estimateMinutes?(settings: Settings, players: number): PlayTime;
 
   PlayerScreen: FC<PlayerScreenProps<A, Pub, Priv>>;
   StageScreen: FC<StageScreenProps<Pub>>;

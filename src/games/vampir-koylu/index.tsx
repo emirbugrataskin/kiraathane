@@ -1,4 +1,5 @@
 import { defineGame } from '../types';
+import { vkEstimate, VK_GUIDE } from './guide';
 import {
   VK_DEFAULTS,
   parseVkAction,
@@ -40,6 +41,8 @@ export const vampirKoyluGame = defineGame<VkState, VkAction, VkSettings, VkPubli
   minPlayers: MIN_PLAYERS,
   maxPlayers: MAX_PLAYERS,
   defaultSettings: VK_DEFAULTS,
+  guide: VK_GUIDE,
+  estimateMinutes: vkEstimate,
   SettingsForm: VkSettingsForm,
   init: (ctx) =>
     vkStart(

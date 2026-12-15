@@ -48,6 +48,8 @@ Beş tip tanımla: ayarlar, aksiyon, durum, herkese açık görünüm, kişiye �
 
 İsteğe bağlı kancalar: `setOnline` (bağlı oyuncular değişti), `addPlayer` (oyun sürerken biri oturdu; yazmazsan geç gelen izler), `skip` (masa sahibi "Turu atla"ya bastı), `status` (üst barda gösterilecek süre, etiket ve puanlar), `Summary` (oyun bitince puan tablosunun altında gösterilecek bileşen; Meme Quiplash'in galerisi böyle gelir), `stop` (masa sahibi oyunu erken bitirdiğinde son durumu düzenler; Vampir Köylü kartları böyle açar), `resultTitle` (oyun sonu başlığına eklenecek kısa sonuç: "köy kazandı").
 
+**Katalog bilgisi.** Oyunun `guide.ts` dosyasında iki şey tanımla ve `index.tsx` içinde `guide` ile `estimateMinutes` olarak ver: `GameGuide` (tek satırlık tanıtım, "Nasıl oynanır" adımları, etiketler, en iyi kişi aralığı, tanışıklık uyumu az/orta/çok için 0–3 ve tavsiye cümlesi) ve `estimateMinutes(settings, players)` (ayarlara ve kişi sayısına göre dakika aralığı; `shared/logic.ts` içindeki `playTime` yardımcısı). Bunlar `#/oyunlar` kataloğunu, oyun detay sayfasını, lobideki süreyi ve oyun tavsiyesini besler; `src/games/recommend.test.ts` her gerçek oyunda bunları arar.
+
 `src/games/shared/logic.ts` içinde üç küçük yardımcı var: `clampInt` (ayar sınırlama), `everyoneHere` (bağlı olan herkes cevapladı mı), `addScores`.
 
 **Kurallar.** Bunlara uymayan oyun, host sayfayı yenileyince ya da testte bozulur:
