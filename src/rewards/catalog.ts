@@ -4,7 +4,7 @@
  * ikram (treats sent to someone at the table), and keep the trophies a tournament hands out.
  */
 
-export type IkramId = 'cay' | 'simit' | 'kasar' | 'lokum';
+export type IkramId = 'cay' | 'simit' | 'peynir' | 'lokum';
 export type KupaId = 'tabak' | 'demlik' | 'kasik';
 
 export interface IkramItem {
@@ -19,7 +19,7 @@ export interface IkramItem {
 export const IKRAMLAR: readonly IkramItem[] = [
   { id: 'cay', name: 'Çay', price: 2, accusative: 'bir çay' },
   { id: 'simit', name: 'Simit', price: 3, accusative: 'bir simit' },
-  { id: 'kasar', name: 'Kaşar', price: 4, accusative: 'bir dilim kaşar' },
+  { id: 'peynir', name: 'Üçgen peynir', price: 4, accusative: 'bir üçgen peynir' },
   { id: 'lokum', name: 'Lokum', price: 5, accusative: 'bir kutu lokum' },
 ];
 

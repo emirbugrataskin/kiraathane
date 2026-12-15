@@ -7,6 +7,7 @@ import type { RoomView } from '../../room/types';
 import { Avatar } from '../../ui/Avatar';
 import { CayRain } from '../../ui/CayRain';
 import { Countdown } from '../../ui/Countdown';
+import { QrCode } from '../../ui/QrCode';
 import { TeaGlass } from '../../ui/icons';
 import { Scoreboard } from '../../ui/Scoreboard';
 import { rankScores } from '../../ui/scores';
@@ -93,10 +94,17 @@ function StageContent({ view }: { view: RoomView }) {
     return (
       <Frame code={pub.code}>
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-6">
-          <div className="flex flex-col gap-6 lg:col-span-7">
-            <h1 className="text-h2">Masaya oturmak için kodu yaz</h1>
-            <p className="num text-tv leading-none tracking-[0.12em] text-accent">{pub.code}</p>
-            <p className="max-w-[40ch] break-all text-lead">{url.replace(/^https?:\/\//, '')}</p>
+          <div className="flex flex-col gap-8 lg:col-span-7">
+            <h1 className="text-h2">Telefonla okut ya da kodu yaz</h1>
+            <div className="flex flex-wrap items-center gap-10">
+              <div className="ground-inverse animate-pop rounded-lg p-4">
+                <QrCode value={url} size={260} label={`${pub.code} masasına katılma bağlantısının QR kodu`} />
+              </div>
+              <div className="flex flex-col gap-4">
+                <p className="num text-tv leading-none tracking-[0.12em] text-accent">{pub.code}</p>
+                <p className="max-w-[32ch] break-all text-lead">{url.replace(/^https?:\/\//, '')}</p>
+              </div>
+            </div>
           </div>
           <div className="flex flex-col gap-6 lg:col-span-5">
             <h2 className="text-h3">Masada {pub.players.length} kişi var</h2>

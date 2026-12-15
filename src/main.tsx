@@ -4,6 +4,7 @@ import '@fontsource-variable/sora';
 import '@fontsource-variable/figtree';
 import '@fontsource-variable/martian-mono';
 import './index.css';
+import './ui/discover.css';
 import { App } from './app/App';
 
 const root = document.getElementById('root');

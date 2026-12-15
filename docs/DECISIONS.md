@@ -186,8 +186,8 @@ Sahibi bir oyunda "Pencere" cevabının yanında C harfini görüp hata sandı (
 
 - **Para birimi çay pulu:** Eski kıraathanelerdeki çay fişi/pulu. Oyun bitince 1. 10, 2. 6, 3. 4, diğer katılanlar 2 pul alır; tek kişilik oyunda sadece katılım. Yeni oyuncunun kesesinde 10 hoş geldin pulu olur ki ilk gün ikram edebilsin.
 - **Turnuva = kara tahta:** Masa sahibi "Turnuvayı bitir" deyince kara tahtadaki ilk üçe kupa (Altın çay tabağı +25, Gümüş demlik +15, Bakır çay kaşığı +10 pul) gider ve kara tahta sıfırlanır. Eşitlikte üst sıra paylaşılır. En az iki oyuncu ve bir oyun gerekir.
-- **İkram:** Çay 2, simit 3, kaşar 4, lokum 5 pul. Gönderenin kesesinden düşer, alanın kesesinde "Sana ısmarlananlar"a eklenir ve masadaki herkesin (TV dahil) ekranına uçar. Oyuncu başına 2,5 sn'de bir; kendine ve masada olmayana ikram yok.
+- **İkram:** Çay 2, simit 3, üçgen peynir 4, lokum 5 pul. Gönderenin kesesinden düşer, alanın kesesinde "Sana ısmarlananlar"a eklenir ve masadaki herkesin (TV dahil) ekranına uçar. Oyuncu başına 2,5 sn'de bir; kendine ve masada olmayana ikram yok.
 - **Kese tarayıcıda, defter host'ta:** Hesap yok (PRODUCT.md), bu yüzden kese oyuncunun `localStorage`'ında (`kiraathane:kese:<id>`). Host her ödül ve ikramı masanın herkese açık defterine (`ledger`, son 30 kayıt) yazar; her kese kendine düşeni `<masa>#<n>` anahtarıyla bir kez uygular. Bakiye kontrolü istemcide: hile yapılabilir, ama bu bir takım oyunu, banka değil.
 - **İkram açık gider:** Çaycııı! gibi şifresiz; kimin kime ne ısmarladığı zaten herkesin ekranında.
 - **Çay tabağı tasarımda:** Sahibinin istediği klasik kırmızı-altın tabak SVG olarak çizildi; logodaki bardağın altında, yükleme ekranında dönerek, Altın çay tabağı kupasında. Çizim renkleri tema token'ı değil, `:root` değişkeni; sadece çizimlerde kullanılır (DESIGN.md).
-- **"Karper" kaşar olarak yorumlandı.**
+- **Çayın yanına üçgen peynir:** Sahibinin isteğiyle ikram listesinde folyolu üçgen peynir var.

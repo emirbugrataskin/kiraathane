@@ -1,4 +1,5 @@
 import { defineGame } from '../types';
+import { pasaEstimate, PASA_GUIDE } from './guide';
 import {
   PASA_DEFAULTS,
   parsePasaAction,
@@ -26,6 +27,8 @@ export const pasaparolaGame = defineGame<PasaState, PasaAction, PasaSettings, Pa
   minPlayers: 1,
   maxPlayers: 30,
   defaultSettings: PASA_DEFAULTS,
+  guide: PASA_GUIDE,
+  estimateMinutes: (s) => pasaEstimate(s),
   SettingsForm: PasaSettingsForm,
   init: pasaInit,
   reduce: pasaReduce,

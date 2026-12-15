@@ -198,15 +198,25 @@ export function SimitArt({ size = 48 }: { size?: number }) {
   );
 }
 
-export function KasarArt({ size = 48 }: { size?: number }) {
+/** A foil-wrapped triangle of spreadable cheese, one corner peeled open, with its red tear strip. */
+export function UcgenPeynirArt({ size = 48 }: { size?: number }) {
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden="true" focusable="false">
-      <path d="M8 30 26 41v12L8 42Z" fill={v('cheese-rind')} />
-      <path d="M26 41 58 25v12L26 53Z" fill={v('cheese')} />
-      <path d="M8 30 40 15l18 10-32 16Z" style={{ fill: `color-mix(in oklab, ${v('cheese')} 60%, white)` }} />
-      <path d="M8 30 40 15l18 10" fill="none" stroke={v('cheese-rind')} strokeWidth="1.5" strokeLinejoin="round" />
-      <circle cx="40" cy="38" r="1.6" fill={v('cheese-rind')} opacity=".45" />
-      <circle cx="49" cy="33" r="1.1" fill={v('cheese-rind')} opacity=".45" />
+      {/* sides */}
+      <path d="M8 30 38 46v10L8 40Z" style={{ fill: `color-mix(in oklab, ${v('silver')} 80%, black)` }} />
+      <path d="M38 46 56 20v10L38 56Z" fill={v('silver-dark')} />
+      {/* foil top */}
+      <path d="M8 30 56 20 38 46Z" fill={v('silver')} />
+      <path d="M8 30 56 20" stroke="#fff" strokeWidth="1.2" opacity=".6" />
+      {/* peeled corner: the cheese shows */}
+      <path d="M38 46 31.5 42.5 37 37.5 42.5 40Z" fill={v('sesame')} />
+      <path d="M31.5 42.5 37 37.5 33 33Z" fill={v('silver')} stroke={v('silver-dark')} strokeWidth=".8" strokeLinejoin="round" />
+      {/* red tear strip along the front edge, with its tab */}
+      <path d="M8 34.5 38 50.5" stroke={v('saucer-red')} strokeWidth="2.4" />
+      <path d="M8 34.5 4 36.5 5 39.5 8 37.5Z" fill={v('saucer-red')} />
+      {/* round label */}
+      <ellipse cx="34" cy="29" rx="6.5" ry="3.6" fill="#fff" opacity=".9" />
+      <ellipse cx="34" cy="29" rx="4" ry="2" fill={v('saucer-red')} opacity=".85" />
     </svg>
   );
 }
@@ -250,8 +260,8 @@ export function IkramArt({ id, size = 48 }: { id: IkramId; size?: number }) {
       return <CayArt size={size} />;
     case 'simit':
       return <SimitArt size={size} />;
-    case 'kasar':
-      return <KasarArt size={size} />;
+    case 'peynir':
+      return <UcgenPeynirArt size={size} />;
     case 'lokum':
       return <LokumArt size={size} />;
   }

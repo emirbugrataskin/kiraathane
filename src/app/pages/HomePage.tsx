@@ -1,17 +1,17 @@
 import { useMemo, useState, type FormEvent } from 'react';
-import { useNavigate } from 'react-router';
+import { Link, useNavigate } from 'react-router';
+import { defaultPlayTime, formatPlayTime } from '../../games/recommend';
 import { DEFAULT_GAME_ID, findGame, PLANNED_GAMES } from '../../games/registry';
-import { randomRoomCode, ROOM_CODE_LENGTH, sanitizeRoomCode } from '../../lib/id';
-import { randomSeed } from '../../lib/rng';
+import { ROOM_CODE_LENGTH, sanitizeRoomCode } from '../../lib/id';
 import { supabaseConfigProblems, transportKind } from '../../net';
-import { PLAYER_COLORS } from '../../room/colors';
-import { createHostState } from '../../room/HostEngine';
-import { HostStorage, listHostedTables } from '../../room/hostStorage';
+import { listHostedTables } from '../../room/hostStorage';
 import { cleanName } from '../../room/identity';
 import { MAX_NAME_LENGTH } from '../../room/types';
 import { AppHeader, SoundToggle } from '../../ui/AppHeader';
+import { IconArrow, IconClock } from '../../ui/icons';
 import { Waiting } from '../../ui/Waiting';
 import { checkConnection, type ConnectionResult } from '../connectionCheck';
+import { createTable } from '../openTable';
 import { usePlayerIdentity } from '../useIdentity';
 
 /** The one brand line of the page; a different one on each visit. */
@@ -58,12 +58,7 @@ export function HomePage() {
 
   const openTable = async () => {
     if (!identity || !(await requireName())) return;
-    const storage = new HostStorage(window.localStorage);
-    let tableCode = randomRoomCode();
-    while (storage.load(tableCode)) tableCode = randomRoomCode();
-    const host = { ...identity, name: cleanName(name) };
-    storage.save(createHostState(tableCode, host, PLAYER_COLORS[0], DEFAULT_GAME_ID, Date.now(), randomSeed()));
-    void navigate(`/m/${tableCode}`);
+    void navigate(`/m/${createTable(identity, name, DEFAULT_GAME_ID)}`);
   };
 
   const sitDown = async (event: FormEvent) => {
@@ -84,7 +79,16 @@ export function HomePage() {
 
   return (
     <>
-      <AppHeader actions={<SoundToggle />} />
+      <AppHeader
+        actions={
+          <>
+            <Link to="/oyunlar" className="btn btn--secondary btn--sm">
+              Oyunlar
+            </Link>
+            <SoundToggle />
+          </>
+        }
+      />
       <main id="top" className="pt-[var(--nav)]">
         <section className="wrap grid min-h-[calc(100vh-var(--nav))] items-center gap-12 py-12 lg:grid-cols-12 lg:gap-6">
           <div className="flex animate-enter flex-col gap-6 lg:col-span-7">
@@ -180,16 +184,40 @@ export function HomePage() {
           </div>
         </section>
 
-        <section className="wrap pb-24">
-          <h2>Oyunlar</h2>
-          <ul className="rows mt-12">
-            {PLANNED_GAMES.map((game) => (
-              <li key={game.id} className="flex-wrap sm:flex-nowrap">
-                <span className="min-w-0 flex-1 font-medium sm:w-44 sm:flex-none">{game.title}</span>
-                <span className="pill sm:order-last">{findGame(game.id) ? 'Hazır' : 'Yolda'}</span>
-                <span className="w-full min-w-0 sm:w-auto sm:flex-1">{game.summary}</span>
-              </li>
-            ))}
+        <section className="wrap pb-24" aria-labelledby="home-games">
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <h2 id="home-games">Oyunlar</h2>
+            <Link to="/oyunlar" className="btn btn--secondary">
+              Hangi oyunu oynasak?
+              <IconArrow />
+            </Link>
+          </div>
+          <ul className="rows kd-stagger mt-12">
+            {PLANNED_GAMES.map((planned, i) => {
+              const game = findGame(planned.id);
+              const time = game ? defaultPlayTime(game, game.guide?.bestPlayers[0] ?? game.minPlayers) : null;
+              return (
+                <li key={planned.id} className="flex-wrap sm:flex-nowrap" style={{ '--i': i } as React.CSSProperties}>
+                  {game ? (
+                    <Link to={`/oyunlar/${game.id}`} className="link min-w-0 flex-1 font-medium sm:w-44 sm:flex-none">
+                      {planned.title}
+                    </Link>
+                  ) : (
+                    <span className="min-w-0 flex-1 font-medium sm:w-44 sm:flex-none">{planned.title}</span>
+                  )}
+                  <span className="flex shrink-0 items-center gap-2 text-small text-muted sm:order-last sm:w-28">
+                    {time ? (
+                      <>
+                        <IconClock width={16} height={16} />
+                        <span className="num">~{formatPlayTime(time)}</span>
+                      </>
+                    ) : null}
+                  </span>
+                  <span className="pill sm:order-last">{game ? 'Hazır' : 'Yolda'}</span>
+                  <span className="w-full min-w-0 sm:w-auto sm:flex-1">{planned.summary}</span>
+                </li>
+              );
+            })}
           </ul>
         </section>
       </main>
