@@ -2,6 +2,17 @@ import { levenshtein } from '../../lib/levenshtein';
 import type { Rng } from '../../lib/rng';
 import { isRecord } from '../../lib/storage';
 import { cleanLine, matchesAnswer, normalizeTr } from '../../lib/text';
+import {
+  browserStore,
+  isQuestionCategory,
+  parseDifficultySetting,
+  questionKey,
+  rankPool,
+  recentQuestions,
+  rememberQuestions,
+  type DifficultySetting,
+  type QuestionCategory,
+} from '../shared/questionBank';
 import type { GameCtx, InitCtx, PlayerId } from '../types';
 import { letterOrder, parsePasaContent, type PasaQuestion } from './content';
 
@@ -10,12 +21,13 @@ import { letterOrder, parsePasaContent, type PasaQuestion } from './content';
  * sistemi") and types the word. Faster is better, wrong guesses cost a little.
  */
 
-export type PasaCategory = 'mixed' | 'tech' | 'general';
+export type PasaCategory = 'mixed' | QuestionCategory;
 
 export interface PasaSettings {
   questions: number;
   secondsPerQuestion: number;
   category: PasaCategory;
+  difficulty: DifficultySetting;
 }
 
 export type PasaAction = { type: 'guess'; text: string } | { type: 'pass' };
@@ -104,7 +116,9 @@ export interface PasaPrivate {
 /** A full round is the whole Turkish alphabet. */
 export const FULL_ROUND = 29;
 
-export const PASA_DEFAULTS: PasaSettings = { questions: FULL_ROUND, secondsPerQuestion: 20, category: 'mixed' };
+export const PASA_DEFAULTS: PasaSettings = { questions: FULL_ROUND, secondsPerQuestion: 20, category: 'mixed', difficulty: 'mixed' };
+/** Name of this game's recent-questions memory. */
+export const PASA_RECENT = 'pasaparola';
 export const PASA_CONTENT_PATH = 'pasaparola.json';
 
 export const WRONG_PENALTY = 50;
@@ -122,11 +136,12 @@ const clampInt = (v: unknown, min: number, max: number, fallback: number): numbe
 
 export function parsePasaSettings(raw: unknown): PasaSettings {
   const r = isRecord(raw) ? raw : {};
-  const category = r.category === 'tech' || r.category === 'general' || r.category === 'mixed' ? r.category : PASA_DEFAULTS.category;
+  const category = isQuestionCategory(r.category) ? r.category : PASA_DEFAULTS.category;
   return {
     questions: clampInt(r.questions, 3, FULL_ROUND, PASA_DEFAULTS.questions),
     secondsPerQuestion: clampInt(r.secondsPerQuestion, 8, 60, PASA_DEFAULTS.secondsPerQuestion),
     category,
+    difficulty: parseDifficultySetting(r.difficulty),
   };
 }
 
@@ -147,16 +162,22 @@ export function parsePasaAction(raw: unknown): PasaAction | null {
  * A letter is asked as "starts with" whenever the pool has such a question. "Contains" is
  * kept for the letters no Turkish word starts with (Ğ), so the disc on screen is almost
  * always the first letter of the answer. Letters repeat only when the pool is too small.
+ *
+ * For each letter the chosen category and difficulty win; a letter they cannot fill borrows
+ * from the closest other questions, so a small category still plays the whole alphabet.
+ * Questions in `recent` (asked in a recent game on this device) come last.
  */
-export function pickQuestions(pool: readonly PasaQuestion[], settings: PasaSettings, rng: Rng): PasaQuestion[] {
-  const inCategory = settings.category === 'mixed' ? pool : pool.filter((q) => q.category === settings.category);
-  const shuffled = rng.shuffle(inCategory.length > 0 ? inCategory : pool);
+export function pickQuestions(pool: readonly PasaQuestion[], settings: PasaSettings, rng: Rng, recent: ReadonlySet<string> = new Set()): PasaQuestion[] {
+  const shuffled = rankPool(pool, settings, rng, recent);
   const byLetter = new Map<string, PasaQuestion>();
   for (const q of shuffled) {
     const held = byLetter.get(q.letter);
+    // The ranking already put the best question of every letter first; "starts" still beats
+    // a "contains" question of the same letter whatever its rank.
     if (!held || (held.mode === 'contains' && q.mode === 'starts')) byLetter.set(q.letter, q);
   }
-  // The map keeps the shuffled order of first sight, so a short round gets random letters.
+  // The map keeps the ranked order of first sight: a short round gets random letters, and the
+  // chosen category's letters before borrowed ones.
   const picked = [...byLetter.values()].slice(0, settings.questions);
   for (const q of shuffled) {
     if (picked.length >= settings.questions) break;
@@ -184,8 +205,14 @@ function startQuestion(state: PasaState, index: number, now: number): PasaState 
   };
 }
 
-export function pasaStart(pool: readonly PasaQuestion[], players: PlayerId[], settings: PasaSettings, ctx: GameCtx): PasaState {
-  const questions = pickQuestions(pool, settings, ctx.rng);
+export function pasaStart(
+  pool: readonly PasaQuestion[],
+  players: PlayerId[],
+  settings: PasaSettings,
+  ctx: GameCtx,
+  recent: ReadonlySet<string> = new Set(),
+): PasaState {
+  const questions = pickQuestions(pool, settings, ctx.rng, recent);
   if (questions.length === 0) throw new Error('pasaparola: soru yok');
   const zero = () => Object.fromEntries(players.map((id) => [id, 0]));
   const base: PasaState = {
@@ -211,12 +238,16 @@ export function pasaStart(pool: readonly PasaQuestion[], players: PlayerId[], se
 
 export async function pasaInit(ctx: InitCtx<PasaSettings>): Promise<PasaState> {
   const pool = parsePasaContent(await ctx.content.load(PASA_CONTENT_PATH));
-  return pasaStart(
+  const store = browserStore();
+  const state = pasaStart(
     pool,
     ctx.players.map((p) => p.id),
     ctx.settings,
     ctx,
+    recentQuestions(store, PASA_RECENT),
   );
+  rememberQuestions(store, PASA_RECENT, state.questions.map(questionKey));
+  return state;
 }
 
 function toReveal(state: PasaState, now: number): PasaState {
@@ -324,7 +355,7 @@ export function pasaAddPlayer(state: PasaState, player: { id: PlayerId }): PasaS
   };
 }
 
-const EMPTY_QUESTION: PasaQuestion = { letter: '', mode: 'starts', category: 'general', question: '', answers: [''] };
+const EMPTY_QUESTION: PasaQuestion = { letter: '', mode: 'starts', category: 'general', difficulty: 1, question: '', answers: [''] };
 
 export function pasaPublic(state: PasaState): PasaPublic {
   const question = state.questions[state.index] ?? EMPTY_QUESTION;

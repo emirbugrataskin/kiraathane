@@ -6,1092 +6,2232 @@
       "answer": 1971,
       "unit": "yıl",
       "source": "Wikipedia — Ray Tomlinson — https://en.wikipedia.org/wiki/Ray_Tomlinson",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 2
     },
     {
       "question": "CERN'deki ilk web sitesi (info.cern.ch) hangi yıl herkese açık olarak duyuruldu?",
       "answer": 1991,
       "unit": "yıl",
       "source": "CERN, The birth of the Web — https://home.cern/science/computing/birth-web",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 2
     },
     {
       "question": "Linus Torvalds Git'in ilk sürümünü hangi yıl yayımladı?",
       "answer": 2005,
       "unit": "yıl",
       "source": "Wikipedia — Git — https://en.wikipedia.org/wiki/Git",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 1
     },
     {
       "question": "GitHub hangi yıl kullanıma açıldı?",
       "answer": 2008,
       "unit": "yıl",
       "source": "Wikipedia — GitHub — https://en.wikipedia.org/wiki/GitHub",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 1
     },
     {
       "question": "Java programlama dilinin ilk genel sürümü hangi yıl duyuruldu?",
       "answer": 1995,
       "unit": "yıl",
       "source": "Wikipedia — Java (programming language) — https://en.wikipedia.org/wiki/Java_(programming_language)",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 2
     },
     {
       "question": "İnternetin ilk .com alan adı olan symbolics.com hangi yıl tescil edildi?",
       "answer": 1985,
       "unit": "yıl",
       "source": "Wikipedia — Symbolics — https://en.wikipedia.org/wiki/Symbolics",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 3
     },
     {
       "question": "İşaretli 32 bit Unix zaman sayacı hangi yıl taşacak (\"Y2K38\" problemi)?",
       "answer": 2038,
       "unit": "yıl",
       "source": "Wikipedia — Year 2038 problem — https://en.wikipedia.org/wiki/Year_2038_problem",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 3
     },
     {
       "question": "Brendan Eich, JavaScript'in ilk prototipini 1995'te kaç günde yazdı?",
       "answer": 10,
       "unit": "gün",
       "source": "Wikipedia — JavaScript — https://en.wikipedia.org/wiki/JavaScript",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 2
     },
     {
       "question": "Standart 3,5 inçlik yüksek yoğunluklu (HD) disketin kapasitesi kaç MB'tır?",
       "answer": 1.44,
       "unit": "MB",
       "source": "Wikipedia — Floppy disk — https://en.wikipedia.org/wiki/Floppy_disk",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 2
     },
     {
       "question": "Apollo Güdüm Bilgisayarı'nın silinebilir belleği (RAM) kaç kelimelikti (word)?",
       "answer": 2048,
       "unit": "kelime",
       "source": "Wikipedia — Apollo Guidance Computer — https://en.wikipedia.org/wiki/Apollo_Guidance_Computer",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 3
     },
     {
       "question": "1956'da tanıtılan ilk sabit disk IBM 350'nin kapasitesi yaklaşık kaç MB'tı?",
       "answer": 3.75,
       "unit": "MB",
       "source": "Wikipedia — IBM 305 RAMAC — https://en.wikipedia.org/wiki/IBM_305_RAMAC",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 3
     },
     {
       "question": "1945'te tamamlanan ENIAC bilgisayarı yaklaşık kaç ton ağırlığındaydı?",
       "answer": 27,
       "unit": "ton",
       "source": "Wikipedia — ENIAC — https://en.wikipedia.org/wiki/ENIAC",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 3
     },
     {
       "question": "ENIAC bilgisayarında yaklaşık kaç bin vakum tüpü vardı?",
       "answer": 18,
       "unit": "bin adet",
       "source": "Wikipedia — ENIAC — https://en.wikipedia.org/wiki/ENIAC",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 3
     },
     {
       "question": "1989 çıkışlı orijinal Game Boy'un işlemcisi yaklaşık kaç MHz hızında çalışıyordu?",
       "answer": 4.19,
       "unit": "MHz",
       "source": "Wikipedia — Game Boy — https://en.wikipedia.org/wiki/Game_Boy",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 3
     },
     {
       "question": "1981 çıkışlı ilk IBM PC'nin (model 5150) işlemcisi kaç MHz hızında çalışıyordu?",
       "answer": 4.77,
       "unit": "MHz",
       "source": "Wikipedia — IBM Personal Computer — https://en.wikipedia.org/wiki/IBM_Personal_Computer",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 3
     },
     {
       "question": "IPv4 adres uzayında toplam yaklaşık kaç milyar adres vardır?",
       "answer": 4.29,
       "unit": "milyar",
       "source": "Wikipedia — IPv4 (2^32 = 4.294.967.296) — https://en.wikipedia.org/wiki/IPv4",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 2
     },
     {
       "question": "SSH'nin varsayılan port numarası kaçtır?",
       "answer": 22,
       "unit": "port no",
       "source": "IANA Service Name and Transport Protocol Port Number Registry — https://www.iana.org/assignments/service-names-port-numbers/service-names-port-numbers.xhtml",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 1
     },
     {
       "question": "PostgreSQL'in varsayılan port numarası kaçtır?",
       "answer": 5432,
       "unit": "port no",
       "source": "PostgreSQL resmî dokümantasyonu (Connections and Authentication: port)",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 3
     },
     {
       "question": "Redis'in varsayılan port numarası kaçtır?",
       "answer": 6379,
       "unit": "port no",
       "source": "Wikipedia — Redis — https://en.wikipedia.org/wiki/Redis",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 3
     },
     {
       "question": "MongoDB'nin (mongod) varsayılan port numarası kaçtır?",
       "answer": 27017,
       "unit": "port no",
       "source": "MongoDB Manual — Default MongoDB Port",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 3
     },
     {
       "question": "Standart (7 bit) ASCII tablosunda toplam kaç karakter kodu vardır?",
       "answer": 128,
       "unit": "adet",
       "source": "Wikipedia — ASCII — https://en.wikipedia.org/wiki/ASCII",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 2
     },
     {
       "question": "TCP'de kullanılabilecek en büyük port numarası kaçtır?",
       "answer": 65535,
       "unit": "port no",
       "source": "RFC 793 (16 bit port alanı) — https://www.rfc-editor.org/rfc/rfc793",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 2
     },
     {
       "question": "İşaretli 32 bit tam sayının (int32) alabileceği en büyük değer yaklaşık kaç milyardır?",
       "answer": 2.147,
       "unit": "milyar",
       "source": "Wikipedia — 2,147,483,647 — https://en.wikipedia.org/wiki/2,147,483,647",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 2
     },
     {
       "question": "ANSI C (C89) standardında kaç anahtar sözcük (keyword) tanımlıdır?",
       "answer": 32,
       "unit": "adet",
       "source": "ANSI C (C89/C90) standardı; Kernighan & Ritchie, The C Programming Language, 2. baskı, Ek A",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 3
     },
     {
       "question": "Go programlama dilinde kaç anahtar sözcük (keyword) vardır?",
       "answer": 25,
       "unit": "adet",
       "source": "The Go Programming Language Specification, Keywords — https://go.dev/ref/spec#Keywords",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 3
     },
     {
       "question": "1991'de yayımlanan Linux 0.01 çekirdeği yaklaşık kaç bin satır koddan oluşuyordu?",
       "answer": 10,
       "unit": "bin satır",
       "source": "Wikipedia — Linux kernel (10.239 satır) — https://en.wikipedia.org/wiki/Linux_kernel",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 3
     },
     {
       "question": "2020 yılı başında Linux çekirdeğinin kaynak deposunda yaklaşık kaç milyon satır vardı?",
       "answer": 27.8,
       "unit": "milyon satır",
       "source": "Phoronix, Ocak 2020 (Linux Git deposu istatistikleri); Wikipedia — Linux kernel",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 3
     },
     {
       "question": "Unicode kod uzayında (U+0000–U+10FFFF) toplam yaklaşık kaç milyon kod noktası vardır?",
       "answer": 1.11,
       "unit": "milyon",
       "source": "Wikipedia — Code point (1.114.112 kod noktası) — https://en.wikipedia.org/wiki/Code_point",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 3
     },
     {
       "question": "UTF-8'de tek bir karakter (kod noktası) en fazla kaç bayt yer kaplar?",
       "answer": 4,
       "unit": "bayt",
       "source": "RFC 3629 — https://www.rfc-editor.org/rfc/rfc3629",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 1
     },
     {
       "question": "Bir IPv6 adresi kaç bit uzunluğundadır?",
       "answer": 128,
       "unit": "bit",
       "source": "Wikipedia — IPv6 — https://en.wikipedia.org/wiki/IPv6",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 2
     },
     {
       "question": "HTTP'deki şaka amaçlı \"I'm a teapot\" (Ben bir çaydanlığım) durum kodu kaçtır?",
       "answer": 418,
       "unit": "durum kodu",
       "source": "RFC 2324 (HTCPCP) — https://www.rfc-editor.org/rfc/rfc2324",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 2
     },
     {
       "question": "1971'de çıkan ilk ticari mikroişlemci Intel 4004'te yaklaşık kaç transistör vardı?",
       "answer": 2300,
       "unit": "transistör",
       "source": "Wikipedia — Intel 4004 — https://en.wikipedia.org/wiki/Intel_4004",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 3
     },
     {
       "question": "2020'de tanıtılan Apple M1 yongasında kaç milyar transistör bulunur?",
       "answer": 16,
       "unit": "milyar transistör",
       "source": "Apple basın bülteni, Kasım 2020; Wikipedia — Apple M1 — https://en.wikipedia.org/wiki/Apple_M1",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 3
     },
     {
       "question": "Standart tam boy ABD düzeni (ANSI) Windows klavyesinde kaç tuş bulunur?",
       "answer": 104,
       "unit": "tuş",
       "source": "Wikipedia — Keyboard layout — https://en.wikipedia.org/wiki/Keyboard_layout",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 3
     },
     {
       "question": "Standart GSM 7 bit kodlamasıyla tek bir SMS en fazla kaç karakter içerebilir?",
       "answer": 160,
       "unit": "karakter",
       "source": "Wikipedia — SMS — https://en.wikipedia.org/wiki/SMS",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 2
     },
     {
       "question": "Bitcoin protokolüne göre üretilebilecek azami bitcoin miktarı kaç milyondur?",
       "answer": 21,
       "unit": "milyon BTC",
       "source": "Wikipedia — Bitcoin — https://en.wikipedia.org/wiki/Bitcoin",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 2
     },
     {
       "question": "Standart ses CD'si (Red Book) başlangıçta kaç dakikalık müzik alacak şekilde tasarlandı?",
       "answer": 74,
       "unit": "dakika",
       "source": "Wikipedia — Compact Disc Digital Audio — https://en.wikipedia.org/wiki/Compact_Disc_Digital_Audio",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 2
     },
     {
       "question": "Tek katmanlı, tek yüzlü standart bir DVD'nin kapasitesi kaç GB'tır?",
       "answer": 4.7,
       "unit": "GB",
       "source": "Wikipedia — DVD — https://en.wikipedia.org/wiki/DVD",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 2
     },
     {
       "question": "Google'ın adına ilham veren \"googol\" sayısında 1'in arkasında kaç sıfır vardır?",
       "answer": 100,
       "unit": "sıfır",
       "source": "Wikipedia — Googol — https://en.wikipedia.org/wiki/Googol",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 1
     },
     {
       "question": "Standart Ethernet'te varsayılan MTU (azami paket yükü) kaç bayttır?",
       "answer": 1500,
       "unit": "bayt",
       "source": "Wikipedia — Maximum transmission unit — https://en.wikipedia.org/wiki/Maximum_transmission_unit",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 3
     },
     {
       "question": "DNS kök sunucularının (a.root-servers.net, b.root-servers.net ...) kaç farklı adı vardır?",
       "answer": 13,
       "unit": "adet",
       "source": "Wikipedia — Root name server — https://en.wikipedia.org/wiki/Root_name_server",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 2
     },
     {
       "question": "Microsoft, 2018'de GitHub'ı kaç milyar dolara satın aldığını duyurdu?",
       "answer": 7.5,
       "unit": "milyar dolar",
       "source": "Microsoft basın bülteni, Haziran 2018; Wikipedia — GitHub — https://en.wikipedia.org/wiki/GitHub",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 2
     },
     {
       "question": "Facebook, 2014'te WhatsApp'ı yaklaşık kaç milyar dolara satın alacağını duyurdu?",
       "answer": 19,
       "unit": "milyar dolar",
       "source": "Wikipedia — WhatsApp — https://en.wikipedia.org/wiki/WhatsApp",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 2
     },
     {
       "question": "1985 çıkışlı Super Mario Bros. oyununun NES kartuşundaki verinin tamamı yaklaşık kaç KB'tır?",
       "answer": 40,
       "unit": "KB",
       "source": "NESdev Wiki — NROM kartuş (32 KB program + 8 KB grafik verisi)",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 3
     },
     {
       "question": "4K UHD (3840×2160) çözünürlüklü bir ekranda yaklaşık kaç milyon piksel vardır?",
       "answer": 8.3,
       "unit": "milyon piksel",
       "source": "Wikipedia — 4K resolution (3840 × 2160 = 8.294.400) — https://en.wikipedia.org/wiki/4K_resolution",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 2
     },
     {
       "question": "En büyük QR kod sürümünün (Sürüm 40) bir kenarında kaç modül (kare) bulunur?",
       "answer": 177,
       "unit": "modül",
       "source": "Wikipedia — QR code — https://en.wikipedia.org/wiki/QR_code",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 3
     },
     {
       "question": "Git'in SHA-1 commit özeti onaltılık (hex) gösterimde kaç karakter uzunluğundadır?",
       "answer": 40,
       "unit": "karakter",
       "source": "Wikipedia — SHA-1 (160 bit = 40 hex karakter) — https://en.wikipedia.org/wiki/SHA-1",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 1
     },
     {
       "question": "Bir UUID, standart metin gösteriminde tireler dahil kaç karakterden oluşur?",
       "answer": 36,
       "unit": "karakter",
       "source": "RFC 4122 — https://www.rfc-editor.org/rfc/rfc4122",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 2
     },
     {
       "question": "Python'da \"import this\" ile görülen Python'un Zen'i kaç ilkeden (satırdan) oluşur?",
       "answer": 19,
       "unit": "ilke",
       "source": "PEP 20 — The Zen of Python — https://peps.python.org/pep-0020/",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 3
     },
     {
       "question": "\"Gang of Four\" imzalı Design Patterns kitabında kaç tasarım kalıbı anlatılır?",
       "answer": 23,
       "unit": "kalıp",
       "source": "Wikipedia — Design Patterns — https://en.wikipedia.org/wiki/Design_Patterns",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 3
     },
     {
       "question": "2001'de yayımlanan Çevik Yazılım Manifestosu'nu (Agile Manifesto) kaç kişi imzaladı?",
       "answer": 17,
       "unit": "kişi",
       "source": "Manifesto for Agile Software Development — https://agilemanifesto.org/",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 3
     },
     {
       "question": "Windows API'sindeki klasik MAX_PATH sınırı kaç karakterdir?",
       "answer": 260,
       "unit": "karakter",
       "source": "Microsoft Learn — Maximum Path Length Limitation — https://learn.microsoft.com/en-us/windows/win32/fileio/maximum-file-path-limitation",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 3
     },
     {
       "question": "YouTube'a 2005'te yüklenen ilk video \"Me at the zoo\" kaç saniye sürer?",
       "answer": 19,
       "unit": "saniye",
       "source": "Wikipedia — Me at the zoo — https://en.wikipedia.org/wiki/Me_at_the_zoo",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 2
     },
     {
       "question": "2000 yılında çıkan Nokia 3310 toplamda yaklaşık kaç milyon adet sattı?",
       "answer": 126,
       "unit": "milyon adet",
       "source": "Wikipedia — Nokia 3310 — https://en.wikipedia.org/wiki/Nokia_3310",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 3
     },
     {
       "question": "USB 2.0 (Hi-Speed) standardının azami veri aktarım hızı kaç Mbit/s'dir?",
       "answer": 480,
       "unit": "Mbit/s",
       "source": "Wikipedia — USB — https://en.wikipedia.org/wiki/USB",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 2
     },
     {
       "question": "Cat 5e/Cat 6 bakır Ethernet kablosunda standart azami segment uzunluğu kaç metredir?",
       "answer": 100,
       "unit": "metre",
       "source": "Wikipedia — Ethernet over twisted pair — https://en.wikipedia.org/wiki/Ethernet_over_twisted_pair",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 3
     },
     {
       "question": "GPS uyduları Dünya yüzeyinden yaklaşık kaç km yükseklikte yörüngede döner?",
       "answer": 20200,
       "unit": "km",
       "source": "Wikipedia — Global Positioning System — https://en.wikipedia.org/wiki/Global_Positioning_System",
-      "category": "tech"
+      "category": "tech",
+      "difficulty": 3
     },
     {
       "question": "Türkiye'nin yüzölçümü yaklaşık kaç bin km²'dir?",
       "answer": 783.6,
       "unit": "bin km²",
       "source": "Vikipedi — Türkiye (783.562 km²) — https://tr.wikipedia.org/wiki/Türkiye",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 2
     },
     {
       "question": "İstanbul Boğazı'nın uzunluğu yaklaşık kaç km'dir?",
       "answer": 30,
       "unit": "km",
       "source": "Vikipedi — İstanbul Boğazı — https://tr.wikipedia.org/wiki/İstanbul_Boğazı",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 2
     },
     {
       "question": "2020'de açıklanan güncel ölçüme göre Everest Dağı'nın yüksekliği yaklaşık kaç metredir?",
       "answer": 8849,
       "unit": "metre",
       "source": "Wikipedia — Mount Everest (8.848,86 m) — https://en.wikipedia.org/wiki/Mount_Everest",
-      "category": "general"
+      "category": "bilim",
+      "difficulty": 1
     },
     {
       "question": "Türkiye'nin en yüksek noktası olan Ağrı Dağı'nın yüksekliği kaç metredir?",
       "answer": 5137,
       "unit": "metre",
       "source": "Vikipedi — Ağrı Dağı — https://tr.wikipedia.org/wiki/Ağrı_Dağı",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 2
     },
     {
       "question": "Dünya ile Ay arasındaki ortalama uzaklık yaklaşık kaç bin km'dir?",
       "answer": 384.4,
       "unit": "bin km",
       "source": "Wikipedia — Lunar distance — https://en.wikipedia.org/wiki/Lunar_distance",
-      "category": "general"
+      "category": "bilim",
+      "difficulty": 1
     },
     {
       "question": "Türkiye'de kaç il vardır?",
       "answer": 81,
       "unit": "il",
       "source": "Vikipedi — Türkiye'nin illeri — https://tr.wikipedia.org/wiki/Türkiye'nin_illeri",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 1
     },
     {
       "question": "Türkiye'nin en büyük gölü olan Van Gölü'nün yüzölçümü yaklaşık kaç km²'dir?",
       "answer": 3713,
       "unit": "km²",
       "source": "Vikipedi — Van Gölü — https://tr.wikipedia.org/wiki/Van_Gölü",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 2
     },
     {
       "question": "Türkiye'nin en uzun nehri olan Kızılırmak'ın uzunluğu kaç km'dir?",
       "answer": 1355,
       "unit": "km",
       "source": "Vikipedi — Kızılırmak — https://tr.wikipedia.org/wiki/Kızılırmak",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 1
     },
     {
       "question": "Türkiye'nin kaç ülkeyle kara sınırı vardır?",
       "answer": 8,
       "unit": "ülke",
       "source": "Vikipedi — Türkiye — https://tr.wikipedia.org/wiki/Türkiye",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 1
     },
     {
       "question": "1915 Çanakkale Köprüsü'nün iki kulesi arasındaki orta açıklık kaç metredir?",
       "answer": 2023,
       "unit": "metre",
       "source": "Vikipedi — 1915 Çanakkale Köprüsü — https://tr.wikipedia.org/wiki/1915_Çanakkale_Köprüsü",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 2
     },
     {
       "question": "Işığın boşluktaki hızı saniyede yaklaşık kaç bin km'dir?",
       "answer": 299.8,
       "unit": "bin km/s",
       "source": "Wikipedia — Speed of light (299.792.458 m/s) — https://en.wikipedia.org/wiki/Speed_of_light",
-      "category": "general"
+      "category": "bilim",
+      "difficulty": 1
     },
     {
       "question": "Yetişkin bir insanın vücudunda kaç kemik bulunur?",
       "answer": 206,
       "unit": "kemik",
       "source": "Wikipedia — Human skeleton — https://en.wikipedia.org/wiki/Human_skeleton",
-      "category": "general"
+      "category": "bilim",
+      "difficulty": 1
     },
     {
       "question": "Yirmilik dişler dahil yetişkin bir insanda toplam kaç diş bulunur?",
       "answer": 32,
       "unit": "diş",
       "source": "Wikipedia — Human tooth — https://en.wikipedia.org/wiki/Human_tooth",
-      "category": "general"
+      "category": "bilim",
+      "difficulty": 1
     },
     {
       "question": "2016'dan itibaren periyodik tabloda adı onaylanmış kaç element bulunur?",
       "answer": 118,
       "unit": "element",
       "source": "Wikipedia — Periodic table — https://en.wikipedia.org/wiki/Periodic_table",
-      "category": "general"
+      "category": "bilim",
+      "difficulty": 1
     },
     {
       "question": "Sesin 20 °C'deki havada hızı saniyede yaklaşık kaç metredir?",
       "answer": 343,
       "unit": "m/s",
       "source": "Wikipedia — Speed of sound — https://en.wikipedia.org/wiki/Speed_of_sound",
-      "category": "general"
+      "category": "bilim",
+      "difficulty": 2
     },
     {
       "question": "Güneş ışığının Dünya'ya ulaşması ortalama yaklaşık kaç dakika sürer?",
       "answer": 8.3,
       "unit": "dakika",
       "source": "Wikipedia — Astronomical unit (yaklaşık 499 ışık saniyesi) — https://en.wikipedia.org/wiki/Astronomical_unit",
-      "category": "general"
+      "category": "bilim",
+      "difficulty": 2
     },
     {
       "question": "Dünya ile Güneş arasındaki ortalama uzaklık yaklaşık kaç milyon km'dir?",
       "answer": 149.6,
       "unit": "milyon km",
       "source": "Wikipedia — Astronomical unit — https://en.wikipedia.org/wiki/Astronomical_unit",
-      "category": "general"
+      "category": "bilim",
+      "difficulty": 1
     },
     {
       "question": "Dünya'nın ekvator çevresi yaklaşık kaç km'dir?",
       "answer": 40075,
       "unit": "km",
       "source": "Wikipedia — Earth — https://en.wikipedia.org/wiki/Earth",
-      "category": "general"
+      "category": "bilim",
+      "difficulty": 1
     },
     {
       "question": "Okyanusların en derin noktası olan Mariana Çukuru yaklaşık kaç km derinliğindedir?",
       "answer": 11,
       "unit": "km",
       "source": "Wikipedia — Challenger Deep — https://en.wikipedia.org/wiki/Challenger_Deep",
-      "category": "general"
+      "category": "bilim",
+      "difficulty": 2
     },
     {
       "question": "Güneş'in yüzey sıcaklığı yaklaşık kaç °C'dir?",
       "answer": 5500,
       "unit": "°C",
       "source": "Wikipedia — Sun (etkin sıcaklık 5.772 K) — https://en.wikipedia.org/wiki/Sun",
-      "category": "general"
+      "category": "bilim",
+      "difficulty": 2
     },
     {
       "question": "Güncel ölçümlere göre evrenin yaşı yaklaşık kaç milyar yıldır?",
       "answer": 13.8,
       "unit": "milyar yıl",
       "source": "Wikipedia — Age of the universe — https://en.wikipedia.org/wiki/Age_of_the_universe",
-      "category": "general"
+      "category": "bilim",
+      "difficulty": 2
     },
     {
       "question": "Uluslararası Uzay İstasyonu Dünya çevresinde saatte yaklaşık kaç km hızla döner?",
       "answer": 27600,
       "unit": "km/sa",
       "source": "Wikipedia — International Space Station — https://en.wikipedia.org/wiki/International_Space_Station",
-      "category": "general"
+      "category": "bilim",
+      "difficulty": 3
     },
     {
       "question": "Dünya atmosferinin (kuru hava) hacimce yaklaşık yüzde kaçı azottur?",
       "answer": 78,
       "unit": "%",
       "source": "Wikipedia — Atmosphere of Earth — https://en.wikipedia.org/wiki/Atmosphere_of_Earth",
-      "category": "general"
+      "category": "bilim",
+      "difficulty": 2
     },
     {
       "question": "Dünya yüzeyinin yaklaşık yüzde kaçı okyanuslarla kaplıdır?",
       "answer": 71,
       "unit": "%",
       "source": "Wikipedia — Ocean — https://en.wikipedia.org/wiki/Ocean",
-      "category": "general"
+      "category": "bilim",
+      "difficulty": 2
     },
     {
       "question": "İnsan genomunda (tek takım kromozomda) yaklaşık kaç milyar baz çifti bulunur?",
       "answer": 3,
       "unit": "milyar baz çifti",
       "source": "Wikipedia — Human genome — https://en.wikipedia.org/wiki/Human_genome",
-      "category": "general"
+      "category": "bilim",
+      "difficulty": 3
     },
     {
       "question": "Dakikada 70 atışla çalışan bir insan kalbi bir günde yaklaşık kaç bin kez atar?",
       "answer": 100,
       "unit": "bin atış",
       "source": "Hesap: 70 × 60 × 24 = 100.800; Wikipedia — Heart rate — https://en.wikipedia.org/wiki/Heart_rate",
-      "category": "general"
+      "category": "bilim",
+      "difficulty": 3
     },
     {
       "question": "Bir ahtapotun kaç kalbi vardır?",
       "answer": 3,
       "unit": "kalp",
       "source": "Wikipedia — Octopus — https://en.wikipedia.org/wiki/Octopus",
-      "category": "general"
+      "category": "bilim",
+      "difficulty": 2
     },
     {
       "question": "Bir zürafanın boynunda kaç omur bulunur?",
       "answer": 7,
       "unit": "omur",
       "source": "Wikipedia — Giraffe — https://en.wikipedia.org/wiki/Giraffe",
-      "category": "general"
+      "category": "bilim",
+      "difficulty": 2
     },
     {
       "question": "Bir günde kaç saniye vardır?",
       "answer": 86400,
       "unit": "saniye",
       "source": "Hesap: 24 × 60 × 60 = 86.400",
-      "category": "general"
+      "category": "general",
+      "difficulty": 1
     },
     {
       "question": "1 milyon saniye yaklaşık kaç gün eder?",
       "answer": 11.57,
       "unit": "gün",
       "source": "Hesap: 1.000.000 / 86.400 ≈ 11,57",
-      "category": "general"
+      "category": "bilim",
+      "difficulty": 2
     },
     {
       "question": "UEFA'nın standart kabul ettiği futbol sahasının uzunluğu kaç metredir?",
       "answer": 105,
       "unit": "metre",
       "source": "Wikipedia — Football pitch (105 × 68 m) — https://en.wikipedia.org/wiki/Football_pitch",
-      "category": "general"
+      "category": "spor",
+      "difficulty": 2
     },
     {
       "question": "Futbolda iki kale direği arasındaki mesafe kaç metredir?",
       "answer": 7.32,
       "unit": "metre",
       "source": "IFAB Oyun Kuralları, Kural 1; Wikipedia — Football pitch — https://en.wikipedia.org/wiki/Football_pitch",
-      "category": "general"
+      "category": "spor",
+      "difficulty": 1
     },
     {
       "question": "Basketbolda potanın (çemberin) yerden yüksekliği kaç metredir?",
       "answer": 3.05,
       "unit": "metre",
       "source": "FIBA Resmî Basketbol Kuralları (çember yüksekliği 3,05 m)",
-      "category": "general"
+      "category": "spor",
+      "difficulty": 2
     },
     {
       "question": "Resmî maraton mesafesi kaç km'dir?",
       "answer": 42.195,
       "unit": "km",
       "source": "Wikipedia — Marathon — https://en.wikipedia.org/wiki/Marathon",
-      "category": "general"
+      "category": "spor",
+      "difficulty": 1
     },
     {
       "question": "Snookerde tek el sırasında yapılabilecek standart en yüksek sayı (maksimum break) kaçtır?",
       "answer": 147,
       "unit": "sayı",
       "source": "Wikipedia — Maximum break — https://en.wikipedia.org/wiki/Maximum_break",
-      "category": "general"
+      "category": "spor",
+      "difficulty": 2
     },
     {
       "question": "Bir satranç tahtasında kaç kare vardır?",
       "answer": 64,
       "unit": "kare",
       "source": "Wikipedia — Chessboard — https://en.wikipedia.org/wiki/Chessboard",
-      "category": "general"
+      "category": "general",
+      "difficulty": 1
     },
     {
       "question": "Standart 19×19'luk Go tahtasında taş konulabilecek kaç kesişim noktası vardır?",
       "answer": 361,
       "unit": "nokta",
       "source": "Wikipedia — Go (game) — https://en.wikipedia.org/wiki/Go_(game)",
-      "category": "general"
+      "category": "general",
+      "difficulty": 3
     },
     {
       "question": "Standart bir piyanoda kaç tuş bulunur?",
       "answer": 88,
       "unit": "tuş",
       "source": "Wikipedia — Piano — https://en.wikipedia.org/wiki/Piano",
-      "category": "general"
+      "category": "sanat",
+      "difficulty": 1
     },
     {
       "question": "Bir tavla setinde iki oyuncunun toplam kaç pulu vardır?",
       "answer": 30,
       "unit": "pul",
       "source": "Vikipedi — Tavla — https://tr.wikipedia.org/wiki/Tavla",
-      "category": "general"
+      "category": "general",
+      "difficulty": 1
     },
     {
       "question": "Bir okey takımında sahte okeyler dahil toplam kaç taş bulunur?",
       "answer": 106,
       "unit": "taş",
       "source": "Vikipedi — Okey — https://tr.wikipedia.org/wiki/Okey",
-      "category": "general"
+      "category": "general",
+      "difficulty": 2
     },
     {
       "question": "3×3×3 Rubik küpünün yaklaşık kaç kentilyon (10^18) farklı dizilimi vardır?",
       "answer": 43,
       "unit": "kentilyon",
       "source": "Wikipedia — Rubik's Cube (43.252.003.274.489.856.000) — https://en.wikipedia.org/wiki/Rubik's_Cube",
-      "category": "general"
+      "category": "general",
+      "difficulty": 3
     },
     {
       "question": "Türk alfabesinde kaç harf vardır?",
       "answer": 29,
       "unit": "harf",
       "source": "Vikipedi — Türk alfabesi — https://tr.wikipedia.org/wiki/Türk_alfabesi",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 1
     },
     {
       "question": "Darphane'nin bastığı ziynet çeyrek altın yaklaşık kaç gram ağırlığındadır?",
       "answer": 1.75,
       "unit": "gram",
       "source": "Darphane ve Damga Matbaası Genel Müdürlüğü — ziynet altını teknik özellikleri (çeyrek: 1,75 g, 22 ayar)",
-      "category": "general"
+      "category": "general",
+      "difficulty": 3
     },
     {
       "question": "2016 verilerine göre Türkiye'de kişi başına yıllık çay tüketimi yaklaşık kaç kg'dır?",
       "answer": 3.16,
       "unit": "kg",
       "source": "Wikipedia — List of countries by tea consumption per capita — https://en.wikipedia.org/wiki/List_of_countries_by_tea_consumption_per_capita",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 3
     },
     {
       "question": "Bir A4 kâğıdının uzun kenarı kaç milimetredir?",
       "answer": 297,
       "unit": "mm",
       "source": "Wikipedia — ISO 216 (210 × 297 mm) — https://en.wikipedia.org/wiki/ISO_216",
-      "category": "general"
+      "category": "general",
+      "difficulty": 1
     },
     {
       "question": "Bir deniz mili kaç metredir?",
       "answer": 1852,
       "unit": "metre",
       "source": "Wikipedia — Nautical mile — https://en.wikipedia.org/wiki/Nautical_mile",
-      "category": "general"
+      "category": "bilim",
+      "difficulty": 2
     },
     {
       "question": "Dünyanın en yüksek binası Burj Khalifa'nın (Dubai) yüksekliği kaç metredir?",
       "answer": 828,
       "unit": "metre",
       "source": "Wikipedia — Burj Khalifa — https://en.wikipedia.org/wiki/Burj_Khalifa",
-      "category": "general"
+      "category": "general",
+      "difficulty": 2
     },
     {
       "question": "Çin'in 2012'de açıkladığı resmî ölçüme göre Çin Seddi'nin toplam uzunluğu yaklaşık kaç bin km'dir?",
       "answer": 21.2,
       "unit": "bin km",
       "source": "Wikipedia — Great Wall of China (21.196 km) — https://en.wikipedia.org/wiki/Great_Wall_of_China",
-      "category": "general"
+      "category": "general",
+      "difficulty": 2
     },
     {
       "question": "Dünyanın en yüksek şelalesi olan Angel Şelalesi'nin (Venezuela) yüksekliği kaç metredir?",
       "answer": 979,
       "unit": "metre",
       "source": "Wikipedia — Angel Falls — https://en.wikipedia.org/wiki/Angel_Falls",
-      "category": "general"
+      "category": "bilim",
+      "difficulty": 3
     },
     {
       "question": "Dünyanın en derin gölü olan Baykal Gölü'nün azami derinliği kaç metredir?",
       "answer": 1642,
       "unit": "metre",
       "source": "Wikipedia — Lake Baikal — https://en.wikipedia.org/wiki/Lake_Baikal",
-      "category": "general"
+      "category": "bilim",
+      "difficulty": 3
     },
     {
       "question": "2011'den itibaren Birleşmiş Milletler'in kaç üye devleti vardır?",
       "answer": 193,
       "unit": "ülke",
       "source": "Wikipedia — Member states of the United Nations — https://en.wikipedia.org/wiki/Member_states_of_the_United_Nations",
-      "category": "general"
+      "category": "general",
+      "difficulty": 1
     },
     {
       "question": "İstanbul hangi yıl fethedildi?",
       "answer": 1453,
       "unit": "yıl",
       "source": "Vikipedi — İstanbul'un Fethi — https://tr.wikipedia.org/wiki/İstanbul'un_Fethi",
-      "category": "general"
+      "category": "general",
+      "difficulty": 1
     },
     {
       "question": "Malazgirt Meydan Muharebesi hangi yıl yapıldı?",
       "answer": 1071,
       "unit": "yıl",
       "source": "Vikipedi — Malazgirt Meydan Muharebesi — https://tr.wikipedia.org/wiki/Malazgirt_Meydan_Muharebesi",
-      "category": "general"
+      "category": "general",
+      "difficulty": 1
     },
     {
       "question": "Türkiye'de Cumhuriyet hangi yıl ilan edildi?",
       "answer": 1923,
       "unit": "yıl",
       "source": "Vikipedi — Türkiye — https://tr.wikipedia.org/wiki/Türkiye",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 1
     },
     {
       "question": "İnsanoğlu Ay'a ilk kez hangi yıl ayak bastı?",
       "answer": 1969,
       "unit": "yıl",
       "source": "Wikipedia — Apollo 11 — https://en.wikipedia.org/wiki/Apollo_11",
-      "category": "general"
+      "category": "general",
+      "difficulty": 1
     },
     {
       "question": "Titanik hangi yıl battı?",
       "answer": 1912,
       "unit": "yıl",
       "source": "Wikipedia — Titanic — https://en.wikipedia.org/wiki/Titanic",
-      "category": "general"
+      "category": "general",
+      "difficulty": 1
     },
     {
       "question": "İlk modern Olimpiyat Oyunları hangi yıl Atina'da düzenlendi?",
       "answer": 1896,
       "unit": "yıl",
       "source": "Wikipedia — 1896 Summer Olympics — https://en.wikipedia.org/wiki/1896_Summer_Olympics",
-      "category": "general"
+      "category": "spor",
+      "difficulty": 1
     },
     {
       "question": "TÜİK'in adrese dayalı nüfus kayıt sistemine göre 2025 sonunda Türkiye'nin nüfusu kaç milyondu?",
       "answer": 86.09,
       "unit": "milyon kişi",
       "source": "DHA — TÜİK: Türkiye nüfusu 86 milyon 92 bin 168 kişi oldu — https://www.dha.com.tr/gundem/tuik-turkiye-nufusu-86-milyon-92-bin-168-kisi-oldu-2815103",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 2
     },
     {
       "question": "TÜİK verilerine göre 2025 sonunda Türkiye nüfusunun ortanca yaşı kaçtı?",
       "answer": 34.9,
       "unit": "yaş",
       "source": "CNBC-e — Türkiye'nin nüfusu belli oldu: Kentleşme derinleşti, ortanca yaş yükseldi — https://www.cnbce.com/veriler/turkiyenin-nufusu-belli-oldu-kentlesme-derinlesti-ortanca-yas-yukseldi-turkiyenin-nufusu-ne-kadar-turkiye-ortalama-yas-kac-h24622",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 3
     },
     {
       "question": "TÜİK'e göre 2025'te Türkiye'de ortalama hanehalkı büyüklüğü kaç kişiydi?",
       "answer": 3.08,
       "unit": "kişi",
       "source": "DHA — TÜİK: Ortalama hanehalkı büyüklüğü 3,08'e geriledi — https://www.dha.com.tr/gundem/tuik-ortalama-hanehalki-buyuklugu-3-08e-geriledi-2871313",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 3
     },
     {
       "question": "TÜİK'e göre 2025 sonunda Türkiye'de trafiğe kayıtlı kaç milyon otomobil vardı?",
       "answer": 17.37,
       "unit": "milyon otomobil",
       "source": "Karar — Türkiye'de trafiğe kayıtlı araç sayısı kaç? (TÜİK, Aralık 2025: 17.373.581 otomobil) — https://www.karar.com/ekonomi-haberleri/turkiyede-trafige-kayitli-arac-sayisi-kac-2025-yilinda-kac-araba-2034458",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 2
     },
     {
       "question": "TÜİK'e göre 2025 sonunda Türkiye'de trafiğe kayıtlı kaç bin elektrikli otomobil vardı?",
       "answer": 370.6,
       "unit": "bin otomobil",
       "source": "CNBC-e — Türkiye'de trafiğe kayıtlı elektrikli otomobil sayısı 370 bini aştı (370.591) — https://www.cnbce.com/otomotiv/turkiyede-trafige-kayitli-elektrikli-otomobil-sayisi-370-bini-asti-h23234",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 3
     },
     {
       "question": "ÖSYM'ye göre 2026 Yükseköğretim Kurumları Sınavı'na (YKS) kaç milyon aday başvurdu?",
       "answer": 2.43,
       "unit": "milyon aday",
       "source": "ÖSYM — YKS'ye 2 milyon 425 bin 560 aday başvurdu (26.03.2026) — https://www.osym.gov.tr/TR,33951/yksye-2-milyon-425-bin-560-aday-basvurdu-26032026.html",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 2
     },
     {
       "question": "Kültür ve Turizm Bakanlığına göre Türkiye 2025 yılında toplam kaç milyon ziyaretçi ağırladı?",
       "answer": 63.9,
       "unit": "milyon ziyaretçi",
       "source": "Sabah — Turizmde 2025 yılında rekor gelir: 63 milyonu aşkın ziyaretçi geldi (63 milyon 941 bin) — https://sabah.com.tr/ekonomi/turizmde-2025-yilinda-rekor-gelir-bakan-ersoy-63-milyonu-askin-ziyaretci-geldi-7514039",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 2
     },
     {
       "question": "İstanbul Havalimanı 2025 yılında toplam kaç milyon yolcuya hizmet verdi?",
       "answer": 84.4,
       "unit": "milyon yolcu",
       "source": "CNBC-e — İstanbul Havalimanı'nın 2025 karnesi: Toplam yolcu 84,4 milyona ulaştı — https://www.cnbce.com/haberler/istanbul-havalimaninin-2025-karnesi-toplam-yolcu-844-milyona-ulasti-istanbul-havalimani-yolcu-kapasitesi-h22291",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 2
     },
     {
       "question": "2023'te açılan ve Türkiye'nin en uzun kara yolu tüneli olan Yeni Zigana Tüneli yaklaşık kaç km uzunluğundadır?",
       "answer": 14.5,
       "unit": "km",
       "source": "Posta — Zigana Tüneli açıldı: 1 saat süren yol 30 dakikaya düşüyor — https://www.posta.com.tr/ekonomi/zigana-tuneli-acildi-1-saat-suren-yol-30-dakikaya-dusuyor-2631563",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 2
     },
     {
       "question": "Türkiye'nin en yüksek barajı olan Artvin'deki Yusufeli Barajı'nın gövde yüksekliği kaç metredir?",
       "answer": 275,
       "unit": "metre",
       "source": "TRT Haber — Türkiye'nin en yüksek barajında 275 metreye ulaşıldı — https://www.trthaber.com/haber/turkiye/turkiyenin-en-yuksek-barajinda-275-metreye-ulasildi-569322.html",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 3
     },
     {
       "question": "İzmit Körfezi'ni geçen Osmangazi Köprüsü'nün iki kulesi arasındaki orta açıklık kaç metredir?",
       "answer": 1550,
       "unit": "metre",
       "source": "Wikipedia — Osman Gazi Bridge — https://en.wikipedia.org/wiki/Osman_Gazi_Bridge",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 3
     },
     {
       "question": "İstanbul Boğazı'ndaki Yavuz Sultan Selim Köprüsü'nün kuleleri kaç metre yüksekliğindedir?",
       "answer": 322,
       "unit": "metre",
       "source": "CNN Türk — 322 metre yüksekten İstanbul: CNN Türk ekibi 3. Köprünün kulesine çıktı — https://www.cnnturk.com/video/turkiye/322-metre-yuksekten-istanbul-cnn-turk-ekibi-3-koprunun-kulesine-cikti-1641953",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 2
     },
     {
       "question": "Marmaray'ın Boğaz'ın altındaki batırma tüp tüneli, en derin noktasında deniz yüzeyinin yaklaşık kaç metre altındadır?",
       "answer": 60,
       "unit": "metre",
       "source": "Türkgün — Dünyanın en derini: Marmaray'da yolcu sayısı 1 milyarı aştı (60,46 metre) — https://www.turkgun.com/ekonomi/dunyanin-en-derini-turkiyenin-mega-projesinde-yolcu-sayisi-1-milyari-asti/223340",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 3
     },
     {
       "question": "2021'de açılan İstanbul'daki Çamlıca Kulesi'nin yüksekliği kaç metredir?",
       "answer": 369,
       "unit": "metre",
       "source": "Wikipedia — Çamlıca Tower — https://en.wikipedia.org/wiki/%C3%87aml%C4%B1ca_Tower",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 2
     },
     {
       "question": "1875'te açılan, Karaköy ile Beyoğlu arasındaki tarihî Tünel hattı kaç metre uzunluğundadır?",
       "answer": 573,
       "unit": "metre",
       "source": "Wikipedia — Tünel — https://en.wikipedia.org/wiki/T%C3%BCnel",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 3
     },
     {
       "question": "Tanju Çolak, Avrupa'da Altın Ayakkabı kazandığı 1987-88 sezonunda ligde kaç gol attı?",
       "answer": 39,
       "unit": "gol",
       "source": "Guinness World Records — Most goals by a football player in a single season of the Turkish Süper Lig — https://www.guinnessworldrecords.com/world-records/479325-most-goals-by-a-football-soccer-player-in-a-single-season-of-the-turkish-super",
-      "category": "turkiye"
+      "category": "spor",
+      "difficulty": 2
     },
     {
       "question": "Galatasaray, 38 maçlık 2023-24 Süper Lig sezonunu kaç puanla şampiyon tamamladı?",
       "answer": 102,
       "unit": "puan",
       "source": "beIN SPORTS — Galatasaray, rekorlarla şampiyonluğa koştu — https://beinsports.com.tr/haber/galatasaray-rekorlarla-sampiyonluga-kostu",
-      "category": "turkiye"
+      "category": "spor",
+      "difficulty": 2
     },
     {
       "question": "Fenerbahçe, şampiyon olduğu 1988-89 sezonunda ligde oynadığı 36 maçta toplam kaç gol attı?",
       "answer": 103,
       "unit": "gol",
       "source": "TFF — TamSaha 225. sayı, Ağustos 2023 — https://www.tff.org/Resources/Tamsaha/225/10-11/",
-      "category": "turkiye"
+      "category": "spor",
+      "difficulty": 3
     },
     {
       "question": "Kaleci Rüştü Reçber, A Milli Futbol Takımı formasını toplam kaç maçta giydi?",
       "answer": 120,
       "unit": "maç",
       "source": "Halk TV — Hakan Çalhanoğlu Bülent Korkmaz'ı yakaladı (ilk sırada 120 maçla Rüştü Reçber) — https://halktv.com.tr/spor/hakan-calhanoglu-bulent-korkmazi-yakaladi-986550h",
-      "category": "turkiye"
+      "category": "spor",
+      "difficulty": 3
     },
     {
       "question": "Galatasaray, Temmuz 2025'te Victor Osimhen için Napoli'ye kaç milyon avro bonservis bedeli ödemeyi kabul etti?",
       "answer": 75,
       "unit": "milyon avro",
       "source": "CNN Türk — Osimhen resmen Galatasaray'da: Transferin maliyeti açıklandı — https://www.cnnturk.com/spor/futbol/osimhen-resmen-galatasarayda-transferin-maliyeti-aciklandi-2317691",
-      "category": "turkiye"
+      "category": "spor",
+      "difficulty": 2
     },
     {
       "question": "Edirne'deki Tarihi Kırkpınar Yağlı Güreşleri 2026'da kaçıncı kez düzenlendi?",
       "answer": 665,
       "unit": "kez",
       "source": "beIN SPORTS — 665. Kırkpınar Yağlı Güreşleri'ni Erkan Taş kazandı — https://beinsports.com.tr/haber/665-kirkpinar-yagli-gureslerini-erkan-tas-kazandi",
-      "category": "turkiye"
+      "category": "spor",
+      "difficulty": 3
     },
     {
       "question": "Paris 2024 dahil, Türkiye yaz olimpiyatları tarihinde toplam kaç madalya kazandı?",
       "answer": 112,
       "unit": "madalya",
       "source": "Yeni Şafak — Olimpiyatlarda Türkiye (41 altın, 30 gümüş, 41 bronz) — https://www.yenisafak.com/spor/olimpiyatlarda-turkiye-4640746",
-      "category": "turkiye"
+      "category": "spor",
+      "difficulty": 3
     },
     {
       "question": "Naim Süleymanoğlu, Seul 1988'de 60 kiloda altın madalyayı toplamda kaç kg kaldırarak kazandı?",
       "answer": 342.5,
       "unit": "kg",
       "source": "Anadolu Ajansı — Cep Herkülü'nün rekorlarla dolu hayatı — https://aa.com.tr/tr/spor/cep-herkulunun-rekorlarla-dolu-hayati/969072",
-      "category": "turkiye"
+      "category": "spor",
+      "difficulty": 3
     },
     {
       "question": "VakıfBank Kadın Voleybol Takımı, Ekim 2012 ile Ocak 2014 arasında art arda kaç resmî maç kazanarak Guinness rekoru kırdı?",
       "answer": 73,
       "unit": "maç",
       "source": "Guinness World Records — Most consecutive volleyball victories in all competitions (female) — https://www.guinnessworldrecords.com/world-records/most-consecutive-volleyball-victories-in-all-competitions-(female)",
-      "category": "turkiye"
+      "category": "spor",
+      "difficulty": 3
     },
     {
       "question": "Formula 1 yarışlarına ev sahipliği yapan İstanbul Park pistinin bir turu kaç km'dir?",
       "answer": 5.338,
       "unit": "km",
       "source": "Wikipedia — Istanbul Park — https://en.wikipedia.org/wiki/Istanbul_Park",
-      "category": "turkiye"
+      "category": "spor",
+      "difficulty": 2
     },
     {
       "question": "Zynga, 2020'de İstanbul merkezli oyun şirketi Peak'i kaç milyar dolara satın aldı?",
       "answer": 1.8,
       "unit": "milyar dolar",
       "source": "Habertürk — Peak 1.8 milyar dolara satıldı — https://www.haberturk.com/son-dakika-haberi-peak-18-milyar-dolara-satildi-2698061-teknoloji",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 2
     },
     {
       "question": "Delivery Hero, 2015'te Yemeksepeti'ni kaç milyon dolara satın aldı?",
       "answer": 589,
       "unit": "milyon dolar",
       "source": "NTV — Yemeksepeti satıldı (589 milyon dolarlık başarı öyküsü) — https://www.ntv.com.tr/ekonomi/yemeksepeti-rekor-fiyata-satildi,XoJyuVmSNEWx_FRpHm0gug",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 3
     },
     {
       "question": "Trendyol, Ağustos 2021'deki yatırım turunda kaç milyar dolar değerlemeye ulaşarak Türkiye'nin ilk \"decacorn\"u oldu?",
       "answer": 16.5,
       "unit": "milyar dolar",
       "source": "NTV — Trendyol yeni yatırım aldı, değerlemesi 16,5 milyar dolar oldu — https://www.ntv.com.tr/ekonomi/trendyol-yeni-yatirim-aldi-degerlemesi-16-5-milyar-dolar-oldu,cpiRCR9ZRk6mEUSW0HB4cg",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 2
     },
     {
       "question": "Getir, Mart 2022'deki yatırım turunda kaç milyar dolar değerlemeye ulaştı?",
       "answer": 11.8,
       "unit": "milyar dolar",
       "source": "Webrazzi — 768 milyon dolar yatırım alan Getir, 11.8 milyar dolar değerleme ile decacorn oldu — https://webrazzi.com/2022/03/17/768-milyon-dolar-yatirim-alan-getir-118-milyar-dolar-degerleme-ile-decacorn-oldu",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 2
     },
     {
       "question": "2025 sonu itibarıyla e-Devlet Kapısı'nın kaç milyon kayıtlı kullanıcısı vardı?",
       "answer": 68.2,
       "unit": "milyon kullanıcı",
       "source": "e-Devlet Kapısı — Resmî İstatistik Programı 2025 (68.193.133 kullanıcı) — https://www.turkiye.gov.tr/resmi-istatistik-programi?y=2025",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 3
     },
     {
       "question": "Sertab Erener, 2003'te Eurovision'u \"Everyway That I Can\" ile kaç puan alarak kazandı?",
       "answer": 167,
       "unit": "puan",
       "source": "Eurovision.tv — Riga 2003 — https://eurovision.tv/event/riga-2003",
-      "category": "turkiye"
+      "category": "sanat",
+      "difficulty": 2
     },
     {
       "question": "Türkiye'de en çok bilet satan filmlerden \"Recep İvedik 5\" (2017) sinemalarda toplam kaç milyon seyirci topladı?",
       "answer": 7.44,
       "unit": "milyon seyirci",
       "source": "Diken — Sinemalarda tüm zamanların en çok izlenen 10 filmi (7.437.050 seyirci) — https://www.diken.com.tr/sinemalarda-tum-zamanlarin-en-cok-izlenen-10-filmi/",
-      "category": "turkiye"
+      "category": "sanat",
+      "difficulty": 2
     },
     {
       "question": "2011-2014 arasında yayımlanan \"Muhteşem Yüzyıl\" dizisi toplam kaç bölüm sürdü?",
       "answer": 139,
       "unit": "bölüm",
       "source": "Akşam — Ve Muhteşem Yüzyıl sona erdi — https://www.aksam.com.tr/aksam-tv/televizyon/ve-muhtesem-yuzyil-sona-erdi/10274",
-      "category": "turkiye"
+      "category": "sanat",
+      "difficulty": 3
     },
     {
       "question": "Kemal Sunal, 26 yıllık sinema kariyerinde toplam kaç filmde rol aldı?",
       "answer": 82,
       "unit": "film",
       "source": "Cumhuriyet — Türk sinemasının gülen ve güldüren yüzü Kemal Sunal ölümünün 23. yılında anılıyor — https://www.cumhuriyet.com.tr/turkiye/turk-sinemasinin-gulen-ve-gulduren-yuzu-kemal-sunal-olumunun-23-yilinda-aniliyor-2095825",
-      "category": "turkiye"
+      "category": "sanat",
+      "difficulty": 3
     },
     {
       "question": "2026 itibarıyla Türkiye'de toplam kaç ilçe vardır?",
       "answer": 922,
       "unit": "ilçe",
       "source": "Milliyet — Türkiye'de toplam kaç ilçe var? 2026 ilçe belediyesi sayısı — https://www.milliyet.com.tr/egitim/turkiyede-toplam-kac-ilce-var-2024-ilce-belediyesi-sayisi-6336199",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 2
     },
     {
       "question": "İstanbul'un en yüksek noktası olan Aydos Tepesi'nin yüksekliği kaç metredir?",
       "answer": 537,
       "unit": "metre",
       "source": "Hürriyet — Aydos nerede, İstanbul'un neresinde? — https://www.hurriyet.com.tr/galeri-aydos-nerede-istanbulun-neresinde-41585759",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 3
     },
     {
       "question": "Bursa'nın kayak merkezi Uludağ'ın zirvesi kaç metre yüksekliğindedir?",
       "answer": 2543,
       "unit": "metre",
       "source": "Kültür ve Turizm Bakanlığı — Ski Centers of Turkey (Uludağ 2543 m) — https://teda.ktb.gov.tr/Eklenti/6591%2Cskicentersofturkeypdf.pdf",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 2
     },
     {
       "question": "Temmuz 2025'te Şırnak'ın Silopi ilçesinde ölçülen ve o tarihte Türkiye rekoru olan hava sıcaklığı kaç °C'ydi?",
       "answer": 50.5,
       "unit": "°C",
       "source": "NTV — Silopi'de tüm zamanların sıcaklık rekoru kırıldı — https://www.ntv.com.tr/turkiye/silopide-tum-zamanlarin-sicaklik-rekoru-kirildi,bM9-bBtKYke_IQb4LjBBbA",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 3
     },
     {
       "question": "İstanbul'daki Kapalıçarşı'da kaç üstü kapalı sokak bulunur?",
       "answer": 61,
       "unit": "sokak",
       "source": "Wikipedia — Grand Bazaar, Istanbul — https://en.wikipedia.org/wiki/Grand_Bazaar,_Istanbul",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 3
     },
     {
       "question": "Türk Hava Yolları (AJet dahil) 2025 yılında toplam kaç milyon yolcu taşıdı?",
       "answer": 92.6,
       "unit": "milyon yolcu",
       "source": "Alomaliye — Türk Hava Yolları 2025'i 92,6 milyon yolcuyla kapattı — https://www.alomaliye.com/2026/01/09/turk-hava-yollari-2025i-92-6-milyon-yolcuyla-kapatti/",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 2
     },
     {
       "question": "2004-2009 arasında yayımlanan \"Avrupa Yakası\" dizisi toplam kaç bölümden oluşur?",
       "answer": 190,
       "unit": "bölüm",
       "source": "Habertürk — Avrupa Yakası hangi yıl yayınlandı, kaç bölüm? — https://www.haberturk.com/avrupa-yakasi-hangi-yil-yayinlandi-avrupa-yakasi-dizisi-kac-yil-surdu-kac-bolum-3694832",
-      "category": "turkiye"
+      "category": "sanat",
+      "difficulty": 3
     },
     {
       "question": "İstanbul Boğazı'nın altından geçen Avrasya Tüneli, en derin noktasında deniz yüzeyinin kaç metre altındadır?",
       "answer": 106,
       "unit": "metre",
       "source": "Wikipedia — Eurasia Tunnel — https://en.wikipedia.org/wiki/Eurasia_Tunnel",
-      "category": "turkiye"
+      "category": "turkiye",
+      "difficulty": 3
+    },
+    {
+      "question": "Güneş'in kütlesi Dünya'nın kütlesinin yaklaşık kaç bin katıdır?",
+      "answer": 333,
+      "unit": "bin kat",
+      "source": "NASA Sun Fact Sheet — https://nssdc.gsfc.nasa.gov/planetary/factsheet/sunfact.html",
+      "category": "bilim",
+      "difficulty": 3
+    },
+    {
+      "question": "Mars'ta bir gün (sol) yaklaşık kaç saat sürer?",
+      "answer": 24.6,
+      "unit": "saat",
+      "source": "NASA Mars Fact Sheet — https://nssdc.gsfc.nasa.gov/planetary/factsheet/marsfact.html",
+      "category": "bilim",
+      "difficulty": 2
+    },
+    {
+      "question": "Venüs kendi ekseni etrafında bir turu kaç Dünya gününde tamamlar?",
+      "answer": 243,
+      "unit": "gün",
+      "source": "NASA Venus Fact Sheet — https://nssdc.gsfc.nasa.gov/planetary/factsheet/venusfact.html",
+      "category": "bilim",
+      "difficulty": 3
+    },
+    {
+      "question": "Yetişkin bir insanın vücudunda yaklaşık kaç litre kan dolaşır?",
+      "answer": 5,
+      "unit": "litre",
+      "source": "Wikipedia — Blood volume — https://en.wikipedia.org/wiki/Blood_volume",
+      "category": "bilim",
+      "difficulty": 2
+    },
+    {
+      "question": "Bir filin gebelik süresi yaklaşık kaç aydır?",
+      "answer": 22,
+      "unit": "ay",
+      "source": "Wikipedia — African elephant — https://en.wikipedia.org/wiki/African_elephant",
+      "category": "bilim",
+      "difficulty": 3
+    },
+    {
+      "question": "İnsan beyninde yaklaşık kaç milyar nöron bulunur?",
+      "answer": 86,
+      "unit": "milyar nöron",
+      "source": "Wikipedia — Neuron — https://en.wikipedia.org/wiki/Neuron",
+      "category": "bilim",
+      "difficulty": 3
+    },
+    {
+      "question": "Ay'ın çapı yaklaşık kaç km'dir?",
+      "answer": 3474,
+      "unit": "km",
+      "source": "NASA Moon Fact Sheet — https://nssdc.gsfc.nasa.gov/planetary/factsheet/moonfact.html",
+      "category": "bilim",
+      "difficulty": 3
+    },
+    {
+      "question": "Dünya'nın ekvatordaki çapı yaklaşık kaç km'dir?",
+      "answer": 12756,
+      "unit": "km",
+      "source": "NASA Earth Fact Sheet — https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+      "category": "bilim",
+      "difficulty": 2
+    },
+    {
+      "question": "Ay'dan yansıyan ışık Dünya'ya yaklaşık kaç saniyede ulaşır?",
+      "answer": 1.3,
+      "unit": "saniye",
+      "source": "Wikipedia — Moon — https://en.wikipedia.org/wiki/Moon",
+      "category": "bilim",
+      "difficulty": 3
+    },
+    {
+      "question": "Ses, 20 °C'deki tatlı suda saniyede yaklaşık kaç metre yol alır?",
+      "answer": 1481,
+      "unit": "m/s",
+      "source": "Wikipedia — Speed of sound — https://en.wikipedia.org/wiki/Speed_of_sound",
+      "category": "bilim",
+      "difficulty": 3
+    },
+    {
+      "question": "Halley Kuyruklu Yıldızı Dünya'dan bir sonraki görünüşünü hangi yıl yapacak?",
+      "answer": 2061,
+      "unit": "yıl",
+      "source": "Wikipedia — Halley's Comet — https://en.wikipedia.org/wiki/Halley's_Comet",
+      "category": "bilim",
+      "difficulty": 2
+    },
+    {
+      "question": "Jüpiter'in çapı Dünya'nın çapının yaklaşık kaç katıdır?",
+      "answer": 11.2,
+      "unit": "kat",
+      "source": "NASA Jupiter Fact Sheet — https://nssdc.gsfc.nasa.gov/planetary/factsheet/jupiterfact.html",
+      "category": "bilim",
+      "difficulty": 3
+    },
+    {
+      "question": "Hubble Uzay Teleskobu hangi yıl fırlatıldı?",
+      "answer": 1990,
+      "unit": "yıl",
+      "source": "Wikipedia — Hubble Space Telescope — https://en.wikipedia.org/wiki/Hubble_Space_Telescope",
+      "category": "bilim",
+      "difficulty": 2
+    },
+    {
+      "question": "İlk yapay uydu Sputnik 1 hangi yıl fırlatıldı?",
+      "answer": 1957,
+      "unit": "yıl",
+      "source": "Wikipedia — Sputnik 1 — https://en.wikipedia.org/wiki/Sputnik_1",
+      "category": "bilim",
+      "difficulty": 2
+    },
+    {
+      "question": "Yıldızlararası uzaya ulaşan ilk araç Voyager 1 hangi yıl fırlatıldı?",
+      "answer": 1977,
+      "unit": "yıl",
+      "source": "Wikipedia — Voyager 1 — https://en.wikipedia.org/wiki/Voyager_1",
+      "category": "bilim",
+      "difficulty": 3
+    },
+    {
+      "question": "Alexander Fleming penisilini hangi yıl keşfetti?",
+      "answer": 1928,
+      "unit": "yıl",
+      "source": "Wikipedia — Penicillin — https://en.wikipedia.org/wiki/Penicillin",
+      "category": "bilim",
+      "difficulty": 2
+    },
+    {
+      "question": "Bir insan hücresinde normalde kaç kromozom bulunur?",
+      "answer": 46,
+      "unit": "kromozom",
+      "source": "Wikipedia — Karyotype — https://en.wikipedia.org/wiki/Karyotype",
+      "category": "bilim",
+      "difficulty": 1
+    },
+    {
+      "question": "Demirin atom numarası kaçtır?",
+      "answer": 26,
+      "unit": "atom no",
+      "source": "Wikipedia — Iron — https://en.wikipedia.org/wiki/Iron",
+      "category": "bilim",
+      "difficulty": 2
+    },
+    {
+      "question": "Okyanus suyunun ortalama tuzluluğu binde kaçtır?",
+      "answer": 35,
+      "unit": "‰",
+      "source": "Wikipedia — Seawater — https://en.wikipedia.org/wiki/Seawater",
+      "category": "bilim",
+      "difficulty": 3
+    },
+    {
+      "question": "Dünya, Güneş'in çevresinde saniyede yaklaşık kaç km hızla döner?",
+      "answer": 29.8,
+      "unit": "km/s",
+      "source": "NASA Earth Fact Sheet — https://nssdc.gsfc.nasa.gov/planetary/factsheet/earthfact.html",
+      "category": "bilim",
+      "difficulty": 3
+    },
+    {
+      "question": "Bilinen en büyük hayvan olan mavi balina yaklaşık kaç metre uzunluğa ulaşabilir?",
+      "answer": 30,
+      "unit": "metre",
+      "source": "Wikipedia — Blue whale — https://en.wikipedia.org/wiki/Blue_whale",
+      "category": "bilim",
+      "difficulty": 2
+    },
+    {
+      "question": "Su hangi sıcaklıkta en yoğun hâlindedir (yaklaşık kaç °C)?",
+      "answer": 4,
+      "unit": "°C",
+      "source": "Wikipedia — Properties of water — https://en.wikipedia.org/wiki/Properties_of_water",
+      "category": "bilim",
+      "difficulty": 3
+    },
+    {
+      "question": "FIFA kurallarına göre bir futbol topunun çevresi en fazla kaç cm olabilir?",
+      "answer": 70,
+      "unit": "cm",
+      "source": "IFAB Oyun Kuralları, Kural 2 — https://www.theifab.com/laws/latest/the-ball/",
+      "category": "spor",
+      "difficulty": 3
+    },
+    {
+      "question": "FIBA kurallarına göre bir basketbol sahası kaç metre uzunluğundadır?",
+      "answer": 28,
+      "unit": "metre",
+      "source": "Wikipedia — Basketball court — https://en.wikipedia.org/wiki/Basketball_court",
+      "category": "spor",
+      "difficulty": 2
+    },
+    {
+      "question": "Erkekler voleybolunda filenin yüksekliği kaç metredir?",
+      "answer": 2.43,
+      "unit": "metre",
+      "source": "Wikipedia — Volleyball — https://en.wikipedia.org/wiki/Volleyball",
+      "category": "spor",
+      "difficulty": 3
+    },
+    {
+      "question": "Bir tenis kortunun uzunluğu kaç metredir?",
+      "answer": 23.77,
+      "unit": "metre",
+      "source": "Wikipedia — Tennis court — https://en.wikipedia.org/wiki/Tennis_court",
+      "category": "spor",
+      "difficulty": 3
+    },
+    {
+      "question": "Olimpik bir yüzme havuzu kaç metre uzunluğundadır?",
+      "answer": 50,
+      "unit": "metre",
+      "source": "Wikipedia — Olympic-size swimming pool — https://en.wikipedia.org/wiki/Olympic-size_swimming_pool",
+      "category": "spor",
+      "difficulty": 1
+    },
+    {
+      "question": "Usain Bolt'un 100 metre dünya rekoru kaç saniyedir?",
+      "answer": 9.58,
+      "unit": "saniye",
+      "source": "Wikipedia — Usain Bolt — https://en.wikipedia.org/wiki/Usain_Bolt",
+      "category": "spor",
+      "difficulty": 2
+    },
+    {
+      "question": "İlk FIFA Dünya Kupası hangi yıl düzenlendi?",
+      "answer": 1930,
+      "unit": "yıl",
+      "source": "Wikipedia — 1930 FIFA World Cup — https://en.wikipedia.org/wiki/1930_FIFA_World_Cup",
+      "category": "spor",
+      "difficulty": 1
+    },
+    {
+      "question": "Türkiye A Milli Futbol Takımı ilk kez hangi yıl Dünya Kupası'nda oynadı?",
+      "answer": 1954,
+      "unit": "yıl",
+      "source": "Wikipedia — Turkey national football team — https://en.wikipedia.org/wiki/Turkey_national_football_team",
+      "category": "spor",
+      "difficulty": 2
+    },
+    {
+      "question": "Galatasaray UEFA Kupası'nı hangi yıl kazandı?",
+      "answer": 2000,
+      "unit": "yıl",
+      "source": "Wikipedia — 2000 UEFA Cup final — https://en.wikipedia.org/wiki/2000_UEFA_Cup_final",
+      "category": "spor",
+      "difficulty": 1
+    },
+    {
+      "question": "Hakan Şükür, 2002 Dünya Kupası'nda Güney Kore'ye attığı golü maçın kaçıncı saniyesinde attı?",
+      "answer": 11,
+      "unit": "saniye",
+      "source": "Wikipedia — Hakan Şükür — https://en.wikipedia.org/wiki/Hakan_Şükür",
+      "category": "spor",
+      "difficulty": 2
+    },
+    {
+      "question": "Basketbolda (FIBA ve NBA) hücum süresi kaç saniyedir?",
+      "answer": 24,
+      "unit": "saniye",
+      "source": "Wikipedia — Shot clock — https://en.wikipedia.org/wiki/Shot_clock",
+      "category": "spor",
+      "difficulty": 2
+    },
+    {
+      "question": "Bir NBA maçının normal süresi toplam kaç dakikadır?",
+      "answer": 48,
+      "unit": "dakika",
+      "source": "Wikipedia — National Basketball Association — https://en.wikipedia.org/wiki/National_Basketball_Association",
+      "category": "spor",
+      "difficulty": 2
+    },
+    {
+      "question": "IBM'in Deep Blue bilgisayarı Garry Kasparov'u hangi yıl bir maçta yendi?",
+      "answer": 1997,
+      "unit": "yıl",
+      "source": "Wikipedia — Deep Blue versus Garry Kasparov — https://en.wikipedia.org/wiki/Deep_Blue_versus_Garry_Kasparov",
+      "category": "spor",
+      "difficulty": 2
+    },
+    {
+      "question": "Michael Phelps olimpiyatlarda toplam kaç madalya kazandı?",
+      "answer": 28,
+      "unit": "madalya",
+      "source": "Wikipedia — Michael Phelps — https://en.wikipedia.org/wiki/Michael_Phelps",
+      "category": "spor",
+      "difficulty": 2
+    },
+    {
+      "question": "Michael Schumacher kaç kez Formula 1 dünya şampiyonu oldu?",
+      "answer": 7,
+      "unit": "şampiyonluk",
+      "source": "Wikipedia — Michael Schumacher — https://en.wikipedia.org/wiki/Michael_Schumacher",
+      "category": "spor",
+      "difficulty": 1
+    },
+    {
+      "question": "Golfte bir deliğin çapı kaç milimetredir?",
+      "answer": 108,
+      "unit": "mm",
+      "source": "Wikipedia — Golf — https://en.wikipedia.org/wiki/Golf",
+      "category": "spor",
+      "difficulty": 3
+    },
+    {
+      "question": "Dartta üç okla bir elde yapılabilecek en yüksek puan kaçtır?",
+      "answer": 180,
+      "unit": "puan",
+      "source": "Wikipedia — Darts — https://en.wikipedia.org/wiki/Darts",
+      "category": "spor",
+      "difficulty": 2
+    },
+    {
+      "question": "Bowlingde kusursuz bir oyunun puanı kaçtır?",
+      "answer": 300,
+      "unit": "puan",
+      "source": "Wikipedia — Perfect game (bowling) — https://en.wikipedia.org/wiki/Perfect_game_(bowling)",
+      "category": "spor",
+      "difficulty": 2
+    },
+    {
+      "question": "Fenerbahçe hangi yıl kuruldu?",
+      "answer": 1907,
+      "unit": "yıl",
+      "source": "Wikipedia — Fenerbahçe S.K. — https://en.wikipedia.org/wiki/Fenerbahçe_S.K.",
+      "category": "spor",
+      "difficulty": 1
+    },
+    {
+      "question": "Beşiktaş hangi yıl kuruldu?",
+      "answer": 1903,
+      "unit": "yıl",
+      "source": "Wikipedia — Beşiktaş J.K. — https://en.wikipedia.org/wiki/Beşiktaş_J.K.",
+      "category": "spor",
+      "difficulty": 2
+    },
+    {
+      "question": "Trabzonspor hangi yıl kuruldu?",
+      "answer": 1967,
+      "unit": "yıl",
+      "source": "Wikipedia — Trabzonspor — https://en.wikipedia.org/wiki/Trabzonspor",
+      "category": "spor",
+      "difficulty": 2
+    },
+    {
+      "question": "12 Dev Adam, evinde düzenlenen Dünya Basketbol Şampiyonası'nda hangi yıl ikinci oldu?",
+      "answer": 2010,
+      "unit": "yıl",
+      "source": "Wikipedia — 2010 FIBA World Championship — https://en.wikipedia.org/wiki/2010_FIBA_World_Championship",
+      "category": "spor",
+      "difficulty": 2
+    },
+    {
+      "question": "Wimbledon tenis turnuvası ilk kez hangi yıl düzenlendi?",
+      "answer": 1877,
+      "unit": "yıl",
+      "source": "Wikipedia — The Championships, Wimbledon — https://en.wikipedia.org/wiki/The_Championships,_Wimbledon",
+      "category": "spor",
+      "difficulty": 3
+    },
+    {
+      "question": "Magnus Carlsen satrançta büyükusta unvanını kaç yaşında aldı?",
+      "answer": 13,
+      "unit": "yaş",
+      "source": "Wikipedia — Magnus Carlsen — https://en.wikipedia.org/wiki/Magnus_Carlsen",
+      "category": "spor",
+      "difficulty": 3
+    },
+    {
+      "question": "Arda Güler Real Madrid'e hangi yıl transfer oldu?",
+      "answer": 2023,
+      "unit": "yıl",
+      "source": "Wikipedia — Arda Güler — https://en.wikipedia.org/wiki/Arda_Güler",
+      "category": "spor",
+      "difficulty": 1
+    },
+    {
+      "question": "Leonardo da Vinci'nin Mona Lisa'yı yapmaya hangi yıl başladığı kabul edilir?",
+      "answer": 1503,
+      "unit": "yıl",
+      "source": "Wikipedia — Mona Lisa — https://en.wikipedia.org/wiki/Mona_Lisa",
+      "category": "sanat",
+      "difficulty": 3
+    },
+    {
+      "question": "Mozart kaç yaşında öldü?",
+      "answer": 35,
+      "unit": "yaş",
+      "source": "Wikipedia — Wolfgang Amadeus Mozart — https://en.wikipedia.org/wiki/Wolfgang_Amadeus_Mozart",
+      "category": "sanat",
+      "difficulty": 2
+    },
+    {
+      "question": "Harry Potter serisinin ilk kitabı hangi yıl yayımlandı?",
+      "answer": 1997,
+      "unit": "yıl",
+      "source": "Wikipedia — Harry Potter and the Philosopher's Stone — https://en.wikipedia.org/wiki/Harry_Potter_and_the_Philosopher's_Stone",
+      "category": "sanat",
+      "difficulty": 1
+    },
+    {
+      "question": "James Cameron'ın 'Titanic' filmi kaç Oscar kazandı?",
+      "answer": 11,
+      "unit": "Oscar",
+      "source": "Wikipedia — Titanic (1997 film) — https://en.wikipedia.org/wiki/Titanic_(1997_film)",
+      "category": "sanat",
+      "difficulty": 2
+    },
+    {
+      "question": "İlk 'Star Wars' filmi hangi yıl vizyona girdi?",
+      "answer": 1977,
+      "unit": "yıl",
+      "source": "Wikipedia — Star Wars (film) — https://en.wikipedia.org/wiki/Star_Wars_(film)",
+      "category": "sanat",
+      "difficulty": 2
+    },
+    {
+      "question": "İlk 'Hababam Sınıfı' filmi hangi yıl vizyona girdi?",
+      "answer": 1975,
+      "unit": "yıl",
+      "source": "Wikipedia — Hababam Sınıfı — https://tr.wikipedia.org/wiki/Hababam_Sınıfı",
+      "category": "sanat",
+      "difficulty": 2
+    },
+    {
+      "question": "Barış Manço hangi yıl doğdu?",
+      "answer": 1943,
+      "unit": "yıl",
+      "source": "Wikipedia — Barış Manço — https://en.wikipedia.org/wiki/Barış_Manço",
+      "category": "sanat",
+      "difficulty": 2
+    },
+    {
+      "question": "Tarkan'ın 'Şımarık' şarkısının yer aldığı 'Ölürüm Sana' albümü hangi yıl çıktı?",
+      "answer": 1997,
+      "unit": "yıl",
+      "source": "Wikipedia — Ölürüm Sana — https://en.wikipedia.org/wiki/Ölürüm_Sana",
+      "category": "sanat",
+      "difficulty": 2
+    },
+    {
+      "question": "İstiklal Marşı kaç kıtadan oluşur?",
+      "answer": 10,
+      "unit": "kıta",
+      "source": "Wikipedia — İstiklal Marşı — https://tr.wikipedia.org/wiki/İstiklal_Marşı",
+      "category": "sanat",
+      "difficulty": 2
+    },
+    {
+      "question": "Picasso 'Guernica'yı hangi yıl yaptı?",
+      "answer": 1937,
+      "unit": "yıl",
+      "source": "Wikipedia — Guernica (Picasso) — https://en.wikipedia.org/wiki/Guernica_(Picasso)",
+      "category": "sanat",
+      "difficulty": 3
+    },
+    {
+      "question": "Leonardo da Vinci'nin 'Son Akşam Yemeği' tablosunda kaç kişi vardır?",
+      "answer": 13,
+      "unit": "kişi",
+      "source": "Wikipedia — The Last Supper (Leonardo) — https://en.wikipedia.org/wiki/The_Last_Supper_(Leonardo)",
+      "category": "sanat",
+      "difficulty": 1
+    },
+    {
+      "question": "'Don Kişot'un ilk cildi hangi yıl yayımlandı?",
+      "answer": 1605,
+      "unit": "yıl",
+      "source": "Wikipedia — Don Quixote — https://en.wikipedia.org/wiki/Don_Quixote",
+      "category": "sanat",
+      "difficulty": 3
+    },
+    {
+      "question": "Sezen Aksu hangi yıl doğdu?",
+      "answer": 1954,
+      "unit": "yıl",
+      "source": "Wikipedia — Sezen Aksu — https://en.wikipedia.org/wiki/Sezen_Aksu",
+      "category": "sanat",
+      "difficulty": 3
+    },
+    {
+      "question": "Türkan Şoray ile Kadir İnanır'ın oynadığı 'Selvi Boylum Al Yazmalım' hangi yıl vizyona girdi?",
+      "answer": 1977,
+      "unit": "yıl",
+      "source": "Wikipedia — Selvi Boylum, Al Yazmalım — https://en.wikipedia.org/wiki/Selvi_Boylum,_Al_Yazmalım",
+      "category": "sanat",
+      "difficulty": 3
+    },
+    {
+      "question": "Cem Yılmaz'ın 'G.O.R.A.' filmi hangi yıl vizyona girdi?",
+      "answer": 2004,
+      "unit": "yıl",
+      "source": "Wikipedia — G.O.R.A. — https://en.wikipedia.org/wiki/G.O.R.A.",
+      "category": "sanat",
+      "difficulty": 2
+    },
+    {
+      "question": "James Cameron'ın ilk 'Avatar' filmi hangi yıl vizyona girdi?",
+      "answer": 2009,
+      "unit": "yıl",
+      "source": "Wikipedia — Avatar (2009 film) — https://en.wikipedia.org/wiki/Avatar_(2009_film)",
+      "category": "sanat",
+      "difficulty": 2
+    },
+    {
+      "question": "Türkiye, Eurovision Şarkı Yarışması'na ilk kez hangi yıl katıldı?",
+      "answer": 1975,
+      "unit": "yıl",
+      "source": "Wikipedia — Turkey in the Eurovision Song Contest — https://en.wikipedia.org/wiki/Turkey_in_the_Eurovision_Song_Contest",
+      "category": "sanat",
+      "difficulty": 3
+    },
+    {
+      "question": "Beethoven toplam kaç senfoni besteledi?",
+      "answer": 9,
+      "unit": "senfoni",
+      "source": "Wikipedia — Ludwig van Beethoven — https://en.wikipedia.org/wiki/Ludwig_van_Beethoven",
+      "category": "sanat",
+      "difficulty": 1
+    },
+    {
+      "question": "Birleşmiş Milletler'e göre dünya nüfusu hangi yıl 8 milyarı geçti?",
+      "answer": 2022,
+      "unit": "yıl",
+      "source": "BM — Day of Eight Billion — https://www.un.org/en/dayof8billion",
+      "category": "general",
+      "difficulty": 2
+    },
+    {
+      "question": "Avrupa Birliği'nin kaç üye ülkesi vardır?",
+      "answer": 27,
+      "unit": "ülke",
+      "source": "Wikipedia — Member state of the European Union — https://en.wikipedia.org/wiki/Member_state_of_the_European_Union",
+      "category": "general",
+      "difficulty": 2
+    },
+    {
+      "question": "Rusya kaç saat dilimine yayılır?",
+      "answer": 11,
+      "unit": "saat dilimi",
+      "source": "Wikipedia — Time in Russia — https://en.wikipedia.org/wiki/Time_in_Russia",
+      "category": "general",
+      "difficulty": 3
+    },
+    {
+      "question": "Japonya'nın 2023'te yapılan resmî sayımına göre ülkede kaç ada vardır?",
+      "answer": 14125,
+      "unit": "ada",
+      "source": "Wikipedia — List of islands of Japan — https://en.wikipedia.org/wiki/List_of_islands_of_Japan",
+      "category": "general",
+      "difficulty": 3
+    },
+    {
+      "question": "Coca-Cola ilk kez hangi yıl satışa sunuldu?",
+      "answer": 1886,
+      "unit": "yıl",
+      "source": "Wikipedia — Coca-Cola — https://en.wikipedia.org/wiki/Coca-Cola",
+      "category": "general",
+      "difficulty": 3
+    },
+    {
+      "question": "Ernő Rubik, Rubik küpünü hangi yıl icat etti?",
+      "answer": 1974,
+      "unit": "yıl",
+      "source": "Wikipedia — Rubik's Cube — https://en.wikipedia.org/wiki/Rubik's_Cube",
+      "category": "general",
+      "difficulty": 3
+    },
+    {
+      "question": "LEGO şirketi hangi yıl kuruldu?",
+      "answer": 1932,
+      "unit": "yıl",
+      "source": "Wikipedia — The Lego Group — https://en.wikipedia.org/wiki/The_Lego_Group",
+      "category": "general",
+      "difficulty": 3
+    },
+    {
+      "question": "Berlin Duvarı hangi yıl yıkıldı?",
+      "answer": 1989,
+      "unit": "yıl",
+      "source": "Wikipedia — Fall of the Berlin Wall — https://en.wikipedia.org/wiki/Fall_of_the_Berlin_Wall",
+      "category": "general",
+      "difficulty": 1
+    },
+    {
+      "question": "Fransız Devrimi hangi yıl başladı?",
+      "answer": 1789,
+      "unit": "yıl",
+      "source": "Wikipedia — French Revolution — https://en.wikipedia.org/wiki/French_Revolution",
+      "category": "general",
+      "difficulty": 2
+    },
+    {
+      "question": "Kristof Kolomb Amerika kıtasına hangi yıl ulaştı?",
+      "answer": 1492,
+      "unit": "yıl",
+      "source": "Wikipedia — Christopher Columbus — https://en.wikipedia.org/wiki/Christopher_Columbus",
+      "category": "general",
+      "difficulty": 1
+    },
+    {
+      "question": "İkinci Dünya Savaşı hangi yıl sona erdi?",
+      "answer": 1945,
+      "unit": "yıl",
+      "source": "Wikipedia — World War II — https://en.wikipedia.org/wiki/World_War_II",
+      "category": "general",
+      "difficulty": 1
+    },
+    {
+      "question": "Jokersiz standart bir iskambil destesinde kaç kart vardır?",
+      "answer": 52,
+      "unit": "kart",
+      "source": "Wikipedia — Standard 52-card deck — https://en.wikipedia.org/wiki/Standard_52-card_deck",
+      "category": "general",
+      "difficulty": 1
+    },
+    {
+      "question": "Klasik Monopoly tahtasında kaç kare bulunur?",
+      "answer": 40,
+      "unit": "kare",
+      "source": "Wikipedia — Monopoly (game) — https://en.wikipedia.org/wiki/Monopoly_(game)",
+      "category": "general",
+      "difficulty": 3
+    },
+    {
+      "question": "Gize'deki Keops Piramidi yapıldığında yaklaşık kaç metre yüksekliğindeydi?",
+      "answer": 146.6,
+      "unit": "metre",
+      "source": "Wikipedia — Great Pyramid of Giza — https://en.wikipedia.org/wiki/Great_Pyramid_of_Giza",
+      "category": "general",
+      "difficulty": 3
+    },
+    {
+      "question": "Paris ile İstanbul'u bağlayan efsanevi Orient Express treni ilk seferine hangi yıl çıktı?",
+      "answer": 1883,
+      "unit": "yıl",
+      "source": "Wikipedia — Orient Express — https://en.wikipedia.org/wiki/Orient_Express",
+      "category": "general",
+      "difficulty": 3
+    },
+    {
+      "question": "Ethnologue'un 2024 verilerine göre dünyada yaşayan kaç dil vardır?",
+      "answer": 7164,
+      "unit": "dil",
+      "source": "Ethnologue — How many languages are there in the world? — https://www.ethnologue.com/insights/how-many-languages/",
+      "category": "general",
+      "difficulty": 3
+    },
+    {
+      "question": "Eyfel Kulesi hangi yıl tamamlandı?",
+      "answer": 1889,
+      "unit": "yıl",
+      "source": "Wikipedia — Eiffel Tower — https://en.wikipedia.org/wiki/Eiffel_Tower",
+      "category": "general",
+      "difficulty": 2
+    },
+    {
+      "question": "Anten dahil Eyfel Kulesi'nin bugünkü yüksekliği yaklaşık kaç metredir?",
+      "answer": 330,
+      "unit": "metre",
+      "source": "Wikipedia — Eiffel Tower — https://en.wikipedia.org/wiki/Eiffel_Tower",
+      "category": "general",
+      "difficulty": 2
+    },
+    {
+      "question": "New York'taki Özgürlük Heykeli hangi yıl açıldı?",
+      "answer": 1886,
+      "unit": "yıl",
+      "source": "Wikipedia — Statue of Liberty — https://en.wikipedia.org/wiki/Statue_of_Liberty",
+      "category": "general",
+      "difficulty": 3
+    },
+    {
+      "question": "Nil Nehri'nin uzunluğu yaklaşık kaç km'dir?",
+      "answer": 6650,
+      "unit": "km",
+      "source": "Wikipedia — Nile — https://en.wikipedia.org/wiki/Nile",
+      "category": "general",
+      "difficulty": 3
+    },
+    {
+      "question": "Fırat Nehri'nin toplam uzunluğu yaklaşık kaç km'dir?",
+      "answer": 2800,
+      "unit": "km",
+      "source": "Wikipedia — Euphrates — https://en.wikipedia.org/wiki/Euphrates",
+      "category": "general",
+      "difficulty": 3
+    },
+    {
+      "question": "İstanbul'daki Galata Kulesi yaklaşık kaç metre yüksekliğindedir?",
+      "answer": 67,
+      "unit": "metre",
+      "source": "Wikipedia — Galata Tower — https://en.wikipedia.org/wiki/Galata_Tower",
+      "category": "turkiye",
+      "difficulty": 3
+    },
+    {
+      "question": "Boğaziçi (15 Temmuz Şehitler) Köprüsü hangi yıl açıldı?",
+      "answer": 1973,
+      "unit": "yıl",
+      "source": "Wikipedia — Bosphorus Bridge — https://en.wikipedia.org/wiki/Bosphorus_Bridge",
+      "category": "turkiye",
+      "difficulty": 1
+    },
+    {
+      "question": "Boğaziçi Köprüsü'nün iki kulesi arasındaki orta açıklık kaç metredir?",
+      "answer": 1074,
+      "unit": "metre",
+      "source": "Wikipedia — Bosphorus Bridge — https://en.wikipedia.org/wiki/Bosphorus_Bridge",
+      "category": "turkiye",
+      "difficulty": 3
+    },
+    {
+      "question": "Fatih Sultan Mehmet Köprüsü hangi yıl açıldı?",
+      "answer": 1988,
+      "unit": "yıl",
+      "source": "Wikipedia — Fatih Sultan Mehmet Bridge — https://en.wikipedia.org/wiki/Fatih_Sultan_Mehmet_Bridge",
+      "category": "turkiye",
+      "difficulty": 2
+    },
+    {
+      "question": "Marmaray hangi yıl hizmete açıldı?",
+      "answer": 2013,
+      "unit": "yıl",
+      "source": "Wikipedia — Marmaray — https://en.wikipedia.org/wiki/Marmaray",
+      "category": "turkiye",
+      "difficulty": 2
+    },
+    {
+      "question": "Bugünkü Ayasofya binası hangi yıl tamamlandı?",
+      "answer": 537,
+      "unit": "yıl",
+      "source": "Wikipedia — Hagia Sophia — https://en.wikipedia.org/wiki/Hagia_Sophia",
+      "category": "turkiye",
+      "difficulty": 3
+    },
+    {
+      "question": "Sultanahmet Camii'nin kaç minaresi vardır?",
+      "answer": 6,
+      "unit": "minare",
+      "source": "Wikipedia — Blue Mosque, Istanbul — https://en.wikipedia.org/wiki/Blue_Mosque,_Istanbul",
+      "category": "turkiye",
+      "difficulty": 1
+    },
+    {
+      "question": "Mimar Sinan'ın Süleymaniye Camii hangi yıl tamamlandı?",
+      "answer": 1557,
+      "unit": "yıl",
+      "source": "Wikipedia — Süleymaniye Mosque — https://en.wikipedia.org/wiki/Süleymaniye_Mosque",
+      "category": "turkiye",
+      "difficulty": 3
+    },
+    {
+      "question": "İstanbul'da kaç ilçe vardır?",
+      "answer": 39,
+      "unit": "ilçe",
+      "source": "Wikipedia — İstanbul — https://tr.wikipedia.org/wiki/İstanbul",
+      "category": "turkiye",
+      "difficulty": 2
+    },
+    {
+      "question": "Adalar dahil Türkiye'nin kıyı uzunluğu yaklaşık kaç km'dir?",
+      "answer": 8333,
+      "unit": "km",
+      "source": "Wikipedia — Türkiye coğrafyası — https://tr.wikipedia.org/wiki/Türkiye_coğrafyası",
+      "category": "turkiye",
+      "difficulty": 3
+    },
+    {
+      "question": "Türkiye Büyük Millet Meclisi hangi yıl açıldı?",
+      "answer": 1920,
+      "unit": "yıl",
+      "source": "Wikipedia — Grand National Assembly of Turkey — https://en.wikipedia.org/wiki/Grand_National_Assembly_of_Turkey",
+      "category": "turkiye",
+      "difficulty": 1
+    },
+    {
+      "question": "Türkiye'de kadınlar milletvekili seçme ve seçilme hakkını hangi yıl kazandı?",
+      "answer": 1934,
+      "unit": "yıl",
+      "source": "Wikipedia — Women in Turkey — https://en.wikipedia.org/wiki/Women_in_Turkey",
+      "category": "turkiye",
+      "difficulty": 2
+    },
+    {
+      "question": "Latin harflerine dayalı yeni Türk alfabesi hangi yıl kabul edildi?",
+      "answer": 1928,
+      "unit": "yıl",
+      "source": "Wikipedia — Turkish alphabet — https://en.wikipedia.org/wiki/Turkish_alphabet",
+      "category": "turkiye",
+      "difficulty": 2
+    },
+    {
+      "question": "Mustafa Kemal Atatürk hangi yıl doğdu?",
+      "answer": 1881,
+      "unit": "yıl",
+      "source": "Wikipedia — Mustafa Kemal Atatürk — https://en.wikipedia.org/wiki/Mustafa_Kemal_Atatürk",
+      "category": "turkiye",
+      "difficulty": 1
+    },
+    {
+      "question": "TRT ilk televizyon yayınını hangi yıl yaptı?",
+      "answer": 1968,
+      "unit": "yıl",
+      "source": "Wikipedia — TRT 1 — https://en.wikipedia.org/wiki/TRT_1",
+      "category": "turkiye",
+      "difficulty": 2
+    },
+    {
+      "question": "Türk lirasından altı sıfır hangi yıl atıldı?",
+      "answer": 2005,
+      "unit": "yıl",
+      "source": "Wikipedia — Turkish lira — https://en.wikipedia.org/wiki/Turkish_lira",
+      "category": "turkiye",
+      "difficulty": 2
+    },
+    {
+      "question": "Erciyes Dağı'nın yüksekliği kaç metredir?",
+      "answer": 3917,
+      "unit": "metre",
+      "source": "Wikipedia — Mount Erciyes — https://en.wikipedia.org/wiki/Mount_Erciyes",
+      "category": "turkiye",
+      "difficulty": 3
+    },
+    {
+      "question": "Karadeniz'in en yüksek dağı Kaçkar'ın yüksekliği kaç metredir?",
+      "answer": 3937,
+      "unit": "metre",
+      "source": "Wikipedia — Kaçkar Mountain — https://en.wikipedia.org/wiki/Kaçkar_Mountain",
+      "category": "turkiye",
+      "difficulty": 3
+    },
+    {
+      "question": "İstanbul Boğazı'nın en dar yeri yaklaşık kaç metredir?",
+      "answer": 700,
+      "unit": "metre",
+      "source": "Wikipedia — Bosporus — https://en.wikipedia.org/wiki/Bosporus",
+      "category": "turkiye",
+      "difficulty": 3
+    },
+    {
+      "question": "Türk kahvesi kültürü hangi yıl UNESCO Somut Olmayan Kültürel Miras listesine girdi?",
+      "answer": 2013,
+      "unit": "yıl",
+      "source": "UNESCO — Turkish coffee culture and tradition — https://ich.unesco.org/en/RL/turkish-coffee-culture-and-tradition-00645",
+      "category": "turkiye",
+      "difficulty": 3
+    },
+    {
+      "question": "İlk Türk astronot Alper Gezeravcı uzaya hangi yıl gitti?",
+      "answer": 2024,
+      "unit": "yıl",
+      "source": "Wikipedia — Alper Gezeravcı — https://en.wikipedia.org/wiki/Alper_Gezeravcı",
+      "category": "turkiye",
+      "difficulty": 2
+    },
+    {
+      "question": "İstiklal Marşı TBMM'de hangi yıl kabul edildi?",
+      "answer": 1921,
+      "unit": "yıl",
+      "source": "Wikipedia — İstiklal Marşı — https://tr.wikipedia.org/wiki/İstiklal_Marşı",
+      "category": "turkiye",
+      "difficulty": 1
+    },
+    {
+      "question": "İlk iPhone hangi yıl tanıtıldı?",
+      "answer": 2007,
+      "unit": "yıl",
+      "source": "Wikipedia — IPhone (1st generation) — https://en.wikipedia.org/wiki/IPhone_(1st_generation)",
+      "category": "tech",
+      "difficulty": 1
+    },
+    {
+      "question": "Dünyanın ilk SMS mesajı ('Merry Christmas') hangi yıl gönderildi?",
+      "answer": 1992,
+      "unit": "yıl",
+      "source": "Wikipedia — SMS — https://en.wikipedia.org/wiki/SMS",
+      "category": "tech",
+      "difficulty": 2
+    },
+    {
+      "question": "Vikipedi hangi yıl yayına başladı?",
+      "answer": 2001,
+      "unit": "yıl",
+      "source": "Wikipedia — Wikipedia — https://en.wikipedia.org/wiki/Wikipedia",
+      "category": "tech",
+      "difficulty": 2
+    },
+    {
+      "question": "Dennis Ritchie'nin C programlama dili hangi yıl ortaya çıktı?",
+      "answer": 1972,
+      "unit": "yıl",
+      "source": "Wikipedia — C (programming language) — https://en.wikipedia.org/wiki/C_(programming_language)",
+      "category": "tech",
+      "difficulty": 3
+    },
+    {
+      "question": "Gordon Moore, transistör sayısının düzenli ikiye katlanacağı öngörüsünü ilk kez hangi yıl yayımladı?",
+      "answer": 1965,
+      "unit": "yıl",
+      "source": "Wikipedia — Moore's law — https://en.wikipedia.org/wiki/Moore's_law",
+      "category": "tech",
+      "difficulty": 3
+    },
+    {
+      "question": "Bitcoin'in ilk bloğu (genesis block) hangi yıl oluşturuldu?",
+      "answer": 2009,
+      "unit": "yıl",
+      "source": "Wikipedia — Bitcoin — https://en.wikipedia.org/wiki/Bitcoin",
+      "category": "tech",
+      "difficulty": 2
+    },
+    {
+      "question": "ChatGPT hangi yıl kullanıma açıldı?",
+      "answer": 2022,
+      "unit": "yıl",
+      "source": "Wikipedia — ChatGPT — https://en.wikipedia.org/wiki/ChatGPT",
+      "category": "tech",
+      "difficulty": 1
+    },
+    {
+      "question": "Aleksey Pajitnov Tetris'i hangi yıl geliştirdi?",
+      "answer": 1984,
+      "unit": "yıl",
+      "source": "Wikipedia — Tetris — https://en.wikipedia.org/wiki/Tetris",
+      "category": "tech",
+      "difficulty": 3
+    },
+    {
+      "question": "Pac-Man ilk kez hangi yıl atari salonlarına çıktı?",
+      "answer": 1980,
+      "unit": "yıl",
+      "source": "Wikipedia — Pac-Man — https://en.wikipedia.org/wiki/Pac-Man",
+      "category": "tech",
+      "difficulty": 3
+    },
+    {
+      "question": "Alan Turing, bugün Turing testi diye bilinen 'taklit oyunu'nu hangi yıl yayımladı?",
+      "answer": 1950,
+      "unit": "yıl",
+      "source": "Wikipedia — Turing test — https://en.wikipedia.org/wiki/Turing_test",
+      "category": "tech",
+      "difficulty": 3
+    },
+    {
+      "question": "Apple hangi yıl kuruldu?",
+      "answer": 1976,
+      "unit": "yıl",
+      "source": "Wikipedia — Apple Inc. — https://en.wikipedia.org/wiki/Apple_Inc.",
+      "category": "tech",
+      "difficulty": 2
+    },
+    {
+      "question": "Microsoft hangi yıl kuruldu?",
+      "answer": 1975,
+      "unit": "yıl",
+      "source": "Wikipedia — Microsoft — https://en.wikipedia.org/wiki/Microsoft",
+      "category": "tech",
+      "difficulty": 2
+    },
+    {
+      "question": "Google hangi yıl kuruldu?",
+      "answer": 1998,
+      "unit": "yıl",
+      "source": "Wikipedia — Google — https://en.wikipedia.org/wiki/Google",
+      "category": "tech",
+      "difficulty": 2
+    },
+    {
+      "question": "Facebook, 2012'de Instagram'ı yaklaşık kaç milyar dolara satın aldı?",
+      "answer": 1,
+      "unit": "milyar dolar",
+      "source": "Wikipedia — Instagram — https://en.wikipedia.org/wiki/Instagram",
+      "category": "tech",
+      "difficulty": 2
+    },
+    {
+      "question": "Elon Musk, 2022'de Twitter'ı kaç milyar dolara satın aldı?",
+      "answer": 44,
+      "unit": "milyar dolar",
+      "source": "Wikipedia — Acquisition of Twitter by Elon Musk — https://en.wikipedia.org/wiki/Acquisition_of_Twitter_by_Elon_Musk",
+      "category": "tech",
+      "difficulty": 2
     }
   ]
 }

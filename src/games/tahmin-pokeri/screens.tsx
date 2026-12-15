@@ -5,6 +5,7 @@ import { Countdown, TimeBar } from '../../ui/Countdown';
 import { IconCheck } from '../../ui/icons';
 import { formatScore } from '../../ui/scores';
 import { SelectField } from '../../ui/SelectField';
+import { CATEGORY_LABELS, DIFFICULTY_OPTIONS, QUESTION_CATEGORIES } from '../shared/questionBank';
 import type { PlayerId, PlayerInfo, PlayerScreenProps, StageScreenProps } from '../types';
 import {
   FURTHEST_PENALTY,
@@ -407,14 +408,12 @@ const QUESTION_OPTIONS = [5, 8, 10, 12, 15].map((n) => ({ value: n, label: `${n}
 const SECOND_OPTIONS = [30, 45, 60, 90].map((n) => ({ value: n, label: `${n} saniye` }));
 const CATEGORY_OPTIONS: { value: TahminCategory; label: string }[] = [
   { value: 'mixed', label: 'Karışık' },
-  { value: 'tech', label: 'Yazılım ve teknoloji' },
-  { value: 'general', label: 'Genel kültür' },
-  { value: 'turkiye', label: 'Türkiye' },
+  ...QUESTION_CATEGORIES.map((value) => ({ value, label: CATEGORY_LABELS[value] })),
 ];
 
 export function TahminSettingsForm({ value, onChange }: { value: TahminSettings; onChange(v: TahminSettings): void }) {
   return (
-    <div className="grid gap-4 sm:grid-cols-3">
+    <div className="grid gap-4 sm:grid-cols-2">
       <SelectField label="Soru sayısı" value={value.questions} options={QUESTION_OPTIONS} onChange={(questions) => onChange({ ...value, questions })} />
       <SelectField
         label="Soru süresi"
@@ -422,7 +421,8 @@ export function TahminSettingsForm({ value, onChange }: { value: TahminSettings;
         options={SECOND_OPTIONS}
         onChange={(secondsPerQuestion) => onChange({ ...value, secondsPerQuestion })}
       />
-      <SelectField label="Sorular" value={value.category} options={CATEGORY_OPTIONS} onChange={(category) => onChange({ ...value, category })} />
+      <SelectField label="Kategori" value={value.category} options={CATEGORY_OPTIONS} onChange={(category) => onChange({ ...value, category })} />
+      <SelectField label="Zorluk" value={value.difficulty} options={DIFFICULTY_OPTIONS} onChange={(difficulty) => onChange({ ...value, difficulty })} />
     </div>
   );
 }

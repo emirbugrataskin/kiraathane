@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import raw from '../../public/content/pasaparola.json';
 import { parsePasaContent, pasaQuestionProblems } from '../games/pasaparola/content';
+import { QUESTION_CATEGORIES } from '../games/shared/questionBank';
 import { normalizeTr } from '../lib/text';
 
 /**
@@ -8,6 +9,7 @@ import { normalizeTr } from '../lib/text';
  * questions: a failing line names the question and says what is wrong with it.
  */
 const items: unknown[] = raw.questions;
+const ALPHABET = Array.from('ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ');
 
 describe('content: pasaparola.json', () => {
   it('has only well-formed questions', () => {
@@ -15,12 +17,12 @@ describe('content: pasaparola.json', () => {
     expect(problems).toEqual([]);
   });
 
-  it('has at least 300 questions, about half tech and half general', () => {
+  it('has at least 500 questions, every category well stocked', () => {
     const questions = parsePasaContent(raw);
-    expect(questions.length).toBeGreaterThanOrEqual(300);
-    const tech = questions.filter((q) => q.category === 'tech').length;
-    const general = questions.length - tech;
-    expect(Math.min(tech, general) / questions.length).toBeGreaterThanOrEqual(0.4);
+    expect(questions.length).toBeGreaterThanOrEqual(500);
+    for (const category of QUESTION_CATEGORIES) {
+      expect(questions.filter((q) => q.category === category).length, category).toBeGreaterThanOrEqual(30);
+    }
   });
 
   it('asks nothing twice', () => {
@@ -37,16 +39,23 @@ describe('content: pasaparola.json', () => {
     expect(repeats).toEqual([]);
   });
 
-  it('has five questions for every letter in every category, starting with the letter wherever Turkish allows', () => {
+  it('has five tech and five other questions for every letter, starting with the letter wherever Turkish allows', () => {
     const questions = parsePasaContent(raw);
-    for (const category of ['tech', 'general'] as const) {
-      const mine = questions.filter((q) => q.category === category);
-      for (const letter of Array.from('ABCÇDEFGĞHIİJKLMNOÖPRSŞTUÜVYZ')) {
+    const groups = { tech: questions.filter((q) => q.category === 'tech'), diğer: questions.filter((q) => q.category !== 'tech') };
+    for (const [group, mine] of Object.entries(groups)) {
+      for (const letter of ALPHABET) {
         const ofLetter = mine.filter((q) => q.letter === letter);
         // No Turkish word starts with Ğ, so it is the one letter asked as "contains".
-        if (letter === 'Ğ') expect(ofLetter.length, `${category}: içinde Ğ geçen`).toBeGreaterThanOrEqual(5);
-        else expect(ofLetter.filter((q) => q.mode === 'starts').length, `${category}: ${letter} ile başlayan`).toBeGreaterThanOrEqual(5);
+        if (letter === 'Ğ') expect(ofLetter.length, `${group}: içinde Ğ geçen`).toBeGreaterThanOrEqual(5);
+        else expect(ofLetter.filter((q) => q.mode === 'starts').length, `${group}: ${letter} ile başlayan`).toBeGreaterThanOrEqual(5);
       }
+    }
+  });
+
+  it('has at least four medium or hard questions for every letter', () => {
+    const questions = parsePasaContent(raw);
+    for (const letter of ALPHABET) {
+      expect(questions.filter((q) => q.letter === letter && q.difficulty >= 2).length, letter).toBeGreaterThanOrEqual(4);
     }
   });
 });
