@@ -206,8 +206,13 @@ export interface VkPrivate {
   saves: number;
   /** Garlic seller only. */
   garlic: 'fresh' | 'used' | null;
-  /** What last night meant for this player alone: the doctor's patient was attacked, or the garlic worked. */
-  news: 'saved' | 'garlic' | null;
+  /** Seer only, at night: tonight the seer sleeps (see `seerSleeps`), so the pick is only a hunch. */
+  sleepy: boolean;
+  /**
+   * What last night meant for this player alone: the doctor's patient was attacked, the garlic worked,
+   * or (a lone vampire) the seer watched you.
+   */
+  news: 'saved' | 'garlic' | 'watched' | null;
   voted: boolean;
   vote: PlayerId | null;
   /** Vampires (and the dead): the vampires' channel. Null for everyone else. */
@@ -316,6 +321,20 @@ export function vkStart(players: PlayerId[], settings: VkSettings, ctx: GameCtx)
 }
 
 const isAlive = (state: VkState, id: PlayerId): boolean => state.alive.includes(id);
+
+/**
+ * A table that started with one vampire: the seer's sure answer can end the game on the first day,
+ * so there the seer sleeps the first night and the vampire feels it when the seer looks at them.
+ * Tables with more vampires lean their way already and keep the plain seer.
+ */
+export function loneFang(state: Pick<VkState, 'players' | 'roles'>): boolean {
+  return state.players.filter((id) => state.roles[id] === 'vampir').length === 1;
+}
+
+/** Tonight the seer only has a hunch, like a villager. */
+export function seerSleeps(state: Pick<VkState, 'players' | 'roles' | 'round'>): boolean {
+  return state.round === 1 && loneFang(state);
+}
 const aliveWith = (state: VkState, role: Role): PlayerId[] => state.alive.filter((id) => state.roles[id] === role);
 
 /** Who may be picked tonight by `id`: the rule depends on the role, the screen does not. */
@@ -417,8 +436,9 @@ function resolveNight(state: VkState, ctx: GameCtx): VkState {
   const doctor = aliveWith(state, 'doktor')[0];
   const guarded = pickOf(doctor);
 
+  const sleeping = seerSleeps(state);
   const seer = aliveWith(state, 'gozcu')[0];
-  const watchedId = pickOf(seer);
+  const watchedId = sleeping ? null : pickOf(seer);
   const watched = watchedId === null ? null : { target: watchedId, vampire: state.roles[watchedId] === 'vampir' };
   let visions = state.visions;
   if (watched && seer !== undefined) {
@@ -446,9 +466,9 @@ function resolveNight(state: VkState, ctx: GameCtx): VkState {
   for (const id of state.alive) {
     const role = state.roles[id] ?? 'koylu';
     const target = pickOf(id);
-    if (target === null || role === 'vampir' || role === 'doktor' || role === 'gozcu') continue;
+    if (target === null || role === 'vampir' || role === 'doktor' || (role === 'gozcu' && !sleeping)) continue;
     hunches[id] = target;
-    if (HUNCH_ROLES.includes(role) && state.roles[target] === 'vampir') awards.push({ id, why: 'hunch', points: HUNCH_POINTS });
+    if ((HUNCH_ROLES.includes(role) || role === 'gozcu') && state.roles[target] === 'vampir') awards.push({ id, why: 'hunch', points: HUNCH_POINTS });
   }
 
   return {
@@ -750,7 +770,16 @@ export function vkPrivate(state: VkState, playerId: PlayerId): VkPrivate | null 
     visions: role === 'gozcu' ? state.visions : [],
     saves: role === 'doktor' ? state.nights.filter((n) => n.savedBy === 'doktor').length : 0,
     garlic: role === 'sarimsakci' ? (state.garlicUsed ? 'used' : 'fresh') : null,
-    news: !fresh ? null : role === 'doktor' && lastNight.savedBy === 'doktor' ? 'saved' : role === 'sarimsakci' && lastNight.savedBy === 'sarimsak' ? 'garlic' : null,
+    sleepy: role === 'gozcu' && night && seerSleeps(state),
+    news: !fresh
+      ? null
+      : role === 'doktor' && lastNight.savedBy === 'doktor'
+        ? 'saved'
+        : role === 'sarimsakci' && lastNight.savedBy === 'sarimsak'
+          ? 'garlic'
+          : role === 'vampir' && alive && loneFang(state) && lastNight.watched?.target === playerId
+            ? 'watched'
+            : null,
     voted: playerId in state.votes,
     vote: state.votes[playerId] ?? null,
     den: role === 'vampir' || ghost ? state.whispers : null,

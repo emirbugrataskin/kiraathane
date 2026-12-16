@@ -18,8 +18,10 @@ import {
   WHISPER_MAX,
   WIN_POINTS,
   canPick,
+  loneFang,
   parseVkAction,
   parseVkSettings,
+  seerSleeps,
   vkFinalScores,
   vkPrivate,
   vkPublic,
@@ -192,7 +194,8 @@ describe('vampir köylü: a whole game', () => {
     expect(s.phase).toBe('night');
     expect(s.round).toBe(1);
 
-    // Night 1: the vampire bites p4, the doctor guards p3, the seer watches p1, the villagers guess.
+    // Night 1: the vampire bites p4, the doctor guards p3, the villagers guess. With one vampire at the
+    // table the seer sleeps the first night, so her pick on p1 is only a hunch.
     s = pick(s, 'p1', 'p4');
     s = pick(s, 'p2', 'p3');
     s = pick(s, 'p3', 'p1');
@@ -202,7 +205,7 @@ describe('vampir köylü: a whole game', () => {
     expect(s.phase).toBe('dawn');
     expect(s.alive).toEqual(['p1', 'p2', 'p3', 'p5']);
     expect(s.dawn?.victim).toBe('p4');
-    expect(s.visions).toEqual([{ round: 1, target: 'p1', vampire: true }]);
+    expect(s.visions).toEqual([]);
 
     s = timeout(s);
     expect(s.phase).toBe('day');
@@ -229,11 +232,11 @@ describe('vampir köylü: a whole game', () => {
     s = timeout(s);
     expect(s.phase).toBe('done');
     expect(s.winner).toBe('koy');
-    // Village: 1000 each, dead or alive; 300 for surviving; the seer found the vampire; p4's hunch was right.
+    // Village: 1000 each, dead or alive; 300 for surviving; the hunches of the seer and p4 were right.
     expect(vkFinalScores(s)).toEqual({
       p1: 0,
       p2: WIN_POINTS + ALIVE_POINTS,
-      p3: WIN_POINTS + ALIVE_POINTS + VISION_POINTS,
+      p3: WIN_POINTS + ALIVE_POINTS + HUNCH_POINTS,
       p4: WIN_POINTS + HUNCH_POINTS,
       p5: WIN_POINTS + ALIVE_POINTS,
     });
@@ -337,10 +340,11 @@ describe('vampir köylü: the night', () => {
 
   it('tells the seer the truth in the morning: a vampire is a vampire, the servant is not', () => {
     let s = night(['vampir', 'usak', 'gozcu', 'doktor', 'koylu', 'koylu', 'koylu']);
+    s = skip(skip(skip(skip(skip(skip(s)))))); // the seer sleeps the first night of a one-vampire table
     s = pick(s, 'p3', 'p2');
     expect(vkPrivate(s, 'p3')?.visions).toEqual([]);
     s = skip(s);
-    expect(vkPrivate(s, 'p3')?.visions).toEqual([{ round: 1, target: 'p2', vampire: false }]);
+    expect(vkPrivate(s, 'p3')?.visions).toEqual([{ round: 2, target: 'p2', vampire: false }]);
     expect(s.awards.filter((a) => a.why === 'vision')).toEqual([]);
     expect(vkPrivate(s, 'p2')?.mates).toEqual(['p1']);
     expect(vkPrivate(s, 'p1')?.mates).toEqual([]);
@@ -354,6 +358,43 @@ describe('vampir köylü: the night', () => {
     s = pick(s, 'p3', 'p1');
     s = skip(s);
     expect(s.awards.filter((a) => a.why === 'vision')).toHaveLength(1);
+  });
+
+  it('lets the seer of a one-vampire table sleep the first night, and the vampire feel her look', () => {
+    let s = night(); // CLASSIC5: p1 vampire, p3 seer
+    expect(loneFang(s)).toBe(true);
+    expect(seerSleeps(s)).toBe(true);
+    expect(vkPrivate(s, 'p3')?.sleepy).toBe(true);
+    expect(vkPrivate(s, 'p4')?.sleepy).toBe(false);
+    s = pick(s, 'p3', 'p1');
+    s = skip(s);
+    expect(s.visions).toEqual([]);
+    expect(s.nights[0]).toMatchObject({ watched: null, hunches: { p3: 'p1' } });
+    expect(s.awards).toContainEqual({ id: 'p3', why: 'hunch', points: HUNCH_POINTS });
+    expect(vkPrivate(s, 'p1')?.news).toBeNull();
+
+    s = skip(skip(skip(skip(skip(s))))); // day, vote, verdict (nobody), night 2
+    expect(s.round).toBe(2);
+    expect(vkPrivate(s, 'p3')?.sleepy).toBe(false);
+    s = pick(s, 'p3', 'p1');
+    s = skip(s);
+    expect(s.visions).toEqual([{ round: 2, target: 'p1', vampire: true }]);
+    expect(vkPrivate(s, 'p1')?.news).toBe('watched');
+    expect(vkPrivate(s, 'p3')?.news).toBeNull();
+    // The feeling lasts the dawn and the day, and is gone by night.
+    s = skip(s);
+    expect(s.phase).toBe('day');
+    expect(vkPrivate(s, 'p1')?.news).toBe('watched');
+  });
+
+  it('keeps the plain seer when two vampires share the table', () => {
+    let s = night(['vampir', 'vampir', 'doktor', 'gozcu', 'koylu', 'koylu', 'koylu', 'koylu']);
+    expect(loneFang(s)).toBe(false);
+    expect(vkPrivate(s, 'p4')?.sleepy).toBe(false);
+    s = pick(s, 'p4', 'p1');
+    s = skip(s);
+    expect(s.visions).toEqual([{ round: 1, target: 'p1', vampire: true }]);
+    expect(vkPrivate(s, 'p1')?.news).toBeNull();
   });
 
   it('lets the garlic stop the first bite only', () => {
@@ -545,8 +586,8 @@ describe('vampir köylü: what each screen may know', () => {
     expect(dawn.deaths).toEqual([{ id: 'p4', round: 1, cause: 'bite', role: null }]);
     expect(Object.values(dawn.scores).every((v) => v === 0)).toBe(true);
     expect(dawn.cast).toEqual(['vampir', 'gozcu', 'doktor', 'koylu', 'koylu']);
-    // The seer already earned her bonus: it only counts at the end.
-    expect(vkFinalScores(s).p3).toBe(VISION_POINTS);
+    // The seer's (sleepy) hunch already paid: it only counts at the end.
+    expect(vkFinalScores(s).p3).toBe(HUNCH_POINTS);
   });
 
   it('shows the role of the dead when the table plays with open deaths', () => {
@@ -601,7 +642,7 @@ describe('vampir köylü: clocks, parsing, narrator', () => {
     s = vkStop(skip(s));
     expect(s.phase).toBe('done');
     expect(vkPublic(s).over).toMatchObject({ winner: null, roles: s.roles });
-    expect(vkFinalScores(s)).toMatchObject({ p1: 0, p3: VISION_POINTS });
+    expect(vkFinalScores(s)).toMatchObject({ p1: 0, p3: HUNCH_POINTS });
     expect(vkStop(s)).toBe(s);
   });
 
