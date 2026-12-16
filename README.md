@@ -57,7 +57,7 @@ Roller oyuncunun kendi ekranına şifreli gelir; kimse başkasının rolünü, T
 
 | Masa | Vampir | Eklenen rol | Ne yapar |
 | --- | --- | --- | --- |
-| 5–6 | 1 | Doktor, Gözcü, Köylüler | Doktor her gece birini korur (aynı kişiyi üst üste koruyamaz). Gözcü her gece birinin vampir olup olmadığını öğrenir. |
+| 5–6 | 1 | Doktor, Gözcü, Köylüler | Doktor her gece birini korur (aynı kişiyi üst üste koruyamaz). Gözcü her gece birinin vampir olup olmadığını öğrenir; tek vampirli masada ilk gece uyur ve baktığı vampir bunu hisseder. |
 | 7+ | 1 | Avcı | Ölürken son kurşunuyla birini yanında götürür. |
 | 8+ | 2 | | Vampirler gece birbirinin seçimini görür ve **fısıltı** kanalından yazışır. |
 | 9+ | 2 | Sarımsakçı | İlk ısırıktan sağ çıkar. |

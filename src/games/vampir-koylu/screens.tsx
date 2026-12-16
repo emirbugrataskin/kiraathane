@@ -557,8 +557,10 @@ function NightSeat({ pub, priv, me, players, alive, dispatch }: Pick<SeatProps, 
           <RoleIcon role={priv.role} size={20} />
           {info.name}
         </span>
-        <h1 className="text-h3">{info.nightTitle}</h1>
-        <p className="text-small text-muted">{info.nightHint}</p>
+        <h1 className="text-h3">{priv.sleepy ? 'İlk gece gözlerin kapanıyor. Kimden şüpheleniyorsun?' : info.nightTitle}</h1>
+        <p className="text-small text-muted">
+          {priv.sleepy ? 'Tek vampirli köyde Gözcü ilk gece uyur; gözetlemeye yarın gece başlarsın. Şüphen tutarsa sezgi puanı alırsın.' : info.nightHint}
+        </p>
       </div>
       {priv.role === 'vampir' && priv.mates.some((m) => pub.alive.includes(m)) ? <Den lines={priv.den ?? []} me={me} players={players} dispatch={dispatch} /> : null}
       <People
@@ -583,7 +585,7 @@ function NightSeat({ pub, priv, me, players, alive, dispatch }: Pick<SeatProps, 
         </Locked>
       ) : (
         <button type="button" className="btn btn--primary" disabled={choice === null || blocked(choice) !== null} onClick={() => choice !== null && dispatch({ type: 'pick', target: choice, lock: true })}>
-          {info.nightVerb}
+          {priv.sleepy ? 'Şüphemi kilitle' : info.nightVerb}
         </button>
       )}
       {progress}
@@ -601,7 +603,9 @@ function PrivateNews({ pub, priv, players }: { pub: VkPublic; priv: VkPrivate | 
         ? 'Vampirler tam senin beklediğin kapıya geldi. Bir hayat kurtardın.'
         : priv.news === 'garlic'
           ? 'Gece vampirler sana geldi, sarımsağın işe yaradı. Bir dahaki sefere korumasızsın.'
-          : null;
+          : priv.news === 'watched'
+            ? 'Gece ensende bir bakış hissettin: Gözcü seni gözetledi. Kim olduğunu bilmiyorsun; bugün sözlerini iyi seç.'
+            : null;
   if (line === null) return null;
   return (
     <div className="vk-note flex animate-enter flex-col gap-1" role="status">

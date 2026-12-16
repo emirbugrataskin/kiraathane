@@ -140,6 +140,7 @@ Gece:
 - **Gece süresi varsayılan 90 saniye** (fısıltıya zaman kalsın diye; herkes kilitleyince zaten erken biter).
 - **Doktor kendini koruyabilir, aynı kişiyi üst üste iki gece koruyamaz.** Kurtardığı gece +200 alır ve bunu yalnızca kendisi öğrenir.
 - **Gözcü'nün sonucu sabah gelir,** ilk kez vampir bulduğunda +200.
+- **Tek vampirli masada Gözcü ilk gece uyur, vampir de gözetlendiğini hisseder** (2026-12-17). 6 kişilik gerçek oyunda Gözcü'nün kesin sonucu sesli masada fazla güçlü geldi: açıklayınca oyun ilk gün bitiyordu. Simülasyonda (`/mnt/project-files/vampir-simulasyon/`) 6 kişide köy %61–65 kazanıyordu, oyunların dörtte biri ilk gün bitiyordu. İki kuralla köy %50–55'e, Gözcü'nün tek başına bitirdiği oyunlar %22'den %10'a indi. İlk gece Gözcü'nün seçimi sezgi sayılır (doğruysa +100). Vampir, Gözcü'nün baktığı sabah "ensende bir bakış" görür, kim olduğunu bilmez; karşı iddiaya hazırlanır. 2+ vampirli masalarda köy zaten geride (8 kişide %40–48), orada Gözcü değişmedi. Kural oyun başındaki vampir sayısına bakar (elle seçilen sayı da dahil).
 - **Sarımsak bir kez korur;** köy "kimse ölmedi" görür, sebebini yalnızca Sarımsakçı bilir.
 
 Gündüz:
