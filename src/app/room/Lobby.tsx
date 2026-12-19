@@ -162,12 +162,12 @@ export function Lobby({ view, api }: { view: RoomView; api: RoomApi }) {
             Masa kodu <span className="num text-accent">{pub.code}</span>. Kodu ya da bağlantıyı ekibinle paylaş.
           </p>
           <div className="btn-row">
-            <CopyLinkButton code={pub.code} small />
-            <a className="btn btn--secondary btn--sm" href={tvUrl(pub.code)} target="_blank" rel="noreferrer">
+            <CopyLinkButton code={pub.code} signKey={pub.hostSignKey} small />
+            <a className="btn btn--secondary btn--sm" href={tvUrl(pub.code, pub.hostSignKey)} target="_blank" rel="noreferrer">
               <IconTv />
               Kıraathane TV’yi aç
             </a>
-            <QrJoinToggle code={pub.code} />
+            <QrJoinToggle code={pub.code} signKey={pub.hostSignKey} />
           </div>
         </div>
 

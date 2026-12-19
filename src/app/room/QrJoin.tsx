@@ -4,11 +4,11 @@ import { QrCode } from '../../ui/QrCode';
 import { joinUrl } from './shared';
 
 /** The table's QR code for teammates on a phone: scan it and the seat opens. */
-export function QrJoinPanel({ code, size = 220 }: { code: string; size?: number }) {
+export function QrJoinPanel({ code, signKey, size = 220 }: { code: string; signKey?: JsonWebKey; size?: number }) {
   return (
     <div className="flex flex-wrap items-center gap-6">
       <div className="ground-inverse animate-pop rounded-lg p-3">
-        <QrCode value={joinUrl(code)} size={size} label={`${code} masasına katılma bağlantısının QR kodu`} />
+        <QrCode value={joinUrl(code, signKey)} size={size} label={`${code} masasına katılma bağlantısının QR kodu`} />
       </div>
       <div className="flex max-w-[28ch] flex-col gap-2">
         <p className="font-medium">Telefonla katıl</p>
@@ -19,7 +19,7 @@ export function QrJoinPanel({ code, size = 220 }: { code: string; size?: number 
 }
 
 /** A quiet button in the lobby that unfolds the QR code under the share buttons. */
-export function QrJoinToggle({ code }: { code: string }) {
+export function QrJoinToggle({ code, signKey }: { code: string; signKey?: JsonWebKey }) {
   const [open, setOpen] = useState(false);
   return (
     <>
@@ -29,7 +29,7 @@ export function QrJoinToggle({ code }: { code: string }) {
       </button>
       {open ? (
         <div id="lobby-qr" className="w-full animate-enter">
-          <QrJoinPanel code={code} />
+          <QrJoinPanel code={code} signKey={signKey} />
         </div>
       ) : null}
     </>

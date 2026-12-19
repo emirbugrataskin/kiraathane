@@ -4,7 +4,7 @@ import type { PingPrivate, PingPublic, PingState } from '../games/ping/logic';
 import type { ContentLoader } from '../games/types';
 import { createMemoryStore } from '../lib/storage';
 import { startIntervalTicker } from '../lib/ticker';
-import { generateKeyPair, generateSigningKeyPair, importSigningKey, signText } from '../net/crypto';
+import { generateKeyPair, generateSigningKeyPair, importSigningKey, KEY_HINT_LENGTH, keyHint, signText } from '../net/crypto';
 import { MemoryHub, type MemoryTransport } from '../net/MemoryTransport';
 import { ClientSession } from './ClientSession';
 import { createHostState, HostEngine } from './HostEngine';
@@ -36,7 +36,7 @@ interface Table {
   notices: string[];
   host: { engine: HostEngine; view: () => RoomView };
   startHost(): Promise<{ engine: HostEngine; view: () => RoomView }>;
-  join(id: string, name: string, role?: 'player' | 'stage'): Promise<{ session: ClientSession; view: () => RoomView; transport: MemoryTransport }>;
+  join(id: string, name: string, role?: 'player' | 'stage', hostKeyHint?: string): Promise<{ session: ClientSession; view: () => RoomView; transport: MemoryTransport }>;
 }
 
 const disposers: (() => void)[] = [];
@@ -87,7 +87,7 @@ async function makeTable(options: { screen?: boolean; launchMs?: number } = {}):
     };
   };
 
-  const join: Table['join'] = async (id, name, role = 'player') => {
+  const join: Table['join'] = async (id, name, role = 'player', hostKeyHint) => {
     let view: RoomView | null = null;
     const transport = hub.transport();
     const session = new ClientSession({
@@ -98,6 +98,7 @@ async function makeTable(options: { screen?: boolean; launchMs?: number } = {}):
       onView: (v) => (view = v),
       now: () => clock.t,
       helloRetryMs: 20,
+      hostKeyHint,
     });
     disposers.push(() => session.dispose());
     await session.start();
@@ -249,6 +250,34 @@ describe('host engine + client sessions', () => {
     // The real host still gets through.
     t.host.engine.api.host?.startGame();
     await waitFor(() => ali.view().pub?.game != null, 'game start after forgery');
+  });
+
+  it('trusts only the host named by the join link hint', async () => {
+    const t = await makeTable();
+    const hostKey = t.host.view().pub?.hostSignKey;
+    expect(keyHint(hostKey)).toHaveLength(KEY_HINT_LENGTH);
+
+    // A link that names another key (Mallory's table on the same code): the real host is ignored too.
+    const other = await generateSigningKeyPair();
+    let view: RoomView | null = null;
+    const session = new ClientSession({
+      code: CODE,
+      identity: await makeIdentity('p7', 'Can'),
+      role: 'player',
+      transport: t.hub.transport(),
+      onView: (v) => (view = v),
+      now: () => t.clock.t,
+      helloRetryMs: 20,
+      hostKeyHint: keyHint(other.publicJwk),
+    });
+    disposers.push(() => session.dispose());
+    await session.start();
+    await new Promise((resolve) => setTimeout(resolve, 80));
+    await session.idle();
+    expect((view as RoomView | null)?.status).not.toBe('joined');
+
+    // The genuine link joins as usual.
+    await t.join('p1', 'Ali', 'player', keyHint(hostKey));
   });
 
   it('keeps a seat with the key that first took it', async () => {

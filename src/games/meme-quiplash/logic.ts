@@ -1,4 +1,5 @@
 import { isRecord } from '../../lib/storage';
+import { readSupabaseEnv } from '../../net/config';
 import { cleanLine } from '../../lib/text';
 import { addScores, clampInt, everyoneHere } from '../shared/logic';
 import type { GameCtx, InitCtx, PlayerId } from '../types';
@@ -142,12 +143,17 @@ export const REVEAL_MS = 14_000;
 export const MAX_DATA_URL_LENGTH = 140_000;
 
 const DATA_URL = /^data:image\/(webp|jpeg|png);base64,[A-Za-z0-9+/]+=*$/;
-const STORAGE_URL = /^https:\/\/[a-z0-9-]+\.supabase\.co\/storage\/v1\/object\/public\/memes\/[A-Za-z0-9._/-]+$/;
+/** Files in this site's own Supabase project only: another project could serve anything, and the
+ *  other players' browsers would fetch it. Null in local mode, where only data URLs travel. */
+const OWN_SUPABASE_URL = readSupabaseEnv(import.meta.env).config?.url ?? null;
+const STORED_FILE = /^[A-Za-z0-9._/-]+$/;
 
-/** Only pictures we host ourselves: a data URL, or a file in the project's own `memes` bucket. */
-export function isUploadUrl(url: string): boolean {
+/** Only pictures we host ourselves: a data URL, or a file in our own project's `memes` bucket. */
+export function isUploadUrl(url: string, ownSupabaseUrl: string | null = OWN_SUPABASE_URL): boolean {
   if (url.startsWith('data:')) return url.length <= MAX_DATA_URL_LENGTH && DATA_URL.test(url);
-  return url.length <= 300 && STORAGE_URL.test(url) && !url.includes('..');
+  if (!ownSupabaseUrl || url.length > 300 || url.includes('..')) return false;
+  const prefix = `${ownSupabaseUrl}/storage/v1/object/public/memes/`;
+  return url.startsWith(prefix) && STORED_FILE.test(url.slice(prefix.length));
 }
 
 export function parseMemeSettings(raw: unknown, style: MemeStyle = 'meme'): MemeSettings {

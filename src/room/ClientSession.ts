@@ -1,4 +1,4 @@
-import { decryptJson, deriveSharedKey, encryptJson, importVerifyKey, keyFingerprint, verifyText } from '../net/crypto';
+import { decryptJson, deriveSharedKey, encryptJson, importVerifyKey, keyFingerprint, keyHint, verifyText } from '../net/crypto';
 import { isRecord } from '../lib/storage';
 import { cleanLine } from '../lib/text';
 import { parseSnapshotBody, type Envelope, type PlayerId } from '../net/protocol';
@@ -17,6 +17,8 @@ export interface ClientSessionOptions {
   now?: () => number;
   /** How often to repeat the hello while the host has not acknowledged us. */
   helloRetryMs?: number;
+  /** The host key hint from the join link (`?k=`); without it the first signed host is trusted. */
+  hostKeyHint?: string;
 }
 
 /**
@@ -39,6 +41,8 @@ export class ClientSession {
   private hostId: PlayerId | null = null;
   /** The host's signing key, pinned from the first validly signed snapshot. */
   private hostSign: { fp: string; key: CryptoKey } | null = null;
+  /** From the join link: the start of the host's signing key (see keyHint). */
+  private readonly hostKeyHint: string | undefined;
   private renameSent = false;
   private pub: PublicRoomState | null = null;
   private pubRev = -1;
@@ -66,6 +70,7 @@ export class ClientSession {
     this.onView = options.onView;
     this.now = options.now ?? Date.now;
     this.helloRetryMs = options.helloRetryMs ?? 2000;
+    this.hostKeyHint = options.hostKeyHint;
   }
 
   readonly api: RoomApi = {
@@ -200,6 +205,8 @@ export class ClientSession {
 
     // Anyone on the channel can write `from: <host>`; only the host can sign. The first valid
     // signature pins the key, after which a snapshot signed with any other key is dropped.
+    // Opened from the table's own link or QR: only the host whose key matches the link's hint.
+    if (this.hostKeyHint && keyHint(pub.hostSignKey) !== this.hostKeyHint) return;
     const fp = keyFingerprint(pub.hostSignKey);
     if (this.hostSign && this.hostSign.fp !== fp) return;
     let key = this.hostSign?.key;
