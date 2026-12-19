@@ -331,3 +331,31 @@ describe('pasaparola: flow', () => {
     expect(pasaPrivate(s, 'nobody')).toBeNull();
   });
 });
+
+describe('pasaparola: leaving the game to look it up', () => {
+  it('burns the question for whoever leaves while thinking, and marks it on their ring', () => {
+    let s = start();
+    expect(parsePasaAction({ type: 'left' })).toEqual({ type: 'left' });
+    s = pasaReduce(s, { type: 'left', playerId: 'c' }, ctx(2000));
+    expect(pasaPublic(s).left).toEqual(['c']);
+    expect(pasaPrivate(s, 'c')).toMatchObject({ status: 'passed', left: true });
+    // Coming back with the answer does not help.
+    expect(guess(s, 'c', answer(s), 3000)).toBe(s);
+    s = guess(s, 'a', answer(s), 4000);
+    s = pass(s, 'b', 5000);
+    expect(s.phase).toBe('reveal');
+    expect(s.scores.c).toBe(0);
+    expect(pasaPrivate(s, 'c')?.marks).toEqual(['left']);
+    expect(pasaPrivate(s, 'b')?.marks).toEqual(['passed']);
+  });
+
+  it('ignores leaving after solving, and starts the next question clean', () => {
+    let s = start();
+    s = guess(s, 'a', answer(s), 1000);
+    expect(pasaReduce(s, { type: 'left', playerId: 'a' }, ctx(2000))).toBe(s);
+    s = pasaSkip(s, ctx(3000));
+    s = pasaSkip(s, ctx(4000));
+    expect(s.phase).toBe('question');
+    expect(pasaPublic(s).left).toEqual([]);
+  });
+});

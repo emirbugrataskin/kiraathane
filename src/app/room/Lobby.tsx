@@ -9,6 +9,7 @@ import { rankScores } from '../../ui/scores';
 import { IkramBar } from '../../rewards/ui';
 import { KupaArt } from '../../rewards/art';
 import { CopyLinkButton } from './CopyLinkButton';
+import { MyName } from './MyName';
 import { QrJoinToggle } from './QrJoin';
 import { RoundTable } from './RoundTable';
 import { tvUrl } from './shared';
@@ -186,6 +187,8 @@ export function Lobby({ view, api }: { view: RoomView; api: RoomApi }) {
           }
         />
         {host && pub.players.length > 1 ? <p className="-mt-4 text-center text-small text-muted">Birini masadan kaldırmak için sandalyesine dokun.</p> : null}
+
+        <MyName players={pub.players} me={view.me} api={api} />
 
         <div>
           <CayButton onCall={api.cay} />

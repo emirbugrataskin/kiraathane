@@ -90,7 +90,7 @@ function FillDots({ n, done }: { n: number; done: boolean }) {
   );
 }
 
-/** "DUR!": the stamp slams onto the paper and Bardak Bey shouts who stopped. */
+/** "DUR!": the stamp slams onto the paper and Bardak Bey shouts who stopped. Used on the TV. */
 function StopBanner({ pub, players, clock, large = false }: { pub: IsimPublic; players: PlayerInfo[]; clock: Clock; large?: boolean }) {
   const stopper = pub.stoppedBy;
   useEffect(() => {
@@ -109,6 +109,44 @@ function StopBanner({ pub, players, clock, large = false }: { pub: IsimPublic; p
   );
 }
 
+/**
+ * On the phone, "DUR!" must not get in the way of the last words: a bar pinned under the header
+ * (so nothing below it moves) says what to do and drains with the seconds left. The form under
+ * it stays exactly as it was, keyboard and cursor included.
+ */
+function StopBar({ pub, players, me, clock }: { pub: IsimPublic; players: PlayerInfo[]; me: PlayerId; clock: Clock }) {
+  const stopper = pub.stoppedBy;
+  const now = useNow(clock, 100);
+  useEffect(() => {
+    if (!stopper) return;
+    playWrong();
+    if (stopper !== me && typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') navigator.vibrate([90, 60, 90]);
+  }, [stopper, me]);
+  if (!stopper) return null;
+  // The fuse is the grace period (when the round ends sooner, it simply starts part-burnt).
+  const ratio = Math.min(1, Math.max(0, (pub.deadline - now) / STOP_GRACE_MS));
+  const done = pub.finished.includes(me);
+  const title = stopper === me ? 'DUR dedin!' : `${nameOf(players, stopper)} DUR dedi!`;
+  const hint = done ? 'Kâğıdın teslim edildi. Diğerleri son kelimelerini yazıyor.' : 'Yazmaya devam et, süre bitince kâğıdın toplanır.';
+  return (
+    <div className="ish-stopbar" role="status" aria-live="assertive">
+      <div className="ish-stopbar__inner">
+        <span className="ish-dur ish-dur--sm" aria-hidden="true">
+          DUR!
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="font-display text-lead leading-tight">{title}</p>
+          <p className="text-small text-[var(--muted)]">{hint}</p>
+        </div>
+        <Countdown deadline={pub.deadline} clock={clock} className="ish-stopbar__count" />
+      </div>
+      <div className="ish-stopbar__fuse" aria-hidden="true">
+        <span style={{ transform: `scaleX(${ratio})` }} />
+      </div>
+    </div>
+  );
+}
+
 function WriteForm({ pub, priv, me, dispatch }: { pub: IsimPublic; priv: IsimPrivate; me: PlayerId; dispatch(action: IsimAction): void }) {
   const [values, setValues] = useState<Answers>(() => ({ ...emptyAnswers(), ...priv.answers }));
   const sent = useRef(JSON.stringify(priv.answers));
@@ -121,12 +159,14 @@ function WriteForm({ pub, priv, me, dispatch }: { pub: IsimPublic; priv: IsimPri
     dispatch({ type: 'fill', answers: v });
   };
 
+  // After "DUR!" every letter counts: send each change straight away instead of waiting for a pause.
+  const hurry = pub.stoppedBy !== null;
   useEffect(() => {
     if (done) return;
-    const timer = setTimeout(() => flush(values), 350);
+    const timer = setTimeout(() => flush(values), hurry ? 0 : 350);
     return () => clearTimeout(timer);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- flush only reads refs and props that do not change within a round
-  }, [values, done]);
+  }, [values, done, hurry]);
 
   if (done) {
     return (
@@ -448,7 +488,8 @@ export function IsimPlayerScreen({ pub, priv, me, players, dispatch, clock }: Pl
 
   if (pub.phase === 'write') {
     return (
-      <div className={`flex flex-col gap-5 ${pub.stoppedBy ? 'ish-quake' : ''}`} key={pub.stoppedBy ?? 'writing'}>
+      // No key on purpose: a remount here would close the phone's keyboard and drop the last letters.
+      <div className={`flex flex-col gap-5 ${pub.stoppedBy ? 'ish-write--stopped' : ''}`}>
         <div className="flex items-center gap-4">
           <OkeyTile face={pub.letter} tone={okeyTone(pub.round)} height={64} className="okey--current" />
           <div className="flex min-w-0 flex-1 flex-col">
@@ -460,7 +501,7 @@ export function IsimPlayerScreen({ pub, priv, me, players, dispatch, clock }: Pl
           <Countdown deadline={pub.deadline} clock={clock} className="shrink-0 text-lead" />
         </div>
         <TimeBar startedAt={pub.startedAt} deadline={pub.deadline} clock={clock} />
-        <StopBanner pub={pub} players={players} clock={clock} />
+        <StopBar pub={pub} players={players} me={me} clock={clock} />
         {priv === null ? (
           <p className="text-[var(--muted)]">Bu turu izliyorsun.</p>
         ) : (

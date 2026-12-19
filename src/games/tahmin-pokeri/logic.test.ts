@@ -187,8 +187,8 @@ describe('tahmin pokeri: flow', () => {
     // Numbers stay secret until the reveal: the public view only says who is in.
     expect(tahminPublic(s).submitted).toEqual(['a', 'b']);
     expect(JSON.stringify(tahminPublic(s))).not.toContain(`"value"`);
-    expect(tahminPrivate(s, 'a')).toEqual({ guess: { value: first, chip: 3 } });
-    expect(tahminPrivate(s, 'c')).toEqual({ guess: null });
+    expect(tahminPrivate(s, 'a')).toEqual({ guess: { value: first, chip: 3 }, left: false });
+    expect(tahminPrivate(s, 'c')).toEqual({ guess: null, left: false });
 
     s = guess(s, 'c', first * 10, 2, 7000);
     expect(s.phase).toBe('reveal');
@@ -201,7 +201,7 @@ describe('tahmin pokeri: flow', () => {
     expect(tahminTick(s, s.deadline - 1)).toBe(s);
     s = tahminTick(s, s.deadline);
     expect(s).toMatchObject({ phase: 'guess', index: 1, guesses: {}, results: [] });
-    expect(tahminPrivate(s, 'a')).toEqual({ guess: null });
+    expect(tahminPrivate(s, 'a')).toEqual({ guess: null, left: false });
 
     s = tahminSkip(s, ctx(s.startedAt + 10));
     expect(s.phase).toBe('reveal');
@@ -262,5 +262,34 @@ describe('tahmin pokeri: flow', () => {
     expect(s.phase).toBe('reveal');
     expect(s.scores).toEqual({ a: 1000, b: 1000, c: 1000 });
     expect(tahminPrivate(s, 'nobody')).toBeNull();
+  });
+});
+
+describe('tahmin pokeri: leaving the game to look it up', () => {
+  it('burns the question for whoever leaves before guessing, and tells the table', () => {
+    let s = start();
+    expect(parseTahminAction({ type: 'left' })).toEqual({ type: 'left' });
+    s = tahminReduce(s, { type: 'left', playerId: 'c' }, ctx(2000));
+    expect(tahminPublic(s).left).toEqual(['c']);
+    expect(tahminPrivate(s, 'c')).toEqual({ guess: null, left: true });
+    // Coming back with the number does not help.
+    expect(guess(s, 'c', answer(s), 3, 3000)).toBe(s);
+    s = guess(s, 'a', answer(s), 1, 4000);
+    s = guess(s, 'b', answer(s) * 2, 1, 5000);
+    // The one who left counts as done, so the question does not wait for them.
+    expect(s.phase).toBe('reveal');
+    expect(s.results.map((r) => r.id)).toEqual(['a', 'b']);
+    expect(tahminPublic(s).left).toEqual(['c']);
+  });
+
+  it('ignores leaving after the guess is locked, and starts every question clean', () => {
+    let s = start();
+    s = guess(s, 'a', answer(s), 1, 1000);
+    expect(tahminReduce(s, { type: 'left', playerId: 'a' }, ctx(2000))).toBe(s);
+    s = tahminReduce(s, { type: 'left', playerId: 'b' }, ctx(2000));
+    s = tahminSkip(s, ctx(3000));
+    s = tahminSkip(s, ctx(4000));
+    expect(s.phase).toBe('guess');
+    expect(tahminPublic(s).left).toEqual([]);
   });
 });
