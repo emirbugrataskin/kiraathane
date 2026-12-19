@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { usePrefs } from '../app/prefs';
 import { IconSoundOff, IconSoundOn, TeaGlass } from './icons';
+import { DrinkButton } from './DrinkPicker';
 import { SettingsButton } from './Settings';
 
 export function SoundToggle() {
@@ -32,6 +33,7 @@ export function AppHeader({ children, actions }: { children?: ReactNode; actions
         <div className="flex min-w-0 flex-1 items-center justify-center gap-3 text-small">{children}</div>
         <div className="flex shrink-0 items-center gap-3">
           {actions}
+          <DrinkButton />
           <SettingsButton />
         </div>
       </div>

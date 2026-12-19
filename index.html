@@ -12,6 +12,7 @@
         var t = p.theme === 'dark' || p.theme === 'light' ? p.theme : matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         document.documentElement.dataset.theme = t;
         document.documentElement.dataset.palette = ['seftali', 'limon', 'nane', 'lavanta'].indexOf(p.palette) >= 0 ? p.palette : 'seftali';
+        document.documentElement.dataset.drink = ['cay', 'kahve', 'filtre'].indexOf(p.drink) >= 0 ? p.drink : 'cay';
       } catch (e) {}
     </script>
     <meta name="description" content="Kıraathane — ekip çay molası için çok oyunculu oyunlar" />

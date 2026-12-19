@@ -173,6 +173,7 @@ export function Lobby({ view, api }: { view: RoomView; api: RoomApi }) {
 
         <RoundTable
           players={pub.players}
+          drinks={pub.drinks}
           me={view.me}
           hostId={pub.hostId}
           onKick={host ? host.kick : undefined}

@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { playWrong } from '../../app/sound';
-import { BardakBey } from '../../ui/BardakBey';
+import { Mascot } from '../../ui/Mascot';
 
 /** Next to a name: this player left the game while the question was open. */
 export function LeftBadge({ large = false }: { large?: boolean }) {
@@ -23,7 +23,7 @@ export function LeftNotice() {
   }, []);
   return (
     <div className="left-notice" role="status">
-      <BardakBey size={56} className="shrink-0" />
+      <Mascot size={56} className="shrink-0" />
       <div className="min-w-0">
         <p className="font-display text-lead leading-tight">Bardak Bey gördü: sekmeden çıktın!</p>
         <p className="text-small text-muted">Bu soru yandı, cevap veremezsin. Masada adının yanında 🚩 var.</p>

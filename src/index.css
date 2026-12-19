@@ -1045,6 +1045,63 @@ html[data-theme='dark'] {
 }
 
 /*
+ * The coffee worlds' tiles (src/ui/drinkTiles.tsx): lokum for Türk kahvesi, latte art for filtre.
+ * Same states as the okey tile: the current one lifts and glows, played ones fade.
+ */
+.dtile {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: transform var(--dur) var(--ease-out), opacity var(--dur) var(--ease-out);
+}
+.dtile__art { display: block; overflow: visible; }
+.dtile--done { opacity: 0.55; }
+.dtile--blank { opacity: 0.35; filter: grayscale(0.6); }
+.dtile--current {
+  filter: drop-shadow(0 0 6px var(--color-lemon)) drop-shadow(0 0 2px var(--color-lemon));
+  animation: okey-lift 520ms cubic-bezier(0.2, 0.9, 0.3, 1.3) both;
+}
+
+/* Answers on the rack: a slab of lokum, or a latte with the answer written in the foam. */
+[data-drink='kahve'] .okey-rack { background: #f3e3cf; box-shadow: inset 0 -6px 0 #e2cba8; }
+[data-drink='kahve'] .okey-choice {
+  background:
+    radial-gradient(#fff 1px, transparent 1.8px) 0 0 / 9px 9px,
+    radial-gradient(#fff 1px, transparent 1.8px) 4px 5px / 9px 9px,
+    linear-gradient(180deg, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.15) 30%, transparent 60%),
+    linear-gradient(160deg, var(--lk-light, #ffd0dc), var(--lk-mid, #ef7f9c));
+  box-shadow:
+    inset 0 2px 0 rgb(255 255 255 / 0.9),
+    10px -10px 0 -2px var(--lk-side, #a92b50),
+    0 0 0 2px #3a1c12,
+    0 6px 0 #fff,
+    0 8px 10px rgb(27 20 48 / 0.18);
+  border-radius: 14px;
+}
+[data-drink='kahve'] .okey-choice.okey--orange { --lk-light: #fff09a; --lk-mid: #f2bd1f; --lk-side: #b47a08; --okey-ink: #5a3500; }
+[data-drink='kahve'] .okey-choice.okey--red { --lk-light: #ffb3c7; --lk-mid: #e2537c; --lk-side: #a92b50; --okey-ink: #5e0f2a; }
+[data-drink='kahve'] .okey-choice.okey--blue { --lk-light: #d6f5d0; --lk-mid: #7cc47a; --lk-side: #3f8a48; --okey-ink: #173d1d; }
+[data-drink='kahve'] .okey-choice.okey--black { --lk-light: #fbf0d6; --lk-mid: #e7cc96; --lk-side: #b8955a; --okey-ink: #3f2a10; }
+[data-drink='kahve'] .okey-choice .okey__face { text-shadow: 0 0 3px #fff, 0 0 1px #fff; }
+[data-drink='kahve'] .okey-choice__text { color: #3a1c12; text-shadow: 0 0 3px rgb(255 255 255 / 0.9); }
+[data-drink='kahve'] .okey-choice .okey__dimple { background: #fff; box-shadow: inset 0 0 0 2px rgb(58 28 18 / 0.25); }
+[data-drink='filtre'] .okey-rack { background: #e9dccb; box-shadow: inset 0 -6px 0 #d6c3a8; }
+[data-drink='filtre'] .okey-choice {
+  --okey-ink: #fff3e0;
+  background: radial-gradient(ellipse at 50% 45%, #9a6238, #8a5232 62%, #c48a5a 64%, #8a5232 70%);
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 5px #1f1a17,
+    0 7px 0 2px #1f1a17;
+  border-radius: 999px / 46%;
+}
+[data-drink='filtre'] .okey-choice__text { color: #fff3e0; }
+[data-drink='filtre'] .okey-choice .okey__face { text-shadow: none; }
+[data-drink='filtre'] .okey-choice .okey__dimple { background: #f6e3c8; box-shadow: none; color: #8a5232; }
+
+/*
  * Bardak Bey (src/ui/BardakBey.tsx). The body sways while he talks; each mood brings its own
  * motion: he waves hello, jumps for joy, panics, counts down with a finger, scratches his head.
  */
@@ -1054,7 +1111,7 @@ html[data-theme='dark'] {
   transform-origin: 100px 222px;
   animation: bardak-sway 3.2s ease-in-out infinite;
 }
-.bb--masallah .bb__body { animation: bb-jump 0.9s ease-in-out infinite; }
+.bb--tebrikler .bb__body { animation: bb-jump 0.9s ease-in-out infinite; }
 .bb--hayaksi .bb__body { animation: bb-panic 0.45s ease-in-out infinite; }
 .bb__arm { transform-box: view-box; }
 .bb__arm--wave { transform-origin: 132px 128px; animation: bb-wave 1.2s ease-in-out infinite; }
@@ -1062,7 +1119,7 @@ html[data-theme='dark'] {
 .bb__arm--twirl { transform-origin: 132px 130px; animation: bb-twirl 1.1s ease-in-out infinite; }
 .bb__tuft { animation: bardak-steam 2.4s ease-in-out infinite; }
 .bb__stache { transform-box: view-box; transform-origin: 100px 118px; animation: bb-stache 2.6s ease-in-out infinite; }
-.bb--masallah .bb__stache { animation: bb-stache-joy 0.45s ease-in-out infinite alternate; }
+.bb--tebrikler .bb__stache { animation: bb-stache-joy 0.45s ease-in-out infinite alternate; }
 .bb--hayaksi .bb__stache { animation: none; }
 .bb__sweat--2 { animation-delay: 0.45s; }
 .bb__star { transform-box: fill-box; transform-origin: center; animation: bb-twinkle 1.2s ease-in-out infinite; }
@@ -1165,6 +1222,40 @@ html[data-theme='dark'] {
   box-shadow: 4px 4px 0 var(--color-danger);
   animation-delay: 1.4s;
 }
+/*
+ * Diva Falcı and Stajyer Bardak (src/ui/Mascot.tsx): the other two drinks' mascots, drawn in the
+ * same cartoon language as Bardak Bey. The whole figure sways; arms wave, count and cheer.
+ */
+.maskot { overflow: visible; transform-box: view-box; transform-origin: 115px 250px; animation: bardak-sway 3.2s ease-in-out infinite; }
+.maskot.ms--tebrikler { animation: bb-jump 0.9s ease-in-out infinite; }
+.maskot.ms--hayaksi { animation: bb-panic 0.45s ease-in-out infinite; }
+.maskot .ms-wave, .maskot .ms-salute, .maskot .ms-cheer, .maskot .ms-cheer2 { transform-box: view-box; }
+.maskot .ms-wave { animation: bb-wave 1.2s ease-in-out infinite; }
+.maskot .ms-salute { animation: bb-count 0.5s ease-out infinite alternate; }
+.maskot .ms-cheer { transform-origin: 60px 196px; animation: bb-wave 0.6s ease-in-out infinite; }
+.maskot .ms-cheer2 { transform-origin: 160px 196px; animation: bb-wave 0.6s ease-in-out 0.3s infinite reverse; }
+.maskot .ms-foam { transform-box: view-box; transform-origin: 110px 104px; animation: ms-foam 2.4s ease-in-out infinite; }
+.maskot .ms-ear { transform-box: view-box; animation: ms-ear 1.6s ease-in-out infinite; }
+@keyframes ms-foam {
+  0%, 100% { transform: scale(1, 1); }
+  50% { transform: scale(1.03, 1.07); }
+}
+@keyframes ms-ear {
+  0%, 100% { transform: rotate(-8deg); }
+  50% { transform: rotate(8deg); }
+}
+.cm-bey--win .maskot { animation: bb-jump 0.9s ease-in-out 0.7s 3; }
+.cm-bey:has(.maskot) { margin-right: 18px; }
+.cm-bey--lose:has(.maskot) { padding-right: 0; }
+.cm-bey--lose .maskot {
+  transform-origin: 150px 250px;
+  animation: bb-panic 0.45s ease-in-out 2, ms-tip 650ms cubic-bezier(0.55, 0, 0.75, 1.35) 0.9s forwards;
+}
+/* Stajyer Bardak is already drawn mid-fall in his hay aksi pose. */
+.cm-bey--lose .maskot--filtre { animation: bb-panic 0.45s ease-in-out 2; }
+@keyframes ms-tip { to { transform: rotate(24deg) translateY(4px); } }
+.cm-stamp--kahve:not(.cm-stamp--lose) { background: var(--color-mint); }
+.cm-stamp--filtre:not(.cm-stamp--lose) { background: #8fb5ff; }
 @keyframes cm-stamp {
   0% { transform: scale(2.8) rotate(-28deg); opacity: 0; }
   60% { transform: scale(0.92) rotate(-7deg); opacity: 1; }
@@ -2343,4 +2434,127 @@ html[data-theme='dark'] {
 @keyframes vote-wiggle {
   0%, 100% { transform: rotate(4deg); }
   50% { transform: rotate(-3deg) translateY(-2px); }
+}
+
+/*
+ * İçeceğine göre tema: the drink pick (src/ui/DrinkPicker.tsx). Cards with the mascots when
+ * joining and in Ayarlar; the mascot badge in the top bar with its small menu.
+ */
+.drink-pick {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 72px;
+  padding: 6px 14px;
+  border: 2px solid var(--color-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  cursor: pointer;
+  transition:
+    transform var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out);
+}
+.drink-pick:hover { border-color: var(--color-ink); }
+.drink-pick--on {
+  border: 3px solid var(--color-accent);
+  box-shadow: var(--pop-shadow-sm);
+  transform: translate(-2px, -2px);
+}
+.drink-pick:has(:focus-visible) {
+  outline: 3px solid var(--color-cobalt);
+  outline-offset: 2px;
+}
+.drink-pick__art {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: 52px;
+  height: 60px;
+  flex-shrink: 0;
+}
+.drink-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  overflow: hidden;
+  border: 2px solid var(--color-edge);
+  border-radius: 999px;
+  background: var(--color-surface);
+  cursor: pointer;
+  transition: transform var(--dur) var(--ease-out);
+}
+.drink-badge:hover { transform: rotate(-8deg) scale(1.06); }
+.drink-badge:focus-visible { outline: 3px solid var(--color-cobalt); outline-offset: 2px; }
+.drink-badge > svg { flex-shrink: 0; margin-top: 14px; }
+.drink-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 10px);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 230px;
+  padding: 10px;
+  border: var(--edge);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  color: var(--color-ink);
+  box-shadow: var(--pop-shadow);
+  animation: drink-menu-in 180ms var(--ease-out) both;
+}
+.drink-menu__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 8px;
+  border-radius: 10px;
+  text-align: left;
+  cursor: pointer;
+}
+.drink-menu__item:hover, .drink-menu__item:focus-visible { background: color-mix(in oklab, var(--color-accent) 18%, transparent); outline: none; }
+.drink-menu__item--on { background: color-mix(in oklab, var(--color-accent) 30%, transparent); }
+.drink-menu__item--on::after { content: '✓'; margin-left: auto; font-weight: 800; }
+@keyframes drink-menu-in {
+  from { opacity: 0; transform: translateY(-6px) scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+/*
+ * The switch itself (design: "İçecek değişince geçiş"). The new world pours out of the badge as a
+ * growing circle (a view transition, driven from DrinkPicker.tsx); meanwhile the tiles turn over
+ * one by one and the new mascot hops in. Under a second; nothing in the game waits for it.
+ */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+.drink-swap .okey,
+.drink-swap .dtile {
+  animation: drink-flip 420ms cubic-bezier(0.3, 0.7, 0.4, 1.4) both;
+}
+.drink-swap li:nth-child(2) > .okey, .drink-swap li:nth-child(2) > .dtile { animation-delay: 60ms; }
+.drink-swap li:nth-child(3) > .okey, .drink-swap li:nth-child(3) > .dtile { animation-delay: 120ms; }
+.drink-swap li:nth-child(4) > .okey, .drink-swap li:nth-child(4) > .dtile { animation-delay: 180ms; }
+.drink-swap li:nth-child(5) > .okey, .drink-swap li:nth-child(5) > .dtile { animation-delay: 240ms; }
+.drink-swap li:nth-child(6) > .okey, .drink-swap li:nth-child(6) > .dtile { animation-delay: 300ms; }
+.drink-swap li:nth-child(n + 7) > .okey, .drink-swap li:nth-child(n + 7) > .dtile { animation-delay: 360ms; }
+.drink-swap .maskot,
+.drink-swap .bardak-bey {
+  animation: drink-hop 560ms cubic-bezier(0.34, 1.56, 0.64, 1) 200ms both;
+}
+@keyframes drink-flip {
+  from { transform: perspective(400px) rotateY(90deg); opacity: 0.2; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes drink-hop {
+  from { transform: translateY(60%) scale(0.6); opacity: 0; }
+  to { transform: none; opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .drink-swap .okey, .drink-swap .dtile, .drink-swap .maskot, .drink-swap .bardak-bey, .drink-menu { animation: none !important; }
 }

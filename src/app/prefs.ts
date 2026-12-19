@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { isRecord, readJson, writeJson } from '../lib/storage';
+import { isDrink, type Drink } from '../room/types';
 
 const KEY = 'kiraathane:prefs';
 
@@ -15,6 +16,8 @@ export const PALETTES = [
 export type PaletteId = (typeof PALETTES)[number]['id'];
 const isPalette = (v: unknown): v is PaletteId => PALETTES.some((p) => p.id === v);
 
+export { DRINK_IDS, isDrink, type Drink } from '../room/types';
+
 interface Prefs {
   /** Sound effects. Off unless the player turns them on. */
   sound: boolean;
@@ -22,10 +25,13 @@ interface Prefs {
   theme: Theme;
   /** Which accent of the palette runs the app. */
   palette: PaletteId;
+  /** Çay, Türk kahvesi or filtre kahve. Çay until the player picks. */
+  drink: Drink;
   toggleSound(): void;
   toggleTheme(): void;
   setTheme(theme: Theme): void;
   setPalette(palette: PaletteId): void;
+  setDrink(drink: Drink): void;
 }
 
 function deviceTheme(): Theme {
@@ -36,31 +42,35 @@ interface Stored {
   sound: boolean;
   theme: Theme;
   palette: PaletteId;
+  drink: Drink;
 }
 
 function load(): Stored {
-  if (typeof localStorage === 'undefined') return { sound: false, theme: 'light', palette: 'seftali' };
+  if (typeof localStorage === 'undefined') return { sound: false, theme: 'light', palette: 'seftali', drink: 'cay' };
   const raw = readJson(localStorage, KEY);
   const theme = isRecord(raw) && (raw.theme === 'light' || raw.theme === 'dark') ? raw.theme : deviceTheme();
   const palette = isRecord(raw) && isPalette(raw.palette) ? raw.palette : 'seftali';
-  return { sound: isRecord(raw) && raw.sound === true, theme, palette };
+  const drink = isRecord(raw) && isDrink(raw.drink) ? raw.drink : 'cay';
+  return { sound: isRecord(raw) && raw.sound === true, theme, palette, drink };
 }
 
 /** Puts the theme and palette on <html>, where the CSS tokens switch on `data-theme` and `data-palette`. */
-export function applyTheme(theme: Theme, palette: PaletteId) {
+export function applyTheme(theme: Theme, palette: PaletteId, drink?: Drink) {
   if (typeof document === 'undefined') return;
   const root = document.documentElement;
   root.dataset.theme = theme;
   root.dataset.palette = palette;
+  // The TV screen shows the table's drink, not the host's own: it sets `data-drink` itself.
+  if (drink && !root.dataset.drinkScoped) root.dataset.drink = drink;
   const p = PALETTES.find((x) => x.id === palette) ?? PALETTES[0];
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? p.dark : p.light);
 }
 
 export const usePrefs = create<Prefs>((set, get) => {
   const save = (next: Partial<Stored>) => {
-    const { sound, theme, palette } = { ...get(), ...next };
-    writeJson(localStorage, KEY, { sound, theme, palette });
-    applyTheme(theme, palette);
+    const { sound, theme, palette, drink } = { ...get(), ...next };
+    writeJson(localStorage, KEY, { sound, theme, palette, drink });
+    applyTheme(theme, palette, drink);
     set(next);
   };
   return {
@@ -69,7 +79,8 @@ export const usePrefs = create<Prefs>((set, get) => {
     toggleTheme: () => save({ theme: get().theme === 'dark' ? 'light' : 'dark' }),
     setTheme: (theme) => save({ theme }),
     setPalette: (palette) => save({ palette }),
+    setDrink: (drink) => save({ drink }),
   };
 });
 
-applyTheme(usePrefs.getState().theme, usePrefs.getState().palette);
+applyTheme(usePrefs.getState().theme, usePrefs.getState().palette, usePrefs.getState().drink);

@@ -3,6 +3,7 @@ import { createRoot } from 'react-dom/client';
 import '@fontsource-variable/baloo-2';
 import '@fontsource-variable/figtree';
 import '@fontsource-variable/martian-mono';
+import '@fontsource/caveat/700.css';
 import './index.css';
 import './ui/discover.css';
 import { App } from './app/App';

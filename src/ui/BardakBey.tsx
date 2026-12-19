@@ -7,12 +7,12 @@ import { useId } from 'react';
  *
  * `mood` sets his face, moustache and arms:
  * - `selam` waves hello,
- * - `masallah` cheers with his tea brewed to tavşan kanı,
+ * - `tebrikler` cheers with his tea brewed to tavşan kanı,
  * - `hayaksi` panics, moustache drooping,
  * - `sayiyor` counts down with a raised finger,
  * - `dusunuyor` twirls his moustache, wondering what to play.
  */
-export type BardakMood = 'selam' | 'masallah' | 'hayaksi' | 'sayiyor' | 'dusunuyor';
+export type BardakMood = 'selam' | 'tebrikler' | 'hayaksi' | 'sayiyor' | 'dusunuyor';
 
 const INK = 'var(--color-edge, #2b2240)';
 const TEA = '#c4541c';
@@ -81,7 +81,7 @@ function Brows({ mood }: { mood: BardakMood }) {
 }
 
 function Eyes({ mood }: { mood: BardakMood }) {
-  if (mood === 'masallah') {
+  if (mood === 'tebrikler') {
     return (
       <g stroke={INK} strokeWidth="6" strokeLinecap="round" fill="none">
         <path d="M70 96q12-16 24 0" />
@@ -109,7 +109,7 @@ function Eyes({ mood }: { mood: BardakMood }) {
 
 function Mouth({ mood }: { mood: BardakMood }) {
   switch (mood) {
-    case 'masallah':
+    case 'tebrikler':
       return (
         <g>
           <path d="M84 134q16 28 32 0z" fill="#6b1d1d" stroke={INK} strokeWidth="4" strokeLinejoin="round" />
@@ -134,7 +134,7 @@ function Mouth({ mood }: { mood: BardakMood }) {
 
 function Arms({ mood }: { mood: BardakMood }) {
   switch (mood) {
-    case 'masallah':
+    case 'tebrikler':
       return (
         <>
           <Arm className="bb__arm bb__arm--l" d="M68 128q-26-6-32-44" hand={[34, 78]} />
@@ -192,7 +192,7 @@ export function BardakBey({
   spill?: boolean;
 }) {
   const clip = useId();
-  const fill = tea ?? (mood === 'masallah' ? TAVSAN_KANI : TEA);
+  const fill = tea ?? (mood === 'tebrikler' ? TAVSAN_KANI : TEA);
   return (
     <svg
       className={`bardak-bey bb--${mood} ${className}`}
@@ -242,7 +242,7 @@ export function BardakBey({
           </>
         ) : null}
       </g>
-      {mood === 'masallah' ? (
+      {mood === 'tebrikler' ? (
         <>
           <Star x={22} y={40} />
           <Star x={180} y={34} r={11} />

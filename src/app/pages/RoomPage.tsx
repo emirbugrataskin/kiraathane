@@ -20,6 +20,9 @@ import { NameGate } from '../room/NameGate';
 import { useRoomStore } from '../roomStore';
 import { usePlayerIdentity } from '../useIdentity';
 import { useRoom } from '../useRoom';
+import { usePrefs } from '../prefs';
+import { MyNameProvider } from '../../ui/drink';
+import { useEffect } from 'react';
 
 export function RoomPage() {
   const params = useParams();
@@ -104,6 +107,13 @@ function Table({ code, identity }: { code: string; identity: Identity }) {
   useRoom(code, identity, 'player');
   const view = useRoomStore((s) => s.view);
   const api = useRoomStore((s) => s.api);
+  const myDrink = usePrefs((s) => s.drink);
+  const seated = view?.pub?.players.some((p) => p.id === view.me) === true;
+  const tableKnows = view?.pub?.drinks?.[view.me] ?? 'cay';
+  // Tell the table what we drink, so the TV can seat us with our own cup.
+  useEffect(() => {
+    if (api && seated && tableKnows !== myDrink) api.drink(myDrink);
+  }, [api, seated, tableKnows, myDrink]);
 
   if (!view || !api || view.status === 'connecting') {
     return (
@@ -175,7 +185,9 @@ function Table({ code, identity }: { code: string; identity: Identity }) {
   const caller = pub.cay ? (pub.players.find((p) => p.id === pub.cay?.by)?.name ?? null) : null;
   const game = pub.game;
 
+  const myName = pub.players.find((p) => p.id === view.me)?.name ?? identity.name;
   return (
+    <MyNameProvider name={myName}>
     <Shell header={<TableStatus view={view} />} actions={<KeseButton />}>
       {view.role !== 'host' && !view.hostOnline ? (
         <p className="ground-inverse seat mb-6 rounded-md px-4 py-3 text-center font-medium" role="status">
@@ -186,5 +198,6 @@ function Table({ code, identity }: { code: string; identity: Identity }) {
       <CayRain cay={pub.cay} callerName={caller} />
       <RewardsLayer pub={pub} me={view.me} />
     </Shell>
+    </MyNameProvider>
   );
 }

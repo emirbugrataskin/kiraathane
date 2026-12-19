@@ -8,7 +8,7 @@ import { listHostedTables } from '../../room/hostStorage';
 import { cleanName } from '../../room/identity';
 import { MAX_NAME_LENGTH } from '../../room/types';
 import { AppHeader, SoundToggle } from '../../ui/AppHeader';
-import { BardakBey } from '../../ui/BardakBey';
+import { Mascot } from '../../ui/Mascot';
 import { IconArrow, IconClock, IconTv } from '../../ui/icons';
 import { Waiting } from '../../ui/Waiting';
 import { checkConnection, type ConnectionResult } from '../connectionCheck';
@@ -100,7 +100,7 @@ export function HomePage() {
         <section className="wrap grid min-h-[calc(100vh-var(--nav))] items-center gap-12 py-12 lg:grid-cols-12 lg:gap-6">
           <div className="flex animate-enter flex-col gap-6 lg:col-span-7">
             <div className="flex items-end gap-4">
-              <BardakBey size={110} />
+              <Mascot size={110} />
               <p className="bubble mb-10 text-lead">{slogan}</p>
             </div>
             <h1>Ekibinle çay molasında oynanan parti oyunları</h1>
