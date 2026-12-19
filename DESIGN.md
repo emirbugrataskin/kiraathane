@@ -102,7 +102,7 @@ Components read CSS variables (`--bg`, `--card`, `--ink`, `--muted`, `--action`,
 - `BardakBey` (`src/ui/BardakBey.tsx`): the mascot, **Bıyıklı Bardak Bey** (owner's pick, 2026-12-19): a gold-rimmed ince belli glass with a huge handlebar moustache that spills past the glass, a red nose, bushy brows, white-gloved noodle arms, on the red-and-white saucer. Draw him as a cartoon, never a plain icon. `mood` = `selam` (waves), `masallah` (cheers, tavşan kanı), `hayaksi` (panics), `sayiyor` (counts down), `dusunuyor` (ponders). Each mood has its own motion in `index.css` (`.bb--*`): the moustache twitches, bounces for joy and droops in panic.
 - `LaunchCountdown` (`src/app/room/LaunchCountdown.tsx`): 4 seconds before every game, on phones and the TV. Tile-wall backdrop, the game's name on a sticker card, Bardak Bey counting with a speech bubble, an okey tile slamming down 3 (red), 2 (blue), 1 (black), three small glasses filling one per beat, then a "BAŞLA!" stamp. The host engine holds the game paused until `launchAt`, so no timer runs during it.
 - Lobby vote (`src/app/room/GameVote.tsx`): players tap a sticker tile for the game they want; voters' faces pop in, the leader gets a wiggling "Masanın gözdesi" ribbon. The host sees the tally in the game list plus a "Gözdeyi seç" shortcut; the TV shows a bar chart. The host still decides.
-- `TimeBar` (`src/ui/Countdown.tsx`): the çaycı timer. The tea boy walks the bar with two glasses on his tray as time runs out, hurries (and the tray wobbles) for the last five seconds, and stops at zero.
+- `TimeBar` (`src/ui/Countdown.tsx`): the çaycı timer, run by Bardak Bey (the bıyıklı mascot: pala bıyık, kırmızı burun, white gloves). He walks the bar with a tray of three glasses over his head as time runs out: knees bend, his body squashes on each step and the tea inside him sloshes, his moustache bounces, the tray follows a beat late, he blinks. With a third of the time left (`cayciPace`) he leans in, frowns, pants and runs; the bar turns coral, sweat, dust and spilled drops fly. At zero he hops onto his saucer, winks and says "Buyrun!". Motion is CSS (`.bbr-*` in `index.css`). The other options (a çırak with an askılı tepsi, a rail-hung tray) are in `docs/design/cayci-kosusu/`.
 - Rewards, avatars, countdowns, Notices, CayRain, TabakLoader: unchanged in role.
 
 ### Game scenes
@@ -111,7 +111,7 @@ A game may bring its own scene (Vampir Köylü's sky). Styles stay next to the g
 
 ## Motion
 
-Eye-catching but caused by the player: cards enter, the current okey tile bobs, dice roll and the stamp slams on a reveal, Bardak Bey sways, treats fly, the tournament podium rises. Nothing animates on scroll. `prefers-reduced-motion` turns all of it off.
+Eye-catching but caused by the player: cards enter, the current okey tile bobs, Bardak Bey cheers or tips over and the stamp slams on a reveal, the 3-2-1 tile slams before a game, votes pop in, treats fly, the tournament podium rises. Nothing animates on scroll. `prefers-reduced-motion` turns all of it off.
 
 ## Do's and Don'ts
 
