@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>B · Bardak Bey koşuyor</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Figtree:wght@400;600;700&family=Martian+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.fig{display:block;overflow:visible}.fig *{transform-box:view-box}
+.fx{opacity:0;transition:opacity .3s}.run .fx-run,.stop .fx-stop{opacity:1}
+.runner{transition:left .1s linear}.bar-fill{transition:width .1s linear,background .4s}
+.run .bar-fill{animation:pulse .5s ease-in-out infinite alternate}
+@keyframes pulse{from{filter:brightness(1)}to{filter:brightness(1.12)}}
+@keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes steam{0%{opacity:0;transform:translateY(3px)}40%{opacity:.7}100%{opacity:0;transform:translateY(-6px)}}
+@keyframes dust{0%{opacity:.9;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(14px,-6px) scale(1.4)}}
+@keyframes drop{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(12px,10px)}}
+@keyframes speed{0%{transform:translateX(0);opacity:.7}100%{transform:translateX(14px);opacity:0}}
+.run .fx-dust circle{animation:dust .5s ease-out infinite}.run .fx-dust circle:nth-child(2){animation-delay:.17s}.run .fx-dust circle:nth-child(3){animation-delay:.34s}
+.run .fx-lines path{animation:speed .35s linear infinite}.run .fx-lines path:nth-child(2){animation-delay:.12s}.run .fx-lines path:nth-child(3){animation-delay:.24s}
+.run .spill circle{animation:drop .45s ease-in infinite}.run .spill circle:nth-child(2){animation-delay:.2s}
+.steam path{animation:steam 1.8s ease-in-out infinite}.steam path:nth-child(2){animation-delay:.9s}
+.stop .bubble{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both;transform-origin:96px 18px}
+
+.bbr-fig{display:block;overflow:visible}
+.bbr-fig *{transform-box:view-box}
+.bbr-limb{stroke:var(--bbr-limb,#2b2240)}.bbr-limb--back{stroke:var(--bbr-limb-back,#4d4263)}.bbr-shoe{fill:#ff8c78;stroke:var(--bbr-limb,#2b2240)}
+.bbr-bubble text{font-family:var(--bbr-font,'Baloo 2',system-ui,sans-serif)}
+.bbr-leg-a{transform-origin:86px 218px}.bbr-leg-b{transform-origin:114px 218px}
+.bbr-leg-a .bbr-shin{transform-origin:86px 238px}.bbr-leg-b .bbr-shin{transform-origin:114px 238px}
+.bbr-lean,.bbr-squash,.bbr-bob{transform-origin:100px 264px}.bbr-shadow{transform-origin:100px 266px}
+.bbr-body{transform-origin:100px 222px}.bbr-slosh{transform-origin:100px 150px}
+.bbr-carry{transform-origin:100px 110px}.bbr-tray{transform-origin:100px 18px}
+.bbr-stache{transform-origin:100px 118px}
+.bbr-eye,.bbr-tea,.bbr-steam,.bbr-dust circle,.bbr-pant{transform-box:fill-box}
+.bbr-eye,.bbr-dust circle,.bbr-pant{transform-origin:center}.bbr-tea,.bbr-steam{transform-origin:50% 100%}
+.bbr-lean{transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
+.bbr-pupil{transition:transform .25s}
+.bbr-fx{opacity:0;transition:opacity .25s}
+.run .bbr-fx--run,.stop .bbr-fx--stop{opacity:1}
+.run .bbr-smile,.run .bbr-calm,.stop .bbr-eye--l{opacity:0}
+.run .bbr-pupil{transform:translate(-3px,-2px)}
+.run .bbr-steam{opacity:0}
+.bbr-steam path{animation:bbr-steam 1.8s ease-in-out infinite}.bbr-steam path:nth-child(2){animation-delay:.9s}
+
+.walk .bbr-leg-a{animation:bbr-thigh-w .7s linear infinite}
+.walk .bbr-leg-b{animation:bbr-thigh-w .7s linear infinite -.35s}
+.walk .bbr-leg-a .bbr-shin{animation:bbr-shin-w .7s linear infinite}
+.walk .bbr-leg-b .bbr-shin{animation:bbr-shin-w .7s linear infinite -.35s}
+.walk .bbr-bob{animation:bbr-bob-w .35s ease-in-out infinite}
+.walk .bbr-squash{animation:bbr-squash-w .35s ease-in-out infinite}
+.walk .bbr-shadow{animation:bbr-shadow .35s ease-in-out infinite}
+.walk .bbr-body{animation:bbr-wiggle-w .7s ease-in-out infinite}
+.walk .bbr-carry{animation:bbr-carry-w .35s ease-in-out infinite -.07s}
+.walk .bbr-tray{animation:bbr-tray-w 1.4s ease-in-out infinite}
+.walk .bbr-slosh{animation:bbr-slosh-w 1.4s ease-in-out infinite -.2s}
+.walk .bbr-tea{animation:bbr-tea-w 1.4s ease-in-out infinite -.4s}
+.walk .bbr-stache{animation:bbr-stache-w .35s ease-in-out infinite -.1s}
+.walk .bbr-eye{animation:bbr-blink 3.4s ease-in-out infinite}
+
+.run .bbr-lean{transform:rotate(-10deg)}
+.run .bbr-leg-a{animation:bbr-thigh-r .36s linear infinite}
+.run .bbr-leg-b{animation:bbr-thigh-r .36s linear infinite -.18s}
+.run .bbr-leg-a .bbr-shin{animation:bbr-shin-r .36s linear infinite}
+.run .bbr-leg-b .bbr-shin{animation:bbr-shin-r .36s linear infinite -.18s}
+.run .bbr-bob{animation:bbr-bob-r .18s ease-in-out infinite}
+.run .bbr-squash{animation:bbr-squash-r .18s ease-in-out infinite}
+.run .bbr-shadow{animation:bbr-shadow .18s ease-in-out infinite}
+.run .bbr-body{animation:bbr-wiggle-r .36s ease-in-out infinite}
+.run .bbr-carry{animation:bbr-carry-r .18s ease-in-out infinite -.04s}
+.run .bbr-tray{animation:bbr-tray-r .36s ease-in-out infinite}
+.run .bbr-slosh{animation:bbr-slosh-r .36s ease-in-out infinite -.08s}
+.run .bbr-tea{animation:bbr-tea-r .36s ease-in-out infinite -.1s}
+.run .bbr-stache{animation:bbr-stache-r .18s ease-in-out infinite}
+.run .bbr-pant{animation:bbr-pant .18s ease-in-out infinite}
+.run .bbr-dust circle{animation:bbr-dust .5s ease-out infinite}.run .bbr-dust circle:nth-child(2){animation-delay:.17s}.run .bbr-dust circle:nth-child(3){animation-delay:.34s}
+.run .bbr-lines path{animation:bbr-speed .35s linear infinite}.run .bbr-lines path:nth-child(2){animation-delay:.12s}.run .bbr-lines path:nth-child(3){animation-delay:.24s}
+.run .bbr-spill circle{animation:bbr-drop .45s ease-in infinite}.run .bbr-spill circle:nth-child(2){animation-delay:.2s}
+.run .bbr-drops{animation:bbr-fling .36s ease-out infinite}
+
+.stop .bbr-bob{transform:translateY(30px);animation:bbr-hop .7s cubic-bezier(.3,.9,.4,1) 1}
+.stop .bbr-squash{animation:bbr-land .9s ease-out 1}
+.stop .bbr-legs{opacity:0;transition:opacity .15s .3s}
+.stop .bbr-saucer{transform-origin:100px 258px;animation:bbr-pop .45s cubic-bezier(.3,1.6,.5,1) both}
+.stop .bbr-slosh{animation:bbr-slosh-settle 1.4s ease-out 1}
+.stop .bbr-tray{animation:bbr-tray-settle 1.2s ease-out 1}
+.stop .bbr-tea{animation:bbr-tea-settle 1.4s ease-out 1}
+.stop .bbr-stache{animation:bbr-stache-joy .3s ease-in-out .4s 4 alternate}
+.stop .bbr-bubble{transform-origin:160px 0px;animation:bbr-pop .5s cubic-bezier(.3,1.6,.5,1) .3s both}
+
+@keyframes bbr-thigh-w{0%{transform:rotate(24deg)}25%{transform:rotate(2deg)}50%{transform:rotate(-22deg)}65%{transform:rotate(-12deg)}82%{transform:rotate(16deg)}100%{transform:rotate(24deg)}}
+@keyframes bbr-shin-w{0%{transform:rotate(0)}25%{transform:rotate(-4deg)}50%{transform:rotate(-8deg)}65%{transform:rotate(-55deg)}82%{transform:rotate(-28deg)}100%{transform:rotate(0)}}
+@keyframes bbr-thigh-r{0%{transform:rotate(40deg)}25%{transform:rotate(4deg)}45%{transform:rotate(-36deg)}65%{transform:rotate(-20deg)}82%{transform:rotate(32deg)}100%{transform:rotate(40deg)}}
+@keyframes bbr-shin-r{0%{transform:rotate(-8deg)}25%{transform:rotate(-12deg)}45%{transform:rotate(-24deg)}65%{transform:rotate(-105deg)}82%{transform:rotate(-60deg)}100%{transform:rotate(-8deg)}}
+@keyframes bbr-bob-w{0%,100%{transform:translateY(2px)}50%{transform:translateY(-6px)}}
+@keyframes bbr-bob-r{0%,100%{transform:translateY(4px)}50%{transform:translateY(-14px)}}
+@keyframes bbr-squash-w{0%,100%{transform:scale(1.04,.95)}50%{transform:scale(.97,1.04)}}
+@keyframes bbr-squash-r{0%,100%{transform:scale(1.07,.9)}50%{transform:scale(.95,1.07)}}
+@keyframes bbr-shadow{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.78)}}
+@keyframes bbr-wiggle-w{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes bbr-wiggle-r{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(4deg)}}
+@keyframes bbr-carry-w{0%,100%{transform:translateY(3px) rotate(-1.5deg)}50%{transform:translateY(-4px) rotate(1.5deg)}}
+@keyframes bbr-carry-r{0%,100%{transform:translateY(5px) rotate(-3deg)}50%{transform:translateY(-7px) rotate(3deg)}}
+@keyframes bbr-tray-w{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes bbr-tray-r{0%,100%{transform:rotate(-9deg) translateY(0)}50%{transform:rotate(5deg) translateY(-5px)}}
+@keyframes bbr-slosh-w{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes bbr-slosh-r{0%,100%{transform:rotate(-16deg) translateY(-3px)}50%{transform:rotate(11deg) translateY(3px)}}
+@keyframes bbr-tea-w{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-5deg)}}
+@keyframes bbr-tea-r{0%,100%{transform:rotate(12deg) scaleY(1.05)}50%{transform:rotate(-10deg) scaleY(.95)}}
+@keyframes bbr-stache-w{0%,100%{transform:rotate(-2deg) scaleY(1)}50%{transform:rotate(2deg) scaleY(.9)}}
+@keyframes bbr-stache-r{0%,100%{transform:rotate(-5deg) translateY(1px)}50%{transform:rotate(4deg) translateY(-3px) scaleX(1.05)}}
+@keyframes bbr-stache-joy{from{transform:rotate(-6deg) translateY(0)}to{transform:rotate(6deg) translateY(-3px)}}
+@keyframes bbr-blink{0%,91%,100%{transform:scaleY(1)}94%{transform:scaleY(.12)}}
+@keyframes bbr-pant{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.6)}}
+@keyframes bbr-hop{0%{transform:translateY(0)}35%{transform:translateY(-34px)}70%{transform:translateY(33px)}100%{transform:translateY(30px)}}
+@keyframes bbr-land{0%,30%{transform:scale(1)}20%{transform:scale(.92,1.1)}72%{transform:scale(1.12,.86)}86%{transform:scale(.97,1.04)}100%{transform:scale(1)}}
+@keyframes bbr-slosh-settle{0%{transform:rotate(-16deg)}30%{transform:rotate(12deg)}55%{transform:rotate(-6deg)}80%{transform:rotate(2deg)}100%{transform:rotate(0)}}
+@keyframes bbr-tray-settle{0%{transform:rotate(-9deg)}35%{transform:rotate(7deg)}60%{transform:rotate(-3deg)}100%{transform:rotate(0)}}
+@keyframes bbr-tea-settle{0%{transform:rotate(14deg)}30%{transform:rotate(-10deg)}55%{transform:rotate(5deg)}80%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
+@keyframes bbr-steam{0%{opacity:0;transform:translateY(3px) scaleX(.8)}40%{opacity:.8}100%{opacity:0;transform:translateY(-7px) scaleX(1.2)}}
+@keyframes bbr-dust{0%{opacity:.9;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(36px,-14px) scale(1.4)}}
+@keyframes bbr-drop{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(30px,26px)}}
+@keyframes bbr-speed{0%{opacity:.7;transform:translateX(0)}100%{opacity:0;transform:translateX(34px)}}
+@keyframes bbr-fling{0%{transform:translate(0,0)}100%{transform:translate(10px,-8px)}}
+@keyframes bbr-pop{0%{transform:scale(.2)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+
+button{font:600 15px/1 Figtree,system-ui,sans-serif;min-height:44px;padding:0 18px;border:3px solid #2b2240;border-radius:14px;cursor:pointer;color:#2b2240}
+button:focus-visible{outline:3px solid #5b3fc4;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 1120px; height: 720px; box-sizing: border-box; padding: 40px 48px; background: #fff8ef; color: #2b2240; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; align-items: flex-start; gap: 20px">
+<div style="flex: none; width: 64px; height: 80px; border: 3px solid #2b2240; border-radius: 10px; background: #fbf7ea; box-shadow: 3px 3px 0 #2b2240; display: flex; align-items: center; justify-content: center; font: 800 44px/1 'Baloo 2', sans-serif; color: #2563c9">B</div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 1">
+<h1 style="margin: 0; font: 800 40px/1.05 'Baloo 2', sans-serif">B · Bardak Bey koşuyor</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.5; max-width: 860px; color: #4a3f5e">Yeni bıyıklı Bardak Bey koşuyor (pala bıyık, kırmızı burun, eldivenler): spor ayakkabılı, dizleri bükülen bacaklar, başının üstünde üç bardaklı tepsi. Her adımda gövdesi yaylanır, bıyığı zıplar, içindeki çay dalgalanır, tepsi gecikmeli sallanır, göz kırpar. Son 1/3'te kaşları çatılır, solur ve koşar. Varışta zıplayıp tabağına oturur, göz kırpar ve "Buyrun!" der.</p>
+</div>
+</div>
+<div class="{{pace}}" style="flex: none; position: relative; height: 300px; border: 3px solid #2b2240; border-radius: 22px; background: #ffffff; box-shadow: 5px 5px 0 #2b2240; overflow: hidden">
+<div style="position: absolute; top: 18px; left: 50%; transform: translateX(-50%); display: flex; align-items: baseline; gap: 12px">
+<span style="font: 700 15px/1 Figtree, sans-serif; padding: 8px 12px; border-radius: 999px; border: 2px solid #2b2240; background: {{phaseBg}}">{{phase}}</span>
+<span style="font: 500 34px/1 'Martian Mono', monospace">{{secs}}<span style="font-size: 16px"> sn</span></span>
+</div>
+<div style="position: absolute; left: 7%; right: 3%; bottom: 46px; height: 14px; border: 3px solid #2b2240; border-radius: 999px; background: #fff8ef; overflow: hidden"><div class="bar-fill" style="height: 100%; width: {{fillW}}%; background: {{fillBg}}; border-radius: 999px"></div></div><svg style="position: absolute; left: 14px; bottom: 30px" width="58" height="70" viewBox="0 0 58 70" aria-hidden="true"><path d="M6 40h46" stroke="#2b2240" stroke-width="4" stroke-linecap="round"/><path d="M14 42l-4 26M44 42l4 26" stroke="#2b2240" stroke-width="4" stroke-linecap="round"/><ellipse cx="29" cy="37" rx="12" ry="3" fill="#fff" stroke="#d1252c" stroke-width="2"/><text x="29" y="62" text-anchor="middle" font-family="Figtree" font-weight="700" font-size="11" fill="#2b2240">Masa</text></svg><div class="runner" style="position: absolute; bottom: 52px; left: {{pos}}%; transform: translateX(-40%)"><svg class="bbr-fig" viewBox="-20 -60 260 330" width="170" height="216" aria-hidden="true">
+<defs><clipPath id="bbglass"><path d="M46 60H154C154 100 128 118 126 150C124 170 152 180 150 206C149 220 140 224 128 224H72C60 224 51 220 50 206C48 180 76 170 74 150C72 118 46 100 46 60Z"/></clipPath></defs>
+<ellipse class="bbr-shadow" cx="100" cy="266" rx="46" ry="6" fill="currentColor" opacity=".14"/>
+<g class="bbr-fx bbr-fx--run bbr-lines" stroke="currentColor" stroke-width="5" stroke-linecap="round"><path d="M182 80h34"/><path d="M190 130h40"/><path d="M182 180h26"/></g>
+<g class="bbr-fx bbr-fx--run bbr-dust" fill="#efe4d6" stroke="currentColor" stroke-width="3"><circle cx="160" cy="256" r="10"/><circle cx="182" cy="262" r="7"/><circle cx="176" cy="246" r="6"/></g>
+<g class="bbr-fx bbr-fx--stop bbr-saucer"><ellipse cx="100" cy="258" rx="90" ry="16" fill="#fff" stroke="currentColor" stroke-width="5"/><ellipse cx="100" cy="258" rx="68" ry="10" fill="none" stroke="#d1252c" stroke-width="7" stroke-dasharray="13 7"/><ellipse cx="100" cy="258" rx="80" ry="13" fill="none" stroke="#e0b13a" stroke-width="2.5" stroke-dasharray="2 6"/></g>
+<g class="bbr-lean"><g class="bbr-squash"><g class="bbr-bob">
+<g class="bbr-legs"><g class="bbr-thigh bbr-leg-b"><path class="bbr-limb bbr-limb--back" d="M114 218v20" stroke-width="9" stroke-linecap="round"/><g class="bbr-shin"><path class="bbr-limb bbr-limb--back" d="M114 238v17" stroke-width="8.5" stroke-linecap="round"/><path class="bbr-shoe" d="M96 263q0-10 12-10h10q5 0 5 7v3z" stroke-width="4" stroke-linejoin="round"/><path d="M96 263.3h27" stroke="#fff" stroke-width="3"/></g></g><g class="bbr-thigh bbr-leg-a"><path class="bbr-limb" d="M86 218v20" stroke-width="9" stroke-linecap="round"/><g class="bbr-shin"><path class="bbr-limb" d="M86 238v17" stroke-width="8.5" stroke-linecap="round"/><path class="bbr-shoe" d="M68 263q0-10 12-10h10q5 0 5 7v3z" stroke-width="4" stroke-linejoin="round"/><path d="M68 263.3h27" stroke="#fff" stroke-width="3"/></g></g></g>
+<g class="bbr-body">
+<path d="M46 60H154C154 100 128 118 126 150C124 170 152 180 150 206C149 220 140 224 128 224H72C60 224 51 220 50 206C48 180 76 170 74 150C72 118 46 100 46 60Z" fill="#fff" fill-opacity=".6"/>
+<g clip-path="url(#bbglass)"><g class="bbr-slosh"><rect x="10" y="100" width="180" height="140" fill="#c4541c"/><path d="M10 100q22-8 45 0t45 0t45 0t45 0" fill="#e07a4a"/></g></g>
+<path d="M46 60H154C154 100 128 118 126 150C124 170 152 180 150 206C149 220 140 224 128 224H72C60 224 51 220 50 206C48 180 76 170 74 150C72 118 46 100 46 60Z" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"/>
+<path d="M46 60H154" stroke="#e0b13a" stroke-width="7" stroke-linecap="round"/>
+<path d="M74 150q26 7 52 0" stroke="#e0b13a" stroke-width="4" fill="none" stroke-linecap="round"/>
+<path d="M58 74q-2 16 8 30" stroke="#fff" stroke-width="5" stroke-linecap="round" fill="none" opacity=".85"/>
+<circle cx="66" cy="114" r="9" fill="#ff8c78" opacity=".55"/><circle cx="134" cy="114" r="9" fill="#ff8c78" opacity=".55"/>
+<g class="bbr-calm" stroke="#2b2240" stroke-width="8" stroke-linecap="round" fill="none"><path d="M68 70q14-10 28-2"/><path d="M132 70q-14-10-28-2"/></g>
+<g class="bbr-fx bbr-fx--run" stroke="#2b2240" stroke-width="8" stroke-linecap="round" fill="none"><path d="M66 70l30 10"/><path d="M134 70l-30 10"/></g>
+<g class="bbr-eyes">
+<g class="bbr-eye bbr-eye--l"><ellipse cx="82" cy="92" rx="14" ry="16" fill="#fff" stroke="currentColor" stroke-width="4"/><g class="bbr-pupil"><circle cx="83" cy="95" r="7.5" fill="#2b2240"/><circle cx="86" cy="91" r="2.4" fill="#fff"/></g></g>
+<g class="bbr-eye bbr-eye--r"><ellipse cx="118" cy="92" rx="14" ry="16" fill="#fff" stroke="currentColor" stroke-width="4"/><g class="bbr-pupil"><circle cx="119" cy="95" r="7.5" fill="#2b2240"/><circle cx="122" cy="91" r="2.4" fill="#fff"/></g></g>
+</g>
+<path class="bbr-fx bbr-fx--stop" d="M70 96q12-16 24 0" stroke="currentColor" stroke-width="6" stroke-linecap="round" fill="none"/>
+<g class="bbr-smile"><path d="M86 135q14 18 28 0z" fill="#6b1d1d" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M88 136h24v4q-12 3-24 0z" fill="#fff"/></g>
+<ellipse class="bbr-fx bbr-fx--run bbr-pant" cx="100" cy="143" rx="8" ry="9" fill="#6b1d1d" stroke="currentColor" stroke-width="4"/>
+<g class="bbr-stache"><path d="M100 116C112 110 130 111 142 117C155 123 167 120 171 108C173 100 167 94 161 98C165 102 163 109 156 109C146 109 136 126 120 130C110 132 104 129 100 124Z" fill="#2b2240" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M100 116C112 110 130 111 142 117C155 123 167 120 171 108C173 100 167 94 161 98C165 102 163 109 156 109C146 109 136 126 120 130C110 132 104 129 100 124Z" transform="matrix(-1 0 0 1 200 0)" fill="#2b2240" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/><path d="M108 118q14-4 28 2M92 118q-14-4-28 2" stroke="#fff" stroke-opacity=".35" stroke-width="2.5" stroke-linecap="round" fill="none"/></g>
+<ellipse cx="100" cy="110" rx="12" ry="10" fill="#e4573d" stroke="currentColor" stroke-width="4"/><ellipse cx="96" cy="106" rx="3.5" ry="2.5" fill="#fff" opacity=".7"/>
+</g>
+<g class="bbr-carry">
+<g class="bbr-arm-l"><path d="M56 108q-30-22-22-82" stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="34" cy="22" r="11" fill="#fff" stroke="currentColor" stroke-width="4"/><path d="M29 20q4 3 0 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></g><g class="bbr-arm-r"><path d="M144 108q30-22 22-82" stroke="currentColor" stroke-width="7" stroke-linecap="round" fill="none"/><circle cx="166" cy="22" r="11" fill="#fff" stroke="currentColor" stroke-width="4"/><path d="M161 20q4 3 0 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" fill="none"/></g>
+<g class="bbr-tray">
+<g transform="translate(70 -14) scale(2.3)"><ellipse cx="0" cy="11.4" rx="5.6" ry="1.5" fill="#fff" stroke="#d1252c" stroke-width="1.3"/><g class="bbr-tea"><path d="M-2.6 2.6h5.2c-.6 1.4-1.4 1.9-1.4 3s1.7 2 1.9 5h-6.2c.2-3 1.9-3.9 1.9-5s-.8-1.6-1.4-3z" fill="#c4541c"/></g><path d="M-3.4 0h6.8c-.4 2.6-1.8 3.4-1.8 5.4s2 2.6 2 5.6h-7.2c0-3 2-3.6 2-5.6S-3 2.6-3.4 0z" fill="#fff" fill-opacity=".35" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><g class="bbr-steam" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1" stroke-linecap="round"><path d="M-1 -1.5q-1.6-2.2 0-4.4t0-4.4"/><path d="M1.4 -1.5q-1.6-2.2 0-4.4"/></g></g><g transform="translate(100 -14) scale(2.3)"><ellipse cx="0" cy="11.4" rx="5.6" ry="1.5" fill="#fff" stroke="#d1252c" stroke-width="1.3"/><g class="bbr-tea"><path d="M-2.6 2.6h5.2c-.6 1.4-1.4 1.9-1.4 3s1.7 2 1.9 5h-6.2c.2-3 1.9-3.9 1.9-5s-.8-1.6-1.4-3z" fill="#c4541c"/></g><path d="M-3.4 0h6.8c-.4 2.6-1.8 3.4-1.8 5.4s2 2.6 2 5.6h-7.2c0-3 2-3.6 2-5.6S-3 2.6-3.4 0z" fill="#fff" fill-opacity=".35" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><g class="bbr-steam" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1" stroke-linecap="round"><path d="M-1 -1.5q-1.6-2.2 0-4.4t0-4.4"/><path d="M1.4 -1.5q-1.6-2.2 0-4.4"/></g></g><g transform="translate(130 -14) scale(2.3)"><ellipse cx="0" cy="11.4" rx="5.6" ry="1.5" fill="#fff" stroke="#d1252c" stroke-width="1.3"/><g class="bbr-tea"><path d="M-2.6 2.6h5.2c-.6 1.4-1.4 1.9-1.4 3s1.7 2 1.9 5h-6.2c.2-3 1.9-3.9 1.9-5s-.8-1.6-1.4-3z" fill="#c4541c"/></g><path d="M-3.4 0h6.8c-.4 2.6-1.8 3.4-1.8 5.4s2 2.6 2 5.6h-7.2c0-3 2-3.6 2-5.6S-3 2.6-3.4 0z" fill="#fff" fill-opacity=".35" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><g class="bbr-steam" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1" stroke-linecap="round"><path d="M-1 -1.5q-1.6-2.2 0-4.4t0-4.4"/><path d="M1.4 -1.5q-1.6-2.2 0-4.4"/></g></g>
+<ellipse cx="100" cy="16" rx="66" ry="9" fill="#ece5d6" stroke="currentColor" stroke-width="5"/>
+<path d="M38 19q62 14 124 0" fill="none" stroke="#e0b13a" stroke-width="2.5"/>
+<g class="bbr-fx bbr-fx--run bbr-spill" fill="#c4541c"><circle cx="140" cy="-6" r="3.5"/><circle cx="112" cy="-16" r="2.6"/></g>
+</g>
+<circle cx="34" cy="22" r="11" fill="#fff" stroke="currentColor" stroke-width="4"/><circle cx="166" cy="22" r="11" fill="#fff" stroke="currentColor" stroke-width="4"/>
+</g>
+<g class="bbr-fx bbr-fx--run bbr-drops" fill="#8fd3ff" stroke="currentColor" stroke-width="3"><path d="M164 60q-8 11 0 16q8-5 0-16z"/><path d="M178 84q-6 9 0 13q6-4 0-13z"/></g>
+</g></g></g>
+<g class="bbr-fx bbr-fx--stop bbr-bubble"><rect x="150" y="-52" width="104" height="40" rx="20" fill="#ffc94d" stroke="#2b2240" stroke-width="4.5"/><path d="M164 -14l-10 16 22-14" fill="#ffc94d" stroke="#2b2240" stroke-width="4.5" stroke-linejoin="round"/><text x="202" y="-24" text-anchor="middle" font-size="22" font-weight="800" fill="#2b2240">Buyrun!</text></g>
+</svg></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<button type="button" onClick="{{ pickLive }}" style="background: {{liveBg}}">Canlı demo</button>
+<button type="button" onClick="{{ pickWalk }}" style="background: {{walkBg}}">Yürüyüş</button>
+<button type="button" onClick="{{ pickRun }}" style="background: {{runBg}}">Koşu (son 1/3)</button>
+<button type="button" onClick="{{ pickStop }}" style="background: {{stopBg}}">Varış</button>
+<span style="font-size: 15px; color: #4a3f5e; margin-left: 8px">Demo 15 sn'lik tur. Kalan süre 5 sn'ye (1/3) inince koşmaya başlar; 60 sn'lik turda son 20 sn.</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<div style="border: 2px solid #2b2240; border-radius: 14px; background: #ffffff; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px"><strong style="font: 800 18px/1.2 'Baloo 2', sans-serif">Yürüyüş</strong><span style="font-size: 14px; line-height: 1.45; color: #4a3f5e">Gülümseyen yüz, tepside üç bardak, içindeki çay hafifçe sallanır.</span></div>
+<div style="border: 2px solid #2b2240; border-radius: 14px; background: #ffffff; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px"><strong style="font: 800 18px/1.2 'Baloo 2', sans-serif">Koşu (son 1/3)</strong><span style="font-size: 14px; line-height: 1.45; color: #4a3f5e">Kaşlar çatılır, ağız açılır, çay dalgalanır, ter ve toz bulutları.</span></div>
+<div style="border: 2px solid #2b2240; border-radius: 14px; background: #ffffff; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px"><strong style="font: 800 18px/1.2 'Baloo 2', sans-serif">Varış</strong><span style="font-size: 14px; line-height: 1.45; color: #4a3f5e">Tavla tabağı gibi kırmızı çizgili tabağına zıplayıp oturur.</span></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1120,"height":720}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this.mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    this.tick = () => { const s = this.state || {}; if (s.pin) return; this.setState({ t: ((s.t || 0) + 0.1) % 17.5 }); };
+    this.sync = () => { clearInterval(this.iv); if (!(this.mq && this.mq.matches)) this.iv = setInterval(this.tick, 100); this.forceUpdate(); };
+    if (this.mq && this.mq.addEventListener) this.mq.addEventListener('change', this.sync);
+    this.sync();
+  }
+  componentWillUnmount() { clearInterval(this.iv); if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this.sync); }
+  renderVals() {
+    const s = this.state || {};
+    const T = 15, pin = s.pin || null;
+    const still = this.mq && this.mq.matches;
+    let left = pin === 'walk' ? 11 : pin === 'run' ? 3.2 : pin === 'stop' ? 0 : still ? 10 : Math.max(0, T - (s.t || 0));
+    const r = left / T;
+    const pace = left <= 0 ? 'stop' : r <= 1 / 3 ? 'run' : 'walk';
+    const on = (k) => (pin || 'live') === k ? '#ffc94d' : '#ffffff';
+    const pick = (k) => () => this.setState({ pin: k === 'live' ? null : k, t: k === 'live' ? 0 : s.t });
+    return {
+      pace,
+      pos: (9 + r * 86).toFixed(2),
+      fillW: (r * 100).toFixed(2),
+      fillBg: pace === 'walk' ? '#5ccfa8' : '#ff8c78',
+      secs: Math.ceil(left),
+      phase: pace === 'walk' ? 'Yürüyor' : pace === 'run' ? 'Koşuyor!' : 'Buyrun',
+      phaseBg: pace === 'walk' ? '#dff5ec' : pace === 'run' ? '#ffd9d2' : '#ffe9b0',
+      liveBg: on('live'), walkBg: on('walk'), runBg: on('run'), stopBg: on('stop'),
+      pickLive: pick('live'), pickWalk: pick('walk'), pickRun: pick('run'), pickStop: pick('stop')
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<title>A · Çaycı çırak</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Figtree:wght@400;600;700&family=Martian+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.fig{display:block;overflow:visible}.fig *{transform-box:view-box}
+.fx{opacity:0;transition:opacity .3s}.run .fx-run,.stop .fx-stop{opacity:1}
+.runner{transition:left .1s linear}.bar-fill{transition:width .1s linear,background .4s}
+.run .bar-fill{animation:pulse .5s ease-in-out infinite alternate}
+@keyframes pulse{from{filter:brightness(1)}to{filter:brightness(1.12)}}
+@keyframes pop{0%{transform:scale(.2)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+@keyframes steam{0%{opacity:0;transform:translateY(3px)}40%{opacity:.7}100%{opacity:0;transform:translateY(-6px)}}
+@keyframes dust{0%{opacity:.9;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(14px,-6px) scale(1.4)}}
+@keyframes drop{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(12px,10px)}}
+@keyframes speed{0%{transform:translateX(0);opacity:.7}100%{transform:translateX(14px);opacity:0}}
+.run .fx-dust circle{animation:dust .5s ease-out infinite}.run .fx-dust circle:nth-child(2){animation-delay:.17s}.run .fx-dust circle:nth-child(3){animation-delay:.34s}
+.run .fx-lines path{animation:speed .35s linear infinite}.run .fx-lines path:nth-child(2){animation-delay:.12s}.run .fx-lines path:nth-child(3){animation-delay:.24s}
+.run .spill circle{animation:drop .45s ease-in infinite}.run .spill circle:nth-child(2){animation-delay:.2s}
+.steam path{animation:steam 1.8s ease-in-out infinite}.steam path:nth-child(2){animation-delay:.9s}
+.stop .bubble{animation:pop .45s cubic-bezier(.3,1.6,.5,1) both;transform-origin:45px -8px}
+
+.cy-fig{display:block;overflow:visible}
+.cy-fig *{transform-box:view-box}
+.cy-cloth{stroke:var(--cy-cloth,#2b2240)}.cy-cloth--back{stroke:var(--cy-cloth-back,#4d4263)}.cy-vest{fill:var(--cy-cloth,#2b2240)}
+.cy-bubble text{font-family:var(--cy-font,'Baloo 2',system-ui,sans-serif)}
+.cy-thigh{transform-origin:58px 61px}.cy-shin{transform-origin:58px 75px}
+.cy-arm{transform-origin:64px 38px}.cy-fore{transform-origin:67px 46.5px}
+.cy-head{transform-origin:56px 33px}.cy-cap{transform-origin:60px 18px}
+.cy-tray{transform-origin:38.5px 44.5px}.cy-front{transform-origin:51px 37.5px}
+.cy-lean,.cy-squash,.cy-bob{transform-origin:58px 94px}.cy-shadow{transform-origin:58px 95.5px}
+.cy-eye{transform-origin:51.3px 21.5px}
+.cy-tea,.cy-steam{transform-box:fill-box;transform-origin:50% 100%}
+.cy-dust circle{transform-box:fill-box;transform-origin:center}
+.cy-lean{transition:transform .4s cubic-bezier(.3,1.4,.5,1)}
+.cy-fx{opacity:0;transition:opacity .25s}
+.run .cy-fx--run,.stop .cy-fx--stop{opacity:1}
+.run .cy-smile,.stop .cy-eye{opacity:0}
+.cy-steam path{animation:cy-steam 1.8s ease-in-out infinite}.cy-steam path:nth-child(2){animation-delay:.9s}
+.run .cy-steam{opacity:0}
+
+.walk .cy-leg-a{animation:cy-thigh-w .8s linear infinite}
+.walk .cy-leg-b{animation:cy-thigh-w .8s linear infinite -.4s}
+.walk .cy-leg-a .cy-shin{animation:cy-shin-w .8s linear infinite}
+.walk .cy-leg-b .cy-shin{animation:cy-shin-w .8s linear infinite -.4s}
+.walk .cy-bob{animation:cy-bob-w .4s ease-in-out infinite}
+.walk .cy-squash{animation:cy-squash-w .4s ease-in-out infinite}
+.walk .cy-shadow{animation:cy-shadow .4s ease-in-out infinite}
+.walk .cy-arm{animation:cy-arm-w .8s ease-in-out infinite -.4s}
+.walk .cy-fore{animation:cy-fore-w .8s ease-in-out infinite -.5s}
+.walk .cy-head{animation:cy-head-w .4s ease-in-out infinite -.08s}
+.walk .cy-cap{animation:cy-cap-w .4s ease-in-out infinite -.14s}
+.walk .cy-front{animation:cy-front-w .4s ease-in-out infinite -.05s}
+.walk .cy-tray{animation:cy-tray-w 1.6s ease-in-out infinite}
+.walk .cy-tea{animation:cy-tea-w 1.6s ease-in-out infinite -.3s}
+.walk .cy-eye{animation:cy-blink 3.2s ease-in-out infinite}
+
+.run .cy-lean{transform:rotate(-12deg)}
+.run .cy-leg-a{animation:cy-thigh-r .4s linear infinite}
+.run .cy-leg-b{animation:cy-thigh-r .4s linear infinite -.2s}
+.run .cy-leg-a .cy-shin{animation:cy-shin-r .4s linear infinite}
+.run .cy-leg-b .cy-shin{animation:cy-shin-r .4s linear infinite -.2s}
+.run .cy-bob{animation:cy-bob-r .2s ease-in-out infinite}
+.run .cy-squash{animation:cy-squash-r .2s ease-in-out infinite}
+.run .cy-shadow{animation:cy-shadow .2s ease-in-out infinite}
+.run .cy-arm{animation:cy-arm-r .4s ease-in-out infinite -.2s}
+.run .cy-fore{transform:rotate(-70deg)}
+.run .cy-head{animation:cy-head-r .2s ease-in-out infinite -.04s}
+.run .cy-cap{animation:cy-cap-r .2s ease-in-out infinite -.07s}
+.run .cy-front{animation:cy-front-r .2s ease-in-out infinite -.03s}
+.run .cy-tray{animation:cy-tray-r .4s ease-in-out infinite}
+.run .cy-tea{animation:cy-tea-r .4s ease-in-out infinite -.1s}
+.run .cy-dust circle{animation:cy-dust .5s ease-out infinite}.run .cy-dust circle:nth-child(2){animation-delay:.17s}.run .cy-dust circle:nth-child(3){animation-delay:.34s}
+.run .cy-lines path{animation:cy-speed .35s linear infinite}.run .cy-lines path:nth-child(2){animation-delay:.12s}.run .cy-lines path:nth-child(3){animation-delay:.24s}
+.run .cy-spill circle{animation:cy-drop .45s ease-in infinite}.run .cy-spill circle:nth-child(2){animation-delay:.2s}
+.run .cy-sweat{animation:cy-sweat .4s ease-out infinite}
+
+.stop .cy-squash{animation:cy-land .9s cubic-bezier(.3,.9,.4,1) 1}
+.stop .cy-head{animation:cy-nod .9s ease-out .1s 1}
+.stop .cy-cap{animation:cy-capflip .9s ease-out .15s 1}
+.stop .cy-tray{animation:cy-settle 1.2s ease-out 1}
+.stop .cy-tea{animation:cy-tea-settle 1.4s ease-out 1}
+.stop .cy-arm{animation:cy-wave 1.2s ease-in-out .3s 1}
+.stop .cy-bubble{transform-origin:45px -8px;animation:cy-pop .5s cubic-bezier(.3,1.6,.5,1) .15s both}
+
+@keyframes cy-thigh-w{0%{transform:rotate(22deg)}25%{transform:rotate(2deg)}50%{transform:rotate(-20deg)}65%{transform:rotate(-12deg)}82%{transform:rotate(14deg)}100%{transform:rotate(22deg)}}
+@keyframes cy-shin-w{0%{transform:rotate(0)}25%{transform:rotate(-4deg)}50%{transform:rotate(-6deg)}65%{transform:rotate(-48deg)}82%{transform:rotate(-26deg)}100%{transform:rotate(0)}}
+@keyframes cy-thigh-r{0%{transform:rotate(36deg)}25%{transform:rotate(4deg)}45%{transform:rotate(-34deg)}65%{transform:rotate(-20deg)}82%{transform:rotate(30deg)}100%{transform:rotate(36deg)}}
+@keyframes cy-shin-r{0%{transform:rotate(-8deg)}25%{transform:rotate(-12deg)}45%{transform:rotate(-20deg)}65%{transform:rotate(-100deg)}82%{transform:rotate(-60deg)}100%{transform:rotate(-8deg)}}
+@keyframes cy-bob-w{0%,100%{transform:translateY(1px)}50%{transform:translateY(-2.4px)}}
+@keyframes cy-bob-r{0%,100%{transform:translateY(1.5px)}50%{transform:translateY(-5px)}}
+@keyframes cy-squash-w{0%,100%{transform:scale(1.025,.965)}50%{transform:scale(.985,1.025)}}
+@keyframes cy-squash-r{0%,100%{transform:scale(1.05,.93)}50%{transform:scale(.97,1.05)}}
+@keyframes cy-shadow{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.8)}}
+@keyframes cy-arm-w{0%,100%{transform:rotate(-28deg)}50%{transform:rotate(26deg)}}
+@keyframes cy-fore-w{0%,100%{transform:rotate(-30deg)}50%{transform:rotate(-4deg)}}
+@keyframes cy-arm-r{0%,100%{transform:rotate(-70deg)}50%{transform:rotate(45deg)}}
+@keyframes cy-head-w{0%,100%{transform:rotate(-2.5deg)}50%{transform:rotate(2.5deg) translateY(-.6px)}}
+@keyframes cy-head-r{0%,100%{transform:rotate(-5deg) translateY(.8px)}50%{transform:rotate(3deg) translateY(-1px)}}
+@keyframes cy-cap-w{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-1.2px) rotate(-3deg)}}
+@keyframes cy-cap-r{0%,100%{transform:translateY(0) rotate(2deg)}50%{transform:translateY(-2.6px) rotate(-8deg)}}
+@keyframes cy-front-w{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(3deg)}}
+@keyframes cy-front-r{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+@keyframes cy-tray-w{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(5deg)}}
+@keyframes cy-tray-r{0%,100%{transform:rotate(-16deg)}50%{transform:rotate(1deg)}}
+@keyframes cy-tea-w{0%,100%{transform:rotate(5deg)}50%{transform:rotate(-5deg)}}
+@keyframes cy-tea-r{0%,100%{transform:rotate(12deg) scaleY(1.04)}50%{transform:rotate(-10deg) scaleY(.96)}}
+@keyframes cy-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes cy-land{0%{transform:scale(1)}15%{transform:scale(1.08,.88)}40%{transform:translateY(-7px) scale(.94,1.08)}65%{transform:scale(1.06,.92)}82%{transform:scale(.98,1.02)}100%{transform:scale(1)}}
+@keyframes cy-nod{0%,100%{transform:rotate(0)}40%{transform:rotate(-8deg)}70%{transform:rotate(3deg)}}
+@keyframes cy-capflip{0%,100%{transform:translateY(0) rotate(0)}35%{transform:translateY(-6px) rotate(-14deg)}65%{transform:translateY(0) rotate(4deg)}}
+@keyframes cy-settle{0%{transform:rotate(-16deg)}30%{transform:rotate(9deg)}55%{transform:rotate(-4deg)}80%{transform:rotate(1.5deg)}100%{transform:rotate(0)}}
+@keyframes cy-tea-settle{0%{transform:rotate(14deg)}30%{transform:rotate(-10deg)}55%{transform:rotate(5deg)}80%{transform:rotate(-2deg)}100%{transform:rotate(0)}}
+@keyframes cy-wave{0%,100%{transform:rotate(0)}25%{transform:rotate(-150deg)}45%{transform:rotate(-125deg)}65%{transform:rotate(-150deg)}85%{transform:rotate(-20deg)}}
+@keyframes cy-steam{0%{opacity:0;transform:translateY(3px) scaleX(.8)}40%{opacity:.8}100%{opacity:0;transform:translateY(-7px) scaleX(1.2)}}
+@keyframes cy-dust{0%{opacity:.9;transform:translate(0,0) scale(.6)}100%{opacity:0;transform:translate(14px,-6px) scale(1.4)}}
+@keyframes cy-drop{0%{opacity:1;transform:translate(0,0)}100%{opacity:0;transform:translate(12px,10px)}}
+@keyframes cy-speed{0%{opacity:.7;transform:translateX(0)}100%{opacity:0;transform:translateX(14px)}}
+@keyframes cy-sweat{0%{transform:translate(0,0)}100%{transform:translate(3px,-2px)}}
+@keyframes cy-pop{0%{transform:scale(.2)}70%{transform:scale(1.15)}100%{transform:scale(1)}}
+
+button{font:600 15px/1 Figtree,system-ui,sans-serif;min-height:44px;padding:0 18px;border:3px solid #2b2240;border-radius:14px;cursor:pointer;color:#2b2240}
+button:focus-visible{outline:3px solid #5b3fc4;outline-offset:2px}
+@media (prefers-reduced-motion: reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</helmet>
+<div style="width: 1120px; height: 720px; box-sizing: border-box; padding: 40px 48px; background: #fff8ef; color: #2b2240; font-family: Figtree, system-ui, sans-serif; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; align-items: flex-start; gap: 20px">
+<div style="flex: none; width: 64px; height: 80px; border: 3px solid #2b2240; border-radius: 10px; background: #fbf7ea; box-shadow: 3px 3px 0 #2b2240; display: flex; align-items: center; justify-content: center; font: 800 44px/1 'Baloo 2', sans-serif; color: #d1352b">A</div>
+<div style="display: flex; flex-direction: column; gap: 6px; flex: 1">
+<h1 style="margin: 0; font: 800 40px/1.05 'Baloo 2', sans-serif">A · Çaycı çırak</h1>
+<p style="margin: 0; font-size: 17px; line-height: 1.5; max-width: 860px; color: #4a3f5e">Bugünkü çaycı daha detaylı ve artık esnek: dizleri bükülür, her adımda gövdesi yaylanır, başı ve kasketi gecikmeli sallanır, bardaklardaki çay çalkalanır, ara ara göz kırpar. Son 1/3'te öne eğilip koşar; varışta zıplayıp el sallar ve "Çaylar geldi!" der.</p>
+</div>
+</div>
+<div class="{{pace}}" style="flex: none; position: relative; height: 300px; border: 3px solid #2b2240; border-radius: 22px; background: #ffffff; box-shadow: 5px 5px 0 #2b2240; overflow: hidden">
+<div style="position: absolute; top: 18px; left: 50%; transform: translateX(-50%); display: flex; align-items: baseline; gap: 12px">
+<span style="font: 700 15px/1 Figtree, sans-serif; padding: 8px 12px; border-radius: 999px; border: 2px solid #2b2240; background: {{phaseBg}}">{{phase}}</span>
+<span style="font: 500 34px/1 'Martian Mono', monospace">{{secs}}<span style="font-size: 16px"> sn</span></span>
+</div>
+<div style="position: absolute; left: 7%; right: 3%; bottom: 46px; height: 14px; border: 3px solid #2b2240; border-radius: 999px; background: #fff8ef; overflow: hidden"><div class="bar-fill" style="height: 100%; width: {{fillW}}%; background: {{fillBg}}; border-radius: 999px"></div></div><svg style="position: absolute; left: 14px; bottom: 30px" width="58" height="70" viewBox="0 0 58 70" aria-hidden="true"><path d="M6 40h46" stroke="#2b2240" stroke-width="4" stroke-linecap="round"/><path d="M14 42l-4 26M44 42l4 26" stroke="#2b2240" stroke-width="4" stroke-linecap="round"/><ellipse cx="29" cy="37" rx="12" ry="3" fill="#fff" stroke="#d1252c" stroke-width="2"/><text x="29" y="62" text-anchor="middle" font-family="Figtree" font-weight="700" font-size="11" fill="#2b2240">Masa</text></svg><div class="runner" style="position: absolute; bottom: 52px; left: {{pos}}%; transform: translateX(-40%)"><svg class="cy-fig" viewBox="0 0 120 100" width="216" height="180" aria-hidden="true">
+<ellipse class="cy-shadow" cx="58" cy="95.5" rx="17" ry="2.6" fill="currentColor" opacity=".14"/>
+<g class="cy-fx cy-fx--run cy-lines" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M86 30h14"/><path d="M90 46h18"/><path d="M86 62h11"/></g>
+<g class="cy-fx cy-fx--run cy-dust" fill="#efe4d6" stroke="currentColor" stroke-width="1.4"><circle cx="74" cy="91" r="4"/><circle cx="82" cy="93" r="3"/><circle cx="79" cy="88" r="2.4"/></g>
+<g class="cy-lean"><g class="cy-squash"><g class="cy-bob">
+<g class="cy-thigh cy-leg-b"><path class="cy-cloth cy-cloth--back" d="M60 61v14" stroke-width="6.4" stroke-linecap="round"/><g class="cy-shin"><path class="cy-cloth cy-cloth--back" d="M60 75v15" stroke-width="5.6" stroke-linecap="round"/><path class="cy-cloth cy-cloth--back" d="M53.5 92.2h8" stroke-width="5" stroke-linecap="round"/></g></g>
+<g class="cy-arm"><path d="M64 38l3 8.5" stroke="currentColor" stroke-width="7.5" stroke-linecap="round"/><path d="M64 38l3 8.5" stroke="#fff" stroke-width="4" stroke-linecap="round"/><g class="cy-fore"><path d="M67 46.5l1.5 7.5" stroke="currentColor" stroke-width="7" stroke-linecap="round"/><path d="M67 46.5l1.5 7.5" stroke="#fff" stroke-width="3.6" stroke-linecap="round"/><circle cx="68.8" cy="55" r="3" fill="#f2c19a" stroke="currentColor" stroke-width="1.5"/></g></g>
+<g class="cy-torso">
+<path d="M48.5 35.5q9.5-5 19 0l2 26h-23z" fill="#fff" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+<path class="cy-vest" d="M48.5 35.5q3.5-2.2 7-2.8l.6 28.8h-9.6z"/><path class="cy-vest" d="M67.5 35.5q-3.5-2.2-7-2.8l-.6 28.8h9.6z"/>
+<circle cx="58" cy="42" r=".9" fill="currentColor"/><circle cx="58" cy="48" r=".9" fill="currentColor"/>
+<path d="M53.5 33.5l4.5 3 4.5-3" fill="none" stroke="#d1252c" stroke-width="2" stroke-linejoin="round"/>
+</g>
+<g class="cy-thigh cy-leg-a"><path class="cy-cloth" d="M56 61v14" stroke-width="6.4" stroke-linecap="round"/><g class="cy-shin"><path class="cy-cloth" d="M56 75v15" stroke-width="5.6" stroke-linecap="round"/><path class="cy-cloth" d="M49.5 92.2h8" stroke-width="5" stroke-linecap="round"/></g></g>
+<path class="cy-cloth" d="M46 59.5h24" stroke-width="5" stroke-linecap="round"/>
+<g class="cy-head">
+<path d="M55 30v4" stroke="#f2c19a" stroke-width="5"/>
+<circle cx="57" cy="22" r="10" fill="#f2c19a" stroke="currentColor" stroke-width="2.5"/>
+<path d="M63 25q3 3 2 6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+<circle cx="61.5" cy="23.5" r="2.1" fill="#f2c19a" stroke="currentColor" stroke-width="1.4"/>
+<ellipse class="cy-eye" cx="51.3" cy="21.5" rx="1.5" ry="1.6" fill="currentColor"/>
+<path class="cy-fx cy-fx--stop" d="M49.6 21.6q1.7-1.6 3.4 0" stroke="currentColor" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+<path class="cy-fx cy-fx--run" d="M48.6 17.6l5 1.2" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+<circle cx="52" cy="26.4" r="2.1" fill="#ff8c78" opacity=".55"/>
+<path class="cy-smile" d="M48 27.6q2.2 1.8 4.3.2" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+<ellipse class="cy-fx cy-fx--run" cx="50" cy="28.2" rx="1.7" ry="1.4" fill="currentColor"/>
+<g class="cy-cap"><path d="M46.8 19.2q1.2-9.4 10.6-9.6q9.8 0 9.6 8.8z" fill="#6b6180" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M39.8 19.6q5.2-2.2 11-1" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M52 12.5q5-1.4 10 0" stroke="#fff" stroke-opacity=".4" stroke-width="1.2" fill="none"/></g>
+<g class="cy-fx cy-fx--run cy-sweat" fill="#9fd8ff" stroke="currentColor" stroke-width="1"><path d="M70 11q2.4 3.4 0 5.2q-2.4-1.8 0-5.2z"/><path d="M73.5 18q1.8 2.6 0 4q-1.8-1.4 0-4z"/></g>
+</g>
+<g class="cy-front"><path d="M51 37.5l-12 7" stroke="currentColor" stroke-width="7.5" stroke-linecap="round"/><path d="M51 37.5l-12 7" stroke="#fff" stroke-width="4" stroke-linecap="round"/>
+<g class="cy-tray">
+<path d="M24 65.5L38.5 44.5L53 65.5" fill="none" stroke="#a89c86" stroke-width="2" stroke-linejoin="round"/>
+<path d="M38.5 44.5V65" stroke="#a89c86" stroke-width="1.6"/>
+<g transform="translate(31 53.6)"><ellipse cx="0" cy="11.4" rx="5.6" ry="1.5" fill="#fff" stroke="#d1252c" stroke-width="1.3"/><g class="cy-tea"><path d="M-2.6 2.6h5.2c-.6 1.4-1.4 1.9-1.4 3s1.7 2 1.9 5h-6.2c.2-3 1.9-3.9 1.9-5s-.8-1.6-1.4-3z" fill="#c4541c"/></g><path d="M-3.4 0h6.8c-.4 2.6-1.8 3.4-1.8 5.4s2 2.6 2 5.6h-7.2c0-3 2-3.6 2-5.6S-3 2.6-3.4 0z" fill="#fff" fill-opacity=".35" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><g class="cy-steam" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1" stroke-linecap="round"><path d="M-1 -1.5q-1.6-2.2 0-4.4t0-4.4"/><path d="M1.4 -1.5q-1.6-2.2 0-4.4"/></g></g><g transform="translate(46 53.6)"><ellipse cx="0" cy="11.4" rx="5.6" ry="1.5" fill="#fff" stroke="#d1252c" stroke-width="1.3"/><g class="cy-tea"><path d="M-2.6 2.6h5.2c-.6 1.4-1.4 1.9-1.4 3s1.7 2 1.9 5h-6.2c.2-3 1.9-3.9 1.9-5s-.8-1.6-1.4-3z" fill="#c4541c"/></g><path d="M-3.4 0h6.8c-.4 2.6-1.8 3.4-1.8 5.4s2 2.6 2 5.6h-7.2c0-3 2-3.6 2-5.6S-3 2.6-3.4 0z" fill="#fff" fill-opacity=".35" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/><g class="cy-steam" fill="none" stroke="currentColor" stroke-opacity=".55" stroke-width="1" stroke-linecap="round"><path d="M-1 -1.5q-1.6-2.2 0-4.4t0-4.4"/><path d="M1.4 -1.5q-1.6-2.2 0-4.4"/></g></g>
+<ellipse cx="38.5" cy="66" rx="16" ry="3.4" fill="#ece5d6" stroke="currentColor" stroke-width="2"/>
+<path d="M24.5 66.5q14 4 28 0" fill="none" stroke="#c9a227" stroke-width="1"/>
+<circle cx="38.5" cy="44.5" r="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+<g class="cy-fx cy-fx--run cy-spill" fill="#c4541c"><circle cx="50" cy="54" r="1.3"/><circle cx="35" cy="54" r="1.1"/></g>
+</g>
+<circle cx="38.6" cy="44.6" r="3.4" fill="#f2c19a" stroke="currentColor" stroke-width="1.5"/></g>
+</g></g></g>
+<g class="cy-fx cy-fx--stop cy-bubble"><rect x="14" y="-16" width="62" height="17" rx="8.5" fill="#ffc94d" stroke="#2b2240" stroke-width="2"/><path d="M44 1l3 5 2-5" fill="#ffc94d" stroke="#2b2240" stroke-width="2" stroke-linejoin="round"/><text x="45" y="-4.4" text-anchor="middle" font-size="9.5" font-weight="800" fill="#2b2240">Çaylar geldi!</text></g>
+</svg></div>
+</div>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px">
+<button type="button" onClick="{{ pickLive }}" style="background: {{liveBg}}">Canlı demo</button>
+<button type="button" onClick="{{ pickWalk }}" style="background: {{walkBg}}">Yürüyüş</button>
+<button type="button" onClick="{{ pickRun }}" style="background: {{runBg}}">Koşu (son 1/3)</button>
+<button type="button" onClick="{{ pickStop }}" style="background: {{stopBg}}">Varış</button>
+<span style="font-size: 15px; color: #4a3f5e; margin-left: 8px">Demo 15 sn'lik tur. Kalan süre 5 sn'ye (1/3) inince koşmaya başlar; 60 sn'lik turda son 20 sn.</span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<div style="border: 2px solid #2b2240; border-radius: 14px; background: #ffffff; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px"><strong style="font: 800 18px/1.2 'Baloo 2', sans-serif">Yürüyüş</strong><span style="font-size: 14px; line-height: 1.45; color: #4a3f5e">Diz bükülen adımlar, gövde yaylanması, dirsekli kol, sarkaç tepsi, çalkalanan çay, göz kırpma.</span></div>
+<div style="border: 2px solid #2b2240; border-radius: 14px; background: #ffffff; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px"><strong style="font: 800 18px/1.2 'Baloo 2', sans-serif">Koşu (son 1/3)</strong><span style="font-size: 14px; line-height: 1.45; color: #4a3f5e">Öne eğilir, adımlar iki kat hızlanır, ter damlar, buhar geriye yatar, çay sıçrar.</span></div>
+<div style="border: 2px solid #2b2240; border-radius: 14px; background: #ffffff; padding: 12px 14px; display: flex; flex-direction: column; gap: 4px"><strong style="font: 800 18px/1.2 'Baloo 2', sans-serif">Varış</strong><span style="font-size: 14px; line-height: 1.45; color: #4a3f5e">Çömelip zıplar, kasketi uçar, el sallar; tepsi ve çay sallanıp durulur, sarı balon.</span></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1120,"height":720}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this.mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : null;
+    this.tick = () => { const s = this.state || {}; if (s.pin) return; this.setState({ t: ((s.t || 0) + 0.1) % 17.5 }); };
+    this.sync = () => { clearInterval(this.iv); if (!(this.mq && this.mq.matches)) this.iv = setInterval(this.tick, 100); this.forceUpdate(); };
+    if (this.mq && this.mq.addEventListener) this.mq.addEventListener('change', this.sync);
+    this.sync();
+  }
+  componentWillUnmount() { clearInterval(this.iv); if (this.mq && this.mq.removeEventListener) this.mq.removeEventListener('change', this.sync); }
+  renderVals() {
+    const s = this.state || {};
+    const T = 15, pin = s.pin || null;
+    const still = this.mq && this.mq.matches;
+    let left = pin === 'walk' ? 11 : pin === 'run' ? 3.2 : pin === 'stop' ? 0 : still ? 10 : Math.max(0, T - (s.t || 0));
+    const r = left / T;
+    const pace = left <= 0 ? 'stop' : r <= 1 / 3 ? 'run' : 'walk';
+    const on = (k) => (pin || 'live') === k ? '#ffc94d' : '#ffffff';
+    const pick = (k) => () => this.setState({ pin: k === 'live' ? null : k, t: k === 'live' ? 0 : s.t });
+    return {
+      pace,
+      pos: (9 + r * 86).toFixed(2),
+      fillW: (r * 100).toFixed(2),
+      fillBg: pace === 'walk' ? '#5ccfa8' : '#ff8c78',
+      secs: Math.ceil(left),
+      phase: pace === 'walk' ? 'Yürüyor' : pace === 'run' ? 'Koşuyor!' : 'Çaylar geldi',
+      phaseBg: pace === 'walk' ? '#dff5ec' : pace === 'run' ? '#ffd9d2' : '#ffe9b0',
+      liveBg: on('live'), walkBg: on('walk'), runBg: on('run'), stopBg: on('stop'),
+      pickLive: pick('live'), pickWalk: pick('walk'), pickRun: pick('run'), pickStop: pick('stop')
+    };
+  }
+}
+</script>
+</body>
+</html>
