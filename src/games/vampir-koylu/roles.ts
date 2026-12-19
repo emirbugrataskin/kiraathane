@@ -41,7 +41,8 @@ export const ROLES: Record<Role, RoleInfo> = {
     name: 'Vampir',
     team: 'vampir',
     motto: 'Geceleri acıkırsın.',
-    about: 'Her gece diğer vampirlerle birlikte bir kurban seçersin. Gündüz masum bir köylü gibi davran: sayınız köylülere yetişirse köy sizindir.',
+    about:
+      'Her gece diğer vampirlerle birlikte bir kurban seçersin. Gündüz masum bir köylü gibi davran: sayınız köylülere yetişirse köy sizindir. Köyün tek vampiriysen Gözcü sana baktığı sabah ensende bir bakış hissedersin.',
     nightTitle: 'Bu gece kimi ısırıyorsunuz?',
     nightHint: 'Diğer vampirlerin seçimi anında görünür. Anlaşamazsanız kurbanı kura belirler.',
     nightVerb: 'Kurbanı kilitle',
@@ -59,7 +60,8 @@ export const ROLES: Record<Role, RoleInfo> = {
     name: 'Gözcü',
     team: 'koy',
     motto: 'Karanlıkta herkesten iyi görürsün.',
-    about: 'Her gece bir kişiyi gözetlersin; sabah onun vampir olup olmadığını öğrenirsin. Bildiğini köye inandırmak sana kalmış.',
+    about:
+      'Her gece bir kişiyi gözetlersin; sabah onun vampir olup olmadığını öğrenirsin. Bildiğini köye inandırmak sana kalmış. Köyde tek vampir varsa ilk gece uyursun, gözetlediğin vampir de bunu hisseder.',
     nightTitle: 'Bu gece kimi gözetliyorsun?',
     nightHint: 'Sabah olunca onun vampir olup olmadığını sadece sen öğrenirsin.',
     nightVerb: 'Gözetlemeyi kilitle',
