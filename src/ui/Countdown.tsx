@@ -46,16 +46,18 @@ export function TimeBar({ startedAt, deadline, clock }: { startedAt: number; dea
   );
 }
 
-/** Bardak Bey's tulip-glass outline (same shape as `BardakBey`), drawn at 2.2× round his body. */
-const GLASS =
-  'M9 13h14c0 5-3 6.5-3 10.8 0 3.7 3.2 5 3.2 9a2.7 2.7 0 0 1-2.7 2.7h-9A2.7 2.7 0 0 1 8.8 32.8c0-4 3.2-5.3 3.2-9C12 19.5 9 18 9 13z';
+/** Bardak Bey's glass and handlebar moustache, the same shapes as the mascot in `BardakBey`. */
+const BODY =
+  'M46 60H154C154 100 128 118 126 150C124 170 152 180 150 206C149 220 140 224 128 224H72C60 224 51 220 50 206C48 180 76 170 74 150C72 118 46 100 46 60Z';
+const STACHE =
+  'M100 116C112 110 130 111 142 117C155 123 167 120 171 108C173 100 167 94 161 98C165 102 163 109 156 109C146 109 136 126 120 130C110 132 104 129 100 124Z';
 
-/** One small ince belli glass on its saucer, on the tray he carries; the tea sloshes as he moves. */
-function Glass({ x, y }: { x: number; y: number }) {
+/** One ince belli glass on its saucer, on the tray he carries; the tea sloshes as he moves. */
+function Glass({ x }: { x: number }) {
   return (
-    <g transform={`translate(${x} ${y}) scale(.78)`}>
+    <g transform={`translate(${x} -14) scale(2.3)`}>
       <ellipse cx="0" cy="11.4" rx="5.6" ry="1.5" fill="#fff" stroke="#d1252c" strokeWidth="1.3" />
-      <g className="bb-tea">
+      <g className="bbr-tea">
         <path
           d="M-2.6 2.6h5.2c-.6 1.4-1.4 1.9-1.4 3s1.7 2 1.9 5h-6.2c.2-3 1.9-3.9 1.9-5s-.8-1.6-1.4-3z"
           fill="#c4541c"
@@ -66,11 +68,11 @@ function Glass({ x, y }: { x: number; y: number }) {
         fill="#fff"
         fillOpacity=".35"
         stroke="currentColor"
-        strokeWidth="1.2"
+        strokeWidth="1.4"
         strokeLinejoin="round"
       />
       <g
-        className="bb-steam"
+        className="bbr-steam"
         fill="none"
         stroke="currentColor"
         strokeOpacity=".55"
@@ -85,169 +87,228 @@ function Glass({ x, y }: { x: number; y: number }) {
 }
 
 /**
- * Bardak Bey running with a tray of three glasses over his head. A small rig: thighs and shins bend
- * at the knee, the body squashes on each step and the tea inside him sloshes, the tray follows a beat
- * late. The CSS in index.css (`.bb-*`) drives it per pace.
+ * Bardak Bey (pala bıyık, kırmızı burun, white gloves) running with a tray of three glasses over his
+ * head. A small rig: thighs and shins bend at the knee, the body squashes on each step and the tea
+ * inside him sloshes, his moustache bounces, the tray follows a beat late. The CSS in index.css
+ * (`.bbr-*`) drives it per pace.
  */
 function BardakBeyRunner() {
-  const clip = `bb-glass-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
+  const clip = `bbr-glass-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   return (
-    <svg className="bb-fig" viewBox="0 0 120 100" width="86" height="72">
+    <svg className="bbr-fig" viewBox="-20 -60 260 330" width="68" height="86">
       <defs>
         <clipPath id={clip}>
-          <path transform="translate(22.8 -1) scale(2.2)" d={GLASS} />
+          <path d={BODY} />
         </clipPath>
       </defs>
-      <ellipse className="bb-shadow" cx="58" cy="95.5" rx="17" ry="2.6" fill="currentColor" opacity=".14" />
-      <g className="bb-fx bb-fx--run bb-lines" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
-        <path d="M86 34h14" />
-        <path d="M90 50h18" />
-        <path d="M86 66h11" />
+      <ellipse className="bbr-shadow" cx="100" cy="266" rx="46" ry="6" fill="currentColor" opacity=".14" />
+      <g className="bbr-fx bbr-fx--run bbr-lines" stroke="currentColor" strokeWidth="5" strokeLinecap="round">
+        <path d="M182 80h34" />
+        <path d="M190 130h40" />
+        <path d="M182 180h26" />
       </g>
-      <g className="bb-fx bb-fx--run bb-dust" fill="#efe4d6" stroke="currentColor" strokeWidth="1.4">
-        <circle cx="74" cy="91" r="4" />
-        <circle cx="82" cy="93" r="3" />
-        <circle cx="79" cy="88" r="2.4" />
+      <g className="bbr-fx bbr-fx--run bbr-dust" fill="#efe4d6" stroke="currentColor" strokeWidth="3">
+        <circle cx="160" cy="256" r="10" />
+        <circle cx="182" cy="262" r="7" />
+        <circle cx="176" cy="246" r="6" />
       </g>
-      <g className="bb-fx bb-fx--stop bb-saucer">
-        <ellipse cx="58" cy="90" rx="26" ry="5.5" fill="#fff" stroke="currentColor" strokeWidth="2.2" />
+      <g className="bbr-fx bbr-fx--stop bbr-saucer">
+        <ellipse cx="100" cy="258" rx="90" ry="16" fill="#fff" stroke="currentColor" strokeWidth="5" />
         <ellipse
-          cx="58"
-          cy="90"
-          rx="19"
-          ry="3.4"
+          cx="100"
+          cy="258"
+          rx="68"
+          ry="10"
           fill="none"
           stroke="#d1252c"
-          strokeWidth="2.4"
-          strokeDasharray="5 3"
+          strokeWidth="7"
+          strokeDasharray="13 7"
+        />
+        <ellipse
+          cx="100"
+          cy="258"
+          rx="80"
+          ry="13"
+          fill="none"
+          stroke="#e0b13a"
+          strokeWidth="2.5"
+          strokeDasharray="2 6"
         />
       </g>
-      <g className="bb-lean">
-        <g className="bb-squash">
-          <g className="bb-bob">
-            <g className="bb-legs">
-              <g className="bb-thigh bb-leg-b">
-                <path className="bb-limb bb-limb--back" d="M62 75v8" strokeWidth="3.6" strokeLinecap="round" />
-                <g className="bb-shin">
-                  <path className="bb-limb bb-limb--back" d="M62 83v6.5" strokeWidth="3.4" strokeLinecap="round" />
+      <g className="bbr-lean">
+        <g className="bbr-squash">
+          <g className="bbr-bob">
+            <g className="bbr-legs">
+              <g className="bbr-thigh bbr-leg-b">
+                <path className="bbr-limb bbr-limb--back" d="M114 218v20" strokeWidth="9" strokeLinecap="round" />
+                <g className="bbr-shin">
+                  <path className="bbr-limb bbr-limb--back" d="M114 238v17" strokeWidth="8.5" strokeLinecap="round" />
                   <path
-                    className="bb-shoe"
-                    d="M55 91.5q0-4 5-4h4q2 0 2 3v1z"
-                    strokeWidth="1.8"
+                    className="bbr-shoe"
+                    d="M96 263q0-10 12-10h10q5 0 5 7v3z"
+                    strokeWidth="4"
                     strokeLinejoin="round"
                   />
-                  <path d="M55 91.6h11" stroke="#fff" strokeWidth="1.2" />
+                  <path d="M96 263.3h27" stroke="#fff" strokeWidth="3" />
                 </g>
               </g>
-              <g className="bb-thigh bb-leg-a">
-                <path className="bb-limb" d="M54 75v8" strokeWidth="3.6" strokeLinecap="round" />
-                <g className="bb-shin">
-                  <path className="bb-limb" d="M54 83v6.5" strokeWidth="3.4" strokeLinecap="round" />
+              <g className="bbr-thigh bbr-leg-a">
+                <path className="bbr-limb" d="M86 218v20" strokeWidth="9" strokeLinecap="round" />
+                <g className="bbr-shin">
+                  <path className="bbr-limb" d="M86 238v17" strokeWidth="8.5" strokeLinecap="round" />
                   <path
-                    className="bb-shoe"
-                    d="M47 91.5q0-4 5-4h4q2 0 2 3v1z"
-                    strokeWidth="1.8"
+                    className="bbr-shoe"
+                    d="M68 263q0-10 12-10h10q5 0 5 7v3z"
+                    strokeWidth="4"
                     strokeLinejoin="round"
                   />
-                  <path d="M47 91.6h11" stroke="#fff" strokeWidth="1.2" />
+                  <path d="M68 263.3h27" stroke="#fff" strokeWidth="3" />
                 </g>
               </g>
             </g>
-            <g className="bb-body">
+            <g className="bbr-body">
+              <path d={BODY} fill="#fff" fillOpacity=".6" />
               <g clipPath={`url(#${clip})`}>
-                <rect x="20" y="0" width="80" height="90" fill="#fff" />
-                <g className="bb-slosh">
-                  <rect x="10" y="38" width="100" height="60" fill="#c4541c" />
-                  <path d="M10 38q12-4 25 0t25 0t25 0t25 0" fill="#e07a4a" />
+                <g className="bbr-slosh">
+                  <rect x="10" y="100" width="180" height="140" fill="#c4541c" />
+                  <path d="M10 100q22-8 45 0t45 0t45 0t45 0" fill="#e07a4a" />
+                </g>
+              </g>
+              <path d={BODY} fill="none" stroke="currentColor" strokeWidth="6" strokeLinejoin="round" />
+              <path d="M46 60H154" stroke="#e0b13a" strokeWidth="7" strokeLinecap="round" />
+              <path d="M74 150q26 7 52 0" stroke="#e0b13a" strokeWidth="4" fill="none" strokeLinecap="round" />
+              <path
+                d="M58 74q-2 16 8 30"
+                stroke="#fff"
+                strokeWidth="5"
+                strokeLinecap="round"
+                fill="none"
+                opacity=".85"
+              />
+              <circle cx="66" cy="114" r="9" fill="#ff8c78" opacity=".55" />
+              <circle cx="134" cy="114" r="9" fill="#ff8c78" opacity=".55" />
+              <g className="bbr-calm" stroke="#2b2240" strokeWidth="8" strokeLinecap="round" fill="none">
+                <path d="M68 70q14-10 28-2" />
+                <path d="M132 70q-14-10-28-2" />
+              </g>
+              <g className="bbr-fx bbr-fx--run" stroke="#2b2240" strokeWidth="8" strokeLinecap="round" fill="none">
+                <path d="M66 70l30 10" />
+                <path d="M134 70l-30 10" />
+              </g>
+              <g className="bbr-eyes">
+                <g className="bbr-eye bbr-eye--l">
+                  <ellipse cx="82" cy="92" rx="14" ry="16" fill="#fff" stroke="currentColor" strokeWidth="4" />
+                  <g className="bbr-pupil">
+                    <circle cx="83" cy="95" r="7.5" fill="#2b2240" />
+                    <circle cx="86" cy="91" r="2.4" fill="#fff" />
+                  </g>
+                </g>
+                <g className="bbr-eye bbr-eye--r">
+                  <ellipse cx="118" cy="92" rx="14" ry="16" fill="#fff" stroke="currentColor" strokeWidth="4" />
+                  <g className="bbr-pupil">
+                    <circle cx="119" cy="95" r="7.5" fill="#2b2240" />
+                    <circle cx="122" cy="91" r="2.4" fill="#fff" />
+                  </g>
                 </g>
               </g>
               <path
-                transform="translate(22.8 -1) scale(2.2)"
-                d={GLASS}
-                fill="none"
+                className="bbr-fx bbr-fx--stop"
+                d="M70 96q12-16 24 0"
                 stroke="currentColor"
-                strokeWidth="1.2"
-                strokeLinejoin="round"
+                strokeWidth="6"
+                strokeLinecap="round"
+                fill="none"
               />
-              <path d="M45 32q1 6 4 9" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" fill="none" opacity=".9" />
-              <g className="bb-face">
-                <g className="bb-eyes">
-                  <g className="bb-eye bb-eye--l">
-                    <circle cx="51" cy="47" r="5" fill="#fff" stroke="currentColor" strokeWidth="1.8" />
-                    <circle className="bb-pupil" cx="49.6" cy="47.6" r="2.3" fill="#2b2240" />
-                  </g>
-                  <g className="bb-eye bb-eye--r">
-                    <circle cx="64" cy="47" r="5" fill="#fff" stroke="currentColor" strokeWidth="1.8" />
-                    <circle className="bb-pupil" cx="62.6" cy="47.6" r="2.3" fill="#2b2240" />
-                  </g>
-                </g>
+              <g className="bbr-smile">
                 <path
-                  className="bb-fx bb-fx--stop"
-                  d="M47 47.5q4-4 8 0"
-                  stroke="#2b2240"
-                  strokeWidth="2"
+                  d="M86 135q14 18 28 0z"
+                  fill="#6b1d1d"
+                  stroke="currentColor"
+                  strokeWidth="4"
+                  strokeLinejoin="round"
+                />
+                <path d="M88 136h24v4q-12 3-24 0z" fill="#fff" />
+              </g>
+              <ellipse
+                className="bbr-fx bbr-fx--run bbr-pant"
+                cx="100"
+                cy="143"
+                rx="8"
+                ry="9"
+                fill="#6b1d1d"
+                stroke="currentColor"
+                strokeWidth="4"
+              />
+              <g className="bbr-stache">
+                <path d={STACHE} fill="#2b2240" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" />
+                <path
+                  d={STACHE}
+                  transform="matrix(-1 0 0 1 200 0)"
+                  fill="#2b2240"
+                  stroke="currentColor"
+                  strokeWidth="3"
+                  strokeLinejoin="round"
+                />
+                <path
+                  d="M108 118q14-4 28 2M92 118q-14-4-28 2"
+                  stroke="#fff"
+                  strokeOpacity=".35"
+                  strokeWidth="2.5"
+                  strokeLinecap="round"
                   fill="none"
-                  strokeLinecap="round"
                 />
-                <g className="bb-fx bb-fx--run" stroke="#2b2240" strokeWidth="2" strokeLinecap="round">
-                  <path d="M45.5 40.5l9 2.4" />
-                  <path d="M69.5 40.5l-9 2.4" />
-                </g>
+              </g>
+              <ellipse cx="100" cy="110" rx="12" ry="10" fill="#e4573d" stroke="currentColor" strokeWidth="4" />
+              <ellipse cx="96" cy="106" rx="3.5" ry="2.5" fill="#fff" opacity=".7" />
+            </g>
+            <g className="bbr-carry">
+              <g className="bbr-arm-l">
                 <path
-                  className="bb-smile"
-                  d="M51 56q6.5 5 13 0"
-                  stroke="#2b2240"
-                  strokeWidth="2"
-                  fill="#fff"
+                  d="M56 108q-30-22-22-82"
+                  stroke="currentColor"
+                  strokeWidth="7"
                   strokeLinecap="round"
+                  fill="none"
                 />
-                <ellipse className="bb-fx bb-fx--run bb-pant" cx="57.5" cy="57.5" rx="3.6" ry="2.8" fill="#2b2240" />
-                <circle cx="47" cy="54" r="2.4" fill="#ff8c78" opacity=".55" />
-                <circle cx="68" cy="54" r="2.4" fill="#ff8c78" opacity=".55" />
+                <circle cx="34" cy="22" r="11" fill="#fff" stroke="currentColor" strokeWidth="4" />
+                <path d="M29 20q4 3 0 7" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" fill="none" />
               </g>
-            </g>
-            <g className="bb-carry">
-              <path
-                className="bb-arm-l"
-                d="M46 40Q36 34 40 20"
-                stroke="currentColor"
-                strokeWidth="3.2"
-                fill="none"
-                strokeLinecap="round"
-              />
-              <path
-                className="bb-arm-r"
-                d="M70 40Q80 34 76 20"
-                stroke="currentColor"
-                strokeWidth="3.2"
-                fill="none"
-                strokeLinecap="round"
-              />
-              <g className="bb-tray">
-                <Glass x={49} y={9.2} />
-                <Glass x={58} y={8.6} />
-                <Glass x={67} y={9.2} />
-                <ellipse cx="58" cy="19.2" rx="21" ry="3.6" fill="#ece5d6" stroke="currentColor" strokeWidth="2" />
-                <path d="M38 20.5q20 5 40 0" fill="none" stroke="#c9a227" strokeWidth="1" />
-                <g className="bb-fx bb-fx--run bb-spill" fill="#c4541c">
-                  <circle cx="72" cy="12" r="1.3" />
-                  <circle cx="60" cy="8" r="1" />
+              <g className="bbr-arm-r">
+                <path
+                  d="M144 108q30-22 22-82"
+                  stroke="currentColor"
+                  strokeWidth="7"
+                  strokeLinecap="round"
+                  fill="none"
+                />
+                <circle cx="166" cy="22" r="11" fill="#fff" stroke="currentColor" strokeWidth="4" />
+                <path d="M161 20q4 3 0 7" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" fill="none" />
+              </g>
+              <g className="bbr-tray">
+                <Glass x={70} />
+                <Glass x={100} />
+                <Glass x={130} />
+                <ellipse cx="100" cy="16" rx="66" ry="9" fill="#ece5d6" stroke="currentColor" strokeWidth="5" />
+                <path d="M38 19q62 14 124 0" fill="none" stroke="#e0b13a" strokeWidth="2.5" />
+                <g className="bbr-fx bbr-fx--run bbr-spill" fill="#c4541c">
+                  <circle cx="140" cy="-6" r="3.5" />
+                  <circle cx="112" cy="-16" r="2.6" />
                 </g>
               </g>
-              <circle cx="40" cy="19.6" r="3.4" fill="#ffc94d" stroke="currentColor" strokeWidth="1.6" />
-              <circle cx="76" cy="19.6" r="3.4" fill="#ffc94d" stroke="currentColor" strokeWidth="1.6" />
+              <circle cx="34" cy="22" r="11" fill="#fff" stroke="currentColor" strokeWidth="4" />
+              <circle cx="166" cy="22" r="11" fill="#fff" stroke="currentColor" strokeWidth="4" />
             </g>
-            <g className="bb-fx bb-fx--run bb-sweat" fill="#9fd8ff" stroke="currentColor" strokeWidth="1">
-              <path d="M78 30q2.4 3.4 0 5.2q-2.4-1.8 0-5.2z" />
-              <path d="M82 38q1.8 2.6 0 4q-1.8-1.4 0-4z" />
+            <g className="bbr-fx bbr-fx--run bbr-drops" fill="#8fd3ff" stroke="currentColor" strokeWidth="3">
+              <path d="M164 60q-8 11 0 16q8-5 0-16z" />
+              <path d="M178 84q-6 9 0 13q6-4 0-13z" />
             </g>
           </g>
         </g>
       </g>
-      <g className="bb-fx bb-fx--stop bb-bubble">
-        <rect x="74" y="2" width="44" height="17" rx="8.5" fill="#ffc94d" stroke="#2b2240" strokeWidth="2" />
-        <path d="M80 18l-4 6 8-5" fill="#ffc94d" stroke="#2b2240" strokeWidth="2" strokeLinejoin="round" />
-        <text x="96" y="13.8" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#2b2240">
+      <g className="bbr-fx bbr-fx--stop bbr-bubble">
+        <rect x="150" y="-52" width="104" height="40" rx="20" fill="#ffc94d" stroke="#2b2240" strokeWidth="4.5" />
+        <path d="M164 -14l-10 16 22-14" fill="#ffc94d" stroke="#2b2240" strokeWidth="4.5" strokeLinejoin="round" />
+        <text x="202" y="-24" textAnchor="middle" fontSize="22" fontWeight="800" fill="#2b2240">
           Buyrun!
         </text>
       </g>
