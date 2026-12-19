@@ -3,7 +3,7 @@ import { IconCheck, IconCopy } from '../../ui/icons';
 import { joinUrl } from './shared';
 
 /** Copies the join link; confirms in place for two seconds. */
-export function CopyLinkButton({ code, small = false }: { code: string; small?: boolean }) {
+export function CopyLinkButton({ code, signKey, small = false }: { code: string; signKey?: JsonWebKey; small?: boolean }) {
   const [copied, setCopied] = useState(false);
   useEffect(() => {
     if (!copied) return;
@@ -13,10 +13,10 @@ export function CopyLinkButton({ code, small = false }: { code: string; small?: 
 
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(joinUrl(code));
+      await navigator.clipboard.writeText(joinUrl(code, signKey));
       setCopied(true);
     } catch {
-      window.prompt('Bağlantıyı kopyala:', joinUrl(code));
+      window.prompt('Bağlantıyı kopyala:', joinUrl(code, signKey));
     }
   };
 

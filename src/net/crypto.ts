@@ -120,6 +120,22 @@ export async function verifyText(key: CryptoKey, text: string, signature: string
   }
 }
 
+/**
+ * A short piece of the host's signing key that travels in the join link and QR code. A player who
+ * opens such a link only accepts a host whose key starts like this, so someone else on the same
+ * code cannot pose as the host before the real one is heard. 16 base64url characters = 96 bits.
+ */
+export const KEY_HINT_LENGTH = 16;
+
+export function keyHint(jwk: JsonWebKey | undefined): string {
+  const x = jwk?.x ?? '';
+  return x.length >= KEY_HINT_LENGTH ? x.slice(0, KEY_HINT_LENGTH) : '';
+}
+
+export function isKeyHint(value: unknown): value is string {
+  return typeof value === 'string' && new RegExp(`^[A-Za-z0-9_-]{${KEY_HINT_LENGTH}}$`).test(value);
+}
+
 /** Stable identity of an EC public key, for pinning. */
 export function keyFingerprint(jwk: JsonWebKey | undefined): string {
   return jwk ? `${jwk.crv ?? ''}.${jwk.x ?? ''}.${jwk.y ?? ''}` : '';

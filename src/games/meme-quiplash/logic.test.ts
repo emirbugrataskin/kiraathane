@@ -33,6 +33,7 @@ const caption = (state: MemeState, playerId: string, top = `${playerId} üst`, b
 const vote = (state: MemeState, playerId: string, entry: string, now = state.startedAt + 1) => memeReduce(state, { type: 'vote', entry, playerId }, ctx(now));
 const entryOf = (state: MemeState, author: string) => state.entries.find((e) => e.author === author)?.id ?? '';
 const DATA = `data:image/webp;base64,${'A'.repeat(40)}`;
+const OWN = 'https://abcdefgh.supabase.co';
 const STORED = 'https://abcdefgh.supabase.co/storage/v1/object/public/memes/KXPR/a1b2c3.webp';
 
 function allCaption(state: MemeState, ids = state.players): MemeState {
@@ -87,7 +88,11 @@ describe('meme quiplash: content and input', () => {
 
   it('only takes pictures we host ourselves', () => {
     expect(isUploadUrl(DATA)).toBe(true);
-    expect(isUploadUrl(STORED)).toBe(true);
+    expect(isUploadUrl(STORED, OWN)).toBe(true);
+    // Local mode (no Supabase): only data URLs
+    expect(isUploadUrl(STORED, null)).toBe(false);
+    // Another Supabase project's bucket is not ours
+    expect(isUploadUrl('https://baskaproje.supabase.co/storage/v1/object/public/memes/a.webp', OWN)).toBe(false);
     expect(isUploadUrl(`data:image/webp;base64,${'A'.repeat(MAX_DATA_URL_LENGTH)}`)).toBe(false);
     for (const bad of [
       'https://example.com/cat.png',
@@ -100,7 +105,7 @@ describe('meme quiplash: content and input', () => {
       'javascript:alert(1)',
       '',
     ]) {
-      expect(isUploadUrl(bad), bad).toBe(false);
+      expect(isUploadUrl(bad, OWN), bad).toBe(false);
     }
   });
 

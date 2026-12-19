@@ -98,7 +98,7 @@ export function StageContent({ view, host }: { view: RoomView; host?: HostComman
   );
 
   if (!game || !module) {
-    const url = joinUrl(pub.code);
+    const url = joinUrl(pub.code, pub.hostSignKey);
     return (
       <Frame code={pub.code}>
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
