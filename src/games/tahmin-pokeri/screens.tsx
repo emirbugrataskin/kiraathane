@@ -5,6 +5,8 @@ import { Countdown, TimeBar } from '../../ui/Countdown';
 import { IconCheck } from '../../ui/icons';
 import { formatScore } from '../../ui/scores';
 import { SelectField } from '../../ui/SelectField';
+import { AwayHint, LeftBadge, LeftList, LeftNotice } from '../shared/AwayNotice';
+import { useAwayGuard } from '../shared/awayGuard';
 import { CATEGORY_LABELS, DIFFICULTY_OPTIONS, QUESTION_CATEGORIES } from '../shared/questionBank';
 import type { PlayerId, PlayerInfo, PlayerScreenProps, StageScreenProps } from '../types';
 import {
@@ -235,13 +237,17 @@ function ResultRows({ results, unit, players, me, large = false }: { results: Ta
           <li key={r.id}>
             <span className="num w-6 shrink-0 text-[var(--muted)]">{r.rank}</span>
             <Avatar name={p.name} color={p.color} size={large ? 36 : 28} />
-            <span className="min-w-0 flex-1 truncate">
-              {p.name}
-              {p.id === me ? <span className="text-[var(--muted)]"> (sen)</span> : null}
+            {/* Guess and chip sit under the name, so a phone has room for the name itself. */}
+            <span className="flex min-w-0 flex-1 flex-col">
+              <span className="truncate">
+                {p.name}
+                {p.id === me ? <span className="text-[var(--muted)]"> (sen)</span> : null}
+              </span>
+              <span className="truncate text-small tabular-nums text-[var(--muted)]">
+                {withUnit(r.value, unit)} · {r.chip}x
+              </span>
             </span>
-            <span className="num text-small">{formatValue(r.value, unit)}</span>
-            <span className="num w-8 shrink-0 text-right text-small text-[var(--muted)]">{r.chip}x</span>
-            <span className={`num w-20 shrink-0 text-right ${r.points < 0 ? 'text-[var(--bad)]' : ''}`}>{signed(r.points)}</span>
+            <span className={`num shrink-0 text-right ${r.points < 0 ? 'text-[var(--bad)]' : ''}`}>{signed(r.points)}</span>
           </li>
         );
       })}
@@ -265,7 +271,7 @@ function Source({ text }: { text: string }) {
 
 function myResultLine(result: TahminResult | undefined, priv: TahminPrivate | null): string | null {
   if (!priv) return null;
-  if (!result) return 'Bu soruda tahmin kilitlemedin.';
+  if (!result) return priv.left ? 'Sekmeden çıktığın için bu soru yandı.' : 'Bu soruda tahmin kilitlemedin.';
   if (result.penalized) return `En uzak tahmin seninkiydi ve ${result.chip}x fiş basmıştın: ${signed(result.points)} puan.`;
   if (result.rank === 1) return `En yakın tahmin senin: ${signed(result.points)} puan.`;
   return `${result.rank}. oldun: ${signed(result.points)} puan.`;
@@ -278,6 +284,8 @@ export function TahminPlayerScreen({ pub, priv, me, players, dispatch, clock }: 
   useEffect(() => {
     if (won) playCorrect();
   }, [won, pub.index]);
+  // Leaving to look the number up burns the question (see shared/awayGuard).
+  useAwayGuard(pub.phase === 'guess' && priv !== null && priv.guess === null && !priv.left, () => dispatch({ type: 'left' }));
 
   if (reveal) {
     const last = pub.index + 1 >= pub.total;
@@ -300,6 +308,7 @@ export function TahminPlayerScreen({ pub, priv, me, players, dispatch, clock }: 
           ) : (
             <p className="text-[var(--muted)]">Bu soruya kimse tahmin kilitlemedi.</p>
           )}
+          <LeftList ids={pub.left} names={new Map(players.map((p) => [p.id, p.name]))} />
           <Source text={reveal.source} />
         </div>
         {pub.phase === 'reveal' ? (
@@ -334,8 +343,13 @@ export function TahminPlayerScreen({ pub, priv, me, players, dispatch, clock }: 
               Tahminin kilitlendi: <Value value={priv.guess.value} unit={pub.unit} />, {priv.guess.chip}x fiş. Diğerleri bekleniyor.
             </span>
           </p>
+        ) : priv.left ? (
+          <LeftNotice />
         ) : (
-          <GuessForm key={pub.index} pub={pub} dispatch={dispatch} />
+          <>
+            <GuessForm key={pub.index} pub={pub} dispatch={dispatch} />
+            {pub.index < 2 ? <AwayHint /> : null}
+          </>
         )}
       </div>
       <ul className="flex flex-wrap gap-2" aria-label="Kimler tahmin etti">
@@ -345,7 +359,7 @@ export function TahminPlayerScreen({ pub, priv, me, players, dispatch, clock }: 
             <li key={p.id} className="pill">
               <Avatar name={p.name} color={p.color} size={18} dim={!done} />
               <span className={done ? '' : 'text-muted'}>{p.name}</span>
-              {done ? <IconCheck className="text-accent" aria-label="kilitledi" /> : null}
+              {done ? <IconCheck className="text-accent" aria-label="kilitledi" /> : pub.left.includes(p.id) ? <LeftBadge /> : null}
             </li>
           );
         })}
@@ -375,6 +389,9 @@ export function TahminStageScreen({ pub, players, clock }: StageScreenProps<Tahm
             <div className="ground-inverse card">
               <ResultRows results={reveal.results} unit={pub.unit} players={players} large />
             </div>
+            <div className="mt-4">
+              <LeftList ids={pub.left} names={new Map(players.map((p) => [p.id, p.name]))} large />
+            </div>
           </div>
         ) : null}
       </div>
@@ -395,7 +412,7 @@ export function TahminStageScreen({ pub, players, clock }: StageScreenProps<Tahm
             <li key={p.id} className="flex items-center gap-3 rounded-full border border-line py-2 pl-2 pr-5 text-lead">
               <Avatar name={p.name} color={p.color} size={36} dim={!done} />
               <span className={done ? '' : 'text-muted'}>{p.name}</span>
-              {done ? <IconCheck className="text-accent" /> : null}
+              {done ? <IconCheck className="text-accent" /> : pub.left.includes(p.id) ? <LeftBadge large /> : null}
             </li>
           );
         })}

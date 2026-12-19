@@ -185,6 +185,14 @@ export class HostEngine {
     cay: () => this.enqueue(() => this.applyAction(this.state.hostId, { k: 'cay' })),
     ikram: (to, item) => this.enqueue(() => this.applyAction(this.state.hostId, { k: 'ikram', to, item })),
     vote: (gameId) => this.enqueue(() => this.applyAction(this.state.hostId, { k: 'oy', gameId })),
+    rename: (name) =>
+      this.enqueue(() => {
+        const clean = cleanLine(name, MAX_NAME_LENGTH);
+        const me = this.state.players.find((p) => p.id === this.state.hostId);
+        if (!me || clean === '' || me.name === clean) return;
+        me.name = this.uniqueName(clean, me.id);
+        this.touch();
+      }),
     host: this.buildCommands(),
   };
 

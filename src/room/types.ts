@@ -182,6 +182,8 @@ export interface RoomApi {
   ikram(to: PlayerId, item: IkramId): void;
   /** Vote for the game this player would like to play next; `null` takes the vote back. */
   vote(gameId: string | null): void;
+  /** Change this player's name at the table (the identity in storage is the caller's job). */
+  rename(name: string): void;
   /** Present only in the host's tab. */
   host: HostCommands | null;
 }

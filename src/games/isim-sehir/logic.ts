@@ -130,7 +130,7 @@ export const ISIM_DEFAULTS: IsimSettings = { rounds: 5, secondsPerRound: 90 };
 /** The bag is shaken and a tile comes out. */
 export const DRAW_MS = 3600;
 /** After "DUR!" the others get this long to finish their line. */
-export const STOP_GRACE_MS = 5000;
+export const STOP_GRACE_MS = 10_000;
 export const REVEAL_STEP_MS = 2800;
 export const REVEAL_TOTAL_MS = 6000;
 export const MAX_ANSWER_LENGTH = 40;

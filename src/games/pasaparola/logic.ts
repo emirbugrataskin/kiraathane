@@ -30,7 +30,8 @@ export interface PasaSettings {
   difficulty: DifficultySetting;
 }
 
-export type PasaAction = { type: 'guess'; text: string } | { type: 'pass' };
+/** `left`: the player left the game (tab, app, window) while the question was open; see `shared/awayGuard`. */
+export type PasaAction = { type: 'guess'; text: string } | { type: 'pass' } | { type: 'left' };
 
 export interface PasaSolve {
   /** Milliseconds from the start of the question to the correct answer. */
@@ -63,6 +64,8 @@ export interface PasaState {
   solvedOrder: PlayerId[];
   solved: Record<PlayerId, PasaSolve>;
   passed: PlayerId[];
+  /** Left the game while thinking: the question burned for them (they are in `passed` too). Optional for games saved before it existed. */
+  left?: PlayerId[];
   /** Normalized wrong guesses, so repeating one is not punished twice. */
   wrong: Record<PlayerId, string[]>;
   feedback: Record<PlayerId, PasaFeedback>;
@@ -73,8 +76,8 @@ export interface PasaState {
   marks?: Record<PlayerId, PasaMark[]>;
 }
 
-/** right, wrong (tried and missed), passed (or said nothing), away (was not at the table yet). */
-export type PasaMark = 'right' | 'wrong' | 'passed' | 'away';
+/** right, wrong (tried and missed), passed (or said nothing), away (was not at the table yet), left (left the game to look it up). */
+export type PasaMark = 'right' | 'wrong' | 'passed' | 'away' | 'left';
 
 export interface PasaReveal {
   answer: string;
@@ -97,6 +100,8 @@ export interface PasaPublic {
   deadline: number;
   solved: PlayerId[];
   passed: PlayerId[];
+  /** Left the game while this question was open (also in `passed`). */
+  left: PlayerId[];
   scores: Record<PlayerId, number>;
   correct: Record<PlayerId, number>;
   /** Only during the reveal: the answer never travels before that. */
@@ -105,6 +110,8 @@ export interface PasaPublic {
 
 export interface PasaPrivate {
   status: 'thinking' | 'solved' | 'passed';
+  /** Passed because they left the game while thinking. */
+  left: boolean;
   /** Net points from the current question so far. */
   gained: number;
   wrongCount: number;
@@ -148,6 +155,7 @@ export function parsePasaSettings(raw: unknown): PasaSettings {
 export function parsePasaAction(raw: unknown): PasaAction | null {
   if (!isRecord(raw)) return null;
   if (raw.type === 'pass') return { type: 'pass' };
+  if (raw.type === 'left') return { type: 'left' };
   if (raw.type === 'guess' && typeof raw.text === 'string') {
     const text = cleanLine(raw.text, MAX_GUESS_LENGTH);
     return text === '' ? null : { type: 'guess', text };
@@ -200,6 +208,7 @@ function startQuestion(state: PasaState, index: number, now: number): PasaState 
     solvedOrder: [],
     solved: {},
     passed: [],
+    left: [],
     wrong: {},
     feedback: {},
   };
@@ -255,7 +264,7 @@ function toReveal(state: PasaState, now: number): PasaState {
   for (const id of state.players) {
     const before = (state.marks ?? {})[id] ?? [];
     const padded = [...before, ...Array.from({ length: Math.max(0, state.index - before.length) }, (): PasaMark => 'away')];
-    const mark: PasaMark = id in state.solved ? 'right' : (state.wrong[id]?.length ?? 0) > 0 ? 'wrong' : 'passed';
+    const mark: PasaMark = id in state.solved ? 'right' : (state.left ?? []).includes(id) ? 'left' : (state.wrong[id]?.length ?? 0) > 0 ? 'wrong' : 'passed';
     marks[id] = [...padded.slice(0, state.index), mark];
   }
   return { ...state, phase: 'reveal', startedAt: now, deadline: now + REVEAL_MS, marks };
@@ -297,6 +306,8 @@ export function pasaReduce(state: PasaState, action: PasaAction & { playerId: Pl
   let next: PasaState;
   if (action.type === 'pass') {
     next = { ...state, passed: [...state.passed, id] };
+  } else if (action.type === 'left') {
+    next = { ...state, passed: [...state.passed, id], left: [...(state.left ?? []), id] };
   } else if (matchesAnswer(action.text, question.answers)) {
     const points = speedPoints(state.startedAt, state.deadline, ctx.now);
     const bonus = FIRST_BONUSES[state.solvedOrder.length] ?? 0;
@@ -373,6 +384,7 @@ export function pasaPublic(state: PasaState): PasaPublic {
     deadline: state.deadline,
     solved: state.solvedOrder,
     passed: state.passed,
+    left: state.left ?? [],
     scores: state.scores,
     correct: state.correct,
     reveal: showAnswer
@@ -394,6 +406,7 @@ export function pasaPrivate(state: PasaState, playerId: PlayerId): PasaPrivate |
   const wrongCount = state.wrong[playerId]?.length ?? 0;
   return {
     status: solve ? 'solved' : state.passed.includes(playerId) ? 'passed' : 'thinking',
+    left: (state.left ?? []).includes(playerId),
     gained: (solve ? solve.points + solve.bonus : 0) - wrongCount * WRONG_PENALTY,
     wrongCount,
     feedback: state.feedback[playerId] ?? null,

@@ -1,10 +1,11 @@
 import { decryptJson, deriveSharedKey, encryptJson, importVerifyKey, keyFingerprint, verifyText } from '../net/crypto';
 import { isRecord } from '../lib/storage';
+import { cleanLine } from '../lib/text';
 import { parseSnapshotBody, type Envelope, type PlayerId } from '../net/protocol';
 import type { Transport } from '../net/transport';
 import { NO_COLOR_PREFERENCE } from './colors';
 import type { Identity } from './identity';
-import { parsePublicRoomState, type PublicRoomState, type RoomApi, type RoomStatus, type RoomView, type WireAction } from './types';
+import { MAX_NAME_LENGTH, parsePublicRoomState, type PublicRoomState, type RoomApi, type RoomStatus, type RoomView, type WireAction } from './types';
 
 export interface ClientSessionOptions {
   code: string;
@@ -24,7 +25,7 @@ export interface ClientSessionOptions {
  */
 export class ClientSession {
   private readonly code: string;
-  private readonly identity: Identity;
+  private identity: Identity;
   private readonly role: 'player' | 'stage';
   private readonly transport: Transport;
   private readonly onView: (view: RoomView) => void;
@@ -81,6 +82,14 @@ export class ClientSession {
     },
     vote: (gameId) => {
       if (this.role === 'player') this.sendAction({ k: 'oy', gameId });
+    },
+    rename: (name) => {
+      const clean = cleanLine(name, MAX_NAME_LENGTH);
+      if (this.role !== 'player' || clean === '' || clean === this.identity.name) return;
+      // A hello with the new name, proven with our key: the host renames the seat it already knows.
+      this.identity = { ...this.identity, name: clean };
+      this.renameSent = false;
+      this.sendHello();
     },
     host: null,
   };

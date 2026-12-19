@@ -11,6 +11,7 @@ import { KupaArt } from '../../rewards/art';
 import { CopyLinkButton } from './CopyLinkButton';
 import { PlayerVote, VoterFaces, VoteSummary } from './GameVote';
 import { tallyVotes } from './voteTally';
+import { MyName } from './MyName';
 import { QrJoinToggle } from './QrJoin';
 import { RoundTable } from './RoundTable';
 import { tvUrl } from './shared';
@@ -191,6 +192,8 @@ export function Lobby({ view, api }: { view: RoomView; api: RoomApi }) {
         {host && pub.players.length > 1 ? <p className="-mt-4 text-center text-small text-muted">Birini masadan kaldırmak için sandalyesine dokun.</p> : null}
         {/* On a phone the vote comes right under the table, before treats and the rest. */}
         {isHost ? null : <PlayerVote pub={pub} me={view.me} api={api} className="lg:hidden" />}
+
+        <MyName players={pub.players} me={view.me} api={api} />
 
         <div>
           <CayButton onCall={api.cay} />

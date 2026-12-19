@@ -8,6 +8,8 @@ import { OkeyTile } from '../../ui/okey';
 import { okeyTone } from '../../ui/okeyTone';
 import { CayMoment } from '../../ui/CayMoment';
 import { SelectField } from '../../ui/SelectField';
+import { AwayHint, LeftBadge, LeftList, LeftNotice } from '../shared/AwayNotice';
+import { useAwayGuard } from '../shared/awayGuard';
 import { CATEGORY_LABELS, DIFFICULTY_OPTIONS, QUESTION_CATEGORIES } from '../shared/questionBank';
 import { upperTr } from '../../lib/text';
 import type { PlayerId, PlayerInfo, PlayerScreenProps, StageScreenProps } from '../types';
@@ -49,22 +51,36 @@ function Answer({ pub, answer }: { pub: Pick<PasaPublic, 'letter' | 'mode'>; ans
   );
 }
 
+function prefersReducedMotion(): boolean {
+  return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+}
+
 /** The heart in the tile's dimple says how the letter went. */
 const MARK_DIMPLE: Record<PasaMark, string> = {
   right: 'var(--color-mint)',
   wrong: 'var(--color-danger)',
   passed: 'var(--color-tea)',
   away: '#d8d0b4',
+  left: 'var(--color-danger)',
 };
-const MARK_TEXT: Record<PasaMark, string> = { right: 'bildin', wrong: 'bilemedin', passed: 'pas', away: 'masada değildin' };
+const MARK_TEXT: Record<PasaMark, string> = { right: 'bildin', wrong: 'bilemedin', passed: 'pas', away: 'masada değildin', left: 'sekmeden çıktın' };
 
 /**
  * Your own row of okey tiles: the heart in a played tile's dimple turns mint for right, red for
  * wrong and tea for a pass; a passed tile is turned face down.
  */
 function MyRing({ pub, marks }: { pub: PasaPublic; marks: readonly PasaMark[] }) {
+  // On a phone the whole alphabet is one sliding row (it used to take three rows and push the
+  // answer box under the keyboard): keep the current letter in the middle of it.
+  const strip = useRef<HTMLOListElement>(null);
+  useEffect(() => {
+    const el = strip.current;
+    const tile = el?.querySelector<HTMLElement>('[aria-current="step"]') ?? el?.children[Math.min(pub.index, el.children.length - 1)];
+    if (!el || !(tile instanceof HTMLElement) || el.scrollWidth <= el.clientWidth) return;
+    el.scrollTo({ left: tile.offsetLeft - el.clientWidth / 2 + tile.offsetWidth / 2, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+  }, [pub.index]);
   return (
-    <ol className="flex flex-wrap justify-center gap-x-1.5 gap-y-2.5 pb-1" aria-label="Harflerin">
+    <ol ref={strip} className="pasa-strip" aria-label="Harflerin">
       {pub.letters.map((letter, i) => {
         const mark = marks[i];
         const current = i === pub.index && mark === undefined;
@@ -73,8 +89,8 @@ function MyRing({ pub, marks }: { pub: PasaPublic; marks: readonly PasaMark[] })
             <OkeyTile
               face={letter}
               tone={okeyTone(i)}
-              height={40}
-              state={current ? 'current' : mark === 'passed' ? 'blank' : mark ? 'done' : undefined}
+              height={36}
+              state={current ? 'current' : mark === 'passed' || mark === 'left' ? 'blank' : mark ? 'done' : undefined}
               dimple={mark ? MARK_DIMPLE[mark] : undefined}
             />
             <span className="sr-only">
@@ -165,6 +181,7 @@ function AnswerForm({ pub, priv, dispatch }: { pub: PasaPublic; priv: PasaPrivat
           Pas geç
         </button>
       </div>
+      {pub.index < 2 ? <AwayHint /> : null}
     </div>
   );
 }
@@ -177,11 +194,12 @@ function Progress({ pub, players }: { pub: PasaPublic; players: PlayerInfo[] }) 
       {inGame.map((p) => {
         const solved = pub.solved.includes(p.id);
         const passed = pub.passed.includes(p.id);
+        const left = pub.left.includes(p.id);
         return (
           <li key={p.id} className="pill">
             <Avatar name={p.name} color={p.color} size={18} dim={!solved && !passed} />
             <span className={solved || passed ? '' : 'text-muted'}>{p.name}</span>
-            {solved ? <IconCheck className="text-accent" aria-label="bildi" /> : passed ? <span className="text-muted">pas</span> : null}
+            {solved ? <IconCheck className="text-accent" aria-label="bildi" /> : left ? <LeftBadge /> : passed ? <span className="text-muted">pas</span> : null}
           </li>
         );
       })}
@@ -221,6 +239,7 @@ function myRevealLine(pub: PasaPublic, priv: PasaPrivate | null): string | null 
   if (!priv) return null;
   if (priv.status === 'solved') return `Bildin: bu sorudan ${signed(priv.gained)} puan.`;
   if (priv.gained < 0) return `Bilemedin: yanlış cevaplar ${signed(priv.gained)} puan.`;
+  if (priv.left) return 'Sekmeden çıktığın için bu soru yandı.';
   return priv.status === 'passed' ? 'Pas geçtin.' : pub.reveal && pub.reveal.solved.length > 0 ? 'Süre yetmedi.' : null;
 }
 
@@ -229,6 +248,8 @@ export function PasaPlayerScreen({ pub, priv, me, players, dispatch, clock }: Pl
   useEffect(() => {
     if (status === 'solved') playCorrect();
   }, [status, pub.index]);
+  // Leaving to look the answer up burns the question (see shared/awayGuard).
+  useAwayGuard(pub.phase === 'question' && status === 'thinking', () => dispatch({ type: 'left' }));
 
   if (pub.phase !== 'question' && pub.reveal) {
     const last = pub.index + 1 >= pub.total;
@@ -252,6 +273,7 @@ export function PasaPlayerScreen({ pub, priv, me, players, dispatch, clock }: Pl
           {priv ? <CayMoment key={`t${pub.index}`} win={priv.status === 'solved'} /> : null}
           {mine ? <p className="font-medium">{mine}</p> : null}
           <RevealRows reveal={pub.reveal} players={players} me={me} />
+          <LeftList ids={pub.left} names={new Map(players.map((p) => [p.id, p.name]))} />
         </div>
         {pub.phase === 'reveal' ? (
           <p className="text-center text-muted">
@@ -278,6 +300,8 @@ export function PasaPlayerScreen({ pub, priv, me, players, dispatch, clock }: Pl
             <IconCheck />
             Bildin: {signed(priv.gained)} puan. Diğerleri bekleniyor.
           </p>
+        ) : priv.left ? (
+          <LeftNotice />
         ) : priv.status === 'passed' ? (
           <p className="font-medium" role="status">
             Pas geçtin. Cevap süre dolunca açılacak.
@@ -336,11 +360,12 @@ export function PasaStageScreen({ pub, players, clock }: StageScreenProps<PasaPu
                 {inGame.map((p) => {
                   const solved = pub.solved.includes(p.id);
                   const passed = pub.passed.includes(p.id);
+                  const left = pub.left.includes(p.id);
                   return (
                     <li key={p.id} className="flex items-center gap-3 rounded-full border border-line py-2 pl-2 pr-5 text-lead">
                       <Avatar name={p.name} color={p.color} size={36} dim={!solved && !passed} />
                       <span className={solved || passed ? '' : 'text-muted'}>{p.name}</span>
-                      {solved ? <IconCheck className="text-accent" /> : passed ? <span className="text-muted">pas</span> : null}
+                      {solved ? <IconCheck className="text-accent" /> : left ? <LeftBadge large /> : passed ? <span className="text-muted">pas</span> : null}
                     </li>
                   );
                 })}
@@ -352,6 +377,7 @@ export function PasaStageScreen({ pub, players, clock }: StageScreenProps<PasaPu
           {pub.reveal ? (
             <div key={pub.index} className="ground-inverse card animate-enter">
               <RevealRows reveal={pub.reveal} players={players} large />
+              <LeftList ids={pub.left} names={new Map(players.map((p) => [p.id, p.name]))} large />
             </div>
           ) : (
             <div className="card flex flex-col gap-2">

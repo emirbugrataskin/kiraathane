@@ -180,3 +180,8 @@ export const IconPlus = (p: P) => (
     <path d="M5 10h10M10 5v10" />
   </Icon>
 );
+export const IconPencil = (p: P) => (
+  <Icon {...p}>
+    <path d="M12.500 4.500l3 3M4 16l1-4 8.500-8.500a1.400 1.400 0 0 1 2 0l1 1a1.400 1.400 0 0 1 0 2L8 15z" />
+  </Icon>
+);

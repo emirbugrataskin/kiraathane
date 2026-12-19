@@ -194,4 +194,14 @@ Sahibi bir oyunda "Pencere" cevabının yanında C harfini görüp hata sandı (
 - **İkram açık gider:** Çaycııı! gibi şifresiz; kimin kime ne ısmarladığı zaten herkesin ekranında.
 - **Çay tabağı tasarımda:** Sahibinin istediği klasik kırmızı-altın tabak SVG olarak çizildi; logodaki bardağın altında, yükleme ekranında dönerek, Altın çay tabağı kupasında. Çizim renkleri tema token'ı değil, `:root` değişkeni; sadece çizimlerde kullanılır (DESIGN.md).
 - **Çayın yanına üçgen peynir:** Sahibinin isteğiyle ikram listesinde folyolu üçgen peynir var.
-- **Oyun oylaması, geri sayım, Bardak Bey anı (2026-12-19):** Kullanıcı kararı. Masa açıkken herkes sıradaki oyuna oy verir, oylar herkese canlı görünür; son karar ve başlatma yöneticide (oy seçimi değiştirmez, yalnızca "Gözdeyi seç" kısayolu var). Her oyun 4 saniyelik 3-2-1 geri sayımla açılır (oyun bu sürede duraklatılmış tutulur). Tur sonundaki tavla Düşeş/Mars anı kaldırıldı ("tavla abes kaçıyor"); yerine kullanıcının seçtiği iki fikir: bildin = "Tavşan kanı!", bilemedin = Bardak Bey devrilir "Hay aksi!". Bardak Bey yeniden çizildi: 3 görünüm (bıyıklı, fesli, kasketli) × 5 ifade.
+- **İkram ekranı kapatmaz:** İlk sürümde her ikram 2,9 sn'lik tam ekran perdeydi ve art arda gelenler sıraya giriyordu; oyun testinde ekran "kilitlendi". Artık köşede küçük kartlar (en fazla 3, 3,6 sn) çıkıyor, birbirini beklemiyor, dokunmaları engellemiyor. Sana gelen ikramın kartı altın. Pul ve turnuva töreni eskisi gibi ortada.
+
+## Oyun testi düzeltmeleri (19 Aralık 2026)
+
+- **Masada isim değiştirme:** Lobide "Masada adın · Değiştir". Yeni ad tarayıcıda saklanır ve koltuğun anahtarıyla kanıtlanmış bir `hello` olarak host'a gider (PR #11'deki kural); başkası senin adını değiştiremez.
+- **İsim Şehir DUR:** Biri DUR deyince telefondaki yazma formu baştan çiziliyordu (klavye kapanıyor, son harfler kayboluyordu). Form artık yerinde kalıyor, ek süre 5 sn'den 10 sn'ye çıktı, üstte sabit bir "DUR!" şeridi ne yapılacağını söyleyip süreyle eriyor, DUR'dan sonra her harf beklemeden gönderiliyor.
+- **Sekmeden kaçma (Pasaparola, Tahmin Pokeri):** Soru açıkken sekmeden, uygulamadan ya da pencereden 1,5 sn'den uzun çıkan oyuncunun o sorusu yanar (Pasaparola'da pas sayılır ve halkasında kırmızı taş olur; Tahmin'de tahmini kabul edilmez) ve masada adının yanında 🚩 görünür. Kısa çıkışlar (bildirim) sayılmaz. Kontrol istemcide: değiştirilmiş bir istemci kaçabilir, amaç caydırmak.
+
+## Oyun oylaması, geri sayım ve Bardak Bey (19 Aralık 2026)
+
+- **Oyun oylaması, geri sayım, Bardak Bey anı:** Kullanıcı kararı. Masa açıkken herkes sıradaki oyuna oy verir, oylar herkese canlı görünür; son karar ve başlatma yöneticide (oy seçimi değiştirmez, yalnızca "Gözdeyi seç" kısayolu var). Her oyun 4 saniyelik 3-2-1 geri sayımla açılır (oyun bu sürede duraklatılmış tutulur). Tur sonundaki tavla Düşeş/Mars anı kaldırıldı ("tavla abes kaçıyor"); yerine kullanıcının seçtiği iki fikir: bildin = "Tavşan kanı!", bilemedin = Bardak Bey devrilir "Hay aksi!". Bardak Bey yeniden çizildi: 3 görünüm (bıyıklı, fesli, kasketli) × 5 ifade.

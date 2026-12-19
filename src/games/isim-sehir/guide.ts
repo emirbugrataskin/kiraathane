@@ -6,7 +6,7 @@ export const ISIM_GUIDE: GameGuide = {
   tagline: 'Çocukluğun kâğıt oyunu: harf çıkar, beş sütunu ilk dolduran "DUR!" der.',
   steps: [
     'Torbadan bir harf çıkar; herkes İsim, Şehir, Hayvan, Bitki ve Ünlü sütunlarını o harfle doldurur.',
-    'Beşini de dolduran "DUR!" diyebilir: diğerlerine son 5 saniye kalır.',
+    'Beşini de dolduran "DUR!" diyebilir: diğerlerine son 10 saniye kalır.',
     'Listede olan kelimeleri sistem kabul eder; olmayanları masa "Geçer" ya da "Geçmez" diye oylar.',
     'Sütunda tek doğru cevap 20, kendine özgü cevap 10, başkasıyla aynı cevap 5 puan.',
   ],
