@@ -79,6 +79,9 @@ export class ClientSession {
     ikram: (to, item) => {
       if (this.role === 'player') this.sendAction({ k: 'ikram', to, item });
     },
+    vote: (gameId) => {
+      if (this.role === 'player') this.sendAction({ k: 'oy', gameId });
+    },
     host: null,
   };
 

@@ -9,7 +9,7 @@ import { OkeyTile } from '../../ui/okey';
 import { okeyTone } from '../../ui/okeyTone';
 import { formatScore } from '../../ui/scores';
 import { SelectField } from '../../ui/SelectField';
-import { TavlaMoment } from '../../ui/Tavla';
+import { CayMoment } from '../../ui/CayMoment';
 import { Faces, Locked } from '../shared/phases';
 import type { Clock, PlayerId, PlayerInfo, PlayerScreenProps, StageScreenProps } from '../types';
 import { CATEGORIES, CATEGORY_HINT, CATEGORY_LABEL, PLAYABLE_LETTERS, type Category } from './content';
@@ -379,7 +379,7 @@ function RoundTotals({ pub, players, me, large = false }: { pub: IsimPublic; pla
   );
 }
 
-/** The best paper of the round (ties included) gets the tavla's double six. */
+/** The best paper of the round (ties included) gets Bardak Bey's tavşan kanı moment. */
 function topOfRound(pub: IsimPublic, me: PlayerId): boolean {
   const mine = pub.roundPoints[me] ?? 0;
   return mine > 0 && Object.values(pub.roundPoints).every((p) => p <= mine);
@@ -425,7 +425,7 @@ function ColumnReveal({ pub, players, me }: { pub: IsimPublic; players: PlayerIn
       ) : (
         <div key={`${pub.round}-total`} className="card flex flex-col gap-3 animate-enter">
           <h2 className="text-h3">Turun puanları</h2>
-          {topOfRound(pub, me) ? <TavlaMoment win /> : null}
+          {topOfRound(pub, me) ? <CayMoment win /> : null}
           <RoundTotals pub={pub} players={players} me={me} />
         </div>
       )}

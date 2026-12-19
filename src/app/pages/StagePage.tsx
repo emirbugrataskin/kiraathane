@@ -13,6 +13,8 @@ import { rankScores } from '../../ui/scores';
 import { Waiting } from '../../ui/Waiting';
 import { RewardsLayer } from '../../rewards/RewardsLayer';
 import { useGameClock } from '../clock';
+import { VoteBoard } from '../room/GameVote';
+import { LaunchCountdown } from '../room/LaunchCountdown';
 import { RoundTable } from '../room/RoundTable';
 import { ScreenControls } from '../room/ScreenControls';
 import { joinUrl, toPlayerInfos } from '../room/shared';
@@ -121,9 +123,10 @@ export function StageContent({ view, host }: { view: RoomView; host?: HostComman
           <div className="flex flex-col gap-6 lg:col-span-5">
             <h1 className="text-h2">Telefonla okut ya da kodu yaz</h1>
             <div className="ground-inverse w-fit animate-pop rounded-lg p-4">
-              <QrCode value={url} size={220} label={`${pub.code} masasına katılma bağlantısının QR kodu`} />
+              <QrCode value={url} size={pub.votes && Object.keys(pub.votes).length > 0 ? 170 : 220} label={`${pub.code} masasına katılma bağlantısının QR kodu`} />
             </div>
             <p className="max-w-[32ch] break-all text-lead">{url.replace(/^https?:\/\//, '')}</p>
+            {pub.players.length > 0 ? <VoteBoard pub={pub} /> : null}
             {pub.session.gamesPlayed > 0 ? (
               <div className="card">
                 <h2 className="mb-4 text-h3">Kara tahta</h2>
@@ -167,7 +170,7 @@ export function StageContent({ view, host }: { view: RoomView; host?: HostComman
         <>
           <span>{module.title}</span>
           {status?.label ? <span className="text-muted">{status.label}</span> : null}
-          {game.pausedAt !== null ? (
+          {game.launchAt !== undefined ? null : game.pausedAt !== null ? (
             <span className="text-accent">Mola</span>
           ) : status?.deadline != null ? (
             <Countdown deadline={status.deadline} clock={clock} className="text-h3" />
@@ -180,6 +183,7 @@ export function StageContent({ view, host }: { view: RoomView; host?: HostComman
       ) : (
         <Waiting title="Bu oyun gösterilemiyor" />
       )}
+      {game.launchAt !== undefined ? <LaunchCountdown large launchAt={game.launchAt} clockOffset={view.clockOffset} title={module.title} /> : null}
       {rain}
     </Frame>
   );

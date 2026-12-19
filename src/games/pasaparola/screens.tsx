@@ -6,7 +6,7 @@ import { IconCheck } from '../../ui/icons';
 import { formatScore } from '../../ui/scores';
 import { OkeyTile } from '../../ui/okey';
 import { okeyTone } from '../../ui/okeyTone';
-import { TavlaMoment } from '../../ui/Tavla';
+import { CayMoment } from '../../ui/CayMoment';
 import { SelectField } from '../../ui/SelectField';
 import { CATEGORY_LABELS, DIFFICULTY_OPTIONS, QUESTION_CATEGORIES } from '../shared/questionBank';
 import { upperTr } from '../../lib/text';
@@ -249,7 +249,7 @@ export function PasaPlayerScreen({ pub, priv, me, players, dispatch, clock }: Pl
               <p className="text-[var(--muted)]">{pub.question}</p>
             </div>
           </div>
-          {priv ? <TavlaMoment key={`t${pub.index}`} win={priv.status === 'solved'} /> : null}
+          {priv ? <CayMoment key={`t${pub.index}`} win={priv.status === 'solved'} /> : null}
           {mine ? <p className="font-medium">{mine}</p> : null}
           <RevealRows reveal={pub.reveal} players={players} me={me} />
         </div>

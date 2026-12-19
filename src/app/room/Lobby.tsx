@@ -9,6 +9,8 @@ import { rankScores } from '../../ui/scores';
 import { IkramBar } from '../../rewards/ui';
 import { KupaArt } from '../../rewards/art';
 import { CopyLinkButton } from './CopyLinkButton';
+import { PlayerVote, VoterFaces, VoteSummary } from './GameVote';
+import { tallyVotes } from './voteTally';
 import { QrJoinToggle } from './QrJoin';
 import { RoundTable } from './RoundTable';
 import { tvUrl } from './shared';
@@ -137,6 +139,7 @@ export function Lobby({ view, api }: { view: RoomView; api: RoomApi }) {
   const SettingsForm = selected?.SettingsForm;
   const selectedTime = selected?.estimateMinutes && pub.settings !== null ? selected.estimateMinutes(pub.settings, Math.max(online, selected.minPlayers)) : null;
 
+  const tally = tallyVotes(pub);
   const tooFew = selected ? online < selected.minPlayers : true;
   const tooMany = selected ? online > selected.maxPlayers : false;
   const startHint = !selected
@@ -186,6 +189,8 @@ export function Lobby({ view, api }: { view: RoomView; api: RoomApi }) {
           }
         />
         {host && pub.players.length > 1 ? <p className="-mt-4 text-center text-small text-muted">Birini masadan kaldırmak için sandalyesine dokun.</p> : null}
+        {/* On a phone the vote comes right under the table, before treats and the rest. */}
+        {isHost ? null : <PlayerVote pub={pub} me={view.me} api={api} className="lg:hidden" />}
 
         <div>
           <CayButton onCall={api.cay} />
@@ -195,10 +200,13 @@ export function Lobby({ view, api }: { view: RoomView; api: RoomApi }) {
       </section>
 
       <div className="flex flex-col gap-6 lg:col-span-7">
+        {isHost ? null : <PlayerVote pub={pub} me={view.me} api={api} className="max-lg:hidden" />}
         <section className="card flex flex-col gap-6" aria-labelledby="lobby-game">
           <h2 id="lobby-game" className="text-h3">
             {isHost ? 'Sıradaki oyunu seç' : `Sıradaki oyun: ${selected?.title ?? '…'}`}
           </h2>
+
+          {isHost ? <VoteSummary pub={pub} onPick={host?.selectGame} /> : null}
 
           {isHost ? (
             <div role="radiogroup" aria-labelledby="lobby-game" className="rows">
@@ -218,6 +226,14 @@ export function Lobby({ view, api }: { view: RoomView; api: RoomApi }) {
                       <span className="text-small text-muted">{g.description}</span>
                     </span>
                     <span className="flex shrink-0 flex-col items-end gap-1 text-small text-muted">
+                      {tally.byGame.has(g.id) ? (
+                        <span className="flex items-center gap-2" aria-label={`${tally.byGame.get(g.id)?.length ?? 0} oy`}>
+                          <VoterFaces voters={tally.byGame.get(g.id) ?? []} size={22} max={4} />
+                          <span key={tally.byGame.get(g.id)?.length} className="vote-count vote-count--on num">
+                            {tally.byGame.get(g.id)?.length}
+                          </span>
+                        </span>
+                      ) : null}
                       <span className="num">
                         {g.minPlayers}–{g.maxPlayers} kişi
                       </span>
