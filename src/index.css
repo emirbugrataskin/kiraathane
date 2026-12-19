@@ -976,7 +976,7 @@ html[data-theme='dark'] {
 .cayci-track {
   position: relative;
   width: 100%;
-  padding-top: 46px;
+  padding-top: 66px;
 }
 .cayci-track__bar {
   height: 8px;
@@ -985,54 +985,667 @@ html[data-theme='dark'] {
   border-radius: 999px;
   background: var(--color-surface);
 }
-.cayci {
-  position: absolute;
-  top: -2px;
-  transform: translateX(-38px);
-  pointer-events: none;
+.cayci-track--run .cayci-track__fill {
+  animation: cy-urgent 0.5s ease-in-out infinite alternate;
 }
-.cayci__figure {
+@keyframes cy-urgent {
+  from { filter: brightness(1); }
+  to { filter: brightness(1.12); }
+}
+/* The tea boy: his feet sit on the bar's end, so he walks along it as time drains. */
+.cayci {
+  --cy-cloth: #2b2240;
+  --cy-cloth-back: #4d4263;
+  --cy-font: var(--font-display);
+  position: absolute;
+  top: 4px;
+  transform: translateX(-47%);
+  pointer-events: none;
+  color: var(--color-ink);
+}
+[data-theme='dark'] .cayci {
+  --cy-cloth: #6f6590;
+  --cy-cloth-back: #574e72;
+}
+.cy-fig {
   display: block;
   overflow: visible;
 }
-.cayci__leg {
+.cy-fig * {
   transform-box: view-box;
-  transform-origin: 28px 24px;
 }
-.cayci--walk .cayci__figure {
-  animation: cayci-bob 0.5s ease-in-out infinite;
+.cy-cloth {
+  stroke: var(--cy-cloth, #2b2240);
 }
-.cayci--walk .cayci__leg--a {
-  animation: cayci-leg 0.5s ease-in-out infinite alternate;
+.cy-cloth--back {
+  stroke: var(--cy-cloth-back, #4d4263);
 }
-.cayci--walk .cayci__leg--b {
-  animation: cayci-leg 0.5s ease-in-out infinite alternate-reverse;
+.cy-vest {
+  fill: var(--cy-cloth, #2b2240);
 }
-.cayci--hurry .cayci__figure {
-  animation: cayci-bob 0.22s ease-in-out infinite;
+.cy-bubble text {
+  font-family: var(--cy-font, "Baloo 2", system-ui, sans-serif);
 }
-.cayci--hurry .cayci__leg--a {
-  animation: cayci-leg 0.22s ease-in-out infinite alternate;
+.cy-thigh {
+  transform-origin: 58px 61px;
 }
-.cayci--hurry .cayci__leg--b {
-  animation: cayci-leg 0.22s ease-in-out infinite alternate-reverse;
+.cy-shin {
+  transform-origin: 58px 75px;
 }
-.cayci--hurry .cayci__tray {
-  transform-box: view-box;
-  transform-origin: 28px 12px;
-  animation: cayci-wobble 0.44s ease-in-out infinite;
+.cy-arm {
+  transform-origin: 64px 38px;
 }
-@keyframes cayci-bob {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-2px); }
+.cy-fore {
+  transform-origin: 67px 46.5px;
 }
-@keyframes cayci-leg {
-  from { transform: rotate(-22deg); }
-  to { transform: rotate(22deg); }
+.cy-head {
+  transform-origin: 56px 33px;
 }
-@keyframes cayci-wobble {
-  0%, 100% { transform: rotate(-4deg); }
-  50% { transform: rotate(4deg); }
+.cy-cap {
+  transform-origin: 60px 18px;
+}
+.cy-tray {
+  transform-origin: 38.5px 44.5px;
+}
+.cy-front {
+  transform-origin: 51px 37.5px;
+}
+.cy-lean,
+.cy-squash,
+.cy-bob {
+  transform-origin: 58px 94px;
+}
+.cy-shadow {
+  transform-origin: 58px 95.5px;
+}
+.cy-eye {
+  transform-origin: 51.3px 21.5px;
+}
+.cy-tea,
+.cy-steam {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.cy-dust circle {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+.cy-lean {
+  transition: transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
+}
+.cy-fx {
+  opacity: 0;
+  transition: opacity 0.25s;
+}
+.cayci--run .cy-fx--run,
+.cayci--stop .cy-fx--stop {
+  opacity: 1;
+}
+.cayci--run .cy-smile,
+.cayci--stop .cy-eye {
+  opacity: 0;
+}
+.cy-steam path {
+  animation: cy-steam 1.8s ease-in-out infinite;
+}
+.cy-steam path:nth-child(2) {
+  animation-delay: 0.9s;
+}
+.cayci--run .cy-steam {
+  opacity: 0;
+}
+
+.cayci--walk .cy-leg-a {
+  animation: cy-thigh-w 0.8s linear infinite;
+}
+.cayci--walk .cy-leg-b {
+  animation: cy-thigh-w 0.8s linear infinite -0.4s;
+}
+.cayci--walk .cy-leg-a .cy-shin {
+  animation: cy-shin-w 0.8s linear infinite;
+}
+.cayci--walk .cy-leg-b .cy-shin {
+  animation: cy-shin-w 0.8s linear infinite -0.4s;
+}
+.cayci--walk .cy-bob {
+  animation: cy-bob-w 0.4s ease-in-out infinite;
+}
+.cayci--walk .cy-squash {
+  animation: cy-squash-w 0.4s ease-in-out infinite;
+}
+.cayci--walk .cy-shadow {
+  animation: cy-shadow 0.4s ease-in-out infinite;
+}
+.cayci--walk .cy-arm {
+  animation: cy-arm-w 0.8s ease-in-out infinite -0.4s;
+}
+.cayci--walk .cy-fore {
+  animation: cy-fore-w 0.8s ease-in-out infinite -0.5s;
+}
+.cayci--walk .cy-head {
+  animation: cy-head-w 0.4s ease-in-out infinite -0.08s;
+}
+.cayci--walk .cy-cap {
+  animation: cy-cap-w 0.4s ease-in-out infinite -0.14s;
+}
+.cayci--walk .cy-front {
+  animation: cy-front-w 0.4s ease-in-out infinite -0.05s;
+}
+.cayci--walk .cy-tray {
+  animation: cy-tray-w 1.6s ease-in-out infinite;
+}
+.cayci--walk .cy-tea {
+  animation: cy-tea-w 1.6s ease-in-out infinite -0.3s;
+}
+.cayci--walk .cy-eye {
+  animation: cy-blink 3.2s ease-in-out infinite;
+}
+
+.cayci--run .cy-lean {
+  transform: rotate(-12deg);
+}
+.cayci--run .cy-leg-a {
+  animation: cy-thigh-r 0.4s linear infinite;
+}
+.cayci--run .cy-leg-b {
+  animation: cy-thigh-r 0.4s linear infinite -0.2s;
+}
+.cayci--run .cy-leg-a .cy-shin {
+  animation: cy-shin-r 0.4s linear infinite;
+}
+.cayci--run .cy-leg-b .cy-shin {
+  animation: cy-shin-r 0.4s linear infinite -0.2s;
+}
+.cayci--run .cy-bob {
+  animation: cy-bob-r 0.2s ease-in-out infinite;
+}
+.cayci--run .cy-squash {
+  animation: cy-squash-r 0.2s ease-in-out infinite;
+}
+.cayci--run .cy-shadow {
+  animation: cy-shadow 0.2s ease-in-out infinite;
+}
+.cayci--run .cy-arm {
+  animation: cy-arm-r 0.4s ease-in-out infinite -0.2s;
+}
+.cayci--run .cy-fore {
+  transform: rotate(-70deg);
+}
+.cayci--run .cy-head {
+  animation: cy-head-r 0.2s ease-in-out infinite -0.04s;
+}
+.cayci--run .cy-cap {
+  animation: cy-cap-r 0.2s ease-in-out infinite -0.07s;
+}
+.cayci--run .cy-front {
+  animation: cy-front-r 0.2s ease-in-out infinite -0.03s;
+}
+.cayci--run .cy-tray {
+  animation: cy-tray-r 0.4s ease-in-out infinite;
+}
+.cayci--run .cy-tea {
+  animation: cy-tea-r 0.4s ease-in-out infinite -0.1s;
+}
+.cayci--run .cy-dust circle {
+  animation: cy-dust 0.5s ease-out infinite;
+}
+.cayci--run .cy-dust circle:nth-child(2) {
+  animation-delay: 0.17s;
+}
+.cayci--run .cy-dust circle:nth-child(3) {
+  animation-delay: 0.34s;
+}
+.cayci--run .cy-lines path {
+  animation: cy-speed 0.35s linear infinite;
+}
+.cayci--run .cy-lines path:nth-child(2) {
+  animation-delay: 0.12s;
+}
+.cayci--run .cy-lines path:nth-child(3) {
+  animation-delay: 0.24s;
+}
+.cayci--run .cy-spill circle {
+  animation: cy-drop 0.45s ease-in infinite;
+}
+.cayci--run .cy-spill circle:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.cayci--run .cy-sweat {
+  animation: cy-sweat 0.4s ease-out infinite;
+}
+
+.cayci--stop .cy-squash {
+  animation: cy-land 0.9s cubic-bezier(0.3, 0.9, 0.4, 1) 1;
+}
+.cayci--stop .cy-head {
+  animation: cy-nod 0.9s ease-out 0.1s 1;
+}
+.cayci--stop .cy-cap {
+  animation: cy-capflip 0.9s ease-out 0.15s 1;
+}
+.cayci--stop .cy-tray {
+  animation: cy-settle 1.2s ease-out 1;
+}
+.cayci--stop .cy-tea {
+  animation: cy-tea-settle 1.4s ease-out 1;
+}
+.cayci--stop .cy-arm {
+  animation: cy-wave 1.2s ease-in-out 0.3s 1;
+}
+.cayci--stop .cy-bubble {
+  transform-origin: 61px -8px;
+  animation: cy-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 0.15s both;
+}
+
+@keyframes cy-thigh-w {
+  0% {
+    transform: rotate(22deg);
+  }
+  25% {
+    transform: rotate(2deg);
+  }
+  50% {
+    transform: rotate(-20deg);
+  }
+  65% {
+    transform: rotate(-12deg);
+  }
+  82% {
+    transform: rotate(14deg);
+  }
+  100% {
+    transform: rotate(22deg);
+  }
+}
+@keyframes cy-shin-w {
+  0% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(-6deg);
+  }
+  65% {
+    transform: rotate(-48deg);
+  }
+  82% {
+    transform: rotate(-26deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+@keyframes cy-thigh-r {
+  0% {
+    transform: rotate(36deg);
+  }
+  25% {
+    transform: rotate(4deg);
+  }
+  45% {
+    transform: rotate(-34deg);
+  }
+  65% {
+    transform: rotate(-20deg);
+  }
+  82% {
+    transform: rotate(30deg);
+  }
+  100% {
+    transform: rotate(36deg);
+  }
+}
+@keyframes cy-shin-r {
+  0% {
+    transform: rotate(-8deg);
+  }
+  25% {
+    transform: rotate(-12deg);
+  }
+  45% {
+    transform: rotate(-20deg);
+  }
+  65% {
+    transform: rotate(-100deg);
+  }
+  82% {
+    transform: rotate(-60deg);
+  }
+  100% {
+    transform: rotate(-8deg);
+  }
+}
+@keyframes cy-bob-w {
+  0%,
+  100% {
+    transform: translateY(1px);
+  }
+  50% {
+    transform: translateY(-2.4px);
+  }
+}
+@keyframes cy-bob-r {
+  0%,
+  100% {
+    transform: translateY(1.5px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+@keyframes cy-squash-w {
+  0%,
+  100% {
+    transform: scale(1.025, 0.965);
+  }
+  50% {
+    transform: scale(0.985, 1.025);
+  }
+}
+@keyframes cy-squash-r {
+  0%,
+  100% {
+    transform: scale(1.05, 0.93);
+  }
+  50% {
+    transform: scale(0.97, 1.05);
+  }
+}
+@keyframes cy-shadow {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  50% {
+    transform: scaleX(0.8);
+  }
+}
+@keyframes cy-arm-w {
+  0%,
+  100% {
+    transform: rotate(-28deg);
+  }
+  50% {
+    transform: rotate(26deg);
+  }
+}
+@keyframes cy-fore-w {
+  0%,
+  100% {
+    transform: rotate(-30deg);
+  }
+  50% {
+    transform: rotate(-4deg);
+  }
+}
+@keyframes cy-arm-r {
+  0%,
+  100% {
+    transform: rotate(-70deg);
+  }
+  50% {
+    transform: rotate(45deg);
+  }
+}
+@keyframes cy-head-w {
+  0%,
+  100% {
+    transform: rotate(-2.5deg);
+  }
+  50% {
+    transform: rotate(2.5deg) translateY(-0.6px);
+  }
+}
+@keyframes cy-head-r {
+  0%,
+  100% {
+    transform: rotate(-5deg) translateY(0.8px);
+  }
+  50% {
+    transform: rotate(3deg) translateY(-1px);
+  }
+}
+@keyframes cy-cap-w {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  50% {
+    transform: translateY(-1.2px) rotate(-3deg);
+  }
+}
+@keyframes cy-cap-r {
+  0%,
+  100% {
+    transform: translateY(0) rotate(2deg);
+  }
+  50% {
+    transform: translateY(-2.6px) rotate(-8deg);
+  }
+}
+@keyframes cy-front-w {
+  0%,
+  100% {
+    transform: rotate(-2deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes cy-front-r {
+  0%,
+  100% {
+    transform: rotate(-6deg);
+  }
+  50% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes cy-tray-w {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+@keyframes cy-tray-r {
+  0%,
+  100% {
+    transform: rotate(-16deg);
+  }
+  50% {
+    transform: rotate(1deg);
+  }
+}
+@keyframes cy-tea-w {
+  0%,
+  100% {
+    transform: rotate(5deg);
+  }
+  50% {
+    transform: rotate(-5deg);
+  }
+}
+@keyframes cy-tea-r {
+  0%,
+  100% {
+    transform: rotate(12deg) scaleY(1.04);
+  }
+  50% {
+    transform: rotate(-10deg) scaleY(0.96);
+  }
+}
+@keyframes cy-blink {
+  0%,
+  92%,
+  100% {
+    transform: scaleY(1);
+  }
+  95% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes cy-land {
+  0% {
+    transform: scale(1);
+  }
+  15% {
+    transform: scale(1.08, 0.88);
+  }
+  40% {
+    transform: translateY(-7px) scale(0.94, 1.08);
+  }
+  65% {
+    transform: scale(1.06, 0.92);
+  }
+  82% {
+    transform: scale(0.98, 1.02);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes cy-nod {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  40% {
+    transform: rotate(-8deg);
+  }
+  70% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes cy-capflip {
+  0%,
+  100% {
+    transform: translateY(0) rotate(0);
+  }
+  35% {
+    transform: translateY(-6px) rotate(-14deg);
+  }
+  65% {
+    transform: translateY(0) rotate(4deg);
+  }
+}
+@keyframes cy-settle {
+  0% {
+    transform: rotate(-16deg);
+  }
+  30% {
+    transform: rotate(9deg);
+  }
+  55% {
+    transform: rotate(-4deg);
+  }
+  80% {
+    transform: rotate(1.5deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+@keyframes cy-tea-settle {
+  0% {
+    transform: rotate(14deg);
+  }
+  30% {
+    transform: rotate(-10deg);
+  }
+  55% {
+    transform: rotate(5deg);
+  }
+  80% {
+    transform: rotate(-2deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+@keyframes cy-wave {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25% {
+    transform: rotate(-150deg);
+  }
+  45% {
+    transform: rotate(-125deg);
+  }
+  65% {
+    transform: rotate(-150deg);
+  }
+  85% {
+    transform: rotate(-20deg);
+  }
+}
+@keyframes cy-steam {
+  0% {
+    opacity: 0;
+    transform: translateY(3px) scaleX(0.8);
+  }
+  40% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-7px) scaleX(1.2);
+  }
+}
+@keyframes cy-dust {
+  0% {
+    opacity: 0.9;
+    transform: translate(0, 0) scale(0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(14px, -6px) scale(1.4);
+  }
+}
+@keyframes cy-drop {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(12px, 10px);
+  }
+}
+@keyframes cy-speed {
+  0% {
+    opacity: 0.7;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+}
+@keyframes cy-sweat {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(3px, -2px);
+  }
+}
+@keyframes cy-pop {
+  0% {
+    transform: scale(0.2);
+  }
+  70% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
 }
 
 /* A choice in Ayarlar: a sticker tile that lifts when it is the one picked. */

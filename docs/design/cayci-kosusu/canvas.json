@@ -1,0 +1,53 @@
+{
+ "v": 3,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-19T22:30:00Z"
+ },
+ "title": "Çaycı koşusu: geri sayım seçenekleri",
+ "launch": {
+  "view": "canvas"
+ },
+ "pages": [],
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1120,
+   "h": 720,
+   "title": "A · Çaycı çırak",
+   "is_interactive": true
+  },
+  "B-BardakBey.dc.html": {
+   "x": 1200,
+   "y": 0,
+   "w": 1120,
+   "h": 720,
+   "title": "B · Bardak Bey koşuyor",
+   "is_interactive": true
+  },
+  "C-AskiliTepsi.dc.html": {
+   "x": 2400,
+   "y": 0,
+   "w": 1120,
+   "h": 720,
+   "title": "C · Askılı tepsi rayda",
+   "is_interactive": true
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "B-BardakBey.dc.html",
+  "C-AskiliTepsi.dc.html"
+ ],
+ "notes": {
+  "t": {
+   "x": 0,
+   "y": -260,
+   "text": "Geri sayım koşucusu: 3 seçenek",
+   "kind": "title1",
+   "maxW": 3520
+  }
+ },
+ "designSystems": []
+}
