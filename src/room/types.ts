@@ -163,6 +163,8 @@ export interface RoomApi {
   cay(): void;
   /** Send someone at the table a treat, paid from this player's kese. */
   ikram(to: PlayerId, item: IkramId): void;
+  /** Change this player's name at the table (the identity in storage is the caller's job). */
+  rename(name: string): void;
   /** Present only in the host's tab. */
   host: HostCommands | null;
 }

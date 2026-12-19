@@ -95,6 +95,8 @@ export function RoundTable({
         }
 
         const glass = around(i, slots, 25);
+        // Seats on the top of the ring carry their name above the chair, away from the table.
+        const up = at.sin < -0.5 ? 'rt__seat--up' : '';
         const isHost = p.id === hostId;
         const kickable = onKick !== undefined && !isHost;
         const name = `${p.name}${p.id === me ? ' (sen)' : ''}`;
@@ -135,7 +137,7 @@ export function RoundTable({
               <Glass />
             </span>
             {kickable ? (
-              <span className={`rt__seat ${p.online ? '' : 'rt__seat--away'}`} style={style}>
+              <span className={`rt__seat ${up} ${p.online ? '' : 'rt__seat--away'}`} style={style}>
                 <button
                   type="button"
                   className="rt__pick"
@@ -162,7 +164,7 @@ export function RoundTable({
                 ) : null}
               </span>
             ) : (
-              <span className={`rt__seat ${p.online ? '' : 'rt__seat--away'}`} style={style} title={title}>
+              <span className={`rt__seat ${up} ${p.online ? '' : 'rt__seat--away'}`} style={style} title={title}>
                 {chair}
                 {showNames ? null : <span className="sr-only">{title}</span>}
               </span>

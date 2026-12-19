@@ -36,7 +36,8 @@ export interface Guess {
   chip: Chip;
 }
 
-export type TahminAction = { type: 'guess'; value: number; chip: Chip };
+/** `left`: the player left the game (tab, app, window) before locking a guess; see `shared/awayGuard`. */
+export type TahminAction = { type: 'guess'; value: number; chip: Chip } | { type: 'left' };
 
 export interface TahminResult extends Guess {
   id: PlayerId;
@@ -58,6 +59,8 @@ export interface TahminState {
   startedAt: number;
   deadline: number;
   guesses: Record<PlayerId, Guess>;
+  /** Left the game before guessing: no guess counts for them on this question. Optional for games saved before it existed. */
+  left?: PlayerId[];
   /** Filled when the question closes. */
   results: TahminResult[];
   scores: Record<PlayerId, number>;
@@ -73,12 +76,16 @@ export interface TahminPublic {
   deadline: number;
   /** Who has locked a guess: never the numbers themselves, until the reveal. */
   submitted: PlayerId[];
+  /** Left the game before guessing on this question. */
+  left: PlayerId[];
   scores: Record<PlayerId, number>;
   reveal: { answer: number; source: string; results: TahminResult[] } | null;
 }
 
 export interface TahminPrivate {
   guess: Guess | null;
+  /** This question burned: they left the game before guessing. */
+  left: boolean;
 }
 
 export const TAHMIN_DEFAULTS: TahminSettings = { questions: 8, secondsPerQuestion: 45, category: 'mixed', difficulty: 'mixed' };
@@ -108,6 +115,7 @@ export function parseTahminSettings(raw: unknown): TahminSettings {
 const isGuessValue = (v: unknown): v is number => typeof v === 'number' && Number.isFinite(v) && v > 0 && v <= MAX_VALUE;
 
 export function parseTahminAction(raw: unknown): TahminAction | null {
+  if (isRecord(raw) && raw.type === 'left') return { type: 'left' };
   if (!isRecord(raw) || raw.type !== 'guess' || !isGuessValue(raw.value)) return null;
   if (raw.chip !== 1 && raw.chip !== 2 && raw.chip !== 3) return null;
   return { type: 'guess', value: raw.value, chip: raw.chip };
@@ -182,6 +190,7 @@ function startQuestion(state: TahminState, index: number, now: number): TahminSt
     startedAt: now,
     deadline: now + state.settings.secondsPerQuestion * 1000,
     guesses: {},
+    left: [],
     results: [],
   };
 }
@@ -255,13 +264,19 @@ function afterReveal(state: TahminState, now: number): TahminState {
 /** Everyone who is here has locked a guess. Nobody here = keep the clock running. */
 function everyoneHereGuessed(state: TahminState): boolean {
   const here = state.players.filter((id) => state.online.includes(id));
-  return here.length > 0 && here.every((id) => id in state.guesses);
+  const left = state.left ?? [];
+  return here.length > 0 && here.every((id) => id in state.guesses || left.includes(id));
 }
 
 export function tahminReduce(state: TahminState, action: TahminAction & { playerId: PlayerId }, ctx: GameCtx): TahminState {
   const id = action.playerId;
   if (state.phase !== 'guess' || !state.players.includes(id) || id in state.guesses || ctx.now >= state.deadline) return state;
-  const next: TahminState = { ...state, guesses: { ...state.guesses, [id]: { value: action.value, chip: action.chip } } };
+  const left = state.left ?? [];
+  if (left.includes(id)) return state;
+  const next: TahminState =
+    action.type === 'left'
+      ? { ...state, left: [...left, id] }
+      : { ...state, guesses: { ...state.guesses, [id]: { value: action.value, chip: action.chip } } };
   return everyoneHereGuessed(next) ? toReveal(next, ctx.now) : next;
 }
 
@@ -302,6 +317,7 @@ export function tahminPublic(state: TahminState): TahminPublic {
     startedAt: state.startedAt,
     deadline: state.deadline,
     submitted: state.players.filter((id) => id in state.guesses),
+    left: state.left ?? [],
     scores: state.scores,
     reveal: state.phase !== 'guess' && question ? { answer: question.answer, source: question.source, results: state.results } : null,
   };
@@ -309,5 +325,5 @@ export function tahminPublic(state: TahminState): TahminPublic {
 
 export function tahminPrivate(state: TahminState, playerId: PlayerId): TahminPrivate | null {
   if (!state.players.includes(playerId)) return null;
-  return { guess: state.guesses[playerId] ?? null };
+  return { guess: state.guesses[playerId] ?? null, left: (state.left ?? []).includes(playerId) };
 }

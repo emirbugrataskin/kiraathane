@@ -14,11 +14,17 @@ type Show =
   | { key: string; kind: 'pul'; pul: number; place?: number }
   | { key: string; kind: 'turnuva'; event: Extract<LedgerEvent, { t: 'turnuva' }> };
 
-const SHOW_MS: Record<Show['kind'], number> = { ikram: 2900, pul: 2200, turnuva: 11000 };
+const SHOW_MS: Record<Show['kind'], number> = { ikram: 3600, pul: 2200, turnuva: 11000 };
+/** At most this many treat cards at once; an older one makes room for a newer one. */
+const MAX_TOASTS = 3;
+
+type IkramShow = Extract<Show, { kind: 'ikram' }>;
 
 /**
  * Everything the table's ledger sets off on this screen: a player's kese picks up its pul and
- * treats, and everyone (the TV too) sees treats fly in and the tournament ceremony. Entries that
+ * treats, and everyone (the TV too) sees treats fly in and the tournament ceremony. Treats are
+ * small cards in the corner that never cover the game or wait for each other; pul and the
+ * ceremony still take their turn in the middle. Entries that
  * were already in the ledger when this screen opened update the kese but are not replayed.
  */
 export function RewardsLayer({ pub, me, stage = false }: { pub: PublicRoomState; me: PlayerId; stage?: boolean }) {
@@ -26,6 +32,7 @@ export function RewardsLayer({ pub, me, stage = false }: { pub: PublicRoomState;
   const apply = useKese((s) => s.apply);
   const baseline = useRef<number | null>(null);
   const [queue, setQueue] = useState<Show[]>([]);
+  const [toasts, setToasts] = useState<IkramShow[]>([]);
   const ledger = parseLedger(pub.ledger);
   const lastN = ledger.at(-1)?.n ?? 0;
   const tableId = pub.tableId ?? pub.code;
@@ -45,11 +52,12 @@ export function RewardsLayer({ pub, me, stage = false }: { pub: PublicRoomState;
     const since = baseline.current;
     baseline.current = Math.max(since, lastN);
     const shows: Show[] = [];
+    const treats: IkramShow[] = [];
     for (const event of events) {
       if (event.n <= since) continue;
       const key = `${tableId}#${event.n}`;
       if (event.t === 'ikram') {
-        shows.push({ key, kind: 'ikram', event, from: pub.players.find((p) => p.id === event.from), to: pub.players.find((p) => p.id === event.to) });
+        treats.push({ key, kind: 'ikram', event, from: pub.players.find((p) => p.id === event.from), to: pub.players.find((p) => p.id === event.to) });
       } else if (event.t === 'turnuva') {
         shows.push({ key, kind: 'turnuva', event });
       } else {
@@ -57,8 +65,14 @@ export function RewardsLayer({ pub, me, stage = false }: { pub: PublicRoomState;
         if (mine && mine.change.pul > 0) shows.push({ key, kind: 'pul', pul: mine.change.pul, place: mine.change.place });
       }
     }
-    if (shows.length === 0) return;
-    const t = setTimeout(() => setQueue((q) => [...q, ...shows].slice(-8)), 0);
+    if (shows.length === 0 && treats.length === 0) return;
+    const t = setTimeout(() => {
+      if (shows.length > 0) setQueue((q) => [...q, ...shows].slice(-8));
+      if (treats.length > 0) {
+        playIkram();
+        setToasts((list) => [...list, ...treats].slice(-MAX_TOASTS));
+      }
+    }, 0);
     return () => clearTimeout(t);
     // The ledger only grows: its last number is enough to know when to look again.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -67,7 +81,6 @@ export function RewardsLayer({ pub, me, stage = false }: { pub: PublicRoomState;
   const current = queue[0];
   useEffect(() => {
     if (!current) return;
-    if (current.kind === 'ikram') playIkram();
     if (current.kind === 'pul') playPul();
     if (current.kind === 'turnuva') playFanfare();
     if (current.kind === 'turnuva') return; // stays until closed or its time is up, see below
@@ -81,35 +94,69 @@ export function RewardsLayer({ pub, me, stage = false }: { pub: PublicRoomState;
     return () => clearTimeout(t);
   }, [current]);
 
-  if (!current) return null;
   const next = () => setQueue((q) => q.slice(1));
-  if (current.kind === 'ikram') return <IkramFlight key={current.key} show={current} me={me} />;
-  if (current.kind === 'pul') return <PulBurst key={current.key} pul={current.pul} place={current.place} />;
-  return <Ceremony key={current.key} event={current.event} players={pub.players} me={me} stage={stage} onClose={next} />;
+  const drop = (key: string) => setToasts((list) => list.filter((x) => x.key !== key));
+  return (
+    <>
+      {toasts.length > 0 ? (
+        <ol className={`ikram-toasts ${stage ? 'ikram-toasts--stage' : ''}`} aria-live="polite">
+          {toasts.map((t) => (
+            <IkramToast key={t.key} show={t} me={me} stage={stage} onDone={() => drop(t.key)} />
+          ))}
+        </ol>
+      ) : null}
+      {current?.kind === 'ikram' ? null : current?.kind === 'pul' ? (
+        <PulBurst key={current.key} pul={current.pul} place={current.place} />
+      ) : current?.kind === 'turnuva' ? (
+        <Ceremony key={current.key} event={current.event} players={pub.players} me={me} stage={stage} onClose={next} />
+      ) : null}
+    </>
+  );
 }
 
-function IkramFlight({ show, me }: { show: Extract<Show, { kind: 'ikram' }>; me: PlayerId }) {
+/**
+ * One treat on its way: the glass (or simit…) drops onto a little card in the corner with a
+ * bounce, steams for a moment and leaves. Nothing behind it is covered or blocked; a treat for
+ * you gets a gold card and a bigger drop.
+ */
+function IkramToast({ show, me, stage, onDone }: { show: IkramShow; me: PlayerId; stage: boolean; onDone(): void }) {
   const item = findIkram(show.event.item);
+  const done = useRef(onDone);
+  useEffect(() => {
+    done.current = onDone;
+  });
+  useEffect(() => {
+    const t = setTimeout(() => done.current(), SHOW_MS.ikram);
+    return () => clearTimeout(t);
+  }, []);
   if (!item) return null;
+  const mine = show.event.to === me;
   const from = show.from?.name ?? 'Biri';
-  const to = show.event.to === me ? 'sana' : `${show.to?.name ?? 'birine'}`;
+  const to = show.to?.name ?? 'birine';
+  const art = stage ? 72 : mine ? 64 : 48;
   return (
-    <div className="pointer-events-none fixed inset-0 z-40 flex animate-enter items-center justify-center bg-[color-mix(in_oklab,var(--color-bg)_55%,transparent)]" role="status" aria-live="polite">
-      <div className="flex animate-ikram flex-col items-center gap-4">
-        <div className="relative">
-          <span className="absolute inset-0 -z-10 m-auto size-40 rounded-full bg-[color-mix(in_oklab,var(--color-gold)_22%,transparent)]" />
-          <span className="block animate-float">
-            <IkramArt id={item.id} size={160} />
-          </span>
-        </div>
-        <p className="ground-inverse flex items-center gap-3 rounded-full py-2 pl-2 pr-6 font-display text-h3">
-          {show.from ? <Avatar name={show.from.name} color={show.from.color} size={36} /> : null}
-          <span>
-            {from} {to === 'sana' ? 'sana' : `${to} için`} {item.accusative} ısmarladı
-          </span>
-        </p>
-      </div>
-    </div>
+    <li className={`ikram-toast ${mine ? 'ikram-toast--mine' : ''}`} style={{ ['--ikram-ms' as string]: `${SHOW_MS.ikram}ms` }}>
+      <span className="ikram-toast__art" aria-hidden="true">
+        <IkramArt id={item.id} size={art} />
+      </span>
+      <span className="flex min-w-0 flex-col">
+        <span className="flex items-center gap-2">
+          {show.from ? <Avatar name={show.from.name} color={show.from.color} size={stage ? 32 : 22} /> : null}
+          <span className="truncate font-display font-bold">{from}</span>
+        </span>
+        <span className={stage ? 'text-lead' : 'text-small'}>
+          {mine ? (
+            <>
+              <strong>sana</strong> {item.accusative} ısmarladı!
+            </>
+          ) : (
+            <>
+              {to} için {item.accusative} ısmarladı
+            </>
+          )}
+        </span>
+      </span>
+    </li>
   );
 }
 
