@@ -7,6 +7,7 @@ import { rankScores } from '../../ui/scores';
 import { Waiting } from '../../ui/Waiting';
 import { IkramBar } from '../../rewards/ui';
 import { useGameClock } from '../clock';
+import { LaunchCountdown } from './LaunchCountdown';
 import { toPlayerInfos } from './shared';
 
 /** The host's extra row under the game: it changes the flow, never what the host can see. */
@@ -65,7 +66,9 @@ export function GameScreen({ view, api }: { view: RoomView; api: RoomApi }) {
     return <Waiting title="Bu oyun açılamadı">Sayfayı yenile. Sorun sürerse masa sahibi oyunu bitirip yeniden başlatabilir.</Waiting>;
   }
 
-  const paused = game.pausedAt !== null;
+  const launching = game.launchAt !== undefined;
+  // Held still for the start countdown is not a "mola".
+  const paused = game.pausedAt !== null && !launching;
   const spectator = !game.participants.includes(view.me);
   const Screen = module.PlayerScreen;
 
@@ -92,6 +95,9 @@ export function GameScreen({ view, api }: { view: RoomView; api: RoomApi }) {
         />
       </div>
       {api.host ? <HostBar host={api.host} paused={paused} canSkip={module.skip !== undefined} /> : null}
+      {launching && game.launchAt !== undefined ? (
+        <LaunchCountdown launchAt={game.launchAt} clockOffset={view.clockOffset} title={module.title} />
+      ) : null}
     </div>
   );
 }

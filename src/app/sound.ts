@@ -82,3 +82,15 @@ export function playFanfare(): void {
   tone(784, 0.36, 0.25, 0.1);
   tone(1047, 0.54, 0.9, 0.12);
 }
+
+/** One beat of the start countdown: a spoon tapping the glass. */
+export function playBeat(): void {
+  tone(1319, 0, 0.12, 0.1);
+}
+
+/** The countdown ends: a quick rising call. */
+export function playGo(): void {
+  tone(784, 0, 0.12, 0.12);
+  tone(1047, 0.09, 0.16, 0.12);
+  tone(1568, 0.2, 0.35, 0.1);
+}

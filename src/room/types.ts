@@ -47,6 +47,8 @@ export interface HostState {
    * host takes no seat, so games never deal it in or wait for its answer.
    */
   screen?: boolean;
+  /** Which game each player would like to play next (lobby only; cleared when a game starts). */
+  votes?: Record<PlayerId, string>;
   /** The host's snapshot signing key for this table; made on first start, kept across refreshes. */
   signKey?: { publicJwk: JsonWebKey; privateJwk: JsonWebKey };
 }
@@ -62,6 +64,11 @@ export interface HostGame {
   pausedTotal: number;
   finished: boolean;
   scores: Record<PlayerId, number> | null;
+  /**
+   * Host wall-clock time when the start countdown ends. Until then the game is held paused
+   * (`pausedAt` is set), so no timer runs while everyone watches 3, 2, 1.
+   */
+  launchAt?: number;
 }
 
 /** What everybody at the table (and the TV) sees. Sent as a full snapshot on every change. */
@@ -82,6 +89,8 @@ export interface PublicRoomState {
   starting: boolean;
   session: SessionScores;
   cay: CayEvent | null;
+  /** Lobby votes: player id to the game they would like to play next. Only seated players. */
+  votes?: Record<PlayerId, string>;
   /** Identifies this table across code reuse, so a kese never applies an entry twice. */
   tableId?: string;
   /** The last few rewards and treats; each kese applies the ones meant for it. */
@@ -103,14 +112,22 @@ export interface PublicGame {
   pausedTotal: number;
   finished: boolean;
   scores: Record<PlayerId, number> | null;
+  /** See `HostGame.launchAt`: while set, clients show the start countdown. */
+  launchAt?: number;
 }
 
 /** Payload of an `action` envelope. Game actions are always sent encrypted. */
-export type WireAction = { k: 'game'; gameId: string; a: unknown } | { k: 'cay' } | { k: 'ikram'; to: PlayerId; item: IkramId };
+export type WireAction =
+  | { k: 'game'; gameId: string; a: unknown }
+  | { k: 'cay' }
+  | { k: 'ikram'; to: PlayerId; item: IkramId }
+  /** A lobby vote for the next game; `null` takes the vote back. */
+  | { k: 'oy'; gameId: string | null };
 
 export function parseWireAction(raw: unknown): WireAction | null {
   if (!isRecord(raw)) return null;
   if (raw.k === 'cay') return { k: 'cay' };
+  if (raw.k === 'oy' && (raw.gameId === null || (typeof raw.gameId === 'string' && raw.gameId.length <= 40))) return { k: 'oy', gameId: raw.gameId };
   if (raw.k === 'ikram' && typeof raw.to === 'string' && IKRAM_IDS.includes(raw.item as IkramId)) return { k: 'ikram', to: raw.to, item: raw.item as IkramId };
   if (raw.k === 'game' && typeof raw.gameId === 'string') return { k: 'game', gameId: raw.gameId, a: raw.a };
   return null;
@@ -163,6 +180,8 @@ export interface RoomApi {
   cay(): void;
   /** Send someone at the table a treat, paid from this player's kese. */
   ikram(to: PlayerId, item: IkramId): void;
+  /** Vote for the game this player would like to play next; `null` takes the vote back. */
+  vote(gameId: string | null): void;
   /** Change this player's name at the table (the identity in storage is the caller's job). */
   rename(name: string): void;
   /** Present only in the host's tab. */
@@ -173,6 +192,8 @@ export interface RoomApi {
 export const CAY_COOLDOWN_MS = 10_000;
 export const MAX_NAME_LENGTH = 20;
 export const MAX_PLAYERS_AT_TABLE = 30;
+/** How long the 3, 2, 1 countdown before a game lasts. */
+export const LAUNCH_MS = 4_000;
 
 /** Shallow structural check of a snapshot's public state: enough to render without crashing. */
 export function parsePublicRoomState(raw: unknown): PublicRoomState | null {

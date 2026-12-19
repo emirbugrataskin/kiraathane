@@ -14,6 +14,7 @@ import type { HostStorage } from './hostStorage';
 import type { Identity } from './identity';
 import {
   CAY_COOLDOWN_MS,
+  LAUNCH_MS,
   MAX_NAME_LENGTH,
   MAX_PLAYERS_AT_TABLE,
   parseWireAction,
@@ -52,6 +53,8 @@ export interface HostEngineOptions {
    * the game would see an empty table for that moment and close the round on everyone.
    */
   presenceGraceMs?: number;
+  /** Length of the 3, 2, 1 countdown before a game; 0 starts games at once. */
+  launchMs?: number;
 }
 
 export function createHostState(
@@ -111,6 +114,7 @@ export class HostEngine {
   private readonly tickMs: number;
   private readonly heartbeatMs: number;
   private readonly presenceGraceMs: number;
+  private readonly launchMs: number;
   /** False while a resumed game still waits to learn who is really here (see `presenceGraceMs`). */
   private presenceSettled = true;
   private settleTimer: ReturnType<typeof setTimeout> | null = null;
@@ -158,6 +162,7 @@ export class HostEngine {
     this.tickMs = options.tickMs ?? 250;
     this.heartbeatMs = options.heartbeatMs ?? 5000;
     this.presenceGraceMs = options.presenceGraceMs ?? 3000;
+    this.launchMs = options.launchMs ?? LAUNCH_MS;
 
     // Jump ahead so nothing we publish after a restore can look older than what clients hold.
     const state: HostState = { ...options.state, rev: options.state.rev + 10 };
@@ -179,6 +184,7 @@ export class HostEngine {
     },
     cay: () => this.enqueue(() => this.applyAction(this.state.hostId, { k: 'cay' })),
     ikram: (to, item) => this.enqueue(() => this.applyAction(this.state.hostId, { k: 'ikram', to, item })),
+    vote: (gameId) => this.enqueue(() => this.applyAction(this.state.hostId, { k: 'oy', gameId })),
     rename: (name) =>
       this.enqueue(() => {
         const clean = cleanLine(name, MAX_NAME_LENGTH);
@@ -381,6 +387,7 @@ export class HostEngine {
   }
 
   private tick(): void {
+    this.launchIfDue();
     const running = this.runningGame();
     if (!running || !running.module.tick) return;
     const { game, module } = running;
@@ -402,6 +409,18 @@ export class HostEngine {
       if (now - (this.lastCayAt.get(from) ?? -Infinity) < CAY_COOLDOWN_MS) return;
       this.lastCayAt.set(from, now);
       this.state.cay = { by: from, at: now, n: (this.state.cay?.n ?? 0) + 1 };
+      this.touch();
+      return;
+    }
+
+    if (action.k === 'oy') {
+      const s = this.state;
+      // Votes are for the lobby: once a game runs they would only be noise.
+      if (this.starting || (s.game && !s.game.finished)) return;
+      if (!s.players.some((p) => p.id === from)) return;
+      if (action.gameId === null) s.votes = without(s.votes ?? {}, from);
+      else if (this.findGame(action.gameId)) s.votes = { ...(s.votes ?? {}), [from]: action.gameId };
+      else return;
       this.touch();
       return;
     }
@@ -456,6 +475,8 @@ export class HostEngine {
         run(() => {
           const game = this.state.game;
           if (!game || game.finished || game.pausedAt === null) return;
+          // Resuming during the start countdown simply starts the game now.
+          delete game.launchAt;
           game.pausedTotal += Math.max(0, this.now() - game.pausedAt);
           game.pausedAt = null;
           this.touch();
@@ -498,6 +519,7 @@ export class HostEngine {
           s.pubKeys = without(s.pubKeys, playerId);
           s.lastSeq = without(s.lastSeq, playerId);
           s.session.totals = without(s.session.totals, playerId);
+          if (s.votes) s.votes = without(s.votes, playerId);
           this.keys.delete(playerId);
           this.lastPrivJson.delete(playerId);
           // From the running game's point of view a removed player is simply gone for good.
@@ -569,15 +591,19 @@ export class HostEngine {
     if (this.disposed) return;
 
     this.starting = false;
+    const now = this.now();
+    // The game is dealt now but held still for the countdown, so it never opens out of nowhere.
     s.game = {
       id: module.id,
       state: initial,
       participants: players.map((p) => p.id),
-      pausedAt: null,
+      pausedAt: this.launchMs > 0 ? now : null,
       pausedTotal: 0,
       finished: false,
       scores: null,
+      ...(this.launchMs > 0 ? { launchAt: now + this.launchMs } : {}),
     };
+    s.votes = {};
     this.applyOnline();
     this.afterGameChange();
   }
@@ -585,6 +611,19 @@ export class HostEngine {
   // ---------------------------------------------------------------------------------------------
   // Game helpers
   // ---------------------------------------------------------------------------------------------
+
+  /** The start countdown is over: let the game's clock run. */
+  private launchIfDue(): void {
+    const game = this.state.game;
+    if (!game || game.finished || game.launchAt === undefined) return;
+    const now = this.now();
+    if (now < game.launchAt) return;
+    if (game.pausedAt !== null) game.pausedTotal += Math.max(0, now - game.pausedAt);
+    game.pausedAt = null;
+    delete game.launchAt;
+    this.applyOnline();
+    this.afterGameChange();
+  }
 
   /** The game and its module, only while it is actually running (not paused, not finished). */
   private runningGame(): { game: HostGame; module: RegisteredGame } | null {
@@ -783,6 +822,7 @@ export class HostEngine {
       starting: this.starting,
       session: s.session,
       cay: s.cay,
+      votes: Object.fromEntries(Object.entries(s.votes ?? {}).filter(([id]) => s.players.some((p) => p.id === id))),
       tableId: `${s.code}-${s.createdAt.toString(36)}`,
       ledger: s.ledger ?? [],
       game:
@@ -795,6 +835,7 @@ export class HostEngine {
               pausedTotal: game.pausedTotal,
               finished: game.finished,
               scores: game.scores,
+              ...(game.launchAt !== undefined && !game.finished ? { launchAt: game.launchAt } : {}),
             }
           : null,
       privRevs: this.privRevs,

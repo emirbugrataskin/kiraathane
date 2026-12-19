@@ -44,7 +44,7 @@ afterEach(() => {
   for (const dispose of disposers.splice(0)) dispose();
 });
 
-async function makeTable(options: { screen?: boolean } = {}): Promise<Table> {
+async function makeTable(options: { screen?: boolean; launchMs?: number } = {}): Promise<Table> {
   const hub = new MemoryHub();
   const store = createMemoryStore();
   const storage = new HostStorage(store);
@@ -73,6 +73,7 @@ async function makeTable(options: { screen?: boolean } = {}): Promise<Table> {
       tickMs: 5,
       heartbeatMs: 40,
       presenceGraceMs: 60,
+      launchMs: options.launchMs ?? 0,
     });
     disposers.push(() => engine.dispose());
     await engine.start();
@@ -425,6 +426,57 @@ describe('host engine + client sessions', () => {
     // Once things have settled, someone who really leaves is no longer waited for.
     ali.session.dispose();
     await waitFor(() => pingPub(host2.view()).round === 2, 'round closes without Ali');
+  });
+
+  it('collects lobby votes from seated players and clears them when a game starts', async () => {
+    const t = await makeTable();
+    const ali = await t.join('p1', 'Ali');
+    const can = await t.join('p2', 'Can');
+    await waitFor(() => t.host.view().pub?.players.length === 3, 'seated');
+    ali.session.api.vote('ping');
+    can.session.api.vote('fibbage');
+    can.session.api.vote('no-such-game');
+    await waitFor(() => Object.keys(ali.view().pub?.votes ?? {}).length === 2, 'two votes');
+    expect(ali.view().pub?.votes).toEqual({ p1: 'ping', p2: 'fibbage' });
+
+    can.session.api.vote(null);
+    await waitFor(() => Object.keys(t.host.view().pub?.votes ?? {}).length === 1, 'vote taken back');
+    // The host decides: the vote never changes the selected game by itself.
+    expect(t.host.view().pub?.selectedGameId).toBe('ping');
+
+    t.host.engine.api.host?.startGame();
+    await waitFor(() => ali.view().pub?.game != null, 'game start');
+    expect(ali.view().pub?.votes).toEqual({});
+    ali.session.api.vote('ping');
+    await new Promise((resolve) => setTimeout(resolve, 40));
+    expect(t.host.view().pub?.votes).toEqual({});
+  });
+
+  it('holds a new game still for the start countdown, then lets its clock run', async () => {
+    const t = await makeTable({ launchMs: 4_000 });
+    const ali = await t.join('p1', 'Ali');
+    await waitFor(() => t.host.view().pub?.players.filter((p) => p.online).length === 2, 'presence');
+    t.host.engine.api.host?.setSettings('ping', { rounds: 3, secondsPerRound: 10 });
+    t.host.engine.api.host?.startGame();
+    await waitFor(() => ali.view().pub?.game != null, 'game dealt');
+    const started = t.clock.t;
+    expect(ali.view().pub?.game?.launchAt).toBe(started + 4_000);
+    expect(ali.view().pub?.game?.pausedAt).toBe(started);
+
+    // Nothing counts during the countdown.
+    ali.session.api.dispatchGame({ type: 'ping' });
+    t.clock.t += 3_000;
+    await new Promise((resolve) => setTimeout(resolve, 40));
+    expect(pingPub(t.host.view()).pressed).toEqual([]);
+
+    t.clock.t += 1_500;
+    await waitFor(() => ali.view().pub?.game?.pausedAt === null, 'launched');
+    expect(ali.view().pub?.game?.launchAt).toBeUndefined();
+    expect(ali.view().pub?.game?.pausedTotal).toBe(4_500);
+    // The round's full time is still ahead.
+    t.clock.t += 9_000;
+    await new Promise((resolve) => setTimeout(resolve, 40));
+    expect(pingPub(ali.view()).round).toBe(1);
   });
 
   it('removes a kicked player for good', async () => {

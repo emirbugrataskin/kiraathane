@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { OkeyHeart } from '../../ui/okey';
 import { okeyTone } from '../../ui/okeyTone';
-import { TavlaMoment } from '../../ui/Tavla';
+import { CayMoment } from '../../ui/CayMoment';
 import { playCorrect } from '../../app/sound';
 import { Avatar } from '../../ui/Avatar';
 import { Countdown, TimeBar } from '../../ui/Countdown';
@@ -151,7 +151,7 @@ export function FibbagePlayerScreen({ pub, priv, me, players, dispatch, clock }:
           ) : null}
           {reveal.points ? (
             <>
-              {priv ? <TavlaMoment key={`t${pub.round}`} win={found} /> : null}
+              {priv ? <CayMoment key={`t${pub.round}`} win={found} /> : null}
               {line ? <p className="font-medium">{line}</p> : null}
               <PointRows points={reveal.points} players={players} me={me} />
             </>

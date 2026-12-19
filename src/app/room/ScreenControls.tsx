@@ -3,6 +3,8 @@ import { findGame, lobbyGames } from '../../games/registry';
 import type { HostCommands, RoomView } from '../../room/types';
 import { IconTv } from '../../ui/icons';
 import { HostBar } from './GameScreen';
+import { VoteSummary } from './GameVote';
+import { tallyVotes } from './voteTally';
 import { CloseTournament, HostSettings, PlayTimeLabel } from './Lobby';
 
 type Phase = 'lobby' | 'running' | 'over';
@@ -77,6 +79,11 @@ export function ScreenControls({ view, host }: { view: RoomView; host: HostComma
         : null;
   const game = pub.game;
   const module = game ? findGame(game.id) : undefined;
+  const tally = tallyVotes(pub);
+  const votesFor = (id: string) => {
+    const n = tally.byGame.get(id)?.length ?? 0;
+    return n > 0 ? ` · ${n} oy` : '';
+  };
 
   return (
     <section className="remote flex flex-col gap-5 p-5" aria-labelledby="remote-title">
@@ -96,12 +103,13 @@ export function ScreenControls({ view, host }: { view: RoomView; host: HostComma
             <select id="remote-game" className="input" value={pub.selectedGameId} disabled={pub.starting} onChange={(e) => host.selectGame(e.target.value)}>
               {lobbyGames(import.meta.env.DEV).map((g) => (
                 <option key={g.id} value={g.id}>
-                  {g.title} ({g.minPlayers}–{g.maxPlayers} kişi)
+                  {g.title} ({g.minPlayers}–{g.maxPlayers} kişi){votesFor(g.id)}
                 </option>
               ))}
             </select>
             <PlayTimeLabel time={time} />
           </div>
+          <VoteSummary pub={pub} onPick={host.selectGame} />
           {selected && SettingsForm ? (
             <fieldset className="flex flex-col gap-4 border-t border-line pt-4">
               <legend className="sr-only">{selected.title} ayarları</legend>
@@ -119,7 +127,7 @@ export function ScreenControls({ view, host }: { view: RoomView; host: HostComma
           {pub.session.gamesPlayed > 0 ? <CloseTournament onClose={host.closeTournament} /> : null}
         </>
       ) : phase === 'running' && game ? (
-        <HostBar host={host} paused={game.pausedAt !== null} canSkip={module?.skip !== undefined} />
+        <HostBar host={host} paused={game.pausedAt !== null && game.launchAt === undefined} canSkip={module?.skip !== undefined} />
       ) : (
         <div className="btn-row">
           <button type="button" className="btn btn--primary" onClick={() => host.playAgain()}>
