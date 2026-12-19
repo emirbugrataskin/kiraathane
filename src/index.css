@@ -976,7 +976,7 @@ html[data-theme='dark'] {
 .cayci-track {
   position: relative;
   width: 100%;
-  padding-top: 66px;
+  padding-top: 74px;
 }
 .cayci-track__bar {
   height: 8px;
@@ -992,272 +992,273 @@ html[data-theme='dark'] {
   from { filter: brightness(1); }
   to { filter: brightness(1.12); }
 }
-/* The tea boy: his feet sit on the bar's end, so he walks along it as time drains. */
+/* Bardak Bey runs along the bar: his feet sit on the bar's end, so he moves as time drains. */
 .cayci {
-  --cy-cloth: #2b2240;
-  --cy-cloth-back: #4d4263;
-  --cy-font: var(--font-display);
+  --bb-limb: #2b2240;
+  --bb-limb-back: #4d4263;
+  --bb-font: var(--font-display);
   position: absolute;
   top: 4px;
-  transform: translateX(-47%);
+  transform: translateX(-48%);
   pointer-events: none;
   color: var(--color-ink);
 }
 [data-theme='dark'] .cayci {
-  --cy-cloth: #6f6590;
-  --cy-cloth-back: #574e72;
+  --bb-limb: #b3a9c9;
+  --bb-limb-back: #8a80a3;
 }
-.cy-fig {
+.bb-fig {
   display: block;
   overflow: visible;
 }
-.cy-fig * {
+.bb-fig * {
   transform-box: view-box;
 }
-.cy-cloth {
-  stroke: var(--cy-cloth, #2b2240);
+.bb-limb {
+  stroke: var(--bb-limb, #2b2240);
 }
-.cy-cloth--back {
-  stroke: var(--cy-cloth-back, #4d4263);
+.bb-limb--back {
+  stroke: var(--bb-limb-back, #4d4263);
 }
-.cy-vest {
-  fill: var(--cy-cloth, #2b2240);
+.bb-shoe {
+  fill: #ff8c78;
+  stroke: var(--bb-limb, #2b2240);
 }
-.cy-bubble text {
-  font-family: var(--cy-font, "Baloo 2", system-ui, sans-serif);
+.bb-bubble text {
+  font-family: var(--bb-font, "Baloo 2", system-ui, sans-serif);
 }
-.cy-thigh {
-  transform-origin: 58px 61px;
-}
-.cy-shin {
+.bb-thigh {
   transform-origin: 58px 75px;
 }
-.cy-arm {
-  transform-origin: 64px 38px;
+.bb-shin {
+  transform-origin: 58px 83px;
 }
-.cy-fore {
-  transform-origin: 67px 46.5px;
-}
-.cy-head {
-  transform-origin: 56px 33px;
-}
-.cy-cap {
-  transform-origin: 60px 18px;
-}
-.cy-tray {
-  transform-origin: 38.5px 44.5px;
-}
-.cy-front {
-  transform-origin: 51px 37.5px;
-}
-.cy-lean,
-.cy-squash,
-.cy-bob {
+.bb-lean,
+.bb-squash,
+.bb-bob {
   transform-origin: 58px 94px;
 }
-.cy-shadow {
+.bb-shadow {
   transform-origin: 58px 95.5px;
 }
-.cy-eye {
-  transform-origin: 51.3px 21.5px;
+.bb-body {
+  transform-origin: 58px 76px;
 }
-.cy-tea,
-.cy-steam {
-  transform-box: fill-box;
-  transform-origin: 50% 100%;
+.bb-slosh {
+  transform-origin: 58px 50px;
 }
-.cy-dust circle {
+.bb-carry {
+  transform-origin: 58px 40px;
+}
+.bb-tray {
+  transform-origin: 58px 20px;
+}
+.bb-eye,
+.bb-tea,
+.bb-steam,
+.bb-dust circle {
   transform-box: fill-box;
+}
+.bb-eye {
   transform-origin: center;
 }
-.cy-lean {
+.bb-tea,
+.bb-steam {
+  transform-origin: 50% 100%;
+}
+.bb-dust circle {
+  transform-origin: center;
+}
+.bb-lean {
   transition: transform 0.4s cubic-bezier(0.3, 1.4, 0.5, 1);
 }
-.cy-fx {
+.bb-pupil {
+  transition: transform 0.25s;
+}
+.bb-fx {
   opacity: 0;
   transition: opacity 0.25s;
 }
-.cayci--run .cy-fx--run,
-.cayci--stop .cy-fx--stop {
+.cayci--run .bb-fx--run,
+.cayci--stop .bb-fx--stop {
   opacity: 1;
 }
-.cayci--run .cy-smile,
-.cayci--stop .cy-eye {
+.cayci--run .bb-smile,
+.cayci--stop .bb-eye--l {
   opacity: 0;
 }
-.cy-steam path {
-  animation: cy-steam 1.8s ease-in-out infinite;
+.cayci--run .bb-pupil {
+  transform: translate(-1.4px, -0.6px);
 }
-.cy-steam path:nth-child(2) {
+.cayci--run .bb-steam {
+  opacity: 0;
+}
+.bb-steam path {
+  animation: bb-steam 1.8s ease-in-out infinite;
+}
+.bb-steam path:nth-child(2) {
   animation-delay: 0.9s;
 }
-.cayci--run .cy-steam {
-  opacity: 0;
+
+.cayci--walk .bb-leg-a {
+  animation: bb-thigh-w 0.7s linear infinite;
+}
+.cayci--walk .bb-leg-b {
+  animation: bb-thigh-w 0.7s linear infinite -0.35s;
+}
+.cayci--walk .bb-leg-a .bb-shin {
+  animation: bb-shin-w 0.7s linear infinite;
+}
+.cayci--walk .bb-leg-b .bb-shin {
+  animation: bb-shin-w 0.7s linear infinite -0.35s;
+}
+.cayci--walk .bb-bob {
+  animation: bb-bob-w 0.35s ease-in-out infinite;
+}
+.cayci--walk .bb-squash {
+  animation: bb-squash-w 0.35s ease-in-out infinite;
+}
+.cayci--walk .bb-shadow {
+  animation: bb-shadow 0.35s ease-in-out infinite;
+}
+.cayci--walk .bb-body {
+  animation: bb-wiggle-w 0.7s ease-in-out infinite;
+}
+.cayci--walk .bb-carry {
+  animation: bb-carry-w 0.35s ease-in-out infinite -0.07s;
+}
+.cayci--walk .bb-tray {
+  animation: bb-tray-w 1.4s ease-in-out infinite;
+}
+.cayci--walk .bb-slosh {
+  animation: bb-slosh-w 1.4s ease-in-out infinite -0.2s;
+}
+.cayci--walk .bb-tea {
+  animation: bb-tea-w 1.4s ease-in-out infinite -0.4s;
+}
+.cayci--walk .bb-eye {
+  animation: bb-blink 3.4s ease-in-out infinite;
 }
 
-.cayci--walk .cy-leg-a {
-  animation: cy-thigh-w 0.8s linear infinite;
+.cayci--run .bb-lean {
+  transform: rotate(-10deg);
 }
-.cayci--walk .cy-leg-b {
-  animation: cy-thigh-w 0.8s linear infinite -0.4s;
+.cayci--run .bb-leg-a {
+  animation: bb-thigh-r 0.36s linear infinite;
 }
-.cayci--walk .cy-leg-a .cy-shin {
-  animation: cy-shin-w 0.8s linear infinite;
+.cayci--run .bb-leg-b {
+  animation: bb-thigh-r 0.36s linear infinite -0.18s;
 }
-.cayci--walk .cy-leg-b .cy-shin {
-  animation: cy-shin-w 0.8s linear infinite -0.4s;
+.cayci--run .bb-leg-a .bb-shin {
+  animation: bb-shin-r 0.36s linear infinite;
 }
-.cayci--walk .cy-bob {
-  animation: cy-bob-w 0.4s ease-in-out infinite;
+.cayci--run .bb-leg-b .bb-shin {
+  animation: bb-shin-r 0.36s linear infinite -0.18s;
 }
-.cayci--walk .cy-squash {
-  animation: cy-squash-w 0.4s ease-in-out infinite;
+.cayci--run .bb-bob {
+  animation: bb-bob-r 0.18s ease-in-out infinite;
 }
-.cayci--walk .cy-shadow {
-  animation: cy-shadow 0.4s ease-in-out infinite;
+.cayci--run .bb-squash {
+  animation: bb-squash-r 0.18s ease-in-out infinite;
 }
-.cayci--walk .cy-arm {
-  animation: cy-arm-w 0.8s ease-in-out infinite -0.4s;
+.cayci--run .bb-shadow {
+  animation: bb-shadow 0.18s ease-in-out infinite;
 }
-.cayci--walk .cy-fore {
-  animation: cy-fore-w 0.8s ease-in-out infinite -0.5s;
+.cayci--run .bb-body {
+  animation: bb-wiggle-r 0.36s ease-in-out infinite;
 }
-.cayci--walk .cy-head {
-  animation: cy-head-w 0.4s ease-in-out infinite -0.08s;
+.cayci--run .bb-carry {
+  animation: bb-carry-r 0.18s ease-in-out infinite -0.04s;
 }
-.cayci--walk .cy-cap {
-  animation: cy-cap-w 0.4s ease-in-out infinite -0.14s;
+.cayci--run .bb-tray {
+  animation: bb-tray-r 0.36s ease-in-out infinite;
 }
-.cayci--walk .cy-front {
-  animation: cy-front-w 0.4s ease-in-out infinite -0.05s;
+.cayci--run .bb-slosh {
+  animation: bb-slosh-r 0.36s ease-in-out infinite -0.08s;
 }
-.cayci--walk .cy-tray {
-  animation: cy-tray-w 1.6s ease-in-out infinite;
+.cayci--run .bb-tea {
+  animation: bb-tea-r 0.36s ease-in-out infinite -0.1s;
 }
-.cayci--walk .cy-tea {
-  animation: cy-tea-w 1.6s ease-in-out infinite -0.3s;
+.cayci--run .bb-pant {
+  animation: bb-pant 0.18s ease-in-out infinite;
 }
-.cayci--walk .cy-eye {
-  animation: cy-blink 3.2s ease-in-out infinite;
+.cayci--run .bb-dust circle {
+  animation: bb-dust 0.5s ease-out infinite;
 }
-
-.cayci--run .cy-lean {
-  transform: rotate(-12deg);
-}
-.cayci--run .cy-leg-a {
-  animation: cy-thigh-r 0.4s linear infinite;
-}
-.cayci--run .cy-leg-b {
-  animation: cy-thigh-r 0.4s linear infinite -0.2s;
-}
-.cayci--run .cy-leg-a .cy-shin {
-  animation: cy-shin-r 0.4s linear infinite;
-}
-.cayci--run .cy-leg-b .cy-shin {
-  animation: cy-shin-r 0.4s linear infinite -0.2s;
-}
-.cayci--run .cy-bob {
-  animation: cy-bob-r 0.2s ease-in-out infinite;
-}
-.cayci--run .cy-squash {
-  animation: cy-squash-r 0.2s ease-in-out infinite;
-}
-.cayci--run .cy-shadow {
-  animation: cy-shadow 0.2s ease-in-out infinite;
-}
-.cayci--run .cy-arm {
-  animation: cy-arm-r 0.4s ease-in-out infinite -0.2s;
-}
-.cayci--run .cy-fore {
-  transform: rotate(-70deg);
-}
-.cayci--run .cy-head {
-  animation: cy-head-r 0.2s ease-in-out infinite -0.04s;
-}
-.cayci--run .cy-cap {
-  animation: cy-cap-r 0.2s ease-in-out infinite -0.07s;
-}
-.cayci--run .cy-front {
-  animation: cy-front-r 0.2s ease-in-out infinite -0.03s;
-}
-.cayci--run .cy-tray {
-  animation: cy-tray-r 0.4s ease-in-out infinite;
-}
-.cayci--run .cy-tea {
-  animation: cy-tea-r 0.4s ease-in-out infinite -0.1s;
-}
-.cayci--run .cy-dust circle {
-  animation: cy-dust 0.5s ease-out infinite;
-}
-.cayci--run .cy-dust circle:nth-child(2) {
+.cayci--run .bb-dust circle:nth-child(2) {
   animation-delay: 0.17s;
 }
-.cayci--run .cy-dust circle:nth-child(3) {
+.cayci--run .bb-dust circle:nth-child(3) {
   animation-delay: 0.34s;
 }
-.cayci--run .cy-lines path {
-  animation: cy-speed 0.35s linear infinite;
+.cayci--run .bb-lines path {
+  animation: bb-speed 0.35s linear infinite;
 }
-.cayci--run .cy-lines path:nth-child(2) {
+.cayci--run .bb-lines path:nth-child(2) {
   animation-delay: 0.12s;
 }
-.cayci--run .cy-lines path:nth-child(3) {
+.cayci--run .bb-lines path:nth-child(3) {
   animation-delay: 0.24s;
 }
-.cayci--run .cy-spill circle {
-  animation: cy-drop 0.45s ease-in infinite;
+.cayci--run .bb-spill circle {
+  animation: bb-drop 0.45s ease-in infinite;
 }
-.cayci--run .cy-spill circle:nth-child(2) {
+.cayci--run .bb-spill circle:nth-child(2) {
   animation-delay: 0.2s;
 }
-.cayci--run .cy-sweat {
-  animation: cy-sweat 0.4s ease-out infinite;
+.cayci--run .bb-sweat {
+  animation: bb-sweat 0.36s ease-out infinite;
 }
 
-.cayci--stop .cy-squash {
-  animation: cy-land 0.9s cubic-bezier(0.3, 0.9, 0.4, 1) 1;
+.cayci--stop .bb-bob {
+  transform: translateY(10px);
+  animation: bb-hop 0.7s cubic-bezier(0.3, 0.9, 0.4, 1) 1;
 }
-.cayci--stop .cy-head {
-  animation: cy-nod 0.9s ease-out 0.1s 1;
+.cayci--stop .bb-squash {
+  animation: bb-land 0.9s ease-out 1;
 }
-.cayci--stop .cy-cap {
-  animation: cy-capflip 0.9s ease-out 0.15s 1;
+.cayci--stop .bb-legs {
+  opacity: 0;
+  transition: opacity 0.15s 0.3s;
 }
-.cayci--stop .cy-tray {
-  animation: cy-settle 1.2s ease-out 1;
+.cayci--stop .bb-saucer {
+  animation: bb-pop 0.45s cubic-bezier(0.3, 1.6, 0.5, 1) both;
 }
-.cayci--stop .cy-tea {
-  animation: cy-tea-settle 1.4s ease-out 1;
+.cayci--stop .bb-slosh {
+  animation: bb-slosh-settle 1.4s ease-out 1;
 }
-.cayci--stop .cy-arm {
-  animation: cy-wave 1.2s ease-in-out 0.3s 1;
+.cayci--stop .bb-tray {
+  animation: bb-tray-settle 1.2s ease-out 1;
 }
-.cayci--stop .cy-bubble {
-  transform-origin: 61px -8px;
-  animation: cy-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 0.15s both;
+.cayci--stop .bb-tea {
+  animation: bb-tea-settle 1.4s ease-out 1;
+}
+.cayci--stop .bb-bubble {
+  transform-origin: 80px 22px;
+  animation: bb-pop 0.5s cubic-bezier(0.3, 1.6, 0.5, 1) 0.3s both;
 }
 
-@keyframes cy-thigh-w {
+@keyframes bb-thigh-w {
   0% {
-    transform: rotate(22deg);
+    transform: rotate(24deg);
   }
   25% {
     transform: rotate(2deg);
   }
   50% {
-    transform: rotate(-20deg);
+    transform: rotate(-22deg);
   }
   65% {
     transform: rotate(-12deg);
   }
   82% {
-    transform: rotate(14deg);
+    transform: rotate(16deg);
   }
   100% {
-    transform: rotate(22deg);
+    transform: rotate(24deg);
   }
 }
-@keyframes cy-shin-w {
+@keyframes bb-shin-w {
   0% {
     transform: rotate(0);
   }
@@ -1265,39 +1266,39 @@ html[data-theme='dark'] {
     transform: rotate(-4deg);
   }
   50% {
-    transform: rotate(-6deg);
+    transform: rotate(-8deg);
   }
   65% {
-    transform: rotate(-48deg);
+    transform: rotate(-55deg);
   }
   82% {
-    transform: rotate(-26deg);
+    transform: rotate(-28deg);
   }
   100% {
     transform: rotate(0);
   }
 }
-@keyframes cy-thigh-r {
+@keyframes bb-thigh-r {
   0% {
-    transform: rotate(36deg);
+    transform: rotate(40deg);
   }
   25% {
     transform: rotate(4deg);
   }
   45% {
-    transform: rotate(-34deg);
+    transform: rotate(-36deg);
   }
   65% {
     transform: rotate(-20deg);
   }
   82% {
-    transform: rotate(30deg);
+    transform: rotate(32deg);
   }
   100% {
-    transform: rotate(36deg);
+    transform: rotate(40deg);
   }
 }
-@keyframes cy-shin-r {
+@keyframes bb-shin-r {
   0% {
     transform: rotate(-8deg);
   }
@@ -1305,10 +1306,10 @@ html[data-theme='dark'] {
     transform: rotate(-12deg);
   }
   45% {
-    transform: rotate(-20deg);
+    transform: rotate(-24deg);
   }
   65% {
-    transform: rotate(-100deg);
+    transform: rotate(-105deg);
   }
   82% {
     transform: rotate(-60deg);
@@ -1317,124 +1318,106 @@ html[data-theme='dark'] {
     transform: rotate(-8deg);
   }
 }
-@keyframes cy-bob-w {
+@keyframes bb-bob-w {
   0%,
   100% {
     transform: translateY(1px);
   }
   50% {
-    transform: translateY(-2.4px);
+    transform: translateY(-2.6px);
   }
 }
-@keyframes cy-bob-r {
+@keyframes bb-bob-r {
   0%,
   100% {
     transform: translateY(1.5px);
   }
   50% {
-    transform: translateY(-5px);
+    transform: translateY(-5.5px);
   }
 }
-@keyframes cy-squash-w {
+@keyframes bb-squash-w {
   0%,
   100% {
-    transform: scale(1.025, 0.965);
+    transform: scale(1.04, 0.95);
   }
   50% {
-    transform: scale(0.985, 1.025);
+    transform: scale(0.97, 1.04);
   }
 }
-@keyframes cy-squash-r {
+@keyframes bb-squash-r {
   0%,
   100% {
-    transform: scale(1.05, 0.93);
+    transform: scale(1.07, 0.9);
   }
   50% {
-    transform: scale(0.97, 1.05);
+    transform: scale(0.95, 1.07);
   }
 }
-@keyframes cy-shadow {
+@keyframes bb-shadow {
   0%,
   100% {
     transform: scaleX(1);
   }
   50% {
-    transform: scaleX(0.8);
+    transform: scaleX(0.78);
   }
 }
-@keyframes cy-arm-w {
+@keyframes bb-wiggle-w {
   0%,
   100% {
-    transform: rotate(-28deg);
-  }
-  50% {
-    transform: rotate(26deg);
-  }
-}
-@keyframes cy-fore-w {
-  0%,
-  100% {
-    transform: rotate(-30deg);
-  }
-  50% {
-    transform: rotate(-4deg);
-  }
-}
-@keyframes cy-arm-r {
-  0%,
-  100% {
-    transform: rotate(-70deg);
-  }
-  50% {
-    transform: rotate(45deg);
-  }
-}
-@keyframes cy-head-w {
-  0%,
-  100% {
-    transform: rotate(-2.5deg);
-  }
-  50% {
-    transform: rotate(2.5deg) translateY(-0.6px);
-  }
-}
-@keyframes cy-head-r {
-  0%,
-  100% {
-    transform: rotate(-5deg) translateY(0.8px);
-  }
-  50% {
-    transform: rotate(3deg) translateY(-1px);
-  }
-}
-@keyframes cy-cap-w {
-  0%,
-  100% {
-    transform: translateY(0) rotate(0);
-  }
-  50% {
-    transform: translateY(-1.2px) rotate(-3deg);
-  }
-}
-@keyframes cy-cap-r {
-  0%,
-  100% {
-    transform: translateY(0) rotate(2deg);
-  }
-  50% {
-    transform: translateY(-2.6px) rotate(-8deg);
-  }
-}
-@keyframes cy-front-w {
-  0%,
-  100% {
-    transform: rotate(-2deg);
+    transform: rotate(-3deg);
   }
   50% {
     transform: rotate(3deg);
   }
 }
-@keyframes cy-front-r {
+@keyframes bb-wiggle-r {
+  0%,
+  100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes bb-carry-w {
+  0%,
+  100% {
+    transform: translateY(1px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-1.8px) rotate(1.5deg);
+  }
+}
+@keyframes bb-carry-r {
+  0%,
+  100% {
+    transform: translateY(2px) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(3deg);
+  }
+}
+@keyframes bb-tray-w {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+}
+@keyframes bb-tray-r {
+  0%,
+  100% {
+    transform: rotate(-9deg) translateY(0);
+  }
+  50% {
+    transform: rotate(5deg) translateY(-2px);
+  }
+}
+@keyframes bb-slosh-w {
   0%,
   100% {
     transform: rotate(-6deg);
@@ -1443,25 +1426,16 @@ html[data-theme='dark'] {
     transform: rotate(6deg);
   }
 }
-@keyframes cy-tray-w {
+@keyframes bb-slosh-r {
   0%,
   100% {
-    transform: rotate(-5deg);
+    transform: rotate(-16deg) translateY(-1px);
   }
   50% {
-    transform: rotate(5deg);
+    transform: rotate(11deg) translateY(1px);
   }
 }
-@keyframes cy-tray-r {
-  0%,
-  100% {
-    transform: rotate(-16deg);
-  }
-  50% {
-    transform: rotate(1deg);
-  }
-}
-@keyframes cy-tea-w {
+@keyframes bb-tea-w {
   0%,
   100% {
     transform: rotate(5deg);
@@ -1470,87 +1444,98 @@ html[data-theme='dark'] {
     transform: rotate(-5deg);
   }
 }
-@keyframes cy-tea-r {
+@keyframes bb-tea-r {
   0%,
   100% {
-    transform: rotate(12deg) scaleY(1.04);
+    transform: rotate(12deg) scaleY(1.05);
   }
   50% {
-    transform: rotate(-10deg) scaleY(0.96);
+    transform: rotate(-10deg) scaleY(0.95);
   }
 }
-@keyframes cy-blink {
+@keyframes bb-blink {
   0%,
-  92%,
+  91%,
   100% {
     transform: scaleY(1);
   }
-  95% {
-    transform: scaleY(0.1);
+  94% {
+    transform: scaleY(0.12);
   }
 }
-@keyframes cy-land {
+@keyframes bb-pant {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.6);
+  }
+}
+@keyframes bb-hop {
   0% {
-    transform: scale(1);
-  }
-  15% {
-    transform: scale(1.08, 0.88);
-  }
-  40% {
-    transform: translateY(-7px) scale(0.94, 1.08);
-  }
-  65% {
-    transform: scale(1.06, 0.92);
-  }
-  82% {
-    transform: scale(0.98, 1.02);
-  }
-  100% {
-    transform: scale(1);
-  }
-}
-@keyframes cy-nod {
-  0%,
-  100% {
-    transform: rotate(0);
-  }
-  40% {
-    transform: rotate(-8deg);
-  }
-  70% {
-    transform: rotate(3deg);
-  }
-}
-@keyframes cy-capflip {
-  0%,
-  100% {
-    transform: translateY(0) rotate(0);
+    transform: translateY(0);
   }
   35% {
-    transform: translateY(-6px) rotate(-14deg);
+    transform: translateY(-12px);
   }
-  65% {
-    transform: translateY(0) rotate(4deg);
+  70% {
+    transform: translateY(11px);
+  }
+  100% {
+    transform: translateY(10px);
   }
 }
-@keyframes cy-settle {
+@keyframes bb-land {
+  0%,
+  30% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(0.92, 1.1);
+  }
+  72% {
+    transform: scale(1.12, 0.86);
+  }
+  86% {
+    transform: scale(0.97, 1.04);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes bb-slosh-settle {
   0% {
     transform: rotate(-16deg);
   }
   30% {
-    transform: rotate(9deg);
+    transform: rotate(12deg);
   }
   55% {
-    transform: rotate(-4deg);
+    transform: rotate(-6deg);
   }
   80% {
-    transform: rotate(1.5deg);
+    transform: rotate(2deg);
   }
   100% {
     transform: rotate(0);
   }
 }
-@keyframes cy-tea-settle {
+@keyframes bb-tray-settle {
+  0% {
+    transform: rotate(-9deg);
+  }
+  35% {
+    transform: rotate(7deg);
+  }
+  60% {
+    transform: rotate(-3deg);
+  }
+  100% {
+    transform: rotate(0);
+  }
+}
+@keyframes bb-tea-settle {
   0% {
     transform: rotate(14deg);
   }
@@ -1567,25 +1552,7 @@ html[data-theme='dark'] {
     transform: rotate(0);
   }
 }
-@keyframes cy-wave {
-  0%,
-  100% {
-    transform: rotate(0);
-  }
-  25% {
-    transform: rotate(-150deg);
-  }
-  45% {
-    transform: rotate(-125deg);
-  }
-  65% {
-    transform: rotate(-150deg);
-  }
-  85% {
-    transform: rotate(-20deg);
-  }
-}
-@keyframes cy-steam {
+@keyframes bb-steam {
   0% {
     opacity: 0;
     transform: translateY(3px) scaleX(0.8);
@@ -1598,7 +1565,7 @@ html[data-theme='dark'] {
     transform: translateY(-7px) scaleX(1.2);
   }
 }
-@keyframes cy-dust {
+@keyframes bb-dust {
   0% {
     opacity: 0.9;
     transform: translate(0, 0) scale(0.6);
@@ -1608,7 +1575,7 @@ html[data-theme='dark'] {
     transform: translate(14px, -6px) scale(1.4);
   }
 }
-@keyframes cy-drop {
+@keyframes bb-drop {
   0% {
     opacity: 1;
     transform: translate(0, 0);
@@ -1618,7 +1585,7 @@ html[data-theme='dark'] {
     transform: translate(12px, 10px);
   }
 }
-@keyframes cy-speed {
+@keyframes bb-speed {
   0% {
     opacity: 0.7;
     transform: translateX(0);
@@ -1628,15 +1595,15 @@ html[data-theme='dark'] {
     transform: translateX(14px);
   }
 }
-@keyframes cy-sweat {
+@keyframes bb-sweat {
   0% {
     transform: translate(0, 0);
   }
   100% {
-    transform: translate(3px, -2px);
+    transform: translate(4px, -3px);
   }
 }
-@keyframes cy-pop {
+@keyframes bb-pop {
   0% {
     transform: scale(0.2);
   }

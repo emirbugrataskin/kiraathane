@@ -100,7 +100,7 @@ Components read CSS variables (`--bg`, `--card`, `--ink`, `--muted`, `--action`,
 - `VotePhase layout="okey"` (`src/games/shared/phases.tsx`): answer choices as big okey tiles on a rack.
 - `TavlaMoment` (`src/ui/Tavla.tsx`): dice roll plus DÜŞEŞ / MARS stamp on a round's reveal.
 - `BardakBey` (`src/ui/BardakBey.tsx`): the mascot, sways and steams.
-- `TimeBar` (`src/ui/Countdown.tsx`): the çaycı timer. The çırak (kasket, yelek, askılı tepsi with two glasses) walks the bar as time runs out: knees bend, the body squashes on each step, head and cap follow a beat late, the tray swings and the tea sloshes. With a third of the time left (`cayciPace`) he leans in and runs, the bar turns coral, sweat, dust and spilled drops fly. At zero he hops, waves and says "Çaylar geldi!". Motion is CSS (`.cy-*` in `index.css`). The options he was picked from (also Bardak Bey and a rail-hung tray) are in `docs/design/cayci-kosusu/`.
+- `TimeBar` (`src/ui/Countdown.tsx`): the çaycı timer, run by Bardak Bey. He walks the bar with a tray of three glasses over his head as time runs out: knees bend, his body squashes on each step and the tea inside him sloshes, the tray follows a beat late, he blinks. With a third of the time left (`cayciPace`) he leans in, frowns, pants and runs; the bar turns coral, sweat, dust and spilled drops fly. At zero he hops onto his saucer, winks and says "Buyrun!". Motion is CSS (`.bb-*` in `index.css`). The other options (a çırak with an askılı tepsi, a rail-hung tray) are in `docs/design/cayci-kosusu/`.
 - Rewards, avatars, countdowns, Notices, CayRain, TabakLoader: unchanged in role.
 
 ### Game scenes

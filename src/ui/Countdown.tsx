@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { secondsLeft, useNow } from '../app/clock';
 import type { Clock } from '../games/types';
 import { cayciPace } from './cayciPace';
@@ -19,8 +20,8 @@ export function Countdown({ deadline, clock, className = '' }: { deadline: numbe
 }
 
 /**
- * The çaycı's walk: a bar that empties as the deadline approaches, with the tea boy carrying his
- * askılı tepsi along it. He runs for the last third of the time and says "Çaylar geldi!" at zero.
+ * The çaycı's walk: a bar that empties as the deadline approaches, with Bardak Bey carrying a tray
+ * of tea along it. He runs for the last third of the time and sits on his saucer at zero: "Buyrun!".
  */
 export function TimeBar({ startedAt, deadline, clock }: { startedAt: number; deadline: number; clock: Clock }) {
   const now = useNow(clock, 100);
@@ -35,22 +36,30 @@ export function TimeBar({ startedAt, deadline, clock }: { startedAt: number; dea
           style={{ transform: `scaleX(${ratio})`, transition: 'transform 100ms linear, background-color 400ms' }}
         />
       </div>
-      <div className={`cayci cayci--${pace}`} style={{ left: `calc(28px + ${ratio} * (100% - 28px))`, transition: 'left 100ms linear' }}>
-        <Cayci />
+      <div
+        className={`cayci cayci--${pace}`}
+        style={{ left: `calc(28px + ${ratio} * (100% - 28px))`, transition: 'left 100ms linear' }}
+      >
+        <BardakBeyRunner />
       </div>
     </div>
   );
 }
 
-const SKIN = '#f2c19a';
+/** Bardak Bey's tulip-glass outline (same shape as `BardakBey`), drawn at 2.2× round his body. */
+const GLASS =
+  'M9 13h14c0 5-3 6.5-3 10.8 0 3.7 3.2 5 3.2 9a2.7 2.7 0 0 1-2.7 2.7h-9A2.7 2.7 0 0 1 8.8 32.8c0-4 3.2-5.3 3.2-9C12 19.5 9 18 9 13z';
 
-/** One ince belli glass of tea on its red-rimmed saucer; the tea sloshes as he moves. */
-function Glass({ x }: { x: number }) {
+/** One small ince belli glass on its saucer, on the tray he carries; the tea sloshes as he moves. */
+function Glass({ x, y }: { x: number; y: number }) {
   return (
-    <g transform={`translate(${x} 53.6)`}>
+    <g transform={`translate(${x} ${y}) scale(.78)`}>
       <ellipse cx="0" cy="11.4" rx="5.6" ry="1.5" fill="#fff" stroke="#d1252c" strokeWidth="1.3" />
-      <g className="cy-tea">
-        <path d="M-2.6 2.6h5.2c-.6 1.4-1.4 1.9-1.4 3s1.7 2 1.9 5h-6.2c.2-3 1.9-3.9 1.9-5s-.8-1.6-1.4-3z" fill="#c4541c" />
+      <g className="bb-tea">
+        <path
+          d="M-2.6 2.6h5.2c-.6 1.4-1.4 1.9-1.4 3s1.7 2 1.9 5h-6.2c.2-3 1.9-3.9 1.9-5s-.8-1.6-1.4-3z"
+          fill="#c4541c"
+        />
       </g>
       <path
         d="M-3.4 0h6.8c-.4 2.6-1.8 3.4-1.8 5.4s2 2.6 2 5.6h-7.2c0-3 2-3.6 2-5.6S-3 2.6-3.4 0z"
@@ -60,7 +69,14 @@ function Glass({ x }: { x: number }) {
         strokeWidth="1.2"
         strokeLinejoin="round"
       />
-      <g className="cy-steam" fill="none" stroke="currentColor" strokeOpacity=".55" strokeWidth="1" strokeLinecap="round">
+      <g
+        className="bb-steam"
+        fill="none"
+        stroke="currentColor"
+        strokeOpacity=".55"
+        strokeWidth="1"
+        strokeLinecap="round"
+      >
         <path d="M-1 -1.5q-1.6-2.2 0-4.4t0-4.4" />
         <path d="M1.4 -1.5q-1.6-2.2 0-4.4" />
       </g>
@@ -69,54 +85,172 @@ function Glass({ x }: { x: number }) {
 }
 
 /**
- * The tea boy in kasket and yelek, carrying an askılı tepsi of two glasses. A small rig: thighs and
- * shins bend at the knee, the body squashes on each step, head and cap follow a beat late, the tray
- * swings and the tea sloshes. The CSS in index.css (`.cy-*`) drives it per pace.
+ * Bardak Bey running with a tray of three glasses over his head. A small rig: thighs and shins bend
+ * at the knee, the body squashes on each step and the tea inside him sloshes, the tray follows a beat
+ * late. The CSS in index.css (`.bb-*`) drives it per pace.
  */
-function Cayci() {
+function BardakBeyRunner() {
+  const clip = `bb-glass-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   return (
-    <svg className="cy-fig" viewBox="0 0 120 100" width="84" height="70">
-    <ellipse className="cy-shadow" cx="58" cy="95.5" rx="17" ry="2.6" fill="currentColor" opacity=".14" />
-    <g className="cy-fx cy-fx--run cy-lines" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round"><path d="M86 30h14" /><path d="M90 46h18" /><path d="M86 62h11" /></g>
-    <g className="cy-fx cy-fx--run cy-dust" fill="#efe4d6" stroke="currentColor" strokeWidth="1.4"><circle cx="74" cy="91" r="4" /><circle cx="82" cy="93" r="3" /><circle cx="79" cy="88" r="2.4" /></g>
-    <g className="cy-lean"><g className="cy-squash"><g className="cy-bob">
-    <g className="cy-thigh cy-leg-b"><path className="cy-cloth cy-cloth--back" d="M60 61v14" strokeWidth="6.4" strokeLinecap="round" /><g className="cy-shin"><path className="cy-cloth cy-cloth--back" d="M60 75v15" strokeWidth="5.6" strokeLinecap="round" /><path className="cy-cloth cy-cloth--back" d="M53.5 92.2h8" strokeWidth="5" strokeLinecap="round" /></g></g>
-    <g className="cy-arm"><path d="M64 38l3 8.5" stroke="currentColor" strokeWidth="7.5" strokeLinecap="round" /><path d="M64 38l3 8.5" stroke="#fff" strokeWidth="4" strokeLinecap="round" /><g className="cy-fore"><path d="M67 46.5l1.5 7.5" stroke="currentColor" strokeWidth="7" strokeLinecap="round" /><path d="M67 46.5l1.5 7.5" stroke="#fff" strokeWidth="3.6" strokeLinecap="round" /><circle cx="68.8" cy="55" r="3" fill={SKIN} stroke="currentColor" strokeWidth="1.5" /></g></g>
-    <g className="cy-torso">
-    <path d="M48.5 35.5q9.5-5 19 0l2 26h-23z" fill="#fff" stroke="currentColor" strokeWidth="2.5" strokeLinejoin="round" />
-    <path className="cy-vest" d="M48.5 35.5q3.5-2.2 7-2.8l.6 28.8h-9.6z" /><path className="cy-vest" d="M67.5 35.5q-3.5-2.2-7-2.8l-.6 28.8h9.6z" />
-    <circle cx="58" cy="42" r=".9" fill="currentColor" /><circle cx="58" cy="48" r=".9" fill="currentColor" />
-    <path d="M53.5 33.5l4.5 3 4.5-3" fill="none" stroke="#d1252c" strokeWidth="2" strokeLinejoin="round" />
-    </g>
-    <g className="cy-thigh cy-leg-a"><path className="cy-cloth" d="M56 61v14" strokeWidth="6.4" strokeLinecap="round" /><g className="cy-shin"><path className="cy-cloth" d="M56 75v15" strokeWidth="5.6" strokeLinecap="round" /><path className="cy-cloth" d="M49.5 92.2h8" strokeWidth="5" strokeLinecap="round" /></g></g>
-    <path className="cy-cloth" d="M46 59.5h24" strokeWidth="5" strokeLinecap="round" />
-    <g className="cy-head">
-    <path d="M55 30v4" stroke={SKIN} strokeWidth="5" />
-    <circle cx="57" cy="22" r="10" fill={SKIN} stroke="currentColor" strokeWidth="2.5" />
-    <path d="M63 25q3 3 2 6" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" />
-    <circle cx="61.5" cy="23.5" r="2.1" fill={SKIN} stroke="currentColor" strokeWidth="1.4" />
-    <ellipse className="cy-eye" cx="51.3" cy="21.5" rx="1.5" ry="1.6" fill="currentColor" />
-    <path className="cy-fx cy-fx--stop" d="M49.6 21.6q1.7-1.6 3.4 0" stroke="currentColor" strokeWidth="1.4" fill="none" strokeLinecap="round" />
-    <path className="cy-fx cy-fx--run" d="M48.6 17.6l5 1.2" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
-    <circle cx="52" cy="26.4" r="2.1" fill="#ff8c78" opacity=".55" />
-    <path className="cy-smile" d="M48 27.6q2.2 1.8 4.3.2" stroke="currentColor" strokeWidth="1.5" fill="none" strokeLinecap="round" />
-    <ellipse className="cy-fx cy-fx--run" cx="50" cy="28.2" rx="1.7" ry="1.4" fill="currentColor" />
-    <g className="cy-cap"><path d="M46.8 19.2q1.2-9.4 10.6-9.6q9.8 0 9.6 8.8z" fill="#6b6180" stroke="currentColor" strokeWidth="2.2" strokeLinejoin="round" /><path d="M39.8 19.6q5.2-2.2 11-1" stroke="currentColor" strokeWidth="3" strokeLinecap="round" fill="none" /><path d="M52 12.5q5-1.4 10 0" stroke="#fff" strokeOpacity=".4" strokeWidth="1.2" fill="none" /></g>
-    <g className="cy-fx cy-fx--run cy-sweat" fill="#9fd8ff" stroke="currentColor" strokeWidth="1"><path d="M70 11q2.4 3.4 0 5.2q-2.4-1.8 0-5.2z" /><path d="M73.5 18q1.8 2.6 0 4q-1.8-1.4 0-4z" /></g>
-    </g>
-    <g className="cy-front"><path d="M51 37.5l-12 7" stroke="currentColor" strokeWidth="7.5" strokeLinecap="round" /><path d="M51 37.5l-12 7" stroke="#fff" strokeWidth="4" strokeLinecap="round" />
-    <g className="cy-tray">
-    <path d="M24 65.5L38.5 44.5L53 65.5" fill="none" stroke="#a89c86" strokeWidth="2" strokeLinejoin="round" />
-    <path d="M38.5 44.5V65" stroke="#a89c86" strokeWidth="1.6" />
-    <Glass x={31}  /><Glass x={46}  />
-    <ellipse cx="38.5" cy="66" rx="16" ry="3.4" fill="#ece5d6" stroke="currentColor" strokeWidth="2" />
-    <path d="M24.5 66.5q14 4 28 0" fill="none" stroke="#c9a227" strokeWidth="1" />
-    <circle cx="38.5" cy="44.5" r="2.6" fill="none" stroke="currentColor" strokeWidth="1.6" />
-    <g className="cy-fx cy-fx--run cy-spill" fill="#c4541c"><circle cx="50" cy="54" r="1.3" /><circle cx="35" cy="54" r="1.1" /></g>
-    </g>
-    <circle cx="38.6" cy="44.6" r="3.4" fill={SKIN} stroke="currentColor" strokeWidth="1.5" /></g>
-    </g></g></g>
-    <g className="cy-fx cy-fx--stop cy-bubble"><rect x="30" y="-16" width="62" height="17" rx="8.5" fill="#ffc94d" stroke="#2b2240" strokeWidth="2" /><path d="M50 1l3 5 2-5" fill="#ffc94d" stroke="#2b2240" strokeWidth="2" strokeLinejoin="round" /><text x="61" y="-4.4" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#2b2240">Çaylar geldi!</text></g>
+    <svg className="bb-fig" viewBox="0 0 120 100" width="86" height="72">
+      <defs>
+        <clipPath id={clip}>
+          <path transform="translate(22.8 -1) scale(2.2)" d={GLASS} />
+        </clipPath>
+      </defs>
+      <ellipse className="bb-shadow" cx="58" cy="95.5" rx="17" ry="2.6" fill="currentColor" opacity=".14" />
+      <g className="bb-fx bb-fx--run bb-lines" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round">
+        <path d="M86 34h14" />
+        <path d="M90 50h18" />
+        <path d="M86 66h11" />
+      </g>
+      <g className="bb-fx bb-fx--run bb-dust" fill="#efe4d6" stroke="currentColor" strokeWidth="1.4">
+        <circle cx="74" cy="91" r="4" />
+        <circle cx="82" cy="93" r="3" />
+        <circle cx="79" cy="88" r="2.4" />
+      </g>
+      <g className="bb-fx bb-fx--stop bb-saucer">
+        <ellipse cx="58" cy="90" rx="26" ry="5.5" fill="#fff" stroke="currentColor" strokeWidth="2.2" />
+        <ellipse
+          cx="58"
+          cy="90"
+          rx="19"
+          ry="3.4"
+          fill="none"
+          stroke="#d1252c"
+          strokeWidth="2.4"
+          strokeDasharray="5 3"
+        />
+      </g>
+      <g className="bb-lean">
+        <g className="bb-squash">
+          <g className="bb-bob">
+            <g className="bb-legs">
+              <g className="bb-thigh bb-leg-b">
+                <path className="bb-limb bb-limb--back" d="M62 75v8" strokeWidth="3.6" strokeLinecap="round" />
+                <g className="bb-shin">
+                  <path className="bb-limb bb-limb--back" d="M62 83v6.5" strokeWidth="3.4" strokeLinecap="round" />
+                  <path
+                    className="bb-shoe"
+                    d="M55 91.5q0-4 5-4h4q2 0 2 3v1z"
+                    strokeWidth="1.8"
+                    strokeLinejoin="round"
+                  />
+                  <path d="M55 91.6h11" stroke="#fff" strokeWidth="1.2" />
+                </g>
+              </g>
+              <g className="bb-thigh bb-leg-a">
+                <path className="bb-limb" d="M54 75v8" strokeWidth="3.6" strokeLinecap="round" />
+                <g className="bb-shin">
+                  <path className="bb-limb" d="M54 83v6.5" strokeWidth="3.4" strokeLinecap="round" />
+                  <path
+                    className="bb-shoe"
+                    d="M47 91.5q0-4 5-4h4q2 0 2 3v1z"
+                    strokeWidth="1.8"
+                    strokeLinejoin="round"
+                  />
+                  <path d="M47 91.6h11" stroke="#fff" strokeWidth="1.2" />
+                </g>
+              </g>
+            </g>
+            <g className="bb-body">
+              <g clipPath={`url(#${clip})`}>
+                <rect x="20" y="0" width="80" height="90" fill="#fff" />
+                <g className="bb-slosh">
+                  <rect x="10" y="38" width="100" height="60" fill="#c4541c" />
+                  <path d="M10 38q12-4 25 0t25 0t25 0t25 0" fill="#e07a4a" />
+                </g>
+              </g>
+              <path
+                transform="translate(22.8 -1) scale(2.2)"
+                d={GLASS}
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.2"
+                strokeLinejoin="round"
+              />
+              <path d="M45 32q1 6 4 9" stroke="#fff" strokeWidth="2.4" strokeLinecap="round" fill="none" opacity=".9" />
+              <g className="bb-face">
+                <g className="bb-eyes">
+                  <g className="bb-eye bb-eye--l">
+                    <circle cx="51" cy="47" r="5" fill="#fff" stroke="currentColor" strokeWidth="1.8" />
+                    <circle className="bb-pupil" cx="49.6" cy="47.6" r="2.3" fill="#2b2240" />
+                  </g>
+                  <g className="bb-eye bb-eye--r">
+                    <circle cx="64" cy="47" r="5" fill="#fff" stroke="currentColor" strokeWidth="1.8" />
+                    <circle className="bb-pupil" cx="62.6" cy="47.6" r="2.3" fill="#2b2240" />
+                  </g>
+                </g>
+                <path
+                  className="bb-fx bb-fx--stop"
+                  d="M47 47.5q4-4 8 0"
+                  stroke="#2b2240"
+                  strokeWidth="2"
+                  fill="none"
+                  strokeLinecap="round"
+                />
+                <g className="bb-fx bb-fx--run" stroke="#2b2240" strokeWidth="2" strokeLinecap="round">
+                  <path d="M45.5 40.5l9 2.4" />
+                  <path d="M69.5 40.5l-9 2.4" />
+                </g>
+                <path
+                  className="bb-smile"
+                  d="M51 56q6.5 5 13 0"
+                  stroke="#2b2240"
+                  strokeWidth="2"
+                  fill="#fff"
+                  strokeLinecap="round"
+                />
+                <ellipse className="bb-fx bb-fx--run bb-pant" cx="57.5" cy="57.5" rx="3.6" ry="2.8" fill="#2b2240" />
+                <circle cx="47" cy="54" r="2.4" fill="#ff8c78" opacity=".55" />
+                <circle cx="68" cy="54" r="2.4" fill="#ff8c78" opacity=".55" />
+              </g>
+            </g>
+            <g className="bb-carry">
+              <path
+                className="bb-arm-l"
+                d="M46 40Q36 34 40 20"
+                stroke="currentColor"
+                strokeWidth="3.2"
+                fill="none"
+                strokeLinecap="round"
+              />
+              <path
+                className="bb-arm-r"
+                d="M70 40Q80 34 76 20"
+                stroke="currentColor"
+                strokeWidth="3.2"
+                fill="none"
+                strokeLinecap="round"
+              />
+              <g className="bb-tray">
+                <Glass x={49} y={9.2} />
+                <Glass x={58} y={8.6} />
+                <Glass x={67} y={9.2} />
+                <ellipse cx="58" cy="19.2" rx="21" ry="3.6" fill="#ece5d6" stroke="currentColor" strokeWidth="2" />
+                <path d="M38 20.5q20 5 40 0" fill="none" stroke="#c9a227" strokeWidth="1" />
+                <g className="bb-fx bb-fx--run bb-spill" fill="#c4541c">
+                  <circle cx="72" cy="12" r="1.3" />
+                  <circle cx="60" cy="8" r="1" />
+                </g>
+              </g>
+              <circle cx="40" cy="19.6" r="3.4" fill="#ffc94d" stroke="currentColor" strokeWidth="1.6" />
+              <circle cx="76" cy="19.6" r="3.4" fill="#ffc94d" stroke="currentColor" strokeWidth="1.6" />
+            </g>
+            <g className="bb-fx bb-fx--run bb-sweat" fill="#9fd8ff" stroke="currentColor" strokeWidth="1">
+              <path d="M78 30q2.4 3.4 0 5.2q-2.4-1.8 0-5.2z" />
+              <path d="M82 38q1.8 2.6 0 4q-1.8-1.4 0-4z" />
+            </g>
+          </g>
+        </g>
+      </g>
+      <g className="bb-fx bb-fx--stop bb-bubble">
+        <rect x="74" y="2" width="44" height="17" rx="8.5" fill="#ffc94d" stroke="#2b2240" strokeWidth="2" />
+        <path d="M80 18l-4 6 8-5" fill="#ffc94d" stroke="#2b2240" strokeWidth="2" strokeLinejoin="round" />
+        <text x="96" y="13.8" textAnchor="middle" fontSize="9.5" fontWeight="800" fill="#2b2240">
+          Buyrun!
+        </text>
+      </g>
     </svg>
   );
 }
