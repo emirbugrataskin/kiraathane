@@ -9,9 +9,9 @@ export function SoundToggle() {
   const sound = usePrefs((s) => s.sound);
   const toggle = usePrefs((s) => s.toggleSound);
   return (
-    <button type="button" className="btn btn--secondary btn--sm" aria-pressed={sound} aria-label={sound ? 'Ses açık' : 'Ses kapalı'} onClick={toggle}>
+    // On a phone the bar has no room for it: the sound switch lives in Ayarlar there.
+    <button type="button" className="btn btn--secondary btn--sm max-sm:hidden" aria-pressed={sound} aria-label={sound ? 'Ses açık' : 'Ses kapalı'} onClick={toggle}>
       {sound ? <IconSoundOn /> : <IconSoundOff />}
-      {/* On a phone the bar only has room for the icon. */}
       <span className="hidden sm:inline">{sound ? 'Ses açık' : 'Ses kapalı'}</span>
     </button>
   );
@@ -31,7 +31,7 @@ export function AppHeader({ children, actions }: { children?: ReactNode; actions
           <span className={children ? 'hidden sm:inline' : undefined}>Kıraathane</span>
         </Link>
         <div className="flex min-w-0 flex-1 items-center justify-center gap-3 text-small">{children}</div>
-        <div className="flex shrink-0 items-center gap-3">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
           {actions}
           <DrinkButton />
           <SettingsButton />

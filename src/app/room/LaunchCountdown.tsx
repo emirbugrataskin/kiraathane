@@ -1,13 +1,16 @@
 import { useEffect, useMemo } from 'react';
 import type { Clock } from '../../games/types';
 import { Mascot } from '../../ui/Mascot';
+import { DrinkCup } from '../../ui/cups';
+import { useDrink } from '../../ui/drinkCore';
+import { useDrinkCopy } from '../../ui/drinkCopy';
 import { OkeyTile } from '../../ui/okey';
 import type { OkeyTone } from '../../ui/okeyTone';
 import { useNow } from '../clock';
 import { playBeat, playGo } from '../sound';
 
 const TONES: Record<number, OkeyTone> = { 3: 'red', 2: 'blue', 1: 'black' };
-const LINES: Record<number, string> = { 3: 'Çaylar dolsun…', 2: 'Kaşıklar hazır…', 1: 'Dikkat!', 0: 'Hadi bakalım!' };
+const LINES: Record<number, string> = { 1: 'Dikkat!', 0: 'Hadi bakalım!' };
 
 /** Which beat we are on: 3, 2, 1, then 0 for the last second ("Başla!"). */
 function beatOf(left: number): number {
@@ -19,6 +22,14 @@ function beatOf(left: number): number {
 
 /** A small tea glass that fills when its beat has passed. */
 function BeatGlass({ full, i }: { full: boolean; i: number }) {
+  const drink = useDrink();
+  if (drink !== 'cay') {
+    return (
+      <span className={`launch__glass launch__cup ${full ? 'launch__glass--full launch__cup--full' : ''}`} style={{ animationDelay: `${i * 60}ms` }} aria-hidden="true">
+        <DrinkCup drink={drink} />
+      </span>
+    );
+  }
   return (
     <svg className={`launch__glass ${full ? 'launch__glass--full' : ''}`} viewBox="0 0 32 40" width="34" height="42" aria-hidden="true" style={{ animationDelay: `${i * 60}ms` }}>
       <ellipse cx="16" cy="37" rx="14" ry="3" fill="#fff" stroke="var(--color-edge)" strokeWidth="1.6" />
@@ -48,6 +59,7 @@ export function LaunchCountdown({ launchAt, clockOffset, title, large = false }:
   const now = useNow(clock, 100);
   const left = launchAt - now;
   const beat = beatOf(left);
+  const copy = useDrinkCopy();
 
   useEffect(() => {
     if (left < -400) return;
@@ -72,7 +84,7 @@ export function LaunchCountdown({ launchAt, clockOffset, title, large = false }:
         <div className="launch__stage">
           <div className="launch__host">
             <span key={`b${beat}`} className="bubble launch__bubble">
-              {LINES[beat]}
+              {beat === 3 || beat === 2 ? copy.countdown[beat] : LINES[beat]}
             </span>
             <Mascot size={large ? 230 : 140} mood={beat === 0 ? 'tebrikler' : 'sayiyor'} />
           </div>

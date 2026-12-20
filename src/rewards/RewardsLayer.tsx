@@ -3,7 +3,9 @@ import { playFanfare, playIkram, playPul } from '../app/sound';
 import type { PlayerId } from '../games/types';
 import type { PublicPlayer, PublicRoomState } from '../room/types';
 import { Avatar } from '../ui/Avatar';
-import { CayPulu, IkramArt, KupaArt, SimitArt } from './art';
+import { IkramArt, KupaArt, SimitArt } from './art';
+import { usePara } from './para';
+import { ParaIcon } from './paraUi';
 import { findIkram, KUPALAR, type KupaId } from './catalog';
 import { parseLedger, type LedgerEvent } from './rules';
 import { KESE_BUTTON_ID } from './ui';
@@ -160,7 +162,7 @@ function IkramToast({ show, me, stage, onDone }: { show: IkramShow; me: PlayerId
   );
 }
 
-/** "+10 çay pulu": stamps burst from the middle and fly into the kese in the header. */
+/** "+10 çay pulu" (or telve, çekirdek): tokens burst from the middle and fly into the kese in the header. */
 function PulBurst({ pul, place }: { pul: number; place?: number }) {
   const [target] = useState(() => {
     const el = typeof document !== 'undefined' ? document.getElementById(KESE_BUTTON_ID) : null;
@@ -169,6 +171,7 @@ function PulBurst({ pul, place }: { pul: number; place?: number }) {
     const cy = typeof window !== 'undefined' ? window.innerHeight / 2 : 0;
     return r ? { dx: r.left + r.width / 2 - cx, dy: r.top + r.height / 2 - cy } : { dx: cx * 0.8, dy: -cy * 0.9 };
   });
+  const para = usePara();
   const stamps = Math.min(10, Math.max(3, pul));
   return (
     <div className="pointer-events-none fixed inset-0 z-40 flex items-center justify-center" role="status" aria-live="polite">
@@ -183,11 +186,11 @@ function PulBurst({ pul, place }: { pul: number; place?: number }) {
             animationDelay: `${0.25 + i * 0.07}s`,
           }}
         >
-          <CayPulu size={44} />
+          <ParaIcon size={44} />
         </span>
       ))}
       <p className="ground-inverse flex animate-pop items-center gap-3 rounded-full px-6 py-3 font-display text-h3">
-        <span className="num">+{pul}</span> çay pulu
+        <span className="num">+{pul}</span> {para.ad}
         {place && place <= 3 ? <span className="text-small text-[var(--muted)]">{place}. oldun</span> : null}
       </p>
     </div>
@@ -217,13 +220,14 @@ function Ceremony({ event, players, me, stage, onClose }: { event: Extract<Ledge
   const myKupa = event.kupa[me];
   const myPul = event.pul[me];
   const size = stage ? 140 : 104;
+  const para = usePara();
 
   return (
     <div className="fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden bg-bg px-6" role="dialog" aria-modal="true" aria-labelledby="ceremony-title">
       <div className="pointer-events-none absolute inset-0" aria-hidden="true">
         {CONFETTI.map((c, i) => (
           <span key={i} className="absolute top-0 animate-fall" style={{ left: `${c.left}%`, animationDelay: `${c.delay}s`, ['--spin' as string]: `${c.spin}deg` }}>
-            {c.kind === 0 ? <CayPulu size={c.size} /> : c.kind === 1 ? <SimitArt size={c.size} /> : <IkramArt id="cay" size={c.size} />}
+            {c.kind === 0 ? <ParaIcon size={c.size} /> : c.kind === 1 ? <SimitArt size={c.size} /> : <IkramArt id="cay" size={c.size} />}
           </span>
         ))}
       </div>
@@ -257,7 +261,7 @@ function Ceremony({ event, players, me, stage, onClose }: { event: Extract<Ledge
                   <span className={`num ${stage ? 'text-tv' : 'text-h2'}`}>{place}</span>
                   <span className="px-2 text-small text-[var(--muted)]">{kupa.name}</span>
                   <span className="text-small text-[var(--muted)]">
-                    +<span className="num">{kupa.pul}</span> pul
+                    +<span className="num">{kupa.pul}</span> {para.kisa}
                   </span>
                 </div>
               </div>
@@ -269,7 +273,7 @@ function Ceremony({ event, players, me, stage, onClose }: { event: Extract<Ledge
           <div className="flex flex-col items-center gap-4">
             <p className="text-lead">
               {myKupa
-                ? `${KUPALAR.find((k) => k.id === myKupa)?.name ?? 'Kupa'} kupa rafına kondu, kesene ${myPul ?? 0} pul girdi.`
+                ? `${KUPALAR.find((k) => k.id === myKupa)?.name ?? 'Kupa'} kupa rafına kondu, kesene ${myPul ?? 0} ${para.kisa} girdi.`
                 : 'Bu sefer kupa yok; bir sonraki turnuvada kara tahta sıfırdan başlıyor.'}
             </p>
             <button type="button" className="btn btn--primary" onClick={onClose} autoFocus>

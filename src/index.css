@@ -407,6 +407,10 @@ html[data-theme='dark'] {
     justify-content: space-between;
     gap: 16px;
   }
+  @media (max-width: 639px) {
+    .nav > .wrap { gap: 10px; }
+    .nav .wordmark { font-size: 21px; }
+  }
   .wordmark {
     font-family: var(--font-display);
     font-weight: 800;
@@ -2558,3 +2562,52 @@ html[data-theme='dark'] {
 @media (prefers-reduced-motion: reduce) {
   .drink-swap .okey, .drink-swap .dtile, .drink-swap .maskot, .drink-swap .bardak-bey, .drink-menu { animation: none !important; }
 }
+
+/* ---------------------------------------------------------------------------------------------
+ * Loaders per drink (src/rewards/loaders.tsx): the cezve foams up and settles; the V60 drips and
+ * a ring spreads on the coffee below. Still drawings under reduced motion.
+ * ------------------------------------------------------------------------------------------- */
+.kahve-loader .kl-foam {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: kl-foam 2.6s cubic-bezier(0.45, 0, 0.3, 1) infinite;
+}
+.kahve-loader .kl-steam path { animation: steam 2.6s var(--ease-out) infinite; }
+.kahve-loader .kl-steam .kl-steam--2 { animation-delay: 0.5s; }
+.kahve-loader .kl-steam .kl-steam--3 { animation-delay: 1s; }
+@keyframes kl-foam {
+  0%, 100% { transform: translateY(12px) scale(0.92, 0.6); }
+  45% { transform: translateY(-4px) scale(1.06, 1.25); }
+  55% { transform: translateY(-5px) scale(1.08, 1.3); }
+  75% { transform: translateY(6px) scale(0.98, 0.8); }
+}
+.filtre-loader .fl-drop {
+  transform-box: fill-box;
+  transform-origin: 50% 0;
+  animation: fl-drop 1.6s cubic-bezier(0.55, 0, 0.9, 0.5) infinite;
+}
+.filtre-loader .fl-ring {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: fl-ring 1.6s var(--ease-out) infinite;
+  opacity: 0;
+}
+.filtre-loader .fl-ring--2 { animation-delay: 0.25s; }
+@keyframes fl-drop {
+  0% { transform: translateY(-4px) scale(0.4, 0.4); opacity: 0; }
+  20% { transform: translateY(0) scale(1, 1.15); opacity: 1; }
+  50% { transform: translateY(14px) scale(0.85, 1.3); opacity: 1; }
+  56%, 100% { transform: translateY(16px) scale(1, 0.4); opacity: 0; }
+}
+@keyframes fl-ring {
+  0%, 52% { transform: scale(0.3); opacity: 0; }
+  58% { opacity: 0.95; }
+  100% { transform: scale(3.6); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kahve-loader .kl-foam, .kahve-loader .kl-steam path, .filtre-loader .fl-drop, .filtre-loader .fl-ring { animation: none !important; }
+  .filtre-loader .fl-drop { transform: none; opacity: 1; }
+}
+.launch__cup { display: inline-block; width: 34px; opacity: 0.35; transition: opacity 300ms var(--ease-out); }
+.launch__cup--full { opacity: 1; }
+.launch--large .launch__cup { width: 56px; height: auto; }

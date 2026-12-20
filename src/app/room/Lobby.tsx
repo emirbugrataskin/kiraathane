@@ -3,11 +3,15 @@ import { defaultPlayTime, formatPlayTime } from '../../games/recommend';
 import { findGame, lobbyGames } from '../../games/registry';
 import type { PlayTime, RegisteredGame } from '../../games/types';
 import { CAY_COOLDOWN_MS, type RoomApi, type RoomView } from '../../room/types';
-import { IconClock, IconTv, TeaGlass } from '../../ui/icons';
+import { IconClock, IconTv } from '../../ui/icons';
+import { DrinkCup } from '../../ui/cups';
+import { useDrink } from '../../ui/drinkCore';
 import { Scoreboard } from '../../ui/Scoreboard';
 import { rankScores } from '../../ui/scores';
 import { IkramBar } from '../../rewards/ui';
 import { KupaArt } from '../../rewards/art';
+import { usePara } from '../../rewards/para';
+import { useDrinkCopy } from '../../ui/drinkCopy';
 import { CopyLinkButton } from './CopyLinkButton';
 import { PlayerVote, VoterFaces, VoteSummary } from './GameVote';
 import { tallyVotes } from './voteTally';
@@ -37,6 +41,8 @@ export function HostSettings({ Form, value, onChange }: { Form: FC<{ value: unkn
 
 function CayButton({ onCall }: { onCall(): void }) {
   const [cooling, setCooling] = useState(false);
+  const copy = useDrinkCopy();
+  const drink = useDrink();
   useEffect(() => {
     if (!cooling) return;
     const timer = setTimeout(() => setCooling(false), CAY_COOLDOWN_MS);
@@ -52,8 +58,10 @@ function CayButton({ onCall }: { onCall(): void }) {
         setCooling(true);
       }}
     >
-      <TeaGlass size={14} plain />
-      {cooling ? 'Çaylar geliyor' : 'Çaycııı!'}
+      <span className="inline-block w-4" aria-hidden="true">
+        <DrinkCup drink={drink} />
+      </span>
+      {cooling ? copy.calling : copy.call}
     </button>
   );
 }
@@ -130,6 +138,7 @@ function HowToPlay({ game }: { game: RegisteredGame }) {
 /** The table between games: who is here, which game is next, and the running score. */
 export function Lobby({ view, api }: { view: RoomView; api: RoomApi }) {
   const pub = view.pub;
+  const para = usePara();
   if (!pub) return null;
   const isHost = api.host !== null;
   const host = api.host;
@@ -292,7 +301,7 @@ export function Lobby({ view, api }: { view: RoomView; api: RoomApi }) {
               Kara tahta
             </h2>
             <Scoreboard rows={rankScores(pub.players, pub.session.totals, pub.session.last?.scores)} me={view.me} />
-            <p className="text-small text-muted">{pub.session.gamesPlayed} oyun oynandı. Masa sahibi turnuvayı kapatınca ilk üçe kupa ve bonus pul gider.</p>
+            <p className="text-small text-muted">{pub.session.gamesPlayed} oyun oynandı. Masa sahibi turnuvayı kapatınca ilk üçe kupa ve bonus {para.kisa} gider.</p>
             {host ? <CloseTournament onClose={host.closeTournament} /> : null}
           </section>
         ) : null}
