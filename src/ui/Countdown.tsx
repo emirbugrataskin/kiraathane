@@ -60,7 +60,7 @@ function DrinkRunner() {
   const who = escapeSvgText((name ?? 'Stajyer').trim().slice(0, 10) || 'Stajyer');
   return (
     <svg
-      className="bbr-fig"
+      className="bbr-fig bbr-fig--art"
       viewBox="-20 -80 260 350"
       width="68"
       height="92"
