@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
 import { playCay } from '../app/sound';
 import type { CayEvent } from '../room/types';
-import { TeaGlass } from './icons';
+import { DrinkCup } from './cups';
+import { useDrink } from './drinkCore';
+import { useDrinkCopy } from './drinkCopy';
 
 interface Drop {
   key: string;
@@ -25,13 +27,15 @@ function makeDrops(n: number): Drop[] {
 }
 
 /**
- * "Çaycııı!": a short shower of tea glasses on everyone's screen, with a spoon-on-glass
+ * "Çaycııı!": a short shower of cups on everyone's screen (each screen rains its own drink), with a spoon-on-glass
  * sound if sound is on. Calls made before this screen opened are not replayed.
  */
 export function CayRain({ cay, callerName }: { cay: CayEvent | null; callerName: string | null }) {
   const seen = useRef<number | null>(null);
   const [shower, setShower] = useState<{ n: number; drops: Drop[]; by: string | null } | null>(null);
   const n = cay?.n ?? 0;
+  const drink = useDrink();
+  const copy = useDrinkCopy();
 
   useEffect(() => {
     if (seen.current === null) {
@@ -56,14 +60,14 @@ export function CayRain({ cay, callerName }: { cay: CayEvent | null; callerName:
         <span
           key={d.key}
           className="absolute top-0 animate-fall text-ink"
-          style={{ left: `${d.left}%`, animationDelay: `${d.delay}s`, ['--spin' as string]: `${d.spin}deg` }}
+          style={{ left: `${d.left}%`, width: d.size + 8, animationDelay: `${d.delay}s`, ['--spin' as string]: `${d.spin}deg` }}
         >
-          <TeaGlass size={d.size} />
+          <DrinkCup drink={drink} />
         </span>
       ))}
       {shower.by ? (
         <p className="absolute inset-x-0 bottom-24 flex justify-center">
-          <span className="ground-inverse animate-pop rounded-full px-6 py-3 font-display text-h3">{shower.by}: Çaycııı!</span>
+          <span className="ground-inverse animate-pop rounded-full px-6 py-3 font-display text-h3">{shower.by}: {copy.call}</span>
         </p>
       ) : null}
     </div>

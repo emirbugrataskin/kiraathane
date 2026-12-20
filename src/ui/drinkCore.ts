@@ -10,10 +10,10 @@ export type { Drink } from '../app/prefs';
  * itself in that drink's world (design canvas in docs/design/icecek-temasi). Games and rules stay
  * the same; the mascot, the letter tiles, the timer's runner and the win/lose moments change.
  */
-export const DRINKS: Record<Drink, { name: string; mascot: string; tiles: string; short: string }> = {
-  cay: { name: 'Çay', mascot: 'Bardak Bey', tiles: 'okey taşları', short: 'Bardak Bey · okey taşları' },
-  kahve: { name: 'Türk kahvesi', mascot: 'Diva Falcı', tiles: 'lokum', short: 'Diva Falcı · lokum' },
-  filtre: { name: 'Filtre kahve', mascot: 'Stajyer Bardak', tiles: 'latte art', short: 'Stajyer Bardak · latte art' },
+export const DRINKS: Record<Drink, { name: string; mascot: string; tiles: string; short: string; brewing: string }> = {
+  cay: { name: 'Çay', mascot: 'Bardak Bey', tiles: 'okey taşları', short: 'Bardak Bey · okey taşları', brewing: 'Çay demleniyor…' },
+  kahve: { name: 'Türk kahvesi', mascot: 'Diva Falcı', tiles: 'lokum', short: 'Diva Falcı · lokum', brewing: 'Kahve pişiyor…' },
+  filtre: { name: 'Filtre kahve', mascot: 'Stajyer Bardak', tiles: 'latte art', short: 'Stajyer Bardak · latte art', brewing: 'Filtre damlıyor…' },
 };
 
 /** Overrides the drink for a subtree: the TV screen shows the table's drink, not the host's own. */

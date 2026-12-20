@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { PALETTES, usePrefs, type PaletteId, type Theme } from '../app/prefs';
 import { DrinkChoice } from './DrinkPicker';
 import { changeDrink } from './drinkCore';
-import { IconMoon, IconSettings, IconSun, IconX } from './icons';
+import { IconMoon, IconSettings, IconSoundOff, IconSoundOn, IconSun, IconX } from './icons';
 
 /** The Ayarlar button in the top bar. Opens the sheet where a player picks colours and theme. */
 export function SettingsButton() {
@@ -26,6 +26,8 @@ function SettingsSheet({ onClose }: { onClose(): void }) {
   const setTheme = usePrefs((s) => s.setTheme);
   const setPalette = usePrefs((s) => s.setPalette);
   const drink = usePrefs((s) => s.drink);
+  const sound = usePrefs((s) => s.sound);
+  const toggleSound = usePrefs((s) => s.toggleSound);
   useEffect(() => {
     const d = ref.current;
     if (d && !d.open) d.showModal();
@@ -64,6 +66,24 @@ function SettingsSheet({ onClose }: { onClose(): void }) {
                   <span className="font-display text-lead font-bold leading-tight">{p.name}</span>
                   <span className="text-small text-muted">{p.note}</span>
                 </span>
+              </label>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset className="flex flex-col gap-3">
+          <legend className="label mb-3">Ses</legend>
+          <div className="grid grid-cols-2 gap-3">
+            {(
+              [
+                [true, 'Açık', <IconSoundOn key="on" />],
+                [false, 'Kapalı', <IconSoundOff key="off" />],
+              ] as [boolean, string, React.ReactNode][]
+            ).map(([on, label, icon]) => (
+              <label key={label} className={`palette-pick ${sound === on ? 'palette-pick--on' : ''}`}>
+                <input type="radio" name="sound" className="sr-only" checked={sound === on} onChange={() => sound !== on && toggleSound()} />
+                {icon}
+                <span className="font-display text-lead font-bold">{label}</span>
               </label>
             ))}
           </div>

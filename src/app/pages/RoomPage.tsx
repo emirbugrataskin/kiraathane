@@ -35,7 +35,7 @@ export function RoomPage() {
   if (error || !identity) {
     return (
       <Shell>
-        {error ? <Waiting title="Masaya oturulamadı">{error}</Waiting> : <Waiting title="Masa hazırlanıyor" />}
+        {error ? <Waiting title="Masaya oturulamadı">{error}</Waiting> : <Waiting title="Masa hazırlanıyor" brewing />}
       </Shell>
     );
   }
@@ -118,7 +118,7 @@ function Table({ code, identity }: { code: string; identity: Identity }) {
   if (!view || !api || view.status === 'connecting') {
     return (
       <Shell>
-        <Waiting title="Masaya bağlanılıyor" />
+        <Waiting title="Masaya bağlanılıyor" brewing />
       </Shell>
     );
   }

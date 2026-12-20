@@ -13,6 +13,7 @@ import { rankScores } from '../../ui/scores';
 import { Waiting } from '../../ui/Waiting';
 import { TableDrinkScope } from '../../ui/drink';
 import { tableDrink } from '../../ui/drinkCore';
+import { DRINK_COPY } from '../../ui/drinkCopy';
 import { RewardsLayer } from '../../rewards/RewardsLayer';
 import { useGameClock } from '../clock';
 import { VoteBoard } from '../room/GameVote';
@@ -37,7 +38,7 @@ export function StagePage() {
   if (error || !identity) {
     return (
       <Frame code={code}>
-        <Waiting title={error ?? 'Kıraathane TV açılıyor'} />
+        <Waiting title={error ?? 'Kıraathane TV açılıyor'} brewing={!error} />
       </Frame>
     );
   }
@@ -101,6 +102,7 @@ function StageScreen({ view, host }: { view: RoomView; host?: HostCommands }) {
   if (!pub) return null;
   const game = pub.game;
   const module = game ? findGame(game.id) : undefined;
+  const copy = DRINK_COPY[tableDrink(pub.players.map((p) => p.id), pub.drinks)];
   const caller = pub.cay ? (pub.players.find((p) => p.id === pub.cay?.by)?.name ?? null) : null;
   const rain = (
     <>
@@ -128,7 +130,7 @@ function StageScreen({ view, host }: { view: RoomView; host?: HostCommands }) {
                   <span className="text-lead text-muted">Masa kodu</span>
                   <span className="rt__code text-accent">{pub.code}</span>
                   <span className="text-lead text-muted">
-                    {pub.players.length === 0 ? 'Masa boş, ilk çay senin' : `Masada ${pub.players.length} kişi`}
+                    {pub.players.length === 0 ? copy.firstSeat : `Masada ${pub.players.length} kişi`}
                   </span>
                 </>
               }

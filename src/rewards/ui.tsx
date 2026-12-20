@@ -3,7 +3,9 @@ import type { PlayerId } from '../games/types';
 import type { PublicRoomState, RoomApi } from '../room/types';
 import { Avatar } from '../ui/Avatar';
 import { IconX } from '../ui/icons';
-import { CayPulu, IkramArt, KupaArt } from './art';
+import { IkramArt, KupaArt } from './art';
+import { usePara } from './para';
+import { ParaIcon } from './paraUi';
 import { IKRAM_COOLDOWN_MS, IKRAMLAR, KUPALAR, type IkramId } from './catalog';
 import { useKese } from './useKese';
 
@@ -15,6 +17,7 @@ export const KESE_BUTTON_ID = 'kese-button';
 /** The header's kese: pul count with a little bump whenever it changes. Opens the kese sheet. */
 export function KeseButton() {
   const pul = useKese((s) => s.kese.pul);
+  const para = usePara();
   const [open, setOpen] = useState(false);
   const last = useRef(pul);
   const [bump, setBump] = useState(0);
@@ -30,14 +33,14 @@ export function KeseButton() {
         id={KESE_BUTTON_ID}
         type="button"
         className="btn btn--secondary btn--sm"
-        aria-label={`Kesem: ${fmt(pul)} çay pulu`}
+        aria-label={`Kesem: ${fmt(pul)} ${para.ad}`}
         onClick={() => setOpen(true)}
       >
         <span key={bump} className={bump > 0 ? 'inline-flex animate-bump' : 'inline-flex'}>
-          <CayPulu size={22} />
+          <ParaIcon size={22} />
         </span>
         <span className="num">{fmt(pul)}</span>
-        <span className="hidden sm:inline">pul</span>
+        <span className="hidden sm:inline">{para.kisa}</span>
       </button>
       {open ? <KeseSheet onClose={() => setOpen(false)} /> : null}
     </>
@@ -48,6 +51,7 @@ export function KeseButton() {
 export function KeseSheet({ onClose }: { onClose(): void }) {
   const ref = useRef<HTMLDialogElement>(null);
   const kese = useKese((s) => s.kese);
+  const para = usePara();
   useEffect(() => {
     const d = ref.current;
     if (d && !d.open) d.showModal();
@@ -58,14 +62,14 @@ export function KeseSheet({ onClose }: { onClose(): void }) {
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-center gap-4">
             <span className="animate-float">
-              <CayPulu size={64} />
+              <ParaIcon size={64} />
             </span>
             <div>
               <h2 id="kese-title" className="text-h3">
                 Kesen
               </h2>
               <p className="text-lead">
-                <span className="num text-accent">{fmt(kese.pul)}</span> çay pulu
+                <span className="num text-accent">{fmt(kese.pul)}</span> {para.ad}
               </p>
             </div>
           </div>
@@ -114,7 +118,7 @@ export function KeseSheet({ onClose }: { onClose(): void }) {
           </h3>
           {kese.log.length === 0 ? (
             <p className="text-small text-muted">
-              Hoş geldin pulların kesende. Oyun bitirdikçe pul kazanırsın; masadakilere çay, simit ısmarlayabilirsin.
+              Hoş geldin {para.senin} kesende. Oyun bitirdikçe {para.kisa} kazanırsın; masadakilere çay, simit ısmarlayabilirsin.
             </p>
           ) : (
             <ul className="rows text-small">
@@ -134,7 +138,7 @@ export function KeseSheet({ onClose }: { onClose(): void }) {
         </section>
         <p className="text-small text-muted">
           Oyun bitince 1. <span className="num">10</span>, 2. <span className="num">6</span>, 3. <span className="num">4</span>, diğerleri{' '}
-          <span className="num">2</span> pul alır. Masa sahibi turnuvayı kapatınca ilk üçe kupa ve bonus pul.
+          <span className="num">2</span> {para.kisa} alır. Masa sahibi turnuvayı kapatınca ilk üçe kupa ve bonus {para.kisa}.
         </p>
       </div>
     </dialog>
@@ -147,6 +151,7 @@ export function KeseSheet({ onClose }: { onClose(): void }) {
  */
 export function IkramBar({ pub, me, api, suggested, title = 'İkram et' }: { pub: PublicRoomState; me: PlayerId; api: RoomApi; suggested?: PlayerId; title?: string }) {
   const pul = useKese((s) => s.kese.pul);
+  const para = usePara();
   const others = pub.players.filter((p) => p.id !== me);
   const [picked, setPicked] = useState<PlayerId | null>(null);
   const [sent, setSent] = useState<IkramId | null>(null);
@@ -168,8 +173,8 @@ export function IkramBar({ pub, me, api, suggested, title = 'İkram et' }: { pub
           {title}
         </h2>
         <span className="flex items-center gap-2 text-small text-muted">
-          <CayPulu size={18} />
-          Kesende <span className="num text-ink">{fmt(pul)}</span> pul
+          <ParaIcon size={18} />
+          Kesende <span className="num text-ink">{fmt(pul)}</span> {para.kisa}
         </span>
       </div>
       <div role="radiogroup" aria-label="Kime ısmarlıyorsun?" className="flex flex-wrap gap-2">
@@ -199,7 +204,7 @@ export function IkramBar({ pub, me, api, suggested, title = 'İkram et' }: { pub
               type="button"
               className="ikram-tile"
               disabled={!to || short || sent !== null}
-              title={short ? `${item.name} için ${item.price} pul gerekli` : undefined}
+              title={short ? `${item.name} için ${item.price} ${para.kisa} gerekli` : undefined}
               onClick={() => {
                 if (!to) return;
                 api.ikram(to, item.id);
@@ -209,7 +214,7 @@ export function IkramBar({ pub, me, api, suggested, title = 'İkram et' }: { pub
               <IkramArt id={item.id} size={48} />
               <span className="font-medium">{item.name}</span>
               <span className="flex items-center gap-1 text-small text-muted">
-                <span className="num">{item.price}</span> pul
+                <span className="num">{item.price}</span> {para.kisa}
               </span>
             </button>
           );

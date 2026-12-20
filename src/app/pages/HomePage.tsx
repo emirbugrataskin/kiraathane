@@ -13,10 +13,9 @@ import { IconArrow, IconClock, IconTv } from '../../ui/icons';
 import { Waiting } from '../../ui/Waiting';
 import { checkConnection, type ConnectionResult } from '../connectionCheck';
 import { createTable } from '../openTable';
+import { useDrinkCopy } from '../../ui/drinkCopy';
 import { usePlayerIdentity } from '../useIdentity';
 
-/** The one brand line of the page; a different one on each visit. */
-const SLOGANS = ['Çaylar benden, oyunlar masadan.', 'Dem tuttu, masa hazır.', 'Bir çay molası, iki el oyun.', 'Çay demlenirken bir el atalım.'];
 
 export function HomePage() {
   const navigate = useNavigate();
@@ -24,7 +23,10 @@ export function HomePage() {
   const [nameDraft, setNameDraft] = useState<string | null>(null);
   const [code, setCode] = useState('');
   const [problem, setProblem] = useState<{ field: 'name' | 'code'; text: string } | null>(null);
-  const [slogan] = useState(() => SLOGANS[Math.floor(Math.random() * SLOGANS.length)] ?? SLOGANS[0]);
+  const copy = useDrinkCopy();
+  /** The one brand line of the page, in the mascot's own voice; a different one on each visit. */
+  const [pick] = useState(() => Math.random());
+  const slogan = copy.slogans[Math.floor(pick * copy.slogans.length)] ?? copy.slogans[0];
   const [check, setCheck] = useState<ConnectionResult | 'running' | null>(null);
 
   const name = nameDraft ?? identity?.name ?? '';
@@ -103,7 +105,7 @@ export function HomePage() {
               <Mascot size={110} />
               <p className="bubble mb-10 text-lead">{slogan}</p>
             </div>
-            <h1>Ekibinle çay molasında oynanan parti oyunları</h1>
+            <h1>Ekibinle {copy.mola} oynanan parti oyunları</h1>
             <p className="max-w-[52ch] text-lead">
               Hesap açmadan, kurulum yapmadan oynanır: bir kişi masa açar, diğerleri dört harfli kodla oturur.
             </p>
