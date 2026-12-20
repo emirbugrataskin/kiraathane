@@ -1,6 +1,6 @@
 import { useEffect, useMemo } from 'react';
 import type { Clock } from '../../games/types';
-import { BardakBey } from '../../ui/BardakBey';
+import { Mascot } from '../../ui/Mascot';
 import { OkeyTile } from '../../ui/okey';
 import type { OkeyTone } from '../../ui/okeyTone';
 import { useNow } from '../clock';
@@ -74,7 +74,7 @@ export function LaunchCountdown({ launchAt, clockOffset, title, large = false }:
             <span key={`b${beat}`} className="bubble launch__bubble">
               {LINES[beat]}
             </span>
-            <BardakBey size={large ? 230 : 140} mood={beat === 0 ? 'masallah' : 'sayiyor'} />
+            <Mascot size={large ? 230 : 140} mood={beat === 0 ? 'tebrikler' : 'sayiyor'} />
           </div>
           {beat > 0 ? (
             <OkeyTile key={beat} face={beat} tone={TONES[beat] ?? 'red'} height={large ? 240 : 150} className="launch__tile" />

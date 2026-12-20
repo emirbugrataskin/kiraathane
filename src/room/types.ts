@@ -4,6 +4,12 @@ import type { LedgerEvent } from '../rewards/rules';
 import type { PlayerId, PlayerInfo } from '../games/types';
 import type { TransportKind } from '../net/transport';
 
+
+/** What a player drinks: it decides their mascot, their tiles and their moments (see `ui/drink.tsx`). */
+export const DRINK_IDS = ['cay', 'kahve', 'filtre'] as const;
+export type Drink = (typeof DRINK_IDS)[number];
+export const isDrink = (v: unknown): v is Drink => DRINK_IDS.includes(v as Drink);
+
 export interface RoomPlayer extends PlayerInfo {
   joinedAt: number;
 }
@@ -49,6 +55,8 @@ export interface HostState {
   screen?: boolean;
   /** Which game each player would like to play next (lobby only; cleared when a game starts). */
   votes?: Record<PlayerId, string>;
+  /** What each player drinks; a player who never said drinks çay. Only decoration, never game state. */
+  drinks?: Record<PlayerId, Drink>;
   /** The host's snapshot signing key for this table; made on first start, kept across refreshes. */
   signKey?: { publicJwk: JsonWebKey; privateJwk: JsonWebKey };
 }
@@ -91,6 +99,8 @@ export interface PublicRoomState {
   cay: CayEvent | null;
   /** Lobby votes: player id to the game they would like to play next. Only seated players. */
   votes?: Record<PlayerId, string>;
+  /** What each seated player drinks (missing = çay). The TV dresses itself in the most common one. */
+  drinks?: Record<PlayerId, Drink>;
   /** Identifies this table across code reuse, so a kese never applies an entry twice. */
   tableId?: string;
   /** The last few rewards and treats; each kese applies the ones meant for it. */
@@ -122,12 +132,15 @@ export type WireAction =
   | { k: 'cay' }
   | { k: 'ikram'; to: PlayerId; item: IkramId }
   /** A lobby vote for the next game; `null` takes the vote back. */
-  | { k: 'oy'; gameId: string | null };
+  | { k: 'oy'; gameId: string | null }
+  /** The player's drink, so the TV can seat everyone with their own cup. */
+  | { k: 'icecek'; drink: Drink };
 
 export function parseWireAction(raw: unknown): WireAction | null {
   if (!isRecord(raw)) return null;
   if (raw.k === 'cay') return { k: 'cay' };
   if (raw.k === 'oy' && (raw.gameId === null || (typeof raw.gameId === 'string' && raw.gameId.length <= 40))) return { k: 'oy', gameId: raw.gameId };
+  if (raw.k === 'icecek' && isDrink(raw.drink)) return { k: 'icecek', drink: raw.drink };
   if (raw.k === 'ikram' && typeof raw.to === 'string' && IKRAM_IDS.includes(raw.item as IkramId)) return { k: 'ikram', to: raw.to, item: raw.item as IkramId };
   if (raw.k === 'game' && typeof raw.gameId === 'string') return { k: 'game', gameId: raw.gameId, a: raw.a };
   return null;
@@ -182,6 +195,8 @@ export interface RoomApi {
   ikram(to: PlayerId, item: IkramId): void;
   /** Vote for the game this player would like to play next; `null` takes the vote back. */
   vote(gameId: string | null): void;
+  /** Tell the table what this player drinks. */
+  drink(drink: Drink): void;
   /** Change this player's name at the table (the identity in storage is the caller's job). */
   rename(name: string): void;
   /** Present only in the host's tab. */

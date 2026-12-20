@@ -92,6 +92,7 @@ function MyRing({ pub, marks }: { pub: PasaPublic; marks: readonly PasaMark[] })
               height={36}
               state={current ? 'current' : mark === 'passed' || mark === 'left' ? 'blank' : mark ? 'done' : undefined}
               dimple={mark ? MARK_DIMPLE[mark] : undefined}
+              result={mark === 'right' ? 'right' : mark === 'wrong' || mark === 'left' ? 'wrong' : undefined}
             />
             <span className="sr-only">
               {letter}

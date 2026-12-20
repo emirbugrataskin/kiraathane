@@ -11,6 +11,8 @@ import { TeaGlass } from '../../ui/icons';
 import { Scoreboard } from '../../ui/Scoreboard';
 import { rankScores } from '../../ui/scores';
 import { Waiting } from '../../ui/Waiting';
+import { TableDrinkScope } from '../../ui/drink';
+import { tableDrink } from '../../ui/drinkCore';
 import { RewardsLayer } from '../../rewards/RewardsLayer';
 import { useGameClock } from '../clock';
 import { VoteBoard } from '../room/GameVote';
@@ -83,6 +85,17 @@ function Stage({ code, identity }: { code: string; identity: Identity }) {
  * the remote panel in its corner drives the game flow.
  */
 export function StageContent({ view, host }: { view: RoomView; host?: HostCommands }) {
+  const pub = view.pub;
+  // Karışık masa: the TV wears the drink most of the table drinks; each seat keeps its own cup.
+  const drink = tableDrink(pub?.players.map((p) => p.id) ?? [], pub?.drinks);
+  return (
+    <TableDrinkScope drink={drink}>
+      <StageScreen view={view} host={host} />
+    </TableDrinkScope>
+  );
+}
+
+function StageScreen({ view, host }: { view: RoomView; host?: HostCommands }) {
   const clock = useGameClock(view);
   const pub = view.pub;
   if (!pub) return null;
@@ -106,6 +119,7 @@ export function StageContent({ view, host }: { view: RoomView; host?: HostComman
             <RoundTable
               large
               players={pub.players}
+              drinks={pub.drinks}
               hostId={pub.hostId}
               onKick={host?.kick}
               label={`Masada ${pub.players.length} kişi`}

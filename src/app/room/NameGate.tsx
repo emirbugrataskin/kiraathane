@@ -1,11 +1,14 @@
 import { useState, type FormEvent } from 'react';
 import { cleanName } from '../../room/identity';
 import { MAX_NAME_LENGTH } from '../../room/types';
+import { usePrefs } from '../prefs';
+import { DrinkChoice } from '../../ui/DrinkPicker';
 
 /** Asked once when someone opens a table link without having a name yet. */
 export function NameGate({ code, onName }: { code: string; onName(name: string): Promise<void> }) {
   const [name, setName] = useState('');
   const [error, setError] = useState(false);
+  const [drink, setDrink] = useState(() => usePrefs.getState().drink);
 
   const submit = (event: FormEvent) => {
     event.preventDefault();
@@ -14,6 +17,7 @@ export function NameGate({ code, onName }: { code: string; onName(name: string):
       setError(true);
       return;
     }
+    usePrefs.getState().setDrink(drink);
     void onName(cleaned);
   };
 
@@ -45,6 +49,12 @@ export function NameGate({ code, onName }: { code: string; onName(name: string):
             </p>
           ) : null}
         </div>
+        <fieldset className="flex flex-col gap-3">
+          <legend className="label mb-1">
+            Ne içiyorsun? <span className="font-normal text-muted">Maskotun ve taşların buna göre gelir; sonra üstteki maskota dokunup değiştirebilirsin.</span>
+          </legend>
+          <DrinkChoice name="gate-drink" value={drink} onChange={(d) => setDrink(d)} />
+        </fieldset>
         <button type="submit" className="btn btn--primary">
           Masaya otur
         </button>

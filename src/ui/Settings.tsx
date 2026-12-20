@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { PALETTES, usePrefs, type PaletteId, type Theme } from '../app/prefs';
+import { DrinkChoice } from './DrinkPicker';
+import { changeDrink } from './drinkCore';
 import { IconMoon, IconSettings, IconSun, IconX } from './icons';
 
 /** The Ayarlar button in the top bar. Opens the sheet where a player picks colours and theme. */
@@ -23,6 +25,7 @@ function SettingsSheet({ onClose }: { onClose(): void }) {
   const palette = usePrefs((s) => s.palette);
   const setTheme = usePrefs((s) => s.setTheme);
   const setPalette = usePrefs((s) => s.setPalette);
+  const drink = usePrefs((s) => s.drink);
   useEffect(() => {
     const d = ref.current;
     if (d && !d.open) d.showModal();
@@ -41,6 +44,11 @@ function SettingsSheet({ onClose }: { onClose(): void }) {
             <IconX />
           </button>
         </div>
+
+        <fieldset className="flex flex-col gap-3">
+          <legend className="label mb-3">Ne içiyorsun?</legend>
+          <DrinkChoice name="settings-drink" value={drink} onChange={(d, el) => changeDrink(d, el)} />
+        </fieldset>
 
         <fieldset className="flex flex-col gap-3">
           <legend className="label mb-3">Renk paleti</legend>

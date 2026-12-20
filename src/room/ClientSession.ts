@@ -88,6 +88,9 @@ export class ClientSession {
     vote: (gameId) => {
       if (this.role === 'player') this.sendAction({ k: 'oy', gameId });
     },
+    drink: (drink) => {
+      if (this.role === 'player') this.sendAction({ k: 'icecek', drink });
+    },
     rename: (name) => {
       const clean = cleanLine(name, MAX_NAME_LENGTH);
       if (this.role !== 'player' || clean === '' || clean === this.identity.name) return;

@@ -481,6 +481,23 @@ describe('host engine + client sessions', () => {
     expect(t.host.view().pub?.votes).toEqual({});
   });
 
+  it('keeps what each seated player drinks, for the TV', async () => {
+    const t = await makeTable();
+    const ali = await t.join('p1', 'Ali');
+    const can = await t.join('p2', 'Can');
+    await waitFor(() => t.host.view().pub?.players.length === 3, 'seated');
+    ali.session.api.drink('kahve');
+    can.session.api.drink('filtre');
+    await waitFor(() => Object.keys(can.view().pub?.drinks ?? {}).length === 2, 'two drinks');
+    expect(can.view().pub?.drinks).toEqual({ p1: 'kahve', p2: 'filtre' });
+
+    t.host.engine.api.drink('kahve');
+    await waitFor(() => Object.keys(ali.view().pub?.drinks ?? {}).length === 3, 'host drinks too');
+    t.host.engine.api.host?.kick('p2');
+    await waitFor(() => t.host.view().pub?.drinks?.p2 === undefined, 'kicked player forgotten');
+    expect(t.host.view().pub?.drinks?.p1).toBe('kahve');
+  });
+
   it('holds a new game still for the start countdown, then lets its clock run', async () => {
     const t = await makeTable({ launchMs: 4_000 });
     const ali = await t.join('p1', 'Ali');

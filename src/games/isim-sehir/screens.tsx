@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { useNow } from '../../app/clock';
 import { playCorrect, playIkram, playTick, playWrong } from '../../app/sound';
 import { Avatar } from '../../ui/Avatar';
-import { BardakBey } from '../../ui/BardakBey';
+import { Mascot } from '../../ui/Mascot';
 import { Countdown, TimeBar } from '../../ui/Countdown';
 import { IconCheck, IconCopy } from '../../ui/icons';
 import { OkeyTile } from '../../ui/okey';
@@ -516,7 +516,7 @@ export function IsimPlayerScreen({ pub, priv, me, players, dispatch, clock }: Pl
     return (
       <div className="flex flex-col gap-5">
         <div className="flex items-start gap-4">
-          <BardakBey size={84} className="shrink-0" />
+          <Mascot size={84} className="shrink-0" />
           <div className="bubble animate-speech">Bunlar listemde yok. Masa ne diyor, geçer mi?</div>
         </div>
         <div className="flex items-center justify-between gap-4">
@@ -630,7 +630,7 @@ export function IsimStageScreen({ pub, players, clock }: StageScreenProps<IsimPu
     return (
       <div className="flex flex-col gap-8">
         <div className="flex items-end gap-6">
-          <BardakBey size={150} className="shrink-0" />
+          <Mascot size={150} className="shrink-0" />
           <div className="speech speech--large animate-speech">
             <p className="text-h3">Bunlar listemde yok. Telefonlardan oylayın: geçer mi, geçmez mi?</p>
           </div>
@@ -681,7 +681,7 @@ export function IsimStageScreen({ pub, players, clock }: StageScreenProps<IsimPu
           <TimeBar startedAt={pub.startedAt} deadline={pub.deadline} clock={clock} />
           {pub.stoppedBy ? (
             <div className="flex items-end gap-6">
-              <BardakBey size={130} className="shrink-0" />
+              <Mascot size={130} className="shrink-0" />
               <StopBanner pub={pub} players={players} clock={clock} large />
             </div>
           ) : null}

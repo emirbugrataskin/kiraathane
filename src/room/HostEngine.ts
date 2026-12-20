@@ -185,6 +185,7 @@ export class HostEngine {
     cay: () => this.enqueue(() => this.applyAction(this.state.hostId, { k: 'cay' })),
     ikram: (to, item) => this.enqueue(() => this.applyAction(this.state.hostId, { k: 'ikram', to, item })),
     vote: (gameId) => this.enqueue(() => this.applyAction(this.state.hostId, { k: 'oy', gameId })),
+    drink: (drink) => this.enqueue(() => this.applyAction(this.state.hostId, { k: 'icecek', drink })),
     rename: (name) =>
       this.enqueue(() => {
         const clean = cleanLine(name, MAX_NAME_LENGTH);
@@ -425,6 +426,14 @@ export class HostEngine {
       return;
     }
 
+    if (action.k === 'icecek') {
+      const s = this.state;
+      if (!s.players.some((p) => p.id === from) || (s.drinks?.[from] ?? 'cay') === action.drink) return;
+      s.drinks = { ...(s.drinks ?? {}), [from]: action.drink };
+      this.touch();
+      return;
+    }
+
     if (action.k === 'ikram') {
       const now = this.now();
       if (action.to === from || !this.state.players.some((p) => p.id === action.to)) return;
@@ -520,6 +529,7 @@ export class HostEngine {
           s.lastSeq = without(s.lastSeq, playerId);
           s.session.totals = without(s.session.totals, playerId);
           if (s.votes) s.votes = without(s.votes, playerId);
+          if (s.drinks) s.drinks = without(s.drinks, playerId);
           this.keys.delete(playerId);
           this.lastPrivJson.delete(playerId);
           // From the running game's point of view a removed player is simply gone for good.
@@ -823,6 +833,7 @@ export class HostEngine {
       session: s.session,
       cay: s.cay,
       votes: Object.fromEntries(Object.entries(s.votes ?? {}).filter(([id]) => s.players.some((p) => p.id === id))),
+      drinks: Object.fromEntries(Object.entries(s.drinks ?? {}).filter(([id]) => s.players.some((p) => p.id === id))),
       tableId: `${s.code}-${s.createdAt.toString(36)}`,
       ledger: s.ledger ?? [],
       game:

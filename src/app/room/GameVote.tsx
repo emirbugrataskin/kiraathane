@@ -3,7 +3,7 @@ import { findGame, lobbyGames } from '../../games/registry';
 import type { PlayerId } from '../../games/types';
 import type { PublicPlayer, PublicRoomState, RoomApi } from '../../room/types';
 import { Avatar } from '../../ui/Avatar';
-import { BardakBey } from '../../ui/BardakBey';
+import { Mascot } from '../../ui/Mascot';
 import { tallyVotes } from './voteTally';
 
 /** The faces of everyone who voted for a game; each one pops in as the vote arrives. */
@@ -40,7 +40,7 @@ export function PlayerVote({ pub, me, api, className = '' }: { pub: PublicRoomSt
   return (
     <section className={`card flex flex-col gap-5 ${className}`} aria-labelledby={titleId}>
       <div className="flex items-center gap-3">
-        <BardakBey size={64} mood="dusunuyor" className="shrink-0" />
+        <Mascot size={64} mood="dusunuyor" className="shrink-0" />
         <div className="flex flex-col gap-1">
           <h2 id={titleId} className="text-h3">
             Ne oynayalım?
@@ -100,7 +100,7 @@ export function VoteSummary({ pub, onPick }: { pub: PublicRoomState; onPick?: (g
   const single = tally.leaders.length === 1 ? tally.leaders[0] : undefined;
   return (
     <div className="vote-summary" role="status">
-      <BardakBey size={52} mood={selectedLeads ? 'masallah' : 'dusunuyor'} className="shrink-0" />
+      <Mascot size={52} mood={selectedLeads ? 'tebrikler' : 'dusunuyor'} className="shrink-0" />
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <span className="font-display font-bold">
           {selectedLeads ? 'Masa da bunu istiyor!' : `Masanın gözdesi: ${lead.join(', ')}`}
@@ -125,7 +125,7 @@ export function VoteBoard({ pub }: { pub: PublicRoomState }) {
   return (
     <section className="card flex flex-col gap-4" aria-labelledby="tv-vote">
       <div className="flex items-center gap-3">
-        <BardakBey size={72} mood={rows.length > 0 ? 'sayiyor' : 'dusunuyor'} className="shrink-0" />
+        <Mascot size={72} mood={rows.length > 0 ? 'sayiyor' : 'dusunuyor'} className="shrink-0" />
         <div>
           <h2 id="tv-vote" className="text-h3">
             Ne oynayalım?

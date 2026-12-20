@@ -2,6 +2,8 @@ import { useId } from 'react';
 import { secondsLeft, useNow } from '../app/clock';
 import type { Clock } from '../games/types';
 import { cayciPace } from './cayciPace';
+import { escapeSvgText, useDrink, useMyName } from './drinkCore';
+import { RUNNER_SVG } from './drinkArt';
 
 /** Seconds left until a deadline, in tabular figures. Pulses for the last five seconds. */
 export function Countdown({ deadline, clock, className = '' }: { deadline: number; clock: Clock; className?: string }) {
@@ -40,9 +42,30 @@ export function TimeBar({ startedAt, deadline, clock }: { startedAt: number; dea
         className={`cayci cayci--${pace}`}
         style={{ left: `calc(28px + ${ratio} * (100% - 28px))`, transition: 'left 100ms linear' }}
       >
-        <BardakBeyRunner />
+        <DrinkRunner />
       </div>
     </div>
+  );
+}
+
+/**
+ * The runner of the player's drink, on the same rig: Bardak Bey with three glasses of tea, Diva
+ * Falcı with a tray of fincans ("Kahveler hazır!"), Stajyer Bardak with the orders, his own name
+ * on his sleeve ("Siparişler hazır!").
+ */
+function DrinkRunner() {
+  const drink = useDrink();
+  const name = useMyName();
+  if (drink === 'cay') return <BardakBeyRunner />;
+  const who = escapeSvgText((name ?? 'Stajyer').trim().slice(0, 10) || 'Stajyer');
+  return (
+    <svg
+      className="bbr-fig"
+      viewBox="-20 -80 260 350"
+      width="68"
+      height="92"
+      dangerouslySetInnerHTML={{ __html: RUNNER_SVG[drink].replaceAll('{{AD}}', who) }}
+    />
   );
 }
 
