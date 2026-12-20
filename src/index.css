@@ -2611,3 +2611,19 @@ html[data-theme='dark'] {
 .launch__cup { display: inline-block; width: 34px; opacity: 0.35; transition: opacity 300ms var(--ease-out); }
 .launch__cup--full { opacity: 1; }
 .launch--large .launch__cup { width: 56px; height: auto; }
+
+/* Diva Falcı and Stajyer Bardak are drawn with currentColor outlines: keep them in the dark sticker
+   edge on every theme (as Bardak Bey's are), so a dark screen doesn't wash their faces out. Only the
+   runner's speed lines and floor shadow follow the text colour, so they still show on dark. */
+.maskot,
+.bbr-fig--art {
+  color: var(--color-edge, #2b2240);
+}
+.bbr-fig--art .bbr-lines,
+.bbr-fig--art .bbr-shadow {
+  color: var(--color-ink);
+}
+/* Their noodle arms follow the legs: dark on light screens, light on dark ones. */
+.bbr-fig--art :is(.bbr-arm-l, .bbr-arm-r) > path:first-child {
+  stroke: var(--bbr-limb, #2b2240);
+}
