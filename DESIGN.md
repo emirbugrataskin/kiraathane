@@ -1,6 +1,6 @@
 ---
 name: Kıraathane
-description: Party games for a team's tea break, in the Soytarı look: a çay ocağı tile wall, cream ground, sticker cards, okey tiles and Bardak Bey.
+description: Party games for a team's tea break, in the Soytarı look: a çay ocağı tile wall, cream ground, sticker cards, okey tiles and the drink mascots (Demli, Telve, Stajyer).
 colors:
   bg: "#fff8ef"
   surface: "#ffffff"
@@ -60,7 +60,7 @@ The look is **Soytarı · Karagözsüz**, chosen by the owner on 2026-12-15 from
 
 ## Overview
 
-The çay ocağı of a kıraathane drawn like a sticker book: a warm cream wall, a red-and-cream awning under the top bar, white cards with a thick ink outline and a hard offset shadow, and one yellow action per view. The game pieces are real table objects: Pasaparola letters and Yalancı answers are ivory **okey taşları** with embossed numbers and the heart dimple, and a round ends with a **Bardak Bey** moment: his tea brews to a deep "TAVŞAN KANI!" and he jumps when you win; he tips off his saucer with a "HAY AKSİ!" when you lose. **Bardak Bey**, a talking tea glass on its saucer, greets players on the home page, ponders the lobby vote and counts down before every game. (The tavla Düşeş/Mars moment was retired on 2026-12-19: tavla felt out of place.)
+The çay ocağı of a kıraathane drawn like a sticker book: a warm cream wall, a red-and-cream awning under the top bar, white cards with a thick ink outline and a hard offset shadow, and one yellow action per view. The game pieces are real table objects: Pasaparola letters and Yalancı answers are ivory **okey taşları** with embossed numbers and the heart dimple, and a round ends with a mascot moment: Demli's tea brews to a deep "TAVŞAN KANI!" and it jumps when you win; it tips off its saucer with a "HAY AKSİ!" when you lose. **Demli**, a talking tea glass on its saucer, greets players on the home page, ponders the lobby vote and counts down before every game. (The tavla Düşeş/Mars moment was retired on 2026-12-19: tavla felt out of place.)
 
 The app is still used at a desk during a ten-minute break, often next to a Zoom window, so it must read at a glance. Mode: operate, not browse.
 
@@ -94,19 +94,19 @@ Components read CSS variables (`--bg`, `--card`, `--ink`, `--muted`, `--action`,
 
 ## Components
 
-- `.btn--primary` (one per view), `.btn--secondary` (underlined text), `.card`, `.rows`, `.pill`, `.field` + `.input`, `.sheet`, `.bubble` (Bardak Bey's speech).
+- `.btn--primary` (one per view), `.btn--secondary` (underlined text), `.card`, `.rows`, `.pill`, `.field` + `.input`, `.sheet`, `.bubble` (the mascot's speech).
 - `.nav` and `.awning`: the top bar with the striped awning; the TV header uses `.awning`.
 - `OkeyTile` (`src/ui/okey.tsx`): states `current` (yellow outline, lifts), `done`, `blank`; `--okey-dimple` colours the heart for a result.
 - `VotePhase layout="okey"` (`src/games/shared/phases.tsx`): answer choices as big okey tiles on a rack.
-- `CayMoment` (`src/ui/CayMoment.tsx`): a round's reveal. Win: tea brews to tavşan kanı (`#a3121f`), Bardak Bey jumps, yellow "TAVŞAN KANI!" stamp. Lose: he panics, tips over, tea spreads, red "HAY AKSİ!" stamp.
-- `BardakBey` (`src/ui/BardakBey.tsx`): the mascot, **Bıyıklı Bardak Bey** (owner's pick, 2026-12-19): a gold-rimmed ince belli glass with a huge handlebar moustache that spills past the glass, a red nose, bushy brows, white-gloved noodle arms, on the red-and-white saucer. Draw him as a cartoon, never a plain icon. `mood` = `selam` (waves), `tebrikler` (cheers, tavşan kanı; was `masallah`), `hayaksi` (panics), `sayiyor` (counts down), `dusunuyor` (ponders). Each mood has its own motion in `index.css` (`.bb--*`): the moustache twitches, bounces for joy and droops in panic.
-- `LaunchCountdown` (`src/app/room/LaunchCountdown.tsx`): 4 seconds before every game, on phones and the TV. Tile-wall backdrop, the game's name on a sticker card, Bardak Bey counting with a speech bubble, an okey tile slamming down 3 (red), 2 (blue), 1 (black), three small glasses filling one per beat, then a "BAŞLA!" stamp. The host engine holds the game paused until `launchAt`, so no timer runs during it.
+- `CayMoment` (`src/ui/CayMoment.tsx`): a round's reveal. Win: tea brews to tavşan kanı (`#a3121f`), Demli jumps, yellow "TAVŞAN KANI!" stamp. Lose: it panics, tips over, tea spreads, red "HAY AKSİ!" stamp.
+- `Demli` (`src/ui/Demli.tsx`): çay's mascot (owner's pick, 2026-12-21; it replaced Bıyıklı Bardak Bey): a gold-rimmed ince belli glass with a tea spoon sticking out like a cowlick, big eyes, rosy cheeks, white-gloved noodle arms, on the red-and-white saucer. The three mascots carry no gender cues: no moustache, lipstick, earrings, "Bey" or "Diva". Draw them as cartoons, never plain icons, and keep them cheerful. `mood` = `selam` (waves), `tebrikler` (cheers, tavşan kanı), `hayaksi` (panics), `sayiyor` (counts down), `dusunuyor` (ponders). Each mood has its own motion in `index.css` (`.bb--*`); the spoon bounces for joy and rattles in panic.
+- `LaunchCountdown` (`src/app/room/LaunchCountdown.tsx`): 4 seconds before every game, on phones and the TV. Tile-wall backdrop, the game's name on a sticker card, the mascot counting with a speech bubble, an okey tile slamming down 3 (red), 2 (blue), 1 (black), three small glasses filling one per beat, then a "BAŞLA!" stamp. The host engine holds the game paused until `launchAt`, so no timer runs during it.
 - Lobby vote (`src/app/room/GameVote.tsx`): players tap a sticker tile for the game they want; voters' faces pop in, the leader gets a wiggling "Masanın gözdesi" ribbon. The host sees the tally in the game list plus a "Gözdeyi seç" shortcut; the TV shows a bar chart. The host still decides.
-- `TimeBar` (`src/ui/Countdown.tsx`): the çaycı timer, run by Bardak Bey (the bıyıklı mascot: pala bıyık, kırmızı burun, white gloves). He walks the bar with a tray of three glasses over his head as time runs out: knees bend, his body squashes on each step and the tea inside him sloshes, his moustache bounces, the tray follows a beat late, he blinks. With a third of the time left (`cayciPace`) he leans in, frowns, pants and runs; the bar turns coral, sweat, dust and spilled drops fly. At zero he hops onto his saucer, winks and says "Buyrun!". Motion is CSS (`.bbr-*` in `index.css`). The other options (a çırak with an askılı tepsi, a rail-hung tray) are in `docs/design/cayci-kosusu/`.
+- `TimeBar` (`src/ui/Countdown.tsx`): the çaycı timer, run by the player's mascot. It walks the bar with a tray of three drinks over its head as time runs out: knees bend, the body squashes on each step and the drink inside sloshes, the spoon (Demli) bounces, the tray follows a beat late, it blinks. With a third of the time left (`cayciPace`) it leans in, frowns, pants and runs; the bar turns coral, sweat, dust and spilled drops fly. At zero it hops onto its saucer and says "Buyrun!". Motion is CSS (`.bbr-*` in `index.css`). The other options (a çırak with an askılı tepsi, a rail-hung tray) are in `docs/design/cayci-kosusu/`.
 - **İçeceğine göre tema** (owner's pick, 2026-12-20; canvas in `docs/design/icecek-temasi/`): each player drinks çay, Türk kahvesi or filtre kahve (`usePrefs().drink`, stored with the palette, `data-drink` on `<html>`). Games, rules, palette and dark mode stay; the drink only changes the props:
-  - mascot `Mascot` (`src/ui/Mascot.tsx`): çay = Bıyıklı Bardak Bey, Türk kahvesi = **Diva Falcı** (cezve with a foam topuz under a tülbent, halka küpe, nazar, a wink), filtre = **Stajyer Bardak** (a plain straight karton bardak with a kasket lid; the player's own name on his kraft sleeve, written wrong when he loses: "Kerem" → "Kerim?"). All three share the five moods. Diva and Stajyer are generated SVG in `src/ui/drinkArt.ts`.
+  - mascot `Mascot` (`src/ui/Mascot.tsx`): çay = **Demli**, Türk kahvesi = **Telve** (a Türk kahvesi fincanı on its tabak: a thin crema level with the rim, never a pile of foam; çini band, gold rim, nazar on the saucer, a lokum in hand), filtre = **Stajyer** (a plain straight karton bardak with a kasket lid; the player's own name on its kraft sleeve, written wrong when it loses: "Kerem" → "Kerim?"). All three share the five moods and are happy types. Telve and Stajyer are generated SVG in `src/ui/drinkArt.ts`.
   - letter tiles `OkeyTile` draws per drink (`src/ui/drinkTiles.tsx`): okey, **lokum** (a 3/4 cube dusted with powdered sugar; gül, limon, nane, fıstıklı; toothpick when right, a bite when wrong) or **latte art** (cup from above, letter in the foam; foam heart when right, spilled when wrong). Answer choices on the rack restyle in CSS (`[data-drink] .okey-choice`).
-  - `TimeBar` runner: Bardak Bey with tea, Diva with fincans, Stajyer with orders; same `.bbr-*` rig and 1/3 rule.
+  - `TimeBar` runner: Demli with tea, Telve with fincans, Stajyer with orders; same `.bbr-*` rig and 1/3 rule.
   - `CayMoment` stamps: TAVŞAN KANI! / HAY AKSİ!, FALIN AÇILDI! / KAHVEN TAŞTI!, TEBRİKLER AD! / misspelled AD?!.
   - Picked under the name when joining a table (`NameGate`), changed any time from the mascot badge in the top bar (`DrinkButton`) or Ayarlar. A change applies at once: a view transition pours the new world out of the badge as a growing circle, tiles flip one by one and the mascot hops in (`.drink-swap`), under a second; the game never waits.
   - TV (karışık masa): the screen wears the drink most players drink (`tableDrink`, ties go çay > kahve > filtre); every seat on the round table keeps its own cup. Players report their drink with the `icecek` action (`PublicRoomState.drinks`); it is decoration only.
@@ -118,7 +118,7 @@ A game may bring its own scene (Vampir Köylü's sky). Styles stay next to the g
 
 ## Motion
 
-Eye-catching but caused by the player: cards enter, the current okey tile bobs, Bardak Bey cheers or tips over and the stamp slams on a reveal, the 3-2-1 tile slams before a game, votes pop in, treats fly, the tournament podium rises. Nothing animates on scroll. `prefers-reduced-motion` turns all of it off.
+Eye-catching but caused by the player: cards enter, the current okey tile bobs, the mascot cheers or tips over and the stamp slams on a reveal, the 3-2-1 tile slams before a game, votes pop in, treats fly, the tournament podium rises. Nothing animates on scroll. `prefers-reduced-motion` turns all of it off.
 
 ## Do's and Don'ts
 

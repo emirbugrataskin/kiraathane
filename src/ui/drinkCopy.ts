@@ -2,8 +2,8 @@ import type { Drink } from '../app/prefs';
 import { useDrink } from './drinkCore';
 
 /**
- * The little lines around the app that talk about the drink, in each drink's voice: Bardak Bey's
- * çay, Diva Falcı's Türk kahvesi and Stajyer Bardak's filtre kahve. Games and rules don't change.
+ * The little lines around the app that talk about the drink, in each drink's voice: Demli's
+ * çay, Telve's Türk kahvesi and Stajyer's filtre kahve. Games and rules don't change.
  */
 export interface DrinkCopy {
   /** The mascot's line on the home page, one picked per visit. */

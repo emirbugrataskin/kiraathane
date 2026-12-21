@@ -90,7 +90,7 @@ function FillDots({ n, done }: { n: number; done: boolean }) {
   );
 }
 
-/** "DUR!": the stamp slams onto the paper and Bardak Bey shouts who stopped. Used on the TV. */
+/** "DUR!": the stamp slams onto the paper and the mascot shouts who stopped. Used on the TV. */
 function StopBanner({ pub, players, clock, large = false }: { pub: IsimPublic; players: PlayerInfo[]; clock: Clock; large?: boolean }) {
   const stopper = pub.stoppedBy;
   useEffect(() => {
@@ -419,7 +419,7 @@ function RoundTotals({ pub, players, me, large = false }: { pub: IsimPublic; pla
   );
 }
 
-/** The best paper of the round (ties included) gets Bardak Bey's tavşan kanı moment. */
+/** The best paper of the round (ties included) gets the tebrikler moment. */
 function topOfRound(pub: IsimPublic, me: PlayerId): boolean {
   const mine = pub.roundPoints[me] ?? 0;
   return mine > 0 && Object.values(pub.roundPoints).every((p) => p <= mine);

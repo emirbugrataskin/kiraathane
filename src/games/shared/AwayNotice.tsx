@@ -1,6 +1,7 @@
 import { useEffect } from 'react';
 import { playWrong } from '../../app/sound';
 import { Mascot } from '../../ui/Mascot';
+import { DRINKS, useDrink } from '../../ui/drinkCore';
 
 /** Next to a name: this player left the game while the question was open. */
 export function LeftBadge({ large = false }: { large?: boolean }) {
@@ -16,8 +17,9 @@ export function AwayHint() {
   return <p className="text-small text-muted">Soru açıkken sekmeden ya da uygulamadan çıkarsan bu soru yanar ve masada 🚩 görünür.</p>;
 }
 
-/** Your own question burned: Bardak Bey saw you go. */
+/** Your own question burned: the mascot saw you go. */
 export function LeftNotice() {
+  const mascot = DRINKS[useDrink()].mascot;
   useEffect(() => {
     playWrong();
   }, []);
@@ -25,7 +27,7 @@ export function LeftNotice() {
     <div className="left-notice" role="status">
       <Mascot size={56} className="shrink-0" />
       <div className="min-w-0">
-        <p className="font-display text-lead leading-tight">Bardak Bey gördü: sekmeden çıktın!</p>
+        <p className="font-display text-lead leading-tight">{mascot} gördü: sekmeden çıktın!</p>
         <p className="text-small text-muted">Bu soru yandı, cevap veremezsin. Masada adının yanında 🚩 var.</p>
       </div>
     </div>
