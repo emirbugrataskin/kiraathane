@@ -1,43 +1,37 @@
 import { useId } from 'react';
 
 /**
- * Bardak Bey: the kıraathane's mascot, a gold-rimmed ince belli tea glass with a magnificent
- * handlebar moustache, a rosy nose and bushy brows, standing on his red-and-white saucer.
- * Decorative only: whatever he "says" is always written next to him as text too.
+ * Demli: çay's mascot, a gold-rimmed ince belli tea glass with a tea spoon sticking out like a
+ * cowlick, standing on its red-and-white saucer. Drawn without gender cues (no moustache, no
+ * "Bey"), like Telve and Stajyer. Decorative only: whatever it "says" is always written next to
+ * it as text too.
  *
- * `mood` sets his face, moustache and arms:
+ * `mood` sets the face and arms:
  * - `selam` waves hello,
- * - `tebrikler` cheers with his tea brewed to tavşan kanı,
- * - `hayaksi` panics, moustache drooping,
+ * - `tebrikler` cheers with its tea brewed to tavşan kanı,
+ * - `hayaksi` panics, the spoon rattling,
  * - `sayiyor` counts down with a raised finger,
- * - `dusunuyor` twirls his moustache, wondering what to play.
+ * - `dusunuyor` taps its cheek, wondering what to play.
  */
-export type BardakMood = 'selam' | 'tebrikler' | 'hayaksi' | 'sayiyor' | 'dusunuyor';
+export type DemliMood = 'selam' | 'tebrikler' | 'hayaksi' | 'sayiyor' | 'dusunuyor';
 
 const INK = 'var(--color-edge, #2b2240)';
 const TEA = '#c4541c';
 /** Deep ruby: the perfectly brewed "tavşan kanı". */
 export const TAVSAN_KANI = '#a3121f';
 const GOLD = '#e0b13a';
-const STACHE = '#2b2240';
 
 /** The glass: a wide head, a pinched waist, a round belly. */
 const BODY =
   'M46 60H154C154 100 128 118 126 150C124 170 152 180 150 206C149 220 140 224 128 224H72C60 224 51 220 50 206C48 180 76 170 74 150C72 118 46 100 46 60Z';
 
-/** Handlebar moustache: right half (mirrored for the left), curled up or drooping. */
-const STACHE_UP =
-  'M100 116C112 110 130 111 142 117C155 123 167 120 171 108C173 100 167 94 161 98C165 102 163 109 156 109C146 109 136 126 120 130C110 132 104 129 100 124Z';
-const STACHE_DOWN =
-  'M100 116C112 112 130 115 142 123C153 131 165 139 167 151C168 159 161 163 157 157C161 153 157 146 150 144C142 142 132 133 120 132C110 132 104 129 100 124Z';
-
-function Stache({ droop }: { droop: boolean }) {
-  const d = droop ? STACHE_DOWN : STACHE_UP;
+/** The tea spoon that sticks out of the glass like a cowlick; it rattles when Demli panics. */
+function Spoon() {
   return (
-    <g className="bb__stache">
-      <path d={d} fill={STACHE} stroke={INK} strokeWidth="3" strokeLinejoin="round" />
-      <path d={d} transform="matrix(-1 0 0 1 200 0)" fill={STACHE} stroke={INK} strokeWidth="3" strokeLinejoin="round" />
-      <path d="M108 118q14-4 28 2M92 118q-14-4-28 2" stroke="#fff" strokeOpacity=".35" strokeWidth="2.5" strokeLinecap="round" fill="none" />
+    <g className="bb__stache" style={{ transformOrigin: '128px 64px' }}>
+      <path d="M128 70L146 6" stroke={INK} strokeWidth="10" strokeLinecap="round" />
+      <path d="M128 70L146 6" stroke="#e3e8ee" strokeWidth="4.5" strokeLinecap="round" />
+      <ellipse cx="148" cy="0" rx="8" ry="11" transform="rotate(16 148 0)" fill="#e3e8ee" stroke={INK} strokeWidth="3.5" />
     </g>
   );
 }
@@ -63,7 +57,7 @@ function Star({ x, y, r = 9 }: { x: number; y: number; r?: number }) {
   return <polygon className="bb__star" points={pts} fill="#ffc94d" stroke={INK} strokeWidth="2.5" strokeLinejoin="round" />;
 }
 
-function Brows({ mood }: { mood: BardakMood }) {
+function Brows({ mood }: { mood: DemliMood }) {
   const d =
     mood === 'sayiyor'
       ? ['M66 70l30 10', 'M134 70l-30 10']
@@ -73,14 +67,14 @@ function Brows({ mood }: { mood: BardakMood }) {
           ? ['M68 74q14-6 28 0', 'M106 64q14-12 28-2']
           : ['M68 70q14-10 28-2', 'M132 70q-14-10-28-2'];
   return (
-    <g stroke={STACHE} strokeWidth="8" strokeLinecap="round" fill="none">
+    <g stroke={INK} strokeWidth="7" strokeLinecap="round" fill="none">
       <path d={d[0]} />
       <path d={d[1]} />
     </g>
   );
 }
 
-function Eyes({ mood }: { mood: BardakMood }) {
+function Eyes({ mood }: { mood: DemliMood }) {
   if (mood === 'tebrikler') {
     return (
       <g stroke={INK} strokeWidth="6" strokeLinecap="round" fill="none">
@@ -107,7 +101,7 @@ function Eyes({ mood }: { mood: BardakMood }) {
   );
 }
 
-function Mouth({ mood }: { mood: BardakMood }) {
+function Mouth({ mood }: { mood: DemliMood }) {
   switch (mood) {
     case 'tebrikler':
       return (
@@ -132,7 +126,7 @@ function Mouth({ mood }: { mood: BardakMood }) {
   }
 }
 
-function Arms({ mood }: { mood: BardakMood }) {
+function Arms({ mood }: { mood: DemliMood }) {
   switch (mood) {
     case 'tebrikler':
       return (
@@ -176,7 +170,7 @@ function Arms({ mood }: { mood: BardakMood }) {
   }
 }
 
-export function BardakBey({
+export function Demli({
   size = 96,
   className = '',
   mood = 'selam',
@@ -185,10 +179,10 @@ export function BardakBey({
 }: {
   size?: number;
   className?: string;
-  mood?: BardakMood;
-  /** Tea colour; defaults to tavşan kanı when he cheers, and plain tea otherwise. */
+  mood?: DemliMood;
+  /** Tea colour; defaults to tavşan kanı when it cheers, and plain tea otherwise. */
   tea?: string;
-  /** Draw a puddle of tea beside the saucer, for when he tips over. */
+  /** Draw a puddle of tea beside the saucer, for when it tips over. */
   spill?: boolean;
 }) {
   const clip = useId();
@@ -215,6 +209,7 @@ export function BardakBey({
         <ellipse cx="100" cy="228" rx="80" ry="13" fill="none" stroke={GOLD} strokeWidth="2.5" strokeDasharray="2 6" />
       </g>
       <g className="bb__body">
+        <Spoon />
         <path className="bb__tuft" d="M104 56c-18-8-4-26 8-18c8 6-2 14-8 8" stroke={INK} strokeWidth="5" strokeLinecap="round" fill="none" opacity=".5" />
         <path d={BODY} fill="#fff" fillOpacity=".6" />
         <g clipPath={`url(#${clip})`}>
@@ -231,9 +226,6 @@ export function BardakBey({
         <Brows mood={mood} />
         <Eyes mood={mood} />
         <Mouth mood={mood} />
-        <Stache droop={mood === 'hayaksi'} />
-        <ellipse cx="100" cy="110" rx="12" ry="10" fill="#e4573d" stroke={INK} strokeWidth="4" />
-        <ellipse cx="96" cy="106" rx="3.5" ry="2.5" fill="#fff" opacity=".7" />
         <Arms mood={mood} />
         {mood === 'hayaksi' ? (
           <>

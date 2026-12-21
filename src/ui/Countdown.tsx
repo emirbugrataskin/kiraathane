@@ -22,7 +22,7 @@ export function Countdown({ deadline, clock, className = '' }: { deadline: numbe
 }
 
 /**
- * The çaycı's walk: a bar that empties as the deadline approaches, with Bardak Bey carrying a tray
+ * The çaycı's walk: a bar that empties as the deadline approaches, with Demli carrying a tray
  * of tea along it. He runs for the last third of the time and sits on his saucer at zero: "Buyrun!".
  */
 export function TimeBar({ startedAt, deadline, clock }: { startedAt: number; deadline: number; clock: Clock }) {
@@ -49,14 +49,14 @@ export function TimeBar({ startedAt, deadline, clock }: { startedAt: number; dea
 }
 
 /**
- * The runner of the player's drink, on the same rig: Bardak Bey with three glasses of tea, Diva
- * Falcı with a tray of fincans ("Kahveler hazır!"), Stajyer Bardak with the orders, his own name
- * on his sleeve ("Siparişler hazır!").
+ * The runner of the player's drink, on the same rig: Demli with three glasses of tea, Telve
+ * with a tray of fincans ("Kahveler hazır!"), Stajyer with the orders, its own name
+ * on its sleeve ("Siparişler hazır!").
  */
 function DrinkRunner() {
   const drink = useDrink();
   const name = useMyName();
-  if (drink === 'cay') return <BardakBeyRunner />;
+  if (drink === 'cay') return <DemliRunner />;
   const who = escapeSvgText((name ?? 'Stajyer').trim().slice(0, 10) || 'Stajyer');
   return (
     <svg
@@ -69,11 +69,9 @@ function DrinkRunner() {
   );
 }
 
-/** Bardak Bey's glass and handlebar moustache, the same shapes as the mascot in `BardakBey`. */
+/** Demli's glass, the same shape as the mascot in `Demli`. */
 const BODY =
   'M46 60H154C154 100 128 118 126 150C124 170 152 180 150 206C149 220 140 224 128 224H72C60 224 51 220 50 206C48 180 76 170 74 150C72 118 46 100 46 60Z';
-const STACHE =
-  'M100 116C112 110 130 111 142 117C155 123 167 120 171 108C173 100 167 94 161 98C165 102 163 109 156 109C146 109 136 126 120 130C110 132 104 129 100 124Z';
 
 /** One ince belli glass on its saucer, on the tray he carries; the tea sloshes as he moves. */
 function Glass({ x }: { x: number }) {
@@ -110,12 +108,12 @@ function Glass({ x }: { x: number }) {
 }
 
 /**
- * Bardak Bey (pala bıyık, kırmızı burun, white gloves) running with a tray of three glasses over his
+ * Demli (tea spoon for a cowlick, white gloves) running with a tray of three glasses over its
  * head. A small rig: thighs and shins bend at the knee, the body squashes on each step and the tea
- * inside him sloshes, his moustache bounces, the tray follows a beat late. The CSS in index.css
+ * inside sloshes, the spoon bounces, the tray follows a beat late. The CSS in index.css
  * (`.bbr-*`) drives it per pace.
  */
-function BardakBeyRunner() {
+function DemliRunner() {
   const clip = `bbr-glass-${useId().replace(/[^a-zA-Z0-9_-]/g, '')}`;
   return (
     <svg className="bbr-fig" viewBox="-20 -60 260 330" width="68" height="86">
@@ -262,27 +260,11 @@ function BardakBeyRunner() {
                 stroke="currentColor"
                 strokeWidth="4"
               />
-              <g className="bbr-stache">
-                <path d={STACHE} fill="#2b2240" stroke="currentColor" strokeWidth="3" strokeLinejoin="round" />
-                <path
-                  d={STACHE}
-                  transform="matrix(-1 0 0 1 200 0)"
-                  fill="#2b2240"
-                  stroke="currentColor"
-                  strokeWidth="3"
-                  strokeLinejoin="round"
-                />
-                <path
-                  d="M108 118q14-4 28 2M92 118q-14-4-28 2"
-                  stroke="#fff"
-                  strokeOpacity=".35"
-                  strokeWidth="2.5"
-                  strokeLinecap="round"
-                  fill="none"
-                />
+              <g className="bbr-stache" style={{ transformOrigin: '128px 66px' }}>
+                <path d="M128 70L146 6" stroke="currentColor" strokeWidth="10" strokeLinecap="round" />
+                <path d="M128 70L146 6" stroke="#e3e8ee" strokeWidth="4.5" strokeLinecap="round" />
+                <ellipse cx="148" cy="0" rx="8" ry="11" transform="rotate(16 148 0)" fill="#e3e8ee" stroke="currentColor" strokeWidth="3.5" />
               </g>
-              <ellipse cx="100" cy="110" rx="12" ry="10" fill="#e4573d" stroke="currentColor" strokeWidth="4" />
-              <ellipse cx="96" cy="106" rx="3.5" ry="2.5" fill="#fff" opacity=".7" />
             </g>
             <g className="bbr-carry">
               <g className="bbr-arm-l">

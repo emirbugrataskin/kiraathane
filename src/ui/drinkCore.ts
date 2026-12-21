@@ -11,9 +11,9 @@ export type { Drink } from '../app/prefs';
  * the same; the mascot, the letter tiles, the timer's runner and the win/lose moments change.
  */
 export const DRINKS: Record<Drink, { name: string; mascot: string; tiles: string; short: string; brewing: string }> = {
-  cay: { name: 'Çay', mascot: 'Bardak Bey', tiles: 'okey taşları', short: 'Bardak Bey · okey taşları', brewing: 'Çay demleniyor…' },
-  kahve: { name: 'Türk kahvesi', mascot: 'Diva Falcı', tiles: 'lokum', short: 'Diva Falcı · lokum', brewing: 'Kahve pişiyor…' },
-  filtre: { name: 'Filtre kahve', mascot: 'Stajyer Bardak', tiles: 'latte art', short: 'Stajyer Bardak · latte art', brewing: 'Filtre damlıyor…' },
+  cay: { name: 'Çay', mascot: 'Demli', tiles: 'okey taşları', short: 'Demli · okey taşları', brewing: 'Çay demleniyor…' },
+  kahve: { name: 'Türk kahvesi', mascot: 'Telve', tiles: 'lokum', short: 'Telve · lokum', brewing: 'Kahve pişiyor…' },
+  filtre: { name: 'Filtre kahve', mascot: 'Stajyer', tiles: 'latte art', short: 'Stajyer · latte art', brewing: 'Filtre damlıyor…' },
 };
 
 /** Overrides the drink for a subtree: the TV screen shows the table's drink, not the host's own. */
@@ -42,7 +42,7 @@ const SWAP: Record<string, string> = { e: 'i', i: 'e', a: 'e', ı: 'i', o: 'u', 
 
 /**
  * The barista's version of a name: one vowel wrong, the way names come back on coffee cups
- * (Kerem → Kerim). Used when Stajyer Bardak loses a round. Never returns the name unchanged.
+ * (Kerem → Kerim). Used when Stajyer loses a round. Never returns the name unchanged.
  */
 export function misspell(name: string): string {
   const chars = [...name.trim()];
@@ -58,7 +58,7 @@ export function misspell(name: string): string {
   return chars.length > 0 ? `${chars.join('')}h` : 'Kerim';
 }
 
-/** The player's own name, for the cup Stajyer Bardak carries. Set by the table screens. */
+/** The player's own name, for the cup Stajyer carries. Set by the table screens. */
 export const NameScope = createContext<string | null>(null);
 
 export function useMyName(): string | null {

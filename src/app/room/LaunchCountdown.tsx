@@ -50,8 +50,8 @@ function BeatGlass({ full, i }: { full: boolean; i: number }) {
 }
 
 /**
- * Before a game opens: the whole screen turns into the çay ocağı for four seconds. Bardak Bey
- * counts on his finger, a big okey tile slams down with 3, 2, 1, a tea glass fills on every beat,
+ * Before a game opens: the whole screen turns into the çay ocağı for four seconds. The mascot
+ * counts on its finger, a big okey tile slams down with 3, 2, 1, a tea glass fills on every beat,
  * and "Başla!" stamps in as the game's clock starts. Shown on every phone and on the TV.
  */
 export function LaunchCountdown({ launchAt, clockOffset, title, large = false }: { launchAt: number; clockOffset: number; title: string; large?: boolean }) {

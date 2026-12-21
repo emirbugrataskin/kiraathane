@@ -3,8 +3,8 @@ import { misspell, useDrink, useMyName } from './drinkCore';
 import { Mascot } from './Mascot';
 
 /**
- * The moment after a round, in the player's drink. Got it: Bardak Bey's tea brews to a deep
- * "tavşan kanı", Diva Falcı reads a lucky fortune, Stajyer Bardak finally gets your name right.
+ * The moment after a round, in the player's drink. Got it: Demli's tea brews to a deep
+ * "tavşan kanı", Telve cheers over its fincan, Stajyer finally gets your name right.
  * Missed it: the mascot tips over, "Hay aksi!", the coffee spills, the name comes back wrong.
  * Decoration only: the result is also written out in the card's text, so it is hidden from
  * screen readers.
