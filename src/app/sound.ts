@@ -114,3 +114,8 @@ export function playLaf(): void {
   tone(880, 0, 0.08, 0.06);
   tone(1175, 0.07, 0.12, 0.05);
 }
+
+/** Two dice rattling to a stop on the wood. */
+export function playZar(): void {
+  for (const [at, freq] of [[0, 620], [0.06, 540], [0.13, 660], [0.22, 500], [0.33, 430]] as const) tone(freq, at, 0.05, 0.12);
+}

@@ -749,3 +749,123 @@
   12%, 75% { transform: none; opacity: 1; }
   100% { opacity: 0; }
 }
+
+/* ---- Tavla ---- */
+.masa__tahta:has(.tavla--yatik) {
+  /* As wide as the cloth allows, but the whole board stays on the screen. */
+  max-width: min(820px, max(520px, calc((100vh - 360px) * 1.5)));
+}
+.masa__tahta:has(.tavla--dik) {
+  /* On a phone the buttons under the board stay above the chat bar. */
+  max-width: max(264px, calc((100svh - 350px) * 0.664));
+}
+.tavla-masa { display: flex; flex-direction: column; gap: 12px; }
+.tavla {
+  position: relative;
+}
+.tavla__uc {
+  stroke: var(--masa-ink);
+  stroke-width: 1.6;
+  stroke-linejoin: round;
+}
+.tavla__uc--a { fill: #ff8c78; }
+.tavla__uc--b { fill: #7fcfb4; }
+.tavla__uc--hedef { fill: #ffc94d; stroke-width: 4; }
+.tavla__iz {
+  fill: #fff;
+  fill-opacity: 0.75;
+  stroke: var(--masa-ink);
+  stroke-width: 3;
+  stroke-dasharray: 6 5;
+}
+.tavla-pul__govde { stroke: var(--masa-ink); stroke-width: 2.3; }
+.tavla-pul__cizgi { fill: none; stroke-width: 1.8; stroke-dasharray: 3.9 2.8; }
+.tavla-pul__secili { fill: none; stroke: #ffc94d; stroke-width: 6; }
+.tavla-pul--m .tavla-pul__govde { fill: #fbf7ea; }
+.tavla-pul--m .tavla-pul__cizgi { stroke: #c99a3c; }
+.tavla-pul--m .tavla-pul__leke { fill: #c99a3c; }
+.tavla-pul--o .tavla-pul__govde { fill: #8a2f14; }
+.tavla-pul--o .tavla-pul__cizgi { stroke: #f0b48f; }
+.tavla-pul--o .tavla-pul__leke { fill: #f0b48f; }
+.tavla-toplu { stroke: var(--masa-ink); stroke-width: 2; }
+.tavla-toplu--m { fill: #fbf7ea; }
+.tavla-toplu--o { fill: #8a2f14; }
+.tavla__dokun {
+  position: absolute;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: default;
+  -webkit-tap-highlight-color: transparent;
+}
+.tavla__dokun[tabindex='0'] {
+  cursor: pointer;
+}
+.tavla__dokun:focus-visible {
+  z-index: 2;
+  outline-offset: -2px;
+}
+.tavla__zar {
+  animation: tavla-zar 560ms cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+@keyframes tavla-zar {
+  0% { transform: translate(110px, 60px) rotate(500deg) scale(1.3); opacity: 0; }
+  15% { opacity: 1; }
+  70% { transform: translate(-7px, -4px) rotate(-14deg); }
+  100% { transform: none; }
+}
+/* "Zar at" lies where my own dice will land, clear of the bar. */
+.tavla__orta {
+  position: absolute;
+  z-index: 3;
+  left: 68.5%;
+  top: 50%;
+  translate: -50% -50%;
+}
+.tavla--dik .tavla__orta {
+  left: 50%;
+  top: 68.5%;
+}
+.tavla__at {
+  min-height: 56px;
+  padding-inline: 26px;
+  border-color: var(--masa-ink);
+  box-shadow: 4px 4px 0 var(--masa-ink);
+  font-size: 22px;
+}
+.tavla__damga {
+  position: absolute;
+  z-index: 4;
+  left: 50%;
+  top: 34%;
+  width: 9em;
+  margin-left: -4.5em;
+  text-align: center;
+  padding-inline: 4px;
+  font-size: clamp(22px, 5vw, 36px);
+  pointer-events: none;
+  animation:
+    cm-stamp 460ms cubic-bezier(0.2, 0.9, 0.3, 1.3) 420ms both,
+    dama-damga-git 260ms ease-in 1700ms forwards;
+}
+.tavla__durum {
+  min-height: 1.6em;
+  align-self: center;
+  padding: 4px 14px;
+  border-radius: var(--radius-full);
+  background: var(--masa-square);
+  color: var(--masa-ink);
+  font-weight: 600;
+  text-align: center;
+}
+@media (max-width: 639px) {
+  .tavla-masa { gap: 8px; }
+  .tavla__durum {
+    z-index: 2;
+    margin-top: -19px;
+    border: 2px solid var(--masa-ink);
+    font-size: var(--text-small);
+  }
+}
+.tavla__durum:empty { visibility: hidden; }
+.tavla__durum--kotu { background: #ffc94d; }
