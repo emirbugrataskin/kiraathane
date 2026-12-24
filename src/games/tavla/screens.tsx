@@ -99,6 +99,7 @@ export function TavlaPlayerScreen({ pub, me, players, dispatch, clock }: PlayerS
     dispatch({ t: 'oyna', steps: groups.flat(), v: link(pub.n + 1) });
     setDraft({ ...mine, sent: true });
   };
+  const undo = () => setDraft({ ...mine, groups: groups.slice(0, -1), picked: null });
   const rollNow = () => {
     const v = link(pub.n);
     if (v === null) return;
@@ -199,6 +200,15 @@ export function TavlaPlayerScreen({ pub, me, players, dispatch, clock }: PlayerS
           <button type="button" className="btn btn--primary tavla__at" disabled={!canRoll || pressed === pub.n} onClick={rollNow}>
             Zar at
           </button>
+        ) : complete && !mine.sent ? (
+          <span className="tavla__bitir">
+            <button type="button" className="btn masa-btn tavla__at tavla__at--geri" onClick={undo}>
+              Geri al
+            </button>
+            <button type="button" className="btn btn--primary tavla__at" onClick={finish}>
+              Hamleyi bitir
+            </button>
+          </span>
         ) : null}
       </TavlaBoard>
       <p className={`tavla__durum ${honest ? '' : 'tavla__durum--kotu'}`} role="status">
@@ -220,10 +230,10 @@ export function TavlaPlayerScreen({ pub, me, players, dispatch, clock }: PlayerS
             <button type="button" className="btn btn--secondary btn--sm" onClick={() => setAsking(true)}>
               Pes et
             </button>
-            <button type="button" className="btn btn--secondary btn--sm" disabled={groups.length === 0 || mine.sent} onClick={() => setDraft({ ...mine, groups: groups.slice(0, -1), picked: null })}>
+            <button type="button" className="btn btn--secondary btn--sm" disabled={groups.length === 0 || mine.sent} onClick={undo}>
               Geri al
             </button>
-            <button type="button" className="btn btn--primary btn--sm" disabled={!complete || mine.sent} onClick={finish}>
+            <button type="button" className="btn btn--primary btn--sm tavla__bitir-alt" disabled={!complete || mine.sent} onClick={finish}>
               Hamleyi bitir
             </button>
           </div>

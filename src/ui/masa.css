@@ -756,8 +756,12 @@
   max-width: min(820px, max(520px, calc((100vh - 360px) * 1.5)));
 }
 .masa__tahta:has(.tavla--dik) {
-  /* On a phone the buttons under the board stay above the chat bar. */
-  max-width: max(264px, calc((100svh - 350px) * 0.664));
+  max-width: max(360px, calc((100svh - 330px) * 0.84));
+}
+.masa__ortu:has(.tavla--dik) {
+  /* On a phone every point needs the width: the cloth goes almost to the edges. */
+  margin-inline: -12px;
+  padding: 6px 4px 10px;
 }
 .tavla-masa { display: flex; flex-direction: column; gap: 12px; }
 .tavla {
@@ -823,9 +827,18 @@
   translate: -50% -50%;
 }
 .tavla--dik .tavla__orta {
-  left: 50%;
-  top: 68.5%;
+  left: 73%;
+  top: 46.4%;
 }
+.tavla--dik .tavla__orta:has(.tavla__bitir) {
+  left: 50%;
+}
+/* On a phone the turn is finished on the board itself; elsewhere by the button below it. */
+.tavla__bitir,
+.tavla--dik + .tavla__durum + .btn-row .tavla__bitir-alt { display: none; }
+.tavla--dik .tavla__bitir { display: flex; gap: 10px; }
+.tavla--dik .tavla__bitir .tavla__at { min-height: 52px; padding-inline: 16px; font-size: 18px; white-space: nowrap; }
+.tavla__at--geri { background: #fff; color: var(--masa-ink); }
 .tavla__at {
   min-height: 56px;
   padding-inline: 26px;
@@ -862,7 +875,7 @@
   .tavla-masa { gap: 8px; }
   .tavla__durum {
     z-index: 2;
-    margin-top: -19px;
+    margin-top: -17px;
     border: 2px solid var(--masa-ink);
     font-size: var(--text-small);
   }
