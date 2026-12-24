@@ -3,6 +3,7 @@ import { IKRAM_IDS, type IkramId } from '../rewards/catalog';
 import type { LedgerEvent } from '../rewards/rules';
 import type { PlayerId, PlayerInfo } from '../games/types';
 import type { TransportKind } from '../net/transport';
+import { isMasaState, parseMasaAction, type MasaAction, type MasaState } from './masa';
 
 
 /** What a player drinks: it decides their mascot, their tiles and their moments (see `ui/drink.tsx`). */
@@ -57,6 +58,8 @@ export interface HostState {
   votes?: Record<PlayerId, string>;
   /** What each player drinks; a player who never said drinks çay. Only decoration, never game state. */
   drinks?: Record<PlayerId, Drink>;
+  /** Set when this is a table for a sit-down game (see `masa.ts`); party tables have none. */
+  masa?: MasaState;
   /** The host's snapshot signing key for this table; made on first start, kept across refreshes. */
   signKey?: { publicJwk: JsonWebKey; privateJwk: JsonWebKey };
 }
@@ -105,6 +108,8 @@ export interface PublicRoomState {
   tableId?: string;
   /** The last few rewards and treats; each kese applies the ones meant for it. */
   ledger?: LedgerEvent[];
+  /** Chairs, chat and queue of a sit-down table (see `masa.ts`). */
+  masa?: MasaState;
   game: PublicGame | null;
   /** Revision of the last private message sent to each player, so a lost one can be re-requested. */
   privRevs: Record<PlayerId, number>;
@@ -134,7 +139,9 @@ export type WireAction =
   /** A lobby vote for the next game; `null` takes the vote back. */
   | { k: 'oy'; gameId: string | null }
   /** The player's drink, so the TV can seat everyone with their own cup. */
-  | { k: 'icecek'; drink: Drink };
+  | { k: 'icecek'; drink: Drink }
+  /** Chairs, chat and rematch at a sit-down table. */
+  | MasaAction;
 
 export function parseWireAction(raw: unknown): WireAction | null {
   if (!isRecord(raw)) return null;
@@ -143,7 +150,7 @@ export function parseWireAction(raw: unknown): WireAction | null {
   if (raw.k === 'icecek' && isDrink(raw.drink)) return { k: 'icecek', drink: raw.drink };
   if (raw.k === 'ikram' && typeof raw.to === 'string' && IKRAM_IDS.includes(raw.item as IkramId)) return { k: 'ikram', to: raw.to, item: raw.item as IkramId };
   if (raw.k === 'game' && typeof raw.gameId === 'string') return { k: 'game', gameId: raw.gameId, a: raw.a };
-  return null;
+  return parseMasaAction(raw);
 }
 
 export type RoomStatus =
@@ -186,6 +193,8 @@ export interface HostCommands {
   kick(playerId: PlayerId): void;
   /** Close the kara tahta as a tournament: trophies to the top three, then a fresh board. */
   closeTournament(): void;
+  /** Close a sit-down table for good; a game still running counts as given up. */
+  closeTable(): void;
 }
 
 export interface RoomApi {
@@ -199,6 +208,8 @@ export interface RoomApi {
   drink(drink: Drink): void;
   /** Change this player's name at the table (the identity in storage is the caller's job). */
   rename(name: string): void;
+  /** Chairs, chat and rematch at a sit-down table. */
+  masa(action: MasaAction): void;
   /** Present only in the host's tab. */
   host: HostCommands | null;
 }
@@ -223,5 +234,6 @@ export function parsePublicRoomState(raw: unknown): PublicRoomState | null {
   if (raw.game !== null) {
     if (!isRecord(raw.game) || typeof raw.game.id !== 'string' || !Array.isArray(raw.game.participants)) return null;
   }
+  if (raw.masa !== undefined && !isMasaState(raw.masa)) return null;
   return raw as unknown as PublicRoomState;
 }

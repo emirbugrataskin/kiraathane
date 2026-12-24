@@ -91,6 +91,9 @@ export class ClientSession {
     drink: (drink) => {
       if (this.role === 'player') this.sendAction({ k: 'icecek', drink });
     },
+    masa: (action) => {
+      if (this.role === 'player') this.sendAction(action);
+    },
     rename: (name) => {
       const clean = cleanLine(name, MAX_NAME_LENGTH);
       if (this.role !== 'player' || clean === '' || clean === this.identity.name) return;

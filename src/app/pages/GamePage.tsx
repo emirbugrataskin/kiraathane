@@ -16,6 +16,8 @@ export function GamePage() {
   const { id = '' } = useParams();
   const game = findGame(id);
   if (!game || game.debug) return <Navigate to="/oyunlar" replace />;
+  // Sit-down games are set up in the Salon, where their rules are too.
+  if (game.masa) return <Navigate to={`/salon/kur?oyun=${game.id}`} replace />;
   return <GameDetail key={game.id} game={game} />;
 }
 

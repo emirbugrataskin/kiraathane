@@ -1,3 +1,4 @@
+import { damaGame } from './dama';
 import { ekiptenKimGame, kimSoylediGame } from './ekipten-kim';
 import { fibbageGame } from './fibbage';
 import { isimSehirGame } from './isim-sehir';
@@ -14,9 +15,15 @@ import { vampirKoyluGame } from './vampir-koylu';
  */
 export const GAMES: readonly RegisteredGame[] = [pasaparolaGame, tahminPokeriGame, fibbageGame, ekiptenKimGame, kimSoylediGame, memeQuiplashGame, sprintCapsGame, isimSehirGame, vampirKoyluGame, pingGame];
 
+/** Sit-down games, played on a masa in the Salon (see `src/room/masa.ts`), in the order they are offered. */
+export const MASA_GAMES: readonly RegisteredGame[] = [damaGame];
+
+/** Sit-down games still being built, in the order they will arrive. */
+export const COMING_MASA_GAMES = ['Tavla', 'Satranç', 'Pişti', 'Batak', 'Okey'] as const;
+
 export type GameLookup = (id: string) => RegisteredGame | undefined;
 
-export const findGame: GameLookup = (id) => GAMES.find((g) => g.id === id);
+export const findGame: GameLookup = (id) => GAMES.find((g) => g.id === id) ?? MASA_GAMES.find((g) => g.id === id);
 
 /** What the lobby offers: debug modules only in development, or while nothing else exists. */
 export function lobbyGames(dev: boolean): readonly RegisteredGame[] {

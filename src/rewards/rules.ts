@@ -3,7 +3,8 @@ import { GAME_PUL, kupaForPlace, type IkramId, type KupaId } from './catalog';
 
 /** One thing that happened at the table that changes somebody's kese. Kept by the host. */
 export type LedgerEvent =
-  | { n: number; t: 'oyun'; gameId: string; place: Record<PlayerId, number>; pul: Record<PlayerId, number> }
+  /** `masa` marks a game between the same few people at a sit-down table (see `MASA_DAILY_GAMES`). */
+  | { n: number; t: 'oyun'; gameId: string; place: Record<PlayerId, number>; pul: Record<PlayerId, number>; masa?: true }
   | { n: number; t: 'turnuva'; games: number; place: Record<PlayerId, number>; kupa: Record<PlayerId, KupaId>; pul: Record<PlayerId, number> }
   | { n: number; t: 'ikram'; from: PlayerId; to: PlayerId; item: IkramId };
 
@@ -30,6 +31,13 @@ export function gameRewards(scores: Record<PlayerId, number>): { place: Record<P
     pul[id] = solo ? GAME_PUL.played : p === 1 ? GAME_PUL.first : p === 2 ? GAME_PUL.second : p === 3 ? GAME_PUL.third : GAME_PUL.played;
   }
   return { place, pul };
+}
+
+/** Pul for a game at a sit-down table: first and second as usual, a draw pays everyone the same. */
+export function masaRewards(scores: Record<PlayerId, number>): { place: Record<PlayerId, number>; pul: Record<PlayerId, number> } {
+  const rewards = gameRewards(scores);
+  const draw = new Set(Object.values(scores)).size < 2;
+  return draw ? { ...rewards, pul: Object.fromEntries(Object.keys(scores).map((id) => [id, GAME_PUL.second])) } : rewards;
 }
 
 /**

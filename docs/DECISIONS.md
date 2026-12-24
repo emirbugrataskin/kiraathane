@@ -212,3 +212,15 @@ Sahibi bir oyunda "Pencere" cevabının yanında C harfini görüp hata sandı (
 ## Oyun oylaması, geri sayım ve Bardak Bey (19 Aralık 2026)
 
 - **Oyun oylaması, geri sayım, Bardak Bey anı:** Kullanıcı kararı. Masa açıkken herkes sıradaki oyuna oy verir, oylar herkese canlı görünür; son karar ve başlatma yöneticide (oy seçimi değiştirmez, yalnızca "Gözdeyi seç" kısayolu var). Her oyun 4 saniyelik 3-2-1 geri sayımla açılır (oyun bu sürede duraklatılmış tutulur). Tur sonundaki tavla Düşeş/Mars anı kaldırıldı ("tavla abes kaçıyor"); yerine kullanıcının seçtiği iki fikir: bildin = "Tavşan kanı!", bilemedin = Bardak Bey devrilir "Hay aksi!". Bardak Bey yeniden çizildi; üç görünümden kullanıcı "Bıyıklı"yı seçti ve "daha karikatürize, gerçek bir maskot, bıyığı büyük" istedi: pala bıyık, kırmızı burun, gür kaş, eldivenli kollar, yaldızlı kenar, 5 ifade.
+
+## Salon ve karşılıklı masalar (24 Aralık 2026)
+
+- **Ayrı kavram, aynı altyapı:** Dama, tavla gibi oyunlar parti lobisinde değil Salon'da oynanır. Masa yine host tarayıcısında yaşar; `HostState.masa` (sandalyeler, sohbet, sıra) olması onu karşılıklı masa yapar. İmza, şifreleme ve sıra numarası aynen geçerli.
+- **Menü:** Sahibi "Menü B"yi seçti: ana sayfa olduğu gibi kalır, altına "Salonda şu an" şeridi gelir. Batak, pişti ve okey de listeye eklendi, bu yüzden masa iki değil iki ile dört sandalyeli tasarlandı.
+- **İzleyici var:** Parti oyunlarındaki "gelen herkes oynar" kararı burada geçmez. En çok 10 izleyici; serbest yazı yok (kopya vermesinler), hazır laf ve ikram var.
+- **Masa sahibi de oyuncu:** Duraklatma, tur atlama, oyunu bitirme ve oyun sırasında rakibi kaldırma bu masada kapalı.
+- **Kopan oyuncu:** Oyun saatiyle birlikte durur, sandalye 2 dakika tutulur, sonra el rakibe yazılır. Kendi kalkan da eli kaybeder.
+- **Pul:** Kazanan 10, kaybeden 6, beraberlikte ikişer 6. Aynı rakiple günde ilk 5 oyun pul verir (kese sayar); yoksa iki kişi karşılıklı pes ederek pul basardı.
+- **Salon ilanı:** Tek bir Presence kanalı. Yalnızca masalar ilan asar, bakanlar sadece dinler. Oturan ya da kalkan en çok 2 saniyede bir, küçük tahta en çok 20 saniyede bir güncellenir; arkada kalan sekme 1 dakika sonra kanaldan çıkar. İlanlar imzasızdır, o yüzden alan alan denetlenir ve masanın anahtar ipucunu taşır.
+- **Tek bağlantı:** Masa ve Salon kanalı aynı Supabase istemcisini paylaşır (`net/supabaseClient.ts`), çünkü ücretsiz plan bağlantı sayar. Karşılıklı masada kalp atışı 5 yerine 15 saniyedir.
+- **Dama kuralları:** Yemek zorunlu, en çok taş yiyen yol oynanır, yenen taş hemen kalkar, zincirde geriye dönülmez. Birer dama kalınca, aynı konum üçüncü kez gelince ya da 40 sessiz dama hamlesinde berabere.

@@ -86,6 +86,23 @@ export interface GameGuide {
   pitch: string;
 }
 
+/** What the Salon and the table's own screen need to know about a sit-down game. */
+export interface MasaSpec<Pub> {
+  seats: number;
+  /** One line about the picked settings ("Hamle başı 60 sn"). */
+  settingsLabel(settings: unknown): string;
+  /** The position as a short text, for the small board in the Salon. */
+  board(pub: Pub): string;
+  /** That small board; without a position it shows the start. */
+  Mini: FC<{ board?: string | undefined }>;
+  /** What a player's strip says under the name ("Sıra sende"). */
+  line(pub: Pub, id: PlayerId, me: PlayerId): string;
+  /** Whose turn it is, or null. */
+  turn(pub: Pub): PlayerId | null;
+  /** How the game ended, as one sentence without names, and the word to stamp over it. */
+  ending(pub: Pub): { stamp: string; text: string } | null;
+}
+
 /**
  * A game is a folder under `src/games/<id>/` exporting one of these, plus a line in `registry.ts`.
  *
@@ -150,6 +167,14 @@ export interface GameModule<S, A, Settings, Pub, Priv> {
    * `max` is every timer running out; `min` is a table that answers briskly. Pure.
    */
   estimateMinutes?(settings: Settings, players: number): PlayTime;
+
+  /**
+   * Set for a sit-down game: played on a masa with this many chairs, not picked in the lobby.
+   * The first chair of a game starts it; the engine rotates who that is on every rematch.
+   */
+  masa?: MasaSpec<Pub>;
+  /** A seated player left the table for good: end the game in the others' favour. */
+  leave?(state: S, playerId: PlayerId): S;
 
   PlayerScreen: FC<PlayerScreenProps<A, Pub, Priv>>;
   StageScreen: FC<StageScreenProps<Pub>>;
