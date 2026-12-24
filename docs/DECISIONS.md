@@ -149,7 +149,14 @@ Gündüz:
 - **Oylama gizli, sonuç tek tek açılır:** En çok oyu alan asılır; eşitlikte ya da "kimse asılmasın" öndeyse kimse asılmaz.
 - **Muhtar'ın çift oyu gizlidir;** sonucu değiştirdiyse yalnızca bu söylenir.
 - **Ölenin rolü varsayılan olarak açıklanır** (ayar kapatılabilir; o zaman roller oyun sonunda açılır).
-- **Ölüler her şeyi görür** (roller, gece seçimleri, fısıltı) ve konuşmaz; kazanan tarafın puanını yine alır.
+- **Ölüler her şeyi görür** (roller, gece seçimleri, fısıltı) ve yaşayanlarla konuşmaz; kazanan tarafın puanını yine alır.
+
+Ruhlar kıraathanesi ve gece uğraşları (24 Aralık 2026, sahibinin isteği ve onayladığı tasarım):
+
+- **Ruhlar kıraathanesi:** Ölen, asılan ve vurulan herkes kendi sohbetine geçer (`haunt` eylemi, `seance` durumu). Gece gündüz açıktır, yalnızca ölülere şifreli gider; yaşayanlar ve TV görmez. Avcı son kurşununu atmadan giremez, çünkü içeride roller konuşulur. Kişi başı turda 30 satır, toplam son 60 satır tutulur. Sohbet faz süresine bakmaz: oylar her saniye açılırken gelen satır kaybolmasın.
+- **Gece uğraşları:** Seçimini kilitleyen herkese aynı mini oyun açılır; her gece başka biri gelir (`choreOrder`, oyun başında karılır). Amaç gizlilik: köylü de ekrana dokunur, fal uğraşında klavye de kullanır. Herkes kilitleyince sabah olduğu için geceyi uzatmaz.
+- **Uğraşın sonucu telefondan çıkmaz:** Puan yok, ses yok, host'a mesaj yok. Sabah "Dün gece ne yapıyordun?" kartında görünür. Oynamayana ortalama bir sonuç uydurulur ve kart farkı söylemez; sonuçlar kişiden kişiye değiştiği için karşılaştırarak vampir yakalanmaz.
+- **Perde:** Vampir tek dokunuşla köylününkiyle birebir aynı ekrana geçer (kilitlemediyse bile "Seçimin kilitlendi" yazar), aya dokununca döner. Yeni fısıltı gelirse ayın yanında bir yıldız yanar; gökyüzünde zaten 30 yıldız var.
 
 Puan ve platform:
 

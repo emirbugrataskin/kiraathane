@@ -67,7 +67,7 @@ Roller oyuncunun kendi ekranına şifreli gelir; kimse başkasının rolünü, T
 | 13+ | 3 | Muhtar | Oyu gizlice iki sayılır. |
 | 17–20 | 4 | | |
 
-Bir tur şöyle geçer: **gece** herkes kendi ekranında bir seçim yapar (rolü olmayanlar da şüphelendiği kişiyi seçer, böylece kimin ne yaptığı ekrana dokunmasından anlaşılmaz). **Sabah** anlatıcı kimin öldüğünü söyler. **Gündüz** tartışma sesli yapılır; herkes şüphelendiğini ekranda işaretler, işaretler TV'deki evlerin altında görünür. Sonra **gizli oylama** yapılır ve oylar tek tek açılır. Ölenler konuşamaz ama "hayalet gözü" ile bütün rolleri, gece seçimlerini ve vampirlerin fısıltısını izler. Lobideki "Roller" ayarını "Sade" yaparsan her masada klasik set oynanır.
+Bir tur şöyle geçer: **gece** herkes kendi ekranında bir seçim yapar (rolü olmayanlar da şüphelendiği kişiyi seçer, böylece kimin ne yaptığı ekrana dokunmasından anlaşılmaz). **Sabah** anlatıcı kimin öldüğünü söyler. **Gündüz** tartışma sesli yapılır; herkes şüphelendiğini ekranda işaretler, işaretler TV'deki evlerin altında görünür. Sonra **gizli oylama** yapılır ve oylar tek tek açılır. Gece seçimini kilitleyen herkesin önüne o gecenin **uğraşı** gelir (koyun say, cezve nöbeti, ıstakayı diz, kendi falına bak, ikramları eşle); böylece bütün ekranlar meşgul görünür ve sabah herkesin "dün gece ne yapıyordun?" sorusuna bir cevabı olur. Vampirler **Perdeyi çek** ile fısıltıyı saklayıp aynı uğraşı gösterebilir, aya dokununca geri döner. Ölenler **ruhlar kıraathanesine** geçer: kendi aralarında yazışır, "hayalet gözü" sekmesinde bütün rolleri, gece seçimlerini ve vampirlerin fısıltısını izler. Lobideki "Roller" ayarını "Sade" yaparsan her masada klasik set oynanır.
 
 **Kıraathane TV:** Masanın `…/tv` adresi, Zoom'da ekran paylaşmak için yapılmış salt okunur sahne ekranıdır. Sadece herkese açık bilgiyi alır; kimsenin cevabı ya da rolü orada görünmez.
 
@@ -108,6 +108,7 @@ Denemeye değer durumlar:
 | Masa sahibi **Duraklat**'a bassın | Süre herkes için durur, **Devam et** ile sürer. |
 | **Çaycııı!**'ya bas | Herkesin ekranına çay bardağı yağar (oyuncu başına 10 saniyede bir). |
 | Vampir Köylü'yü en az beş sekmeyle başlat (vampir fısıltısı için sekiz) | Her sekme kendi rol kartını görür. Vampir sekmelerinde gece "Vampir fısıltısı" paneli açılır; diğer sekmelerde ve TV'de bu yazışmadan iz yoktur. |
+| Vampir Köylü'de biri ölünce o sekmeden **Masaya otur**'a bas ve yaz | Mesajı yalnızca ölenlerin sekmelerinde görünür. |
 
 Bilmen gerekenler:
 
