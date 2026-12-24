@@ -11,7 +11,8 @@
 :root {
   --vk-night: #241a3d;
 }
-.vk-frame:not([data-time='day']) {
+.vk-frame:not([data-time='day']),
+.vk-room {
   --color-ink: #fff3d6;
   --color-muted: #c9bfdc;
   --color-surface: var(--vk-night);
@@ -244,7 +245,8 @@
   transition: color 900ms ease;
 }
 .vk-sky[data-time='day'] .vk-sky__caption {
-  color: var(--color-paper-ink);
+  /* The morning sky is pale in the dark theme too. */
+  color: #2b2240;
 }
 @media (min-width: 640px) {
   .vk-sky__caption {
@@ -544,6 +546,435 @@ label.vk-person:active {
   transform: scale(0.96);
 }
 
+/* ---------- The night's chores ---------- */
+
+/* Clear of the sticky top bar when it scrolls into view. */
+.vk-night-in,
+.vk-room__door {
+  scroll-margin-block: 96px 16px;
+}
+
+/* Drawn objects (sheep, cezve, okey tiles) keep their own colours in every palette and theme. */
+.vk-chore {
+  position: relative;
+  display: flex;
+  min-height: 416px;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+  border: 3px solid #0e0a16;
+  border-radius: var(--radius-lg);
+  background: #33265a;
+  padding: 14px;
+}
+.vk-chore--rack {
+  background: #7a4a26;
+}
+.vk-chore--rack > p {
+  color: #fff3d6;
+}
+.vk-chore--stove {
+  justify-content: space-between;
+}
+.vk-chore--meadow {
+  padding: 0;
+}
+.vk-chore__start {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  translate: -50%;
+}
+.vk-over {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgb(27 20 48 / 0.82);
+  padding: 16px;
+}
+.vk-over__card {
+  --color-ink: #2b2240;
+  display: flex;
+  max-width: 290px;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  border: 3px solid #0e0a16;
+  border-radius: var(--radius-lg);
+  box-shadow: 5px 5px 0 #0e0a16;
+  background: #fff8ef;
+  padding: 20px;
+  color: #2b2240;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.vk-over__card > .font-display {
+  font-weight: 800;
+}
+
+.vk-meadow {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  background: linear-gradient(180deg, #2b1f4c 0 62%, #3f6b57 62% 86%, #345b4b 86%);
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.vk-meadow:disabled {
+  cursor: default;
+}
+.vk-meadow__count {
+  position: absolute;
+  top: 26px;
+  right: 0;
+  left: 0;
+  color: #fff3d6;
+  font-size: 72px;
+  font-weight: 800;
+  line-height: 1;
+}
+.vk-meadow__fence {
+  position: absolute;
+  bottom: 86px;
+  left: 50%;
+  translate: -50%;
+}
+.vk-sheep {
+  position: absolute;
+  bottom: 84px;
+  left: -90px;
+  width: calc(100% + 100px);
+  opacity: 0;
+  pointer-events: none;
+  animation: vk-sheep-go 1700ms linear var(--at) both;
+}
+.vk-sheep > span {
+  display: block;
+  width: 78px;
+  animation: vk-sheep-jump 1700ms linear var(--at) both;
+}
+@keyframes vk-sheep-go {
+  0% {
+    opacity: 1;
+    transform: none;
+  }
+  99% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+}
+@keyframes vk-sheep-jump {
+  0%,
+  14%,
+  28% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  7%,
+  21% {
+    transform: translateY(-6px);
+    animation-timing-function: ease-in;
+  }
+  29% {
+    transform: rotate(-14deg);
+    animation-timing-function: cubic-bezier(0.2, 0.6, 0.4, 1);
+  }
+  50% {
+    transform: translateY(-112px);
+    animation-timing-function: cubic-bezier(0.6, 0, 0.8, 0.4);
+  }
+  71% {
+    transform: rotate(14deg);
+  }
+  74%,
+  87%,
+  100% {
+    transform: none;
+  }
+  80%,
+  94% {
+    transform: translateY(-6px);
+  }
+}
+
+.vk-stove {
+  display: block;
+  width: 100%;
+  max-height: 240px;
+}
+.vk-stove__flame {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: vk-flame 280ms ease-in-out infinite alternate;
+}
+.vk-stove__rattle {
+  animation: vk-rattle 90ms linear infinite alternate;
+}
+.vk-brews {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.vk-brews > li {
+  border: 2px solid #0e0a16;
+  border-radius: var(--radius-full);
+  padding: 4px 0;
+  color: #c9bfdc;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+.vk-brews > li[data-brew] {
+  background: #ffc94d;
+  color: #2b2240;
+  animation: vk-stamp 260ms var(--ease-enter) both;
+}
+.vk-brews > li[data-brew='foamy'] {
+  background: #5ccfa8;
+}
+.vk-brews > li[data-brew='spilled'] {
+  background: #ff8c78;
+}
+.vk-hold {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.vk-hold[data-held='true'] {
+  box-shadow: 0 0 0 var(--color-edge);
+  transform: translate(3px, 3px);
+}
+
+.vk-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+.vk-tile,
+.vk-flip {
+  display: flex;
+  height: 100px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid #0e0a16;
+  border-radius: 12px;
+  cursor: pointer;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.vk-tile {
+  justify-content: space-between;
+  background: linear-gradient(180deg, #fdfaf0, #eee8d4);
+  box-shadow: inset 0 -4px 0 #d8cfae;
+  padding: 10px 0;
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 800;
+  line-height: 1;
+  transition:
+    opacity 180ms ease,
+    transform 180ms var(--ease-out);
+}
+.vk-tile > svg {
+  width: 18px;
+}
+.vk-tile[data-done='true'] {
+  opacity: 0.22;
+  transform: translateY(4px) scale(0.94);
+}
+.vk-flip {
+  background: #3f3163;
+  box-shadow: 3px 3px 0 #0e0a16;
+  transition:
+    background-color 180ms ease,
+    opacity 180ms ease;
+}
+.vk-flip[data-up='true'] {
+  --color-ink: #2b2240;
+  background: #fff8ef;
+  color: #2b2240;
+}
+.vk-flip[data-found='true'] {
+  opacity: 0.55;
+}
+.vk-cup {
+  display: block;
+  width: 100%;
+  height: 230px;
+}
+
+.vk-curtain {
+  min-height: 44px;
+  border-radius: var(--radius-full);
+  background: #fff3d6;
+  padding: 0 18px;
+  color: #2b2240;
+  font-weight: 700;
+  transition: transform 160ms var(--ease-out);
+}
+.vk-curtain:active {
+  transform: scale(0.96);
+}
+/* The way back for a vampire. To anyone looking over a shoulder it is only the moon; the star
+   that lights up beside it for a new whisper is one of thirty on every phone. */
+.vk-moon-door {
+  position: absolute;
+  top: 12px;
+  right: calc(12% - 10px);
+  width: 74px;
+  height: 74px;
+  border-radius: 999px;
+  cursor: default;
+}
+.vk-moon-door[data-news='true']::after {
+  position: absolute;
+  top: 64px;
+  left: -16px;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: var(--color-white);
+  box-shadow: 0 0 6px 1px color-mix(in oklab, white 60%, transparent);
+  content: '';
+  animation: vk-twinkle 1.6s ease-in-out infinite;
+}
+
+.vk-alibi {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  border: 3px solid var(--color-edge);
+  border-radius: var(--radius-md);
+  box-shadow: var(--pop-shadow-sm);
+  background: var(--color-paper-surface);
+  padding: 14px 16px;
+  overflow-wrap: anywhere;
+}
+
+/* ---------- Ruhlar kıraathanesi: the dead's own table ---------- */
+
+.vk-room {
+  overflow: hidden;
+  border: var(--edge);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--pop-shadow);
+  background: #2d2350;
+  color: #fff3d6;
+}
+.vk-room__head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #1b1430;
+  padding: 14px 20px;
+}
+.vk-room__door {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 28px 24px;
+  text-align: center;
+}
+.vk-room__rise {
+  animation: vk-rise 1.4s var(--ease-enter) both;
+}
+.vk-ghost {
+  overflow: visible;
+  animation: vk-hover 3.4s ease-in-out infinite;
+}
+.vk-ghost__steam {
+  animation: vk-twinkle 2.4s ease-in-out infinite;
+}
+.vk-room__tabs {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  padding: 14px 20px 0;
+}
+.vk-room__tabs > button {
+  min-height: 44px;
+  border: 3px solid #0e0a16;
+  border-radius: var(--radius-md);
+  background: #1b1430;
+  color: #fff3d6;
+  font-weight: 700;
+}
+.vk-room__tabs > button[aria-pressed='true'] {
+  background: var(--color-accent);
+  color: var(--color-accent-ink);
+}
+.vk-room__lines {
+  display: flex;
+  height: clamp(220px, 38dvh, 380px);
+  flex-direction: column;
+  gap: 10px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px 20px;
+}
+.vk-room__event {
+  align-self: center;
+  border-radius: 14px;
+  background: #1b1430;
+  padding: 4px 14px;
+  color: #c9bfdc;
+  font-size: 14px;
+  text-align: center;
+}
+.vk-room__line {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+.vk-room__line[data-mine='true'] {
+  flex-direction: row-reverse;
+}
+.vk-room__bubble {
+  display: flex;
+  max-width: 76%;
+  min-width: 0;
+  flex-direction: column;
+  border: 2px solid #0e0a16;
+  border-radius: 16px;
+  background: #fff8ef;
+  padding: 6px 14px 8px;
+  color: #2b2240;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+.vk-room__line[data-mine='true'] .vk-room__bubble {
+  background: #d9ccff;
+}
+.vk-room__bubble > strong {
+  color: #54496e;
+  font-size: 13px;
+}
+.vk-room__foot {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: #1b1430;
+  padding: 12px 20px 18px;
+}
+.vk-room__foot .vk-den__quicks {
+  margin-inline: -20px;
+  padding-inline: 20px;
+}
+.vk-room__foot .vk-den__quick {
+  min-height: 40px;
+}
+
 /* ---------- The village on the TV ---------- */
 
 .vk-village {
@@ -628,6 +1059,32 @@ label.vk-person:active {
 }
 
 /* ---------- Motion ---------- */
+
+@keyframes vk-flame {
+  to {
+    transform: scaleY(0.8);
+  }
+}
+@keyframes vk-rattle {
+  from {
+    transform: translateX(-2px);
+  }
+  to {
+    transform: translateX(2px);
+  }
+}
+@keyframes vk-rise {
+  from {
+    opacity: 0;
+    transform: translateY(110px) scale(0.9);
+  }
+}
+@keyframes vk-hover {
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
 
 @keyframes vk-twinkle {
   0%,
@@ -740,6 +1197,12 @@ label.vk-person:active {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  /* The sheep are the game itself, and only run after the player asks: they still cross. */
+  .vk-sheep,
+  .vk-sheep > span {
+    animation-duration: 1700ms !important;
+    animation-delay: var(--at) !important;
+  }
   .vk-bats {
     display: none;
   }

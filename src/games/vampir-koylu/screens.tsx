@@ -1,20 +1,25 @@
-import { useEffect, useId, useRef, useState, type ReactNode } from 'react';
+import { useCallback, useEffect, useId, useRef, useState, type ReactNode } from 'react';
 import { playDawn, playKnell, playNightfall, playTick } from '../../app/sound';
 import { Avatar } from '../../ui/Avatar';
 import { Countdown } from '../../ui/Countdown';
-import { IconArrow, IconCheck } from '../../ui/icons';
+import { IconCheck } from '../../ui/icons';
 import { SelectField } from '../../ui/SelectField';
 import { signed } from '../shared/format';
 import { DoneList, Faces, Locked } from '../shared/phases';
 import type { Clock, PlayerId, PlayerInfo, PlayerScreenProps, StageScreenProps } from '../types';
-import { WHISPER_MAX, type AwardReason, type Cause, type VkAction, type VkPhase, type VkPrivate, type VkPublic, type VkSettings, type Whisper } from './logic';
+import { ChoreGame } from './ChoreGames';
+import { recallChore, rememberChore } from './choreMemory';
+import { CHORE_TEXT, choreLine, type ChoreResult } from './chores';
+import { GhostRoom } from './GhostRoom';
+import { WHISPER_MAX, type AwardReason, type Cause, type VkAction, type VkPhase, type VkPrivate, type VkPublic, type NightChore, type VkSettings, type Whisper } from './logic';
 import { dawnLine, hunterAimsLine, hunterShotLine, nightfallLine, verdictLine, winLine } from './narrator';
 import { MAX_PLAYERS, MIN_PLAYERS, ROLES, TEAM_LABEL, castFor, castLine, type Role } from './roles';
 import { RoleFace, RoleIcon, RoleTag, Say, Sky, Village, type TimeOfDay } from './scene';
+import { nameOf } from './names';
+import { WhisperLines } from './Whispers';
 
 type SeatProps = PlayerScreenProps<VkAction, VkPublic, VkPrivate>;
 
-const nameOf = (id: PlayerId | null | undefined, players: readonly PlayerInfo[]): string => players.find((p) => p.id === id)?.name ?? 'Biri';
 const timeOf = (phase: VkPhase): TimeOfDay => (phase === 'roles' || phase === 'night' ? 'night' : 'day');
 const hasClock = (pub: VkPublic): boolean => pub.phase === 'roles' || pub.phase === 'night' || pub.phase === 'day' || pub.phase === 'vote' || (pub.phase === 'hunter' && !pub.hunter?.fired);
 
@@ -246,6 +251,7 @@ function Peek({ priv, players }: { priv: VkPrivate; players: readonly PlayerInfo
             <RoleFace role={priv.role}>
               <Mates priv={priv} players={players} />
               <Notebook priv={priv} players={players} />
+              {priv.pick?.locked ? <p className="text-small">Bu geceki seçimin: {nameOf(priv.pick.target, players)}.</p> : null}
             </RoleFace>
           </div>
         </div>
@@ -255,35 +261,6 @@ function Peek({ priv, players }: { priv: VkPrivate; players: readonly PlayerInfo
 }
 
 const QUICK_WHISPERS = ['Buna gidelim', 'Başkasını seçelim', 'Sen seç, ben uyarım', 'Bence bu doktor', 'Bence bu gözcü', 'Kilitliyorum'];
-
-/** What the vampires have said, night by night. */
-function WhisperLines({ lines, me, players, empty }: { lines: readonly Whisper[]; me: PlayerId | null; players: readonly PlayerInfo[]; empty: string }) {
-  const box = useRef<HTMLOListElement>(null);
-  useEffect(() => {
-    const el = box.current;
-    if (el) el.scrollTop = el.scrollHeight;
-  }, [lines.length]);
-  return (
-    <ol ref={box} className="vk-den__lines" aria-live="polite" aria-label="Vampir fısıltıları">
-      {lines.length === 0 ? <li className="text-small text-muted">{empty}</li> : null}
-      {lines.map((w, i) => {
-        const from = players.find((p) => p.id === w.from);
-        const first = lines[i - 1]?.round !== w.round;
-        return (
-          <li key={`${w.round}-${i}`} className="flex flex-col gap-2">
-            {first ? <span className="text-label text-muted">{w.round}. gece</span> : null}
-            <span className="vk-den__line animate-enter" data-mine={w.from === me}>
-              {from ? <Avatar name={from.name} color={from.color} size={20} /> : null}
-              <span className="min-w-0 break-words">
-                <span className="font-medium">{w.from === me ? 'Sen' : (from?.name ?? 'Vampir')}:</span> {w.text}
-              </span>
-            </span>
-          </li>
-        );
-      })}
-    </ol>
-  );
-}
 
 /** The vampires' own channel: only they can read it, and only at night can they write. */
 function Den({ lines, me, players, dispatch }: { lines: readonly Whisper[]; me: PlayerId; players: readonly PlayerInfo[]; dispatch(action: VkAction): void }) {
@@ -322,47 +299,6 @@ function Den({ lines, me, players, dispatch }: { lines: readonly Whisper[]; me: 
           Gönder
         </button>
       </form>
-    </section>
-  );
-}
-
-/** The dead see every role, and at night every choice as it is made. */
-function GhostPanel({ pub, ghost, den, players }: { pub: VkPublic; ghost: NonNullable<VkPrivate['ghost']>; den: readonly Whisper[]; players: readonly PlayerInfo[] }) {
-  return (
-    <section className="card flex flex-col gap-4" aria-labelledby="vk-ghost">
-      <div className="flex flex-col gap-1">
-        <h2 id="vk-ghost" className="text-h3">
-          Hayalet gözü
-        </h2>
-        <p className="text-small text-muted">Artık herkesin rolünü görüyorsun. Gördüğünü kimseye söyleme.</p>
-      </div>
-      <ul className="rows">
-        {players.map((p) => {
-          const role = ghost.roles[p.id];
-          const pick = ghost.picks[p.id];
-          const dead = !pub.alive.includes(p.id);
-          return role ? (
-            <li key={p.id}>
-              <Avatar name={p.name} color={p.color} size={24} dim={dead} />
-              <span className={`min-w-0 flex-1 truncate ${dead ? 'text-muted line-through' : ''}`}>{p.name}</span>
-              {pick ? (
-                <span className="inline-flex items-center gap-1 text-small">
-                  <IconArrow aria-hidden="true" />
-                  {nameOf(pick.target, players)}
-                  {pick.locked ? <IconCheck className="text-accent" aria-label="kilitledi" /> : null}
-                </span>
-              ) : null}
-              <RoleTag role={role} />
-            </li>
-          ) : null;
-        })}
-      </ul>
-      {den.length > 0 ? (
-        <div className="vk-den">
-          <h3 className="vk-den__title">Vampirlerin fısıltıları</h3>
-          <WhisperLines lines={den} me={null} players={players} empty="" />
-        </div>
-      ) : null}
     </section>
   );
 }
@@ -504,7 +440,56 @@ function RolesSeat({ pub, priv, me, players, inGame, dispatch }: Pick<SeatProps,
   );
 }
 
-function NightSeat({ pub, priv, me, players, alive, dispatch }: Pick<SeatProps, 'pub' | 'priv' | 'me' | 'players' | 'dispatch'> & { alive: PlayerInfo[] }) {
+/**
+ * The night's chore, the same screen for everyone: behind it a vampire may still be choosing.
+ * It says nothing about the role or the pick.
+ */
+function ChoreSeat({ night, progress, hidden }: { night: NightChore; progress: ReactNode; hidden: boolean }) {
+  const { id, at } = night;
+  // Every snapshot brings a new `night` object; the game must not notice.
+  const report = useCallback((result: ChoreResult) => rememberChore({ id, at }, result), [id, at]);
+  // The lock button sits at the foot of a long list: bring the chore up to the thumb.
+  const box = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!hidden) box.current?.scrollIntoView({ block: 'nearest' });
+  }, [hidden]);
+  return (
+    <div ref={box} className="vk-night-in" hidden={hidden}>
+      <div className="flex flex-col gap-4">
+        <ChoreGame id={id} report={report} />
+        <div className="flex flex-col gap-1">
+          <Locked>Seçimin kilitlendi. Köy uyanana kadar oyalan.</Locked>
+          {progress}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+/** By day: what this phone was doing last night. Looks the same whether it was played or made up. */
+function ChoreCard({ night }: { night: NightChore }) {
+  const [result] = useState(() => recallChore(night));
+  return (
+    <section className="vk-alibi animate-pop" aria-labelledby="vk-alibi">
+      <span id="vk-alibi" className="text-small text-[var(--muted)]">
+        Dün gece ne yapıyordun?
+      </span>
+      <strong className="font-display text-lead">{CHORE_TEXT[result.id].done}</strong>
+      <span>{choreLine(result)}</span>
+    </section>
+  );
+}
+
+function NightSeat({
+  pub,
+  priv,
+  me,
+  players,
+  alive,
+  dispatch,
+  curtain,
+  onCurtain,
+}: Pick<SeatProps, 'pub' | 'priv' | 'me' | 'players' | 'dispatch'> & { alive: PlayerInfo[]; /** The chore is on screen instead of the choice. */ curtain: boolean; onCurtain(drawn: boolean): void }) {
   const [local, setLocal] = useState<PlayerId | null>(null);
   const progress = pub.night ? (
     <p className="text-small text-muted">
@@ -550,17 +535,25 @@ function NightSeat({ pub, priv, me, players, alive, dispatch }: Pick<SeatProps, 
     });
   };
 
-  return (
+  const choosing = (
     <>
       <div className="flex flex-col gap-2">
-        <span className="inline-flex items-center gap-2 text-small font-medium text-accent">
-          <RoleIcon role={priv.role} size={20} />
-          {info.name}
-        </span>
+        <div className="flex items-center justify-between gap-4">
+          <span className="inline-flex items-center gap-2 text-small font-medium text-accent">
+            <RoleIcon role={priv.role} size={20} />
+            {info.name}
+          </span>
+          {priv.role === 'vampir' && pub.chore ? (
+            <button type="button" className="vk-curtain" onClick={() => onCurtain(true)}>
+              Perdeyi çek
+            </button>
+          ) : null}
+        </div>
         <h1 className="text-h3">{priv.sleepy ? 'İlk gece gözlerin kapanıyor. Kimden şüpheleniyorsun?' : info.nightTitle}</h1>
         <p className="text-small text-muted">
           {priv.sleepy ? 'Tek vampirli köyde Gözcü ilk gece uyur; gözetlemeye yarın gece başlarsın. Şüphen tutarsa sezgi puanı alırsın.' : info.nightHint}
         </p>
+        {priv.role === 'vampir' && pub.chore ? <p className="text-small text-muted">Yanına biri mi geldi? Perdeyi çek: ekranın köylülerinkiyle aynı olur. Geri gelmek için aya dokun.</p> : null}
       </div>
       {priv.role === 'vampir' && priv.mates.some((m) => pub.alive.includes(m)) ? <Den lines={priv.den ?? []} me={me} players={players} dispatch={dispatch} /> : null}
       <People
@@ -589,6 +582,16 @@ function NightSeat({ pub, priv, me, players, alive, dispatch }: Pick<SeatProps, 
         </button>
       )}
       {progress}
+    </>
+  );
+  if (!pub.chore) return choosing;
+  // Everyone else is done with choosing once the pick is locked. A vampire can go back and forth,
+  // so their chore stays mounted behind the choice and keeps its score.
+  const canChore = locked || priv.role === 'vampir';
+  return (
+    <>
+      {canChore ? <ChoreSeat night={pub.chore} progress={progress} hidden={!curtain} /> : null}
+      {curtain && canChore ? null : choosing}
     </>
   );
 }
@@ -623,6 +626,7 @@ function DawnSeat({ pub, priv, me, players }: Pick<SeatProps, 'pub' | 'priv' | '
       <Say text={dawnLine(victim === null ? null : nameOf(victim, players), pub.dawn?.variant ?? 0)} className="font-display text-h2 tracking-[-0.035em]" />
       {victim !== null ? <Fallen id={victim} role={death?.role ?? null} players={players} note={victim === me ? 'Bu sensin: bu sabah uyanamadın' : 'Vampirlerin kurbanı'} /> : null}
       <PrivateNews pub={pub} priv={priv} players={players} />
+      {priv?.alive && pub.chore ? <ChoreCard night={pub.chore} /> : null}
     </>
   );
 }
@@ -641,6 +645,7 @@ function DaySeat({ pub, priv, me, players, alive, dispatch }: Pick<SeatProps, 'p
         </p>
       </div>
       <PrivateNews pub={pub} priv={priv} players={players} />
+      {canAct && pub.chore ? <ChoreCard night={pub.chore} /> : null}
       <People
         legend={canAct ? 'Kimi gösteriyorsun? (İstediğin zaman değiştir)' : 'Köy kimi gösteriyor'}
         people={alive}
@@ -795,15 +800,33 @@ export function VkPlayerScreen({ pub, priv, me, players, dispatch, clock }: Seat
   const key = `${pub.phase}-${pub.round}`;
   const dead = priv !== null && !priv.alive;
 
+  // The curtain falls by itself when the pick is locked; a vampire may draw and open it at will.
+  const [drawn, setDrawn] = useState<{ round: number; locked: boolean; drawn: boolean } | null>(null);
+  const [heard, setHeard] = useState(0);
+  const locked = priv?.pick?.locked === true;
+  const whispers = priv?.den?.length ?? 0;
+  const curtain = drawn?.round === pub.round && drawn.locked === locked ? drawn.drawn : locked;
+  const draw = (next: boolean) => {
+    setDrawn({ round: pub.round, locked, drawn: next });
+    setHeard(whispers);
+  };
+  const behind = pub.phase === 'night' && pub.chore !== null && priv?.alive === true && priv.role === 'vampir' && curtain;
+
   return (
     <div className="flex flex-col gap-6">
+      {priv?.seance ? <GhostRoom pub={pub} priv={priv} seance={priv.seance} me={me} players={inGame} clock={clock} dispatch={dispatch} /> : null}
       <div className={`vk-frame ${time === 'day' ? 'ground-inverse' : ''}`} data-time={time}>
         <Sky time={time}>
           <SkyCaption pub={pub} clock={clock} />
+          {behind ? (
+            <button type="button" className="vk-moon-door" data-news={whispers > heard} onClick={() => draw(false)}>
+              <span className="sr-only">Seçime dön{whispers > heard ? '. Yeni fısıltı var' : ''}</span>
+            </button>
+          ) : null}
         </Sky>
         <div key={key} className="vk-frame__body animate-enter">
           {pub.phase === 'roles' ? <RolesSeat pub={pub} priv={priv} me={me} players={players} inGame={inGame} dispatch={dispatch} /> : null}
-          {pub.phase === 'night' ? <NightSeat pub={pub} priv={priv} me={me} players={players} alive={alive} dispatch={dispatch} /> : null}
+          {pub.phase === 'night' ? <NightSeat pub={pub} priv={priv} me={me} players={players} alive={alive} dispatch={dispatch} curtain={curtain} onCurtain={draw} /> : null}
           {pub.phase === 'dawn' ? <DawnSeat pub={pub} priv={priv} me={me} players={players} /> : null}
           {pub.phase === 'day' ? <DaySeat pub={pub} priv={priv} me={me} players={players} alive={alive} dispatch={dispatch} /> : null}
           {pub.phase === 'vote' ? <VoteSeat pub={pub} priv={priv} me={me} players={players} alive={alive} dispatch={dispatch} /> : null}
@@ -813,12 +836,11 @@ export function VkPlayerScreen({ pub, priv, me, players, dispatch, clock }: Seat
         </div>
       </div>
 
-      {dead ? (
+      {dead && !priv.seance ? (
         <p className="rounded-md border border-line px-4 py-3 font-medium" role="status">
-          Öldün. Artık konuşmak yok: mikrofonunu kapat, sessizce izle. Kazanan tarafın puanını yine alırsın.
+          Öldün ama son bir kurşunun var. Ateş edince ya da süre bitince ruhlar kıraathanesine geçersin.
         </p>
       ) : null}
-      {priv?.ghost ? <GhostPanel pub={pub} ghost={priv.ghost} den={priv.den ?? []} players={inGame} /> : null}
       {priv && !priv.ghost && pub.phase !== 'roles' ? <Peek priv={priv} players={players} /> : null}
       <Ledger pub={pub} players={players} />
     </div>

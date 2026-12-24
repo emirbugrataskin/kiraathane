@@ -1,6 +1,7 @@
 import { isRecord } from '../../lib/storage';
 import { clampInt, everyoneHere } from '../shared/logic';
 import type { GameCtx, PlayerId } from '../types';
+import { CHORES, type ChoreId } from './chores';
 import { HUNCH_ROLES, ROLES, castFor, sortRoles, type CastMode, type Role } from './roles';
 
 /**
@@ -32,7 +33,8 @@ export type VkAction =
   | { type: 'point'; target: PlayerId | null }
   | { type: 'vote'; target: PlayerId | null }
   | { type: 'shoot'; target: PlayerId }
-  | { type: 'whisper'; text: string };
+  | { type: 'whisper'; text: string }
+  | { type: 'haunt'; text: string };
 
 export type VkPhase = 'roles' | 'night' | 'dawn' | 'day' | 'vote' | 'verdict' | 'hunter' | 'done';
 export type Cause = 'bite' | 'vote' | 'shot';
@@ -50,6 +52,22 @@ export interface Whisper {
   from: PlayerId;
   text: string;
   round: number;
+}
+
+/** One line at the ghosts' own table. Only the dead ever see it. */
+export interface GhostLine {
+  from: PlayerId;
+  text: string;
+  /** How many had died when it was said, so arrivals can be shown between the lines. */
+  after: number;
+  round: number;
+}
+
+/** What the whole village busies itself with tonight. The same for everyone, so it tells nothing. */
+export interface NightChore {
+  id: ChoreId;
+  /** When that night began (game time): it names the night, so a phone can keep its own result. */
+  at: number;
 }
 
 export interface NightPick {
@@ -144,6 +162,11 @@ export interface VkState {
   scores: Record<PlayerId, number>;
   /** What the vampires have said to each other, newest last. */
   whispers: Whisper[];
+  /** What the dead have said to each other, newest last. */
+  seance: GhostLine[];
+  /** The chores of this game, shuffled once: one a night, in this order. */
+  choreOrder: ChoreId[];
+  chore: NightChore | null;
 }
 
 export interface VkPublic {
@@ -161,6 +184,8 @@ export interface VkPublic {
   ready: PlayerId[];
   /** Numbers only: names would show the vampires taking longer to agree. */
   night: { done: number; expected: number } | null;
+  /** Tonight's (or last night's) chore. */
+  chore: NightChore | null;
   dawn: { victim: PlayerId | null; variant: number } | null;
   points: Record<PlayerId, PlayerId>;
   voted: PlayerId[];
@@ -217,6 +242,8 @@ export interface VkPrivate {
   vote: PlayerId | null;
   /** Vampires (and the dead): the vampires' channel. Null for everyone else. */
   den: Whisper[] | null;
+  /** The dead: their own table. Null for everyone alive, and for a hunter who still has a shot. */
+  seance: GhostLine[] | null;
   /** The dead see everything: every role and, at night, every pick as it is made. */
   ghost: { roles: Record<PlayerId, Role>; picks: Record<PlayerId, NightPick> } | null;
 }
@@ -235,6 +262,10 @@ export const HUNCH_POINTS = 100;
 export const WHISPER_MAX = 120;
 export const WHISPERS_PER_NIGHT = 20;
 export const WHISPERS_KEPT = 60;
+
+/** The dead talk all day long, so their allowance is per round and a little larger. */
+export const GHOST_LINES_PER_ROUND = 30;
+export const GHOST_LINES_KEPT = 60;
 
 export const ROLES_MS = 40_000;
 export const DAWN_MS = 11_000;
@@ -270,10 +301,11 @@ export function parseVkAction(raw: unknown): VkAction | null {
       return raw.target === null || isId(raw.target) ? { type: 'vote', target: raw.target } : null;
     case 'shoot':
       return isId(raw.target) ? { type: 'shoot', target: raw.target } : null;
-    case 'whisper': {
+    case 'whisper':
+    case 'haunt': {
       if (typeof raw.text !== 'string') return null;
       const text = raw.text.replace(/\s+/g, ' ').trim().slice(0, WHISPER_MAX);
-      return text === '' ? null : { type: 'whisper', text };
+      return text === '' ? null : { type: raw.type, text };
     }
     default:
       return null;
@@ -317,7 +349,18 @@ export function vkStart(players: PlayerId[], settings: VkSettings, ctx: GameCtx)
     awards: [],
     scores: Object.fromEntries(players.map((id) => [id, 0])),
     whispers: [],
+    seance: [],
+    choreOrder: ctx.rng.shuffle([...CHORES]),
+    chore: null,
   };
+}
+
+/**
+ * Dead, and done with the living. A hunter who still has a shot to take is neither: until it is
+ * fired they must not see the roles or hear from those who do.
+ */
+export function isGhost(state: Pick<VkState, 'alive' | 'players' | 'roles' | 'hunterDone'>, id: PlayerId): boolean {
+  return state.players.includes(id) && !state.alive.includes(id) && (state.roles[id] !== 'avci' || state.hunterDone);
 }
 
 const isAlive = (state: VkState, id: PlayerId): boolean => state.alive.includes(id);
@@ -372,10 +415,13 @@ function finish(state: VkState, winner: Side): VkState {
 }
 
 function startNight(state: VkState, now: number): VkState {
+  // A game saved by an older version has no order of its own yet.
+  const order = state.choreOrder ?? CHORES;
   return {
     ...state,
     phase: 'night',
     round: state.round + 1,
+    chore: { id: order[state.round % order.length] ?? CHORES[0], at: now },
     startedAt: now,
     deadline: now + state.settings.secondsNight * 1000,
     ready: [],
@@ -572,7 +618,16 @@ const everyoneVoted = (state: VkState): boolean => everyoneHere(state.alive, sta
 
 export function vkReduce(state: VkState, action: VkAction & { playerId: PlayerId }, ctx: GameCtx): VkState {
   const id = action.playerId;
-  if (state.phase === 'done' || !state.players.includes(id) || ctx.now >= state.deadline) return state;
+  if (state.phase === 'done' || !state.players.includes(id)) return state;
+  // The dead talk whatever the clock says: a vote is turned over every second, and a line that
+  // arrives just as one step ends must not be lost.
+  if (action.type === 'haunt') {
+    if (!isGhost(state, id)) return state;
+    const seance = state.seance ?? [];
+    if (seance.filter((l) => l.from === id && l.round === state.round).length >= GHOST_LINES_PER_ROUND) return state;
+    return { ...state, seance: [...seance, { from: id, text: action.text, after: state.deaths.length, round: state.round }].slice(-GHOST_LINES_KEPT) };
+  }
+  if (ctx.now >= state.deadline) return state;
 
   switch (action.type) {
     case 'ready': {
@@ -701,6 +756,7 @@ export function vkPublic(state: VkState): VkPublic {
             expected: state.alive.filter((id) => state.online.includes(id)).length,
           }
         : null,
+    chore: state.chore ?? null,
     dawn: state.dawn,
     points: state.phase === 'day' || state.phase === 'vote' ? state.points : {},
     voted: state.phase === 'vote' ? state.alive.filter((id) => id in state.votes) : [],
@@ -753,8 +809,7 @@ export function vkPrivate(state: VkState, playerId: PlayerId): VkPrivate | null 
   const alive = state.alive.includes(playerId);
   const vampires = state.players.filter((id) => state.roles[id] === 'vampir' && id !== playerId);
   const night = state.phase === 'night';
-  // A hunter who still has a shot to take must not see the roles first.
-  const ghost = state.phase === 'done' || (!alive && (role !== 'avci' || state.hunterDone));
+  const ghost = state.phase === 'done' || isGhost(state, playerId);
   const lastNight = state.nights[state.nights.length - 1];
   const fresh = lastNight !== undefined && lastNight.round === state.round && !night;
   return {
@@ -783,6 +838,7 @@ export function vkPrivate(state: VkState, playerId: PlayerId): VkPrivate | null 
     voted: playerId in state.votes,
     vote: state.votes[playerId] ?? null,
     den: role === 'vampir' || ghost ? state.whispers : null,
+    seance: state.phase !== 'done' && ghost ? (state.seance ?? []) : null,
     ghost: ghost ? { roles: state.roles, picks: night ? state.picks : {} } : null,
   };
 }

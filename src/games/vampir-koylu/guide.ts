@@ -6,7 +6,7 @@ export const VK_GUIDE: GameGuide = {
   tagline: 'Gizli roller, gece ve gündüz: köy vampirleri bulabilecek mi?',
   steps: [
     'Herkes gizli bir rol alır: köylü, vampir ya da özel güçleri olan biri.',
-    'Gece vampirler sessizce bir kurban seçer, doktor birini korur.',
+    'Gece vampirler sessizce bir kurban seçer, doktor birini korur, köy de küçük uğraşlarla oyalanır.',
     'Gündüz köy sesli tartışır ve şüphelendiği birini oylayıp asar.',
     'Vampirler bitince köy, köylülerle eşitlenince vampirler kazanır.',
   ],

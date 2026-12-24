@@ -3,6 +3,7 @@ import { createRng } from '../../lib/rng';
 import {
   ALIVE_POINTS,
   DAWN_MS,
+  GHOST_LINES_PER_ROUND,
   HUNCH_POINTS,
   HUNTER_MS,
   JESTER_POINTS,
@@ -128,6 +129,82 @@ describe('vampir köylü: the vampires\' channel', () => {
     for (let i = 0; i < WHISPERS_PER_NIGHT + 5; i++) s = whisper(s, 'p1', `satır ${i}`);
     expect(s.whispers).toHaveLength(WHISPERS_PER_NIGHT);
     expect(whisper(s, 'p2', 'benim hakkım duruyor').whispers).toHaveLength(WHISPERS_PER_NIGHT + 1);
+  });
+});
+
+describe('vampir köylü: the dead at their own table', () => {
+  const haunt = (state: VkState, who: string, text: string) => act(state, who, { type: 'haunt', text });
+  const bitten = (roles: Role[], victim: string) => {
+    let s = skip(game(roles));
+    s = pick(s, 'p1', victim);
+    return skip(s);
+  };
+
+  it('lets the dead write at any hour, and only the dead read it', () => {
+    let s = bitten(CLASSIC5, 'p4');
+    expect(s.phase).toBe('dawn');
+    s = haunt(s, 'p4', 'beni p1 ısırdı');
+    s = haunt(skip(s), 'p4', 'gündüz de buradayım');
+    expect(vkPrivate(s, 'p4')?.seance?.map((l) => l.text)).toEqual(['beni p1 ısırdı', 'gündüz de buradayım']);
+    for (const id of s.alive) expect(vkPrivate(s, id)?.seance).toBeNull();
+    expect(JSON.stringify(vkPublic(s))).not.toContain('beni p1');
+  });
+
+  it('ignores the living, vampires included', () => {
+    const s = bitten(CLASSIC5, 'p4');
+    for (const id of [...s.alive, 'stranger']) expect(haunt(s, id, 'ben de öldüm')).toBe(s);
+  });
+
+  it('keeps a hunter out until the last shot is settled', () => {
+    let s = skip(bitten(['vampir', 'doktor', 'gozcu', 'avci', 'koylu', 'koylu', 'koylu'], 'p4'));
+    expect(s.phase).toBe('hunter');
+    expect(vkPrivate(s, 'p4')?.seance).toBeNull();
+    expect(haunt(s, 'p4', 'kim vampir?')).toBe(s);
+    s = act(s, 'p4', { type: 'shoot', target: 'p5' });
+    expect(haunt(s, 'p4', 'artık buradayım').seance).toHaveLength(1);
+  });
+
+  it('does not lose a line that lands on a deadline', () => {
+    const s = bitten(CLASSIC5, 'p4');
+    const late = vkReduce(s, { type: 'haunt', text: 'geç kaldım', playerId: 'p4' }, ctx(s.deadline + 1));
+    expect(late.seance).toHaveLength(1);
+  });
+
+  it('remembers how many had died, cleans the text and limits each round', () => {
+    let s = bitten(CLASSIC5, 'p4');
+    for (let i = 0; i < GHOST_LINES_PER_ROUND + 3; i++) s = haunt(s, 'p4', `satır ${i}`);
+    expect(s.seance).toHaveLength(GHOST_LINES_PER_ROUND);
+    expect(s.seance[0]).toMatchObject({ after: 1, round: 1 });
+    expect(parseVkAction({ type: 'haunt', text: '  a \n b ' })).toEqual({ type: 'haunt', text: 'a b' });
+    expect(parseVkAction({ type: 'haunt', text: ' ' })).toBeNull();
+  });
+
+  it('closes when the game is over', () => {
+    const s = vkStop(haunt(bitten(CLASSIC5, 'p4'), 'p4', 'selam'));
+    expect(vkPrivate(s, 'p4')?.seance).toBeNull();
+  });
+});
+
+describe('vampir köylü: the chore of the night', () => {
+  it('is one for the whole village, and a different one each night', () => {
+    let s = game(CLASSIC5);
+    expect(vkPublic(s).chore).toBeNull();
+    const seen: (string | undefined)[] = [];
+    for (let night = 0; night < 5; night++) {
+      s = skip(s);
+      expect(s.phase).toBe('night');
+      seen.push(vkPublic(s).chore?.id);
+      expect(vkPublic(s).chore?.at).toBe(s.startedAt);
+      while (!(s.phase === 'verdict' && s.open)) s = skip(s);
+    }
+    expect(new Set(seen).size).toBe(5);
+  });
+
+  it('survives a game saved before chores and ghosts existed', () => {
+    const { seance: _s, choreOrder: _o, chore: _c, ...old } = game(CLASSIC5);
+    const s = skip(old as VkState);
+    expect(vkPublic(s).chore?.id).toBeDefined();
+    expect(vkPrivate(vkStop(s), 'p1')).not.toBeNull();
   });
 });
 
