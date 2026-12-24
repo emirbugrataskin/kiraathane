@@ -5,8 +5,18 @@ import { cayciPace } from './cayciPace';
 import { escapeSvgText, useDrink, useMyName } from './drinkCore';
 import { RUNNER_SVG } from './drinkArt';
 
-/** Seconds left until a deadline, in tabular figures. Pulses for the last five seconds. */
-export function Countdown({ deadline, clock, className = '' }: { deadline: number; clock: Clock; className?: string }) {
+/** "4:07": for clocks that run for minutes. */
+function minutes(seconds: number): string {
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`;
+}
+
+/** A clock that stands still, such as the waiting side's at chess. */
+export function StillClock({ ms, className = '' }: { ms: number; className?: string }) {
+  return <span className={`num whitespace-nowrap ${className}`}>{minutes(Math.ceil(ms / 1000))}</span>;
+}
+
+/** Time left until a deadline, in tabular figures: seconds, or minutes too for `long`. Pulses for the last five seconds. */
+export function Countdown({ deadline, clock, long = false, className = '' }: { deadline: number; clock: Clock; long?: boolean; className?: string }) {
   const now = useNow(clock);
   const left = secondsLeft(deadline, now);
   return (
@@ -15,8 +25,14 @@ export function Countdown({ deadline, clock, className = '' }: { deadline: numbe
       aria-label={`Kalan süre ${left} saniye`}
       className={`num whitespace-nowrap ${left <= 5 && left > 0 ? 'animate-pulse-soft' : ''} ${className}`}
     >
-      {left}
-      <span aria-hidden="true"> sn</span>
+      {long ? (
+        minutes(left)
+      ) : (
+        <>
+          {left}
+          <span aria-hidden="true"> sn</span>
+        </>
+      )}
     </span>
   );
 }

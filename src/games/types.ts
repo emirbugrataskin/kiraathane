@@ -99,6 +99,8 @@ export interface MasaSpec<Pub> {
   line(pub: Pub, id: PlayerId, me: PlayerId): string;
   /** Whose turn it is, or null. */
   turn(pub: Pub): PlayerId | null;
+  /** For a game with a clock per player: what each has left (ms) while it is not running. */
+  left?(pub: Pub, id: PlayerId): number | null;
   /** How the game ended, as one sentence without names, and the word to stamp over it. */
   ending(pub: Pub): { stamp: string; text: string } | null;
 }

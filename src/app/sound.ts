@@ -119,3 +119,9 @@ export function playLaf(): void {
 export function playZar(): void {
   for (const [at, freq] of [[0, 620], [0.06, 540], [0.13, 660], [0.22, 500], [0.33, 430]] as const) tone(freq, at, 0.05, 0.12);
 }
+
+/** Check: two short warnings on the wood. */
+export function playSah(): void {
+  tone(494, 0, 0.12, 0.13);
+  tone(740, 0.12, 0.2, 0.13);
+}

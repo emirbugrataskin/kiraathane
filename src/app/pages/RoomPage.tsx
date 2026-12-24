@@ -94,7 +94,7 @@ function TableStatus({ view }: { view: RoomView }) {
       </span>
       {module ? <span className="hidden truncate font-medium sm:inline">{module.title}</span> : null}
       {status?.label ? <span className="hidden text-muted md:inline">{status.label}</span> : null}
-      {status?.deadline != null && game?.pausedAt === null ? <Countdown deadline={status.deadline} clock={clock} className="hidden whitespace-nowrap sm:inline" /> : null}
+      {status?.deadline != null && game?.pausedAt === null && !module?.masa?.left ? <Countdown deadline={status.deadline} clock={clock} className="hidden whitespace-nowrap sm:inline" /> : null}
       {myScore !== undefined ? (
         <span className="hidden sm:inline">
           <span className="num">{myScore.toLocaleString('tr-TR')}</span> puan
