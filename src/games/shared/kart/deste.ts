@@ -1,4 +1,4 @@
-import { cardUnder, DECK_SIZE, isWord, joinLocks, parseDeck } from './karma';
+import { cardUnder, DECK_SIZE, TILE_COUNT, isWord, joinLocks, parseDeck } from './karma';
 
 /**
  * The locked deck as part of a game's public state (see `karma.ts`). Everything here may be seen by
@@ -7,6 +7,8 @@ import { cardUnder, DECK_SIZE, isWord, joinLocks, parseDeck } from './karma';
 export interface Deste {
   /** Which hand of the game this deck belongs to, from 1. */
   hand: number;
+  /** How many cards; 52 when missing. */
+  size?: number;
   /** Each seat's secret by name, so that a reloaded page knows its own. */
   names: (string | null)[];
   /** Rounds done: every seat shuffles once, then every seat locks once. */
@@ -43,7 +45,7 @@ export function parseDesteAction(raw: Record<string, unknown>): DesteAction | nu
     if (!d || !Number.isInteger(raw.pass) || typeof raw.name !== 'string' || !/^[0-9a-f]{32}$/.test(raw.name)) return null;
     return { t: 'kar', hand, pass: raw.pass as number, name: raw.name, d };
   }
-  if (raw.t !== 'kilit' || !Array.isArray(raw.k) || raw.k.length === 0 || raw.k.length > DECK_SIZE) return null;
+  if (raw.t !== 'kilit' || !Array.isArray(raw.k) || raw.k.length === 0 || raw.k.length > TILE_COUNT) return null;
   const k: [number, string][] = [];
   for (const pair of raw.k as unknown[]) {
     if (!Array.isArray(pair) || pair.length !== 2 || !Number.isInteger(pair[0]) || !isWord(pair[1])) return null;
@@ -52,7 +54,7 @@ export function parseDesteAction(raw: Record<string, unknown>): DesteAction | nu
   return { t: 'kilit', hand, k };
 }
 
-export const newDeste = (seats: number): Deste => ({ hand: 1, names: Array<null>(seats).fill(null), pass: 0, d: null, out: [] });
+export const newDeste = (seats: number, size = DECK_SIZE): Deste => ({ hand: 1, size, names: Array<null>(seats).fill(null), pass: 0, d: null, out: [] });
 export const nextDeste = (deste: Deste): Deste => ({ ...deste, hand: deste.hand + 1, pass: 0, d: null, out: [] });
 
 export const isShuffled = (deste: Deste): boolean => deste.pass >= deste.names.length * 2;
@@ -62,6 +64,7 @@ export const shuffler = (deste: Deste): number | null => (isShuffled(deste) ? nu
 /** Seat `who` hands the deck on. */
 export function passDeck(deste: Deste, who: number, action: Extract<DesteAction, { t: 'kar' }>): Deste {
   if (shuffler(deste) !== who || action.hand !== deste.hand || action.pass !== deste.pass) return deste;
+  if (action.d.length !== (deste.size ?? DECK_SIZE)) return deste;
   const known = deste.names[who];
   if (known ? known !== action.name : deste.names.includes(action.name)) return deste;
   return { ...deste, names: deste.names.map((n, i) => (i === who ? action.name : n)), pass: deste.pass + 1, d: action.d };
@@ -99,7 +102,10 @@ export function open(deste: Deste, p: number, ownLock: string | null): { deste: 
   if (!place || !isReady(deste, place) || (place.to >= 0) !== (ownLock !== null)) return null;
   const k = ownLock === null ? place.k : joinLocks(place.k, ownLock);
   const card = cardUnder(deste.d?.[p] ?? '', k);
-  if (k === null || card === null) return null;
+  if (k === null || card === null || card >= (deste.size ?? DECK_SIZE)) return null;
   return { deste: { ...deste, out: deste.out.filter((x) => x.p !== p) }, opened: { p, k, card } };
 }
 
+
+/** Asks every seat, the owner too, for its lock on these places: they are turned over for all. */
+export const turnUp = (deste: Deste, places: readonly number[]): Deste => ({ ...deste, out: deste.out.map((x) => (places.includes(x.p) ? { ...x, to: -1 } : x)) });

@@ -1,5 +1,5 @@
 import { Link } from 'react-router';
-import { COMING_MASA_GAMES, MASA_GAMES } from '../../games/registry';
+import { MASA_GAMES } from '../../games/registry';
 import { IconArrow, IconPlus } from '../../ui/icons';
 import { useSalon } from '../useSalon';
 import { SalonRow } from './SalonTables';
@@ -29,7 +29,7 @@ export function SalonStrip() {
             <span className="w-[68px] shrink-0 opacity-60 max-sm:hidden">{Mini ? <Mini /> : null}</span>
             <div className="min-w-0 flex-1">
               <h3 className="text-lead">{tables.length === 0 ? 'Masalar boş' : 'Bir masa daha'}</h3>
-              <p className="text-small text-muted">{tables.length === 0 ? `İlk masayı sen kur. Yolda: ${COMING_MASA_GAMES.slice(0, 2).join(', ')}…` : 'Oyunu seç, rakibin gelsin'}</p>
+              <p className="text-small text-muted">{tables.length === 0 ? 'İlk masayı sen kur' : 'Oyunu seç, rakibin gelsin'}</p>
             </div>
             <Link to="/salon/kur" className="btn masa-btn masa-btn--quiet">
               <IconPlus />

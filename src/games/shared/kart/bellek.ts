@@ -31,7 +31,7 @@ export class DesteBellek {
       this.secret = secret;
       saveSecret(this.store, secret);
     }
-    const d = deste.pass < deste.names.length ? shuffleDeck(deste.d, secret, deste.hand) : lockPlaces(deste.d ?? [], secret, deste.hand);
+    const d = deste.pass < deste.names.length ? shuffleDeck(deste.d, secret, deste.hand, deste.size) : lockPlaces(deste.d ?? [], secret, deste.hand);
     return d && { t: 'kar', hand: deste.hand, pass: deste.pass, name: nameOf(secret), d };
   }
 
