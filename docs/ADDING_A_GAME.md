@@ -134,8 +134,9 @@ Dama gibi masada oynanan bir oyun da `defineGame` ile yazılır, `registry.ts` i
 
 - `masa` alanını doldur: sandalye sayısı (2 ile 4), Salon'daki küçük tahta (`Mini`, `board`), oyuncu şeridindeki satır (`line`), sıranın kimde olduğu (`turn`) ve bitiş damgası (`ending`).
 - `leave(state, playerId)` yaz: oyuncu masadan kalkınca ya da dönmeyince eli diğerlerine verir.
-- `finalScores` kazanana 1, diğerlerine 0 versin; masadaki skor böyle birikir. Herkese aynı puan beraberlik demektir.
+- `finalScores` kazanana 1 (tavladaki mars gibi durumlarda 2), diğerlerine 0 versin; masadaki skor böyle birikir. Herkese aynı puan beraberlik demektir.
 - `ctx.players` sandalye sırasıyla gelir ve her elde ilk başlayan değişir; ilk oyuncu başlasın.
+- Şansa dayanan bir oyunda `ctx.rng` kullanma: tohum masa sahibinin tarayıcısındadır. Zarı iki tarafa birlikte attıran örnek [`src/games/tavla/zar.ts`](../src/games/tavla/zar.ts).
 - `PlayerScreen` yalnızca tahtayı ve oyuna özel düğmeleri çizer. Şeritler, sohbet, ikram, izleyiciler, rövanş ve sonuç ekranı `src/app/masa` içinde hazırdır. İzleyende `me` oyuncular arasında yoktur.
 
 En küçük örnek: [`src/games/dama/`](../src/games/dama).
