@@ -102,14 +102,18 @@ export function MasaTable({ view, api }: { view: RoomView; api: RoomApi }) {
   const mySeat = Math.max(0, masa.seats.indexOf(me));
   // Round the table starting from my own chair, so I always sit at the near side.
   const around = masa.seats.map((_, i) => masa.seats[(mySeat + i) % masa.seats.length] ?? null);
+  const rivals = around.slice(1);
+  // Play goes counter-clockwise: the next player sits on my right.
+  if (rivals.length > 1) rivals.reverse();
   const turn = playing && game.pub !== null && !launching ? spec.turn(game.pub) : null;
   const deadline = playing && game.pub !== null && game.pausedAt === null ? (module.status?.(game.pub).deadline ?? null) : null;
   const awayPlayer = playing ? masa.seats.map(person).find((p) => p && !p.online) : undefined;
+  const empty = masa.seats.filter((id) => id === null).length;
   const watchers = pub.players.filter((p) => p.online && !masa.seats.includes(p.id));
 
-  const strip = (id: string | null, near: boolean) => (
+  const strip = (id: string | null, near: boolean, i = 0) => (
     <Strip
-      key={id ?? 'bos'}
+      key={id ?? `bos${i}`}
       player={person(id)}
       near={near}
       line={id !== null && game?.pub ? spec.line(game.pub, id, me) : ''}
@@ -132,8 +136,8 @@ export function MasaTable({ view, api }: { view: RoomView; api: RoomApi }) {
 
   return (
     <div className="masa">
-      <section className="masa__oyun" aria-label={module.title}>
-        <div className="masa__karsi">{around.slice(1).map((id) => strip(id, false))}</div>
+      <section className={`masa__oyun ${rivals.length > 1 ? 'masa__oyun--dort' : ''}`} aria-label={module.title}>
+        <div className="masa__karsi">{rivals.map((id, i) => strip(id, false, i))}</div>
         <div className="masa__ben">{strip(around[0] ?? null, true)}</div>
 
         <div className="masa__orta">
@@ -157,7 +161,7 @@ export function MasaTable({ view, api }: { view: RoomView; api: RoomApi }) {
                 <div className="masa__davet">
                   <Mascot size={84} mood="dusunuyor" />
                   <div className="flex flex-col gap-2">
-                    <p className="font-display text-lead font-bold">{free ? 'Rakip bekleniyor' : 'Taşlar diziliyor'}</p>
+                    <p className="font-display text-lead font-bold">{!free ? 'Masa hazırlanıyor' : empty > 1 ? `${empty} kişi bekleniyor` : 'Rakip bekleniyor'}</p>
                     {free ? (
                       <>
                         <p className="text-small">{masa.listed ? 'Masan Salon’da görünüyor. İstersen birini de sen çağır.' : 'Masa gizli: bağlantıyı rakibine yolla.'}</p>

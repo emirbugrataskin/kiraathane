@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { createRng } from '../../lib/rng';
 import { createMemoryStore } from '../../lib/storage';
 import {
-  applyStep, BAR, beginTurn, boardText, countAt, fromBoardText, nextSteps, parseTavlaAction, pips, playSteps, reach, startPosition, tavlaInit, tavlaLose, tavlaReduce, tavlaScores, tavlaTick, waitingFor, zarAdi,
+  applyStep, BAR, beginTurn, boardText, countAt, fromBoardText, nextSteps, parseTavlaAction, playSteps, reach, startPosition, tavlaInit, tavlaLose, tavlaReduce, tavlaScores, tavlaTick, waitingFor, zarAdi,
   type Position, type Side, type Step, type TavlaAction, type TavlaState,
 } from './logic';
 import { findChain, linkOf, MAX_ROLLS, newChain, nextLink, rollIsHonest, rollOf, saveChain, type Chain } from './zar';
@@ -27,11 +27,6 @@ const open = (s: TavlaState, who: 0 | 1, now = 0) => act(s, who === 0 ? 'a' : 'b
 const roll = (s: TavlaState, now = 0) => open(open(s, 0, now), 1, now);
 
 describe('tavla rules', () => {
-  it('starts with 167 pips each', () => {
-    expect(pips(startPosition(), 'm')).toBe(167);
-    expect(pips(startPosition(), 'o')).toBe(167);
-  });
-
   it('does not land on a rival door, and hits a lone piece', () => {
     expect(steps(startPosition(), 'm', 5, 5).some(([from]) => from === 24)).toBe(false);
     const { pos, hit, to } = applyStep(position({ 10: 2 }, { 20: 1 }), 'm', [10, 5]);

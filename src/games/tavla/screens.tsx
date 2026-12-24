@@ -89,7 +89,8 @@ export function TavlaPlayerScreen({ pub, me, players, dispatch, clock }: PlayerS
 
   const tap = (d: number) => {
     if (!playing || mine.sent) return;
-    const route = routes.get(d);
+    // A second tap on a piece that can be borne off takes it straight to the tray.
+    const route = routes.get(d === picked && d !== BAR && routes.has(0) ? 0 : d);
     if (route) {
       playTas();
       setDraft({ n: pub.n, groups: [...groups, route], picked: null, sent: false });
@@ -132,18 +133,20 @@ export function TavlaPlayerScreen({ pub, me, players, dispatch, clock }: PlayerS
   const mayRoll = side !== null && pub.phase === 'zar' && pub.open[seat(side)] === null && (pub.opening || pub.turn === side) && !replay.busy && pub.result === null;
   const canRoll = mayRoll && link(pub.n) !== null;
 
-  const used = [...groups.flat().map((s) => s[1])];
+  const steps = groups.flat().map((s) => s[1]);
   const dice: DieView[] = [];
   let thrower: Side = pub.turn;
   if (pub.roll) {
     const [a, b] = pub.roll.zar;
     const over = pub.phase !== 'oyna' && !pub.roll.opening;
     if (over && last) thrower = last.side;
-    for (const value of a === b && !pub.roll.opening ? [a, a, a, a] : [a, b]) {
-      const i = used.indexOf(value);
-      if (i >= 0) used.splice(i, 1);
-      dice.push({ value, used: i >= 0 || (over && !replay.busy && !passed) });
-    }
+    const spent = over && !replay.busy && !passed;
+    // A double is played four times, so each of its two dice fades in two steps.
+    const each = a === b && !pub.roll.opening ? 2 : 1;
+    [a, b].forEach((value, i) => {
+      const gone = each === 2 ? Math.min(2, Math.max(0, steps.length - i * 2)) / 2 : steps.includes(value) ? 1 : 0;
+      dice.push({ value, used: spent ? 1 : gone });
+    });
   }
   // While choosing who starts, both dice lie in the middle of the roller's half: mine first.
   if (pub.roll?.opening && viewer === 'o') dice.reverse();
@@ -166,7 +169,9 @@ export function TavlaPlayerScreen({ pub, me, players, dispatch, clock }: PlayerS
                 ? 'Hamleni bitir ya da geri al.'
                 : countAt(turn?.pos ?? pub.pos, viewer, BAR) > 0
                   ? 'Önce kırık pulunu içeri sok.'
-                  : 'Pulunu seç, sonra gideceği haneye dokun.'
+                  : routes.has(0)
+                    ? 'Toplamak için pula bir daha dokun.'
+                    : 'Pulunu seç, sonra gideceği haneye dokun.'
             : pub.opening
               ? `${pub.roll ? `Berabere: ${pub.roll.zar.join('–')}. ` : 'Büyük atan başlar. '}${side === null ? '' : mayRoll ? 'Zarını at.' : `${rival} zar atıyor…`}`
               : pub.roll?.opening
@@ -244,6 +249,6 @@ export function TavlaPlayerScreen({ pub, me, players, dispatch, clock }: PlayerS
 }
 
 export function TavlaStageScreen({ pub }: StageScreenProps<TavlaPublic>) {
-  const dice = (pub.roll?.zar ?? []).map((value) => ({ value, used: false }));
+  const dice = (pub.roll?.zar ?? []).map((value) => ({ value, used: 0 }));
   return <TavlaBoard pos={pub.pos} viewer="m" dice={dice} thrower={pub.turn} throwKey={`r${pub.roll?.n ?? 0}`} />;
 }
