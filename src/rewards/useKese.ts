@@ -2,7 +2,7 @@ import { create } from 'zustand';
 import type { PlayerId } from '../games/types';
 import { readJson, writeJson } from '../lib/storage';
 import type { LedgerEvent } from './rules';
-import { applyChange, changeFor, newKese, parseKese, type Kese, type KeseChange } from './wallet';
+import { applyChange, changeFor, newKese, parseKese, settle, type Kese, type KeseChange } from './wallet';
 
 const keyFor = (id: PlayerId) => `kiraathane:kese:${id}`;
 
@@ -42,7 +42,7 @@ export const useKese = create<KeseStore>((set, get) => ({
     for (const event of events) {
       const key = `${tableId}#${event.n}`;
       if (kese.seen.includes(key)) continue;
-      const change = changeFor(event, owner, nameOf);
+      const change = settle(kese, changeFor(event, owner, nameOf), now);
       kese = applyChange(kese, key, change, now);
       changed = true;
       if (change) fresh.push({ event, change });

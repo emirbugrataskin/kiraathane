@@ -1,5 +1,5 @@
 import type { PlayerId } from '../games/types';
-import { findIkram, IKRAM_IDS, KUPALAR, WELCOME_PUL, type IkramId, type KupaId } from './catalog';
+import { findIkram, IKRAM_IDS, KUPALAR, MASA_DAILY_GAMES, WELCOME_PUL, type IkramId, type KupaId } from './catalog';
 import type { LedgerEvent } from './rules';
 
 /**
@@ -19,6 +19,8 @@ export interface Kese {
   seen: string[];
   /** Recent lines for the kese screen, newest first. */
   log: KeseLine[];
+  /** Today's paid games at sit-down tables, counted per group of rivals. */
+  masa?: { day: string; games: Record<string, number> };
 }
 
 export interface KeseLine {
@@ -51,6 +53,7 @@ export function parseKese(raw: unknown): Kese | null {
     games: typeof r.games === 'number' ? r.games : 0,
     seen: r.seen.filter((s): s is string => typeof s === 'string').slice(-SEEN_LIMIT),
     log: Array.isArray(r.log) ? r.log.slice(0, LOG_LIMIT) : [],
+    ...(r.masa && typeof r.masa.day === 'string' && typeof r.masa.games === 'object' && r.masa.games !== null ? { masa: r.masa } : {}),
   };
 }
 
@@ -63,6 +66,8 @@ export interface KeseChange {
   kupa?: KupaId;
   item?: IkramId;
   from?: PlayerId;
+  /** A game at a sit-down table: who it was played with. */
+  rivals?: string;
 }
 
 export function changeFor(event: LedgerEvent, me: PlayerId, nameOf: (id: PlayerId) => string): KeseChange | null {
@@ -71,6 +76,12 @@ export function changeFor(event: LedgerEvent, me: PlayerId, nameOf: (id: PlayerI
       const pul = event.pul[me];
       if (pul === undefined) return null;
       const place = event.place[me];
+      if (event.masa) {
+        const rivals = Object.keys(event.pul).filter((id) => id !== me);
+        const draw = rivals.every((id) => event.place[id] === place);
+        const names = rivals.map(nameOf).join(', ');
+        return { kind: 'oyun', pul, place, rivals: rivals.sort().join('+'), text: draw ? `${names} ile berabere kaldın` : place === 1 ? `Masada kazandın: ${names}` : `Masada kaybettin: ${names}` };
+      }
       return { kind: 'oyun', pul, place, text: place && place <= 3 ? `Oyunu ${place}. bitirdin` : 'Oyuna katıldın' };
     }
     case 'turnuva': {
@@ -89,6 +100,18 @@ export function changeFor(event: LedgerEvent, me: PlayerId, nameOf: (id: PlayerI
   }
 }
 
+/**
+ * The change as this kese takes it: a game at a sit-down table stops paying after the day's first
+ * few against the same rivals, so two friends cannot mint pul by resigning at each other.
+ */
+export function settle(kese: Kese, change: KeseChange | null, at: number): KeseChange | null {
+  if (!change || change.rivals === undefined) return change;
+  const played = kese.masa?.day === dayOf(at) ? (kese.masa.games[change.rivals] ?? 0) : 0;
+  return played < MASA_DAILY_GAMES ? change : { ...change, pul: 0 };
+}
+
+const dayOf = (at: number): string => new Date(at).toLocaleDateString('sv');
+
 /** Apply one change exactly once. Returns the same object when the key was already applied. */
 export function applyChange(kese: Kese, key: string, change: KeseChange | null, at: number): Kese {
   if (kese.seen.includes(key)) return kese;
@@ -96,6 +119,11 @@ export function applyChange(kese: Kese, key: string, change: KeseChange | null, 
   if (!change) return { ...kese, seen };
   const next: Kese = { ...kese, seen, pul: Math.max(0, kese.pul + change.pul) };
   if (change.kind === 'oyun') next.games = kese.games + 1;
+  if (change.rivals !== undefined) {
+    const day = dayOf(at);
+    const games = kese.masa?.day === day ? kese.masa.games : {};
+    next.masa = { day, games: { ...games, [change.rivals]: (games[change.rivals] ?? 0) + 1 } };
+  }
   if (change.kind === 'turnuva' && change.kupa) next.kupa = { ...kese.kupa, [change.kupa]: kese.kupa[change.kupa] + 1 };
   if (change.kind === 'ikram-aldi' && change.item) next.alinan = { ...kese.alinan, [change.item]: kese.alinan[change.item] + 1 };
   if (change.kind === 'ikram-verdi') next.verilen = kese.verilen + 1;

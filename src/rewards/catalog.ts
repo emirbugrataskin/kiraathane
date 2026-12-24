@@ -50,6 +50,9 @@ export function kupaForPlace(place: number): Kupa | undefined {
 /** Pul for a finished game by place: 1st, 2nd, 3rd, and everyone else who played. */
 export const GAME_PUL = { first: 10, second: 6, third: 4, played: 2 } as const;
 
+/** At a sit-down table, only the first few games a day against the same people pay pul. */
+export const MASA_DAILY_GAMES = 5;
+
 /** What a new player finds in their kese, so they can treat someone on day one. */
 export const WELCOME_PUL = 10;
 

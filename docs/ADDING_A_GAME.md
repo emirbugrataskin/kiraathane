@@ -127,3 +127,15 @@ npm run check
 ```
 
 Sonra `npm run dev` ile üç dört sekme açıp oyunu baştan sona oyna ([README: tek bilgisayarda deneme](../README.md#tek-bilgisayarda-çok-oyunculu-deneme)). Kıraathane TV'yi 1600×900 bir pencerede aç: her aşama kaydırmadan tek ekrana sığmalı. Özellikle şunları dene: host sayfasını oyun ortasında yenile, bir oyuncu sekmesini kapat, oyun sürerken yeni biri otursun, "Turu atla" ve "Duraklat". Sol alttaki mesaj sayacında saniyede 10'u aşan bir tepe ya da birkaç KB'yi aşan mesaj görürsen `publicView` fazla büyük ya da fazla sık değişiyor demektir.
+
+## Karşılıklı (Salon) oyunu eklemek
+
+Dama gibi masada oynanan bir oyun da `defineGame` ile yazılır, `registry.ts` içinde `GAMES` yerine `MASA_GAMES` listesine girer. Farkları:
+
+- `masa` alanını doldur: sandalye sayısı (2 ile 4), Salon'daki küçük tahta (`Mini`, `board`), oyuncu şeridindeki satır (`line`), sıranın kimde olduğu (`turn`) ve bitiş damgası (`ending`).
+- `leave(state, playerId)` yaz: oyuncu masadan kalkınca ya da dönmeyince eli diğerlerine verir.
+- `finalScores` kazanana 1, diğerlerine 0 versin; masadaki skor böyle birikir. Herkese aynı puan beraberlik demektir.
+- `ctx.players` sandalye sırasıyla gelir ve her elde ilk başlayan değişir; ilk oyuncu başlasın.
+- `PlayerScreen` yalnızca tahtayı ve oyuna özel düğmeleri çizer. Şeritler, sohbet, ikram, izleyiciler, rövanş ve sonuç ekranı `src/app/masa` içinde hazırdır. İzleyende `me` oyuncular arasında yoktur.
+
+En küçük örnek: [`src/games/dama/`](../src/games/dama).

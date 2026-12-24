@@ -18,6 +18,13 @@ export function GamesPage() {
         <section className="wrap pb-24" aria-labelledby="all-games">
           <h2 id="all-games">Bütün oyunlar</h2>
           <p className="mt-3 max-w-[60ch] text-muted">Masa açmadan kurallara, sürelere ve ayarlara göz at.</p>
+          <p className="mt-3">
+            Dama gibi karşılıklı oyunlar{' '}
+            <Link to="/salon" className="link">
+              Salon’da
+            </Link>
+            .
+          </p>
           <ul className="kd-stagger mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {PLANNED_GAMES.map((planned, i) => {
               const game = findGame(planned.id);

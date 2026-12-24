@@ -185,3 +185,19 @@ export const IconPencil = (p: P) => (
     <path d="M12.500 4.500l3 3M4 16l1-4 8.500-8.500a1.400 1.400 0 0 1 2 0l1 1a1.400 1.400 0 0 1 0 2L8 15z" />
   </Icon>
 );
+export const IconEye = (p: P) => (
+  <Icon {...p}>
+    <path d="M1.800 10S4.700 4.800 10 4.800 18.200 10 18.200 10 15.300 15.200 10 15.200 1.800 10 1.800 10z" />
+    <circle cx="10" cy="10" r="2.500" />
+  </Icon>
+);
+export const IconChat = (p: P) => (
+  <Icon {...p}>
+    <path d="M3.500 4.500h13v9H9l-4 3v-3H3.500z" />
+  </Icon>
+);
+export const IconSend = (p: P) => (
+  <Icon {...p}>
+    <path d="m3.500 10 13-5.500-4.800 12.500-2.400-5.300z" />
+  </Icon>
+);

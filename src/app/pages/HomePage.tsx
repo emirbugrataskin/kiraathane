@@ -13,6 +13,7 @@ import { IconArrow, IconClock, IconTv } from '../../ui/icons';
 import { Waiting } from '../../ui/Waiting';
 import { checkConnection, type ConnectionResult } from '../connectionCheck';
 import { createTable } from '../openTable';
+import { SalonStrip } from '../masa/SalonStrip';
 import { useDrinkCopy } from '../../ui/drinkCopy';
 import { usePlayerIdentity } from '../useIdentity';
 
@@ -91,8 +92,11 @@ export function HomePage() {
       <AppHeader
         actions={
           <>
-            <Link to="/oyunlar" className="btn btn--secondary btn--sm">
+            <Link to="/oyunlar" className="btn btn--secondary btn--sm max-sm:hidden">
               Oyunlar
+            </Link>
+            <Link to="/salon" className="btn btn--secondary btn--sm">
+              Salon
             </Link>
             <SoundToggle />
           </>
@@ -203,6 +207,8 @@ export function HomePage() {
             </div>
           </div>
         </section>
+
+        <SalonStrip />
 
         <section className="wrap pb-24" aria-labelledby="home-games">
           <div className="flex flex-wrap items-end justify-between gap-6">

@@ -6,6 +6,7 @@ import '@fontsource-variable/martian-mono';
 import '@fontsource/caveat/700.css';
 import './index.css';
 import './ui/discover.css';
+import './ui/masa.css';
 import { App } from './app/App';
 
 const root = document.getElementById('root');

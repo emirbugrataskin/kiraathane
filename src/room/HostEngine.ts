@@ -7,11 +7,25 @@ import type { Envelope, PlayerId, SnapshotBody } from '../net/protocol';
 import type { Transport } from '../net/transport';
 import type { ContentLoader, GameCtx, PlayerInfo, RegisteredGame } from '../games/types';
 import type { GameLookup } from '../games/registry';
-import { IKRAM_COOLDOWN_MS, LEDGER_SIZE } from '../rewards/catalog';
-import { gameRewards, tournamentRewards, type LedgerEvent } from '../rewards/rules';
+import { IKRAM_COOLDOWN_MS, LEDGER_SIZE, type IkramId } from '../rewards/catalog';
+import { gameRewards, masaRewards, tournamentRewards, type LedgerEvent } from '../rewards/rules';
 import { assignColor } from './colors';
 import type { HostStorage } from './hostStorage';
 import type { Identity } from './identity';
+import {
+  addLine,
+  CHAT_COOLDOWN_MS,
+  hasFreeSeat,
+  isSeated,
+  MASA_HEARTBEAT_MS,
+  MAX_WATCHERS,
+  OYUNCU_LAFLARI,
+  SEAT_HOLD_MS,
+  SEYIRCI_LAFLARI,
+  WATCHER_COOLDOWN_MS,
+  type MasaAction,
+  type MasaState,
+} from './masa';
 import {
   CAY_COOLDOWN_MS,
   LAUNCH_MS,
@@ -23,6 +37,7 @@ import {
   type HostState,
   type PublicRoomState,
   type RoomApi,
+  type RoomPlayer,
   type RoomStatus,
   type RoomView,
   type WireAction,
@@ -64,7 +79,7 @@ export function createHostState(
   defaultGameId: string,
   now: number,
   seed: number,
-  options: { screen?: boolean } = {},
+  options: { screen?: boolean; masa?: MasaState } = {},
 ): HostState {
   const screen = options.screen === true;
   return {
@@ -77,6 +92,7 @@ export function createHostState(
     // A TV masası host is the screen, not a seat: nobody to deal into games or wait for.
     players: screen ? [] : [{ id: host.id, name: cleanLine(host.name, MAX_NAME_LENGTH) || 'Masa sahibi', color, joinedAt: now }],
     ...(screen ? { screen: true } : {}),
+    ...(options.masa ? { masa: options.masa } : {}),
     pubKeys: {},
     kicked: [],
     lastSeq: {},
@@ -132,6 +148,9 @@ export class HostEngine {
   private readonly keys = new Map<PlayerId, Promise<CryptoKey | null>>();
   private readonly lastCayAt = new Map<PlayerId, number>();
   private readonly lastIkramAt = new Map<PlayerId, number>();
+  private readonly lastSaidAt = new Map<PlayerId, number>();
+  /** Seated players whose connection is gone, since when (host time). */
+  private readonly awaySince = new Map<PlayerId, number>();
 
   private dirty = false;
   private forceSnapshot = true;
@@ -160,7 +179,7 @@ export class HostEngine {
     this.ticker = options.ticker ?? startTicker;
     this.flushMs = options.flushMs ?? 100;
     this.tickMs = options.tickMs ?? 250;
-    this.heartbeatMs = options.heartbeatMs ?? 5000;
+    this.heartbeatMs = options.heartbeatMs ?? (options.state.masa ? MASA_HEARTBEAT_MS : 5000);
     this.presenceGraceMs = options.presenceGraceMs ?? 3000;
     this.launchMs = options.launchMs ?? LAUNCH_MS;
 
@@ -186,6 +205,7 @@ export class HostEngine {
     ikram: (to, item) => this.enqueue(() => this.applyAction(this.state.hostId, { k: 'ikram', to, item })),
     vote: (gameId) => this.enqueue(() => this.applyAction(this.state.hostId, { k: 'oy', gameId })),
     drink: (drink) => this.enqueue(() => this.applyAction(this.state.hostId, { k: 'icecek', drink })),
+    masa: (action) => this.enqueue(() => this.applyAction(this.state.hostId, action)),
     rename: (name) =>
       this.enqueue(() => {
         const clean = cleanLine(name, MAX_NAME_LENGTH);
@@ -244,12 +264,14 @@ export class HostEngine {
         this.enqueue(() => {
           this.presenceSettled = true;
           this.applyOnline();
+          this.holdForAbsent();
           this.touch();
         });
       }, this.presenceGraceMs);
     }
     this.enqueue(() => {
       this.applyOnline();
+      this.holdForAbsent();
       this.touch();
     });
   }
@@ -296,6 +318,11 @@ export class HostEngine {
 
   private async onHello(msg: Extract<Envelope, { t: 'hello' }>): Promise<void> {
     const s = this.state;
+    if (s.masa?.closed) {
+      this.forceSnapshot = true;
+      this.scheduleFlush();
+      return;
+    }
     if (msg.role === 'stage' || s.kicked.includes(msg.from)) {
       this.forceSnapshot = true;
       this.scheduleFlush();
@@ -315,7 +342,7 @@ export class HostEngine {
       // Anyone can repeat a seat's hello (the key is public). Renaming needs proof of the key.
       if (existing.name !== name && (await this.provesName(msg, name))) existing.name = this.uniqueName(name, msg.from);
     } else {
-      if (s.players.length >= MAX_PLAYERS_AT_TABLE) return;
+      if (s.players.length >= (s.masa ? s.masa.seats.length + MAX_WATCHERS : MAX_PLAYERS_AT_TABLE)) return;
       s.players.push({
         id: msg.from,
         name: this.uniqueName(name, msg.from),
@@ -382,13 +409,16 @@ export class HostEngine {
     const next = new Set<PlayerId>(ids);
     next.add(this.state.hostId);
     if (next.size === this.online.size && [...next].every((id) => this.online.has(id))) return;
+    if (this.state.masa) this.dropWatchers((id) => this.online.has(id) && !next.has(id));
     this.online = next;
     this.applyOnline();
+    this.holdForAbsent();
     this.touch();
   }
 
   private tick(): void {
     this.launchIfDue();
+    this.releaseSeats();
     const running = this.runningGame();
     if (!running || !running.module.tick) return;
     const { game, module } = running;
@@ -417,10 +447,11 @@ export class HostEngine {
     if (action.k === 'oy') {
       const s = this.state;
       // Votes are for the lobby: once a game runs they would only be noise.
-      if (this.starting || (s.game && !s.game.finished)) return;
+      if (s.masa || this.starting || (s.game && !s.game.finished)) return;
       if (!s.players.some((p) => p.id === from)) return;
+      const wanted = action.gameId === null ? undefined : this.findGame(action.gameId);
       if (action.gameId === null) s.votes = without(s.votes ?? {}, from);
-      else if (this.findGame(action.gameId)) s.votes = { ...(s.votes ?? {}), [from]: action.gameId };
+      else if (wanted && !wanted.masa) s.votes = { ...(s.votes ?? {}), [from]: action.gameId };
       else return;
       this.touch();
       return;
@@ -439,8 +470,13 @@ export class HostEngine {
       if (action.to === from || !this.state.players.some((p) => p.id === action.to)) return;
       if (now - (this.lastIkramAt.get(from) ?? -Infinity) < IKRAM_COOLDOWN_MS) return;
       this.lastIkramAt.set(from, now);
-      this.record({ t: 'ikram', from, to: action.to, item: action.item });
+      this.treat(from, action.to, action.item);
       this.touch();
+      return;
+    }
+
+    if (action.k !== 'game') {
+      this.applyMasa(from, action);
       return;
     }
 
@@ -457,11 +493,17 @@ export class HostEngine {
   }
 
   private buildCommands(): HostCommands {
-    const run = (job: () => void | Promise<void>) => this.enqueue(job);
+    // At a sit-down table the host is one of the players: nobody pauses, skips or ends the game
+    // from above, and the game was chosen when the table was set.
+    const run = (job: () => void | Promise<void>) =>
+      this.enqueue(() => {
+        if (!this.state.masa) return job();
+      });
     return {
       selectGame: (gameId) =>
         run(() => {
-          if (this.state.game || this.starting || !this.findGame(gameId)) return;
+          const module = this.findGame(gameId);
+          if (this.state.game || this.starting || !module || module.masa) return;
           this.state.selectedGameId = gameId;
           this.touch();
         }),
@@ -520,9 +562,14 @@ export class HostEngine {
           return this.startGame();
         }),
       kick: (playerId) =>
-        run(() => {
+        this.enqueue(() => {
           const s = this.state;
           if (playerId === s.hostId || !s.players.some((p) => p.id === playerId)) return;
+          if (s.masa) {
+            // Not a way out of a lost game: a rival can only be sent away between games.
+            if (isSeated(s.masa, playerId) && s.game && !s.game.finished) return;
+            this.standUp(playerId, null);
+          }
           s.players = s.players.filter((p) => p.id !== playerId);
           s.kicked.push(playerId);
           s.pubKeys = without(s.pubKeys, playerId);
@@ -553,7 +600,172 @@ export class HostEngine {
           s.game = null;
           this.touch();
         }),
+      closeTable: () =>
+        this.enqueue(() => {
+          const masa = this.state.masa;
+          if (!masa || masa.closed) return;
+          masa.queue = [];
+          this.standUp(this.state.hostId, null);
+          masa.closed = true;
+          this.touch();
+        }),
     };
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Sit-down tables (see masa.ts)
+  // ---------------------------------------------------------------------------------------------
+
+  private applyMasa(from: PlayerId, action: MasaAction): void {
+    const s = this.state;
+    const masa = s.masa;
+    const player = s.players.find((p) => p.id === from);
+    if (!masa || masa.closed || !player) return;
+    const seated = isSeated(masa, from);
+    switch (action.k) {
+      case 'otur':
+        // Someone who waited in line goes before someone who just walked in.
+        if (seated || (masa.queue.length > 0 && !masa.queue.includes(from))) return;
+        this.sitDown(from);
+        break;
+      case 'kalk':
+        if (!seated) return;
+        this.standUp(from, `${player.name} masadan kalktı`);
+        break;
+      case 'rovans':
+        if (!seated || !s.game?.finished || masa.again.includes(from)) return;
+        masa.again = [...masa.again, from];
+        this.touch();
+        return this.dealIfReady();
+      case 'sira':
+        if (seated || masa.queue.includes(from) === action.on) return;
+        masa.queue = action.on ? [...masa.queue, from] : masa.queue.filter((id) => id !== from);
+        this.seatFromQueue();
+        break;
+      case 'sohbet':
+      case 'laf': {
+        // Watchers only have the ready-made lines: no coaching from the next table.
+        if (action.k === 'sohbet' && !seated) return;
+        const text = action.k === 'sohbet' ? action.text : (seated ? OYUNCU_LAFLARI : SEYIRCI_LAFLARI)[action.i];
+        const now = this.now();
+        if (text === undefined || now - (this.lastSaidAt.get(from) ?? -Infinity) < (seated ? CHAT_COOLDOWN_MS : WATCHER_COOLDOWN_MS)) return;
+        this.lastSaidAt.set(from, now);
+        addLine(masa, { t: 'soz', by: from, name: player.name, text });
+        break;
+      }
+    }
+    this.touch();
+  }
+
+  private sitDown(id: PlayerId): void {
+    const s = this.state;
+    const masa = s.masa;
+    const player = s.players.find((p) => p.id === id);
+    const seat = masa?.seats.indexOf(null) ?? -1;
+    if (!masa || !player || seat < 0) return;
+    masa.seats = masa.seats.map((x, i) => (i === seat ? id : x));
+    masa.queue = masa.queue.filter((x) => x !== id);
+    this.newCompany(masa);
+    addLine(masa, { t: 'olay', text: `${player.name} masaya oturdu` });
+    this.dealIfReady();
+  }
+
+  /** Free a chair. Leaving in the middle of a game loses it; then the next in line sits down. */
+  private standUp(id: PlayerId, line: string | null): void {
+    const s = this.state;
+    const masa = s.masa;
+    if (!masa) return;
+    masa.queue = masa.queue.filter((x) => x !== id);
+    if (!isSeated(masa, id)) return;
+    const game = s.game;
+    const module = game ? this.findGame(game.id) : undefined;
+    if (game && module && !game.finished) {
+      if (module.leave) game.state = module.leave(game.state, id);
+      this.finish(game, module);
+    }
+    masa.seats = masa.seats.map((x) => (x === id ? null : x));
+    masa.again = [];
+    this.awaySince.delete(id);
+    if (line !== null) addLine(masa, { t: 'olay', text: line });
+    this.seatFromQueue();
+  }
+
+  private seatFromQueue(): void {
+    const masa = this.state.masa;
+    while (masa && hasFreeSeat(masa)) {
+      const next = masa.queue.find((id) => this.online.has(id) && this.state.players.some((p) => p.id === id));
+      if (next === undefined) return;
+      this.sitDown(next);
+    }
+  }
+
+  /** Other people, another match: the running score starts over. */
+  private newCompany(masa: MasaState): void {
+    masa.again = [];
+    this.state.session = { totals: {}, gamesPlayed: 0, last: null };
+  }
+
+  /** Every chair taken by someone who is here (and, after a game, wants another): deal. */
+  private dealIfReady(): void {
+    const s = this.state;
+    const masa = s.masa;
+    if (!masa || masa.closed || this.starting || (s.game && !s.game.finished)) return;
+    const seats = masa.seats.filter((id): id is PlayerId => id !== null);
+    if (seats.length < masa.seats.length || !seats.every((id) => this.online.has(id))) return;
+    if (s.session.gamesPlayed > 0 && !seats.every((id) => masa.again.includes(id))) return;
+    masa.again = [];
+    this.enqueue(() => this.startGame());
+  }
+
+  /** While a seated player is cut off the game waits, clock and all; it goes on when they return. */
+  private holdForAbsent(): void {
+    const { masa, game } = this.state;
+    if (!masa || !this.presenceSettled) return;
+    const now = this.now();
+    for (const id of masa.seats) {
+      if (id === null || this.online.has(id)) {
+        if (id !== null) this.awaySince.delete(id);
+      } else if (!this.awaySince.has(id)) this.awaySince.set(id, now);
+    }
+    this.dealIfReady();
+    // During the start countdown the game is held anyway; `launchIfDue` looks again after it.
+    if (!game || game.finished || game.launchAt !== undefined) return;
+    if (this.awaySince.size > 0 && game.pausedAt === null) game.pausedAt = now;
+    else if (this.awaySince.size === 0 && game.pausedAt !== null) {
+      game.pausedTotal += Math.max(0, now - game.pausedAt);
+      game.pausedAt = null;
+    }
+  }
+
+  /** A chair is kept for a while, not forever. */
+  private releaseSeats(): void {
+    if (!this.state.masa || this.awaySince.size === 0) return;
+    const now = this.now();
+    for (const [id, since] of [...this.awaySince]) {
+      if (now - since < SEAT_HOLD_MS) continue;
+      this.awaySince.delete(id);
+      const name = this.state.players.find((p) => p.id === id)?.name ?? 'Oyuncu';
+      this.standUp(id, `${name} dönmedi, sandalyesi boşaldı`);
+      this.dropWatchers((x) => x === id);
+      this.touch();
+    }
+  }
+
+  /** Watchers come and go: one who left makes room (their key stays, so nobody can pose as them). */
+  private dropWatchers(gone: (id: PlayerId) => boolean): void {
+    const s = this.state;
+    const masa = s.masa;
+    if (!masa) return;
+    const leaving = s.players.filter((p) => p.id !== s.hostId && !isSeated(masa, p.id) && gone(p.id)).map((p) => p.id);
+    if (leaving.length === 0) return;
+    s.players = s.players.filter((p) => !leaving.includes(p.id));
+    masa.queue = masa.queue.filter((id) => !leaving.includes(id));
+  }
+
+  private treat(from: PlayerId, to: PlayerId, item: IkramId): void {
+    this.record({ t: 'ikram', from, to, item });
+    const nameOf = (id: PlayerId) => this.state.players.find((p) => p.id === id)?.name ?? 'Biri';
+    if (this.state.masa) addLine(this.state.masa, { t: 'ikram', by: from, name: nameOf(from), to: nameOf(to), item });
   }
 
   /** Add an entry to the table's ledger; every kese at the table picks up its own part. */
@@ -563,15 +775,26 @@ export class HostEngine {
     this.state.ledger = [...ledger, { ...event, n } as LedgerEvent].slice(-LEDGER_SIZE);
   }
 
+  /** Who the next game is dealt to, in order: everyone here, or at a masa whoever sits there. */
+  private dealt(): RoomPlayer[] {
+    const { masa, players, session } = this.state;
+    if (!masa) return players.filter((p) => this.online.has(p.id));
+    const seated = masa.seats.map((id) => players.find((p) => p.id === id && this.online.has(p.id))).filter((p) => p !== undefined);
+    // Whoever started last time goes second now.
+    const first = seated.length > 0 ? session.gamesPlayed % seated.length : 0;
+    return [...seated.slice(first), ...seated.slice(0, first)];
+  }
+
   private async startGame(): Promise<void> {
     const s = this.state;
     if (this.starting || (s.game && !s.game.finished)) return;
     const module = this.findGame(s.selectedGameId);
     if (!module) return;
 
-    const players: PlayerInfo[] = s.players
-      .filter((p) => this.online.has(p.id))
+    const players: PlayerInfo[] = this.dealt()
       .map((p) => ({ id: p.id, name: p.name, color: p.color }));
+    // Someone got up between the last chair filling and the deal: wait for the next one.
+    if (s.masa && players.length < s.masa.seats.length) return;
     if (players.length < module.minPlayers) {
       this.onNotice(`${module.title} için en az ${module.minPlayers} kişi gerekli (masada ${players.length} kişi var).`);
       return;
@@ -632,6 +855,7 @@ export class HostEngine {
     game.pausedAt = null;
     delete game.launchAt;
     this.applyOnline();
+    this.holdForAbsent();
     this.afterGameChange();
   }
 
@@ -718,7 +942,18 @@ export class HostEngine {
     }
     session.gamesPlayed += 1;
     session.last = { gameId: game.id, scores };
-    this.record({ t: 'oyun', gameId: game.id, ...gameRewards(scores) });
+    const masa = this.state.masa;
+    if (!masa) {
+      this.record({ t: 'oyun', gameId: game.id, ...gameRewards(scores) });
+      return;
+    }
+    const rewards = masaRewards(scores);
+    this.record({ t: 'oyun', gameId: game.id, ...rewards, masa: true });
+    const winners = Object.keys(scores).filter((id) => rewards.place[id] === 1);
+    const [winner] = winners;
+    if (masa.stake && winner !== undefined && winners.length === 1) {
+      for (const id of Object.keys(scores)) if (id !== winner) this.treat(id, winner, 'cay');
+    }
   }
 
   private uniqueName(name: string, ownId: PlayerId): string {
@@ -836,6 +1071,7 @@ export class HostEngine {
       drinks: Object.fromEntries(Object.entries(s.drinks ?? {}).filter(([id]) => s.players.some((p) => p.id === id))),
       tableId: `${s.code}-${s.createdAt.toString(36)}`,
       ledger: s.ledger ?? [],
+      ...(s.masa ? { masa: { ...s.masa } } : {}),
       game:
         game && module
           ? {

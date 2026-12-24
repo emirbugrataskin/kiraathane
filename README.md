@@ -36,6 +36,7 @@ Ekibinle çay molasında oynanan, sunucusuz çok oyunculu parti oyunları. Bir k
 | **Sprint Caps'i** | Hazır | 3–16 | Retro ısınması, Meme Quiplash'in sprint hali. Herkes aynı görsele sprintte yaşadığı bir olayı tek satır altyazı olarak yazar, en iyisi oylanır. Kazanan altyazıya "Retroya!" damgası basılır; tek tuşla kopyalanıp retro panosunun açıklamasına yapıştırılır. |
 | **İsim Şehir** | Hazır | 1–20 | Çocukluğun kâğıt oyunu. Torbadan bir harf çıkar, herkes İsim, Şehir, Hayvan, Bitki ve Ünlü yazar; beşini dolduran "DUR!" der, diğerlerine 5 saniye kalır. Listedeki kelimeleri sistem kabul eder, olmayanları masa oylar. Tek doğru cevap 20, kendine özgü 10, ortak cevap 5 puan. |
 | **Vampir Köylü** | Hazır | 5–20 | Gizli roller. Gece vampirler fısıldaşıp kurban seçer, gündüz köy tartışıp birini asar. Roller masadaki kişi sayısına göre çoğalır: 5 kişide sade, kalabalıkta Avcı, Soytarı, Muhtar… |
+| **Dama** (Salon) | Hazır | 2 | Türk daması, karşılıklı masada. Taşlar düz ve yana gider, yemek zorunlu, en çok taş yiyen yol oynanır. İzleyenler olur, sohbet ve ikram vardır, istersen çayına oynanır. |
 | Telefon | Yolda (M5) | | Yaz, çiz, tarif et: cümle neye dönüşecek? |
 | Çiz & Bil | Yolda (M5) | | Biri çizer, diğerleri canlı tahmin eder. |
 
@@ -50,6 +51,10 @@ Ekibinle çay molasında oynanan, sunucusuz çok oyunculu parti oyunları. Bir k
 | Vampir Köylü (vampirin gecesi) | Vampir Köylü (TV) |
 | --- | --- |
 | ![Vampir Köylü: vampirler fısıldaşıp kurban seçiyor](docs/img/vampir-koylu.png) | ![Vampir Köylü: köy meydanı, TV ekranı](docs/img/vampir-koylu-tv.png) |
+
+### Salon: karşılıklı oyunlar
+
+Parti oyunlarından ayrı bir köşe. `#/salon` o an açık olan karşılıklı masaları gösterir; boş sandalyeye oturulur, dolu masa yan masadan izlenir. **Masa kur** ile oyun, hamle süresi, "çayına" (kaybeden kazanana 2 pulluk çay ısmarlar) ve masayı kimin göreceği seçilir. İki sandalye dolunca oyun kendiliğinden başlar, bitince iki taraf da isterse rövanş oynanır. İzleyen en çok 10 kişidir ve yalnızca hazır laflarla konuşur. Bağlantısı kopanın sandalyesi iki dakika tutulur; oyun sırasında kalkan o eli kaybeder. Masa, kuranın sekmesi açık kaldığı sürece yaşar. Şimdilik dama var; tavla, satranç, pişti, batak ve okey yolda.
 
 ### Vampir Köylü'de roller
 

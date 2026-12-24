@@ -48,7 +48,7 @@ export function listHostedTables(store: Storage, hostId: PlayerId, now: number):
       stale.push(code);
       continue;
     }
-    if (state.hostId === hostId) out.push({ code, createdAt: state.createdAt, players: state.players.length });
+    if (state.hostId === hostId && !state.masa?.closed) out.push({ code, createdAt: state.createdAt, players: state.players.length });
   }
   for (const code of stale) storage.remove(code);
   return out.sort((a, b) => b.createdAt - a.createdAt);

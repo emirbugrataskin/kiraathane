@@ -20,6 +20,7 @@ import { NameGate } from '../room/NameGate';
 import { useRoomStore } from '../roomStore';
 import { usePlayerIdentity } from '../useIdentity';
 import { useRoom } from '../useRoom';
+import { MasaTable } from '../masa/MasaTable';
 import { usePrefs } from '../prefs';
 import { MyNameProvider } from '../../ui/drink';
 import { useEffect } from 'react';
@@ -154,7 +155,7 @@ function Table({ code, identity }: { code: string; identity: Identity }) {
   }
 
   const pub = view.pub;
-  if (!pub || view.status === 'searching') {
+  if (!pub || (view.status === 'searching' && !pub.masa)) {
     return (
       <Shell header={<span className="num">{code}</span>}>
         <Waiting title="Masa sahibi bekleniyor…">
@@ -189,12 +190,12 @@ function Table({ code, identity }: { code: string; identity: Identity }) {
   return (
     <MyNameProvider name={myName}>
     <Shell header={<TableStatus view={view} />} actions={<KeseButton />}>
-      {view.role !== 'host' && !view.hostOnline ? (
+      {view.role !== 'host' && !view.hostOnline && !pub.masa?.closed ? (
         <p className="ground-inverse seat mb-6 rounded-md px-4 py-3 text-center font-medium" role="status">
           {pub.screen ? 'TV ekranı bekleniyor…' : 'Masa sahibi bekleniyor…'} Bağlantısı gelince oyun kaldığı yerden sürer.
         </p>
       ) : null}
-      {!game ? <Lobby view={view} api={api} /> : game.finished ? <GameOver view={view} api={api} /> : <GameScreen view={view} api={api} />}
+      {pub.masa ? <MasaTable view={view} api={api} /> : !game ? <Lobby view={view} api={api} /> : game.finished ? <GameOver view={view} api={api} /> : <GameScreen view={view} api={api} />}
       <CayRain cay={pub.cay} callerName={caller} />
       <RewardsLayer pub={pub} me={view.me} />
     </Shell>

@@ -1,6 +1,7 @@
-import { createClient, type RealtimeChannel, type SupabaseClient } from '@supabase/supabase-js';
+import type { RealtimeChannel, SupabaseClient } from '@supabase/supabase-js';
 import type { SupabaseConfig } from './config';
 import { parseEnvelope, type Envelope } from './protocol';
+import { borrowClient } from './supabaseClient';
 import { Emitter, type Transport, type Unsubscribe } from './transport';
 
 const EVENT = 'm';
@@ -9,14 +10,12 @@ const CONNECT_TIMEOUT_MS = 12_000;
 /**
  * Supabase Realtime transport: one channel per table (`room:<CODE>`), Broadcast for messages
  * and Presence for the online list. No database tables are involved.
- *
- * The socket's heartbeat runs in a Web Worker so a host whose tab is in the background
- * (for example while sharing the TV tab on Zoom) is not dropped by timer throttling.
  */
 export class SupabaseTransport implements Transport {
   readonly kind = 'supabase' as const;
 
   private client: SupabaseClient | null = null;
+  private giveBack: (() => void) | null = null;
   private channel: RealtimeChannel | null = null;
   private joined = false;
   private selfId = '';
@@ -29,11 +28,10 @@ export class SupabaseTransport implements Transport {
     this.disconnect();
     this.selfId = selfId;
 
-    const client = createClient(this.config.url, this.config.key, {
-      auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
-      realtime: { worker: typeof Worker !== 'undefined', params: { eventsPerSecond: 40 } },
-    });
-    const channel = client.channel(`room:${roomCode}`, {
+    const topic = `room:${roomCode}`;
+    const { client, giveBack } = borrowClient(this.config, topic);
+    this.giveBack = giveBack;
+    const channel = client.channel(topic, {
       config: { broadcast: { self: false, ack: false }, presence: { key: selfId } },
     });
     this.client = client;
@@ -97,11 +95,13 @@ export class SupabaseTransport implements Transport {
   disconnect(): void {
     const client = this.client;
     const channel = this.channel;
+    const giveBack = this.giveBack;
+    this.giveBack = null;
     this.client = null;
     this.channel = null;
     this.joined = false;
     if (client && channel) {
-      void client.removeChannel(channel).finally(() => client.realtime.disconnect());
+      void client.removeChannel(channel).finally(() => giveBack?.());
     }
   }
 }

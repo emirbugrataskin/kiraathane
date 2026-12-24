@@ -94,3 +94,23 @@ export function playGo(): void {
   tone(1047, 0.09, 0.16, 0.12);
   tone(1568, 0.2, 0.35, 0.1);
 }
+
+/** A piece set down on a wooden board. */
+export function playTas(): void {
+  tone(330, 0, 0.07, 0.14);
+  tone(220, 0.02, 0.09, 0.1);
+}
+
+/** Pieces taken: one click for each. */
+export function playYe(count: number): void {
+  for (let i = 0; i < Math.min(count, 6); i++) {
+    tone(440 + i * 90, i * 0.23 + 0.12, 0.09, 0.14);
+    tone(294, i * 0.23 + 0.14, 0.1, 0.1);
+  }
+}
+
+/** Somebody at the table said something. */
+export function playLaf(): void {
+  tone(880, 0, 0.08, 0.06);
+  tone(1175, 0.07, 0.12, 0.05);
+}
