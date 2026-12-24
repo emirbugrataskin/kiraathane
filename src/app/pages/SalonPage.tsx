@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
-import { COMING_MASA_GAMES, MASA_GAMES } from '../../games/registry';
+import { MASA_GAMES } from '../../games/registry';
 import { transportKind } from '../../net';
 import { AppHeader, SoundToggle } from '../../ui/AppHeader';
 import { IconPlus } from '../../ui/icons';
@@ -83,7 +83,7 @@ export function SalonPage() {
           </ul>
 
           <p className="text-muted">
-            Şimdilik {MASA_GAMES.map((g) => g.title.toLocaleLowerCase('tr')).join(', ')} oynanıyor. Yolda: {COMING_MASA_GAMES.join(', ')}.
+            Şimdilik {MASA_GAMES.map((g) => g.title.toLocaleLowerCase('tr')).join(', ')} oynanıyor.
             {transportKind === 'local' ? ' Yerel moddasın: yalnızca bu tarayıcının sekmelerindeki masalar görünür.' : ''}
           </p>
         </div>

@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router';
-import { COMING_MASA_GAMES, MASA_GAMES } from '../../games/registry';
+import { MASA_GAMES } from '../../games/registry';
 import { findIkram } from '../../rewards/catalog';
 import { usePara } from '../../rewards/para';
 import { cleanName } from '../../room/identity';
@@ -69,7 +69,6 @@ export function SetupPage() {
                     </label>
                   );
                 })}
-                <p className="self-center text-small text-muted">Yolda: {COMING_MASA_GAMES.join(', ')}.</p>
               </div>
             </fieldset>
 

@@ -20,6 +20,8 @@ const { Fn } = Point;
 type P = InstanceType<typeof Point>;
 
 export const DECK_SIZE = 52;
+/** Okey: 106 tiles. */
+export const TILE_COUNT = 106;
 
 const encode = (bytes: Uint8Array): string => btoa(String.fromCharCode(...bytes)).replaceAll('+', '-').replaceAll('/', '_').replace(/=+$/, '');
 const decode = (text: string): Uint8Array => Uint8Array.from(atob(text.replaceAll('-', '+').replaceAll('_', '/')), (c) => c.charCodeAt(0));
@@ -53,10 +55,10 @@ function draw(secret: string, label: string): bigint {
 }
 
 let faces: { points: P[]; index: Map<string, number> } | null = null;
-/** The 52 public points, made once. */
+/** The public points, made once; a deck of cards uses the first 52. */
 function table() {
   if (!faces) {
-    const points = Array.from({ length: DECK_SIZE }, (_, i) => ristretto255_hasher.hashToCurve(utf8ToBytes(`kart ${i}`), { DST: 'kiraathane-kart-v1' }) as P);
+    const points = Array.from({ length: TILE_COUNT }, (_, i) => ristretto255_hasher.hashToCurve(utf8ToBytes(`kart ${i}`), { DST: 'kiraathane-kart-v1' }) as P);
     faces = { points, index: new Map(points.map((p, i) => [textOf(p), i])) };
   }
   return faces;
@@ -69,10 +71,10 @@ export const nameOf = (secret: string): string => bytesToHex(sha512(utf8ToBytes(
 const handSecret = (secret: string, hand: number) => `${secret}/${hand}`;
 
 /** First round: shuffle the deck (null: the sorted one) and lock all of it. */
-export function shuffleDeck(deck: readonly string[] | null, secret: string, hand: number): string[] | null {
+export function shuffleDeck(deck: readonly string[] | null, secret: string, hand: number, size = DECK_SIZE): string[] | null {
   const mine = handSecret(secret, hand);
   const lock = draw(mine, 'karma');
-  const points = deck ? deck.map(pointOf) : table().points;
+  const points = deck ? deck.map(pointOf) : table().points.slice(0, size);
   const out: string[] = [];
   for (const p of points) {
     if (!p) return null;
@@ -110,7 +112,7 @@ export function joinLocks(a: string | null, b: string): string | null {
   return x === null ? null : lockText(Fn.mul(x, y));
 }
 
-/** The card at a place once every lock on it is known (0–51), or null if they do not fit. */
+/** The card at a place once every lock on it is known, or null if they do not fit. */
 export function cardUnder(point: string, locks: string | null): number | null {
   const p = pointOf(point);
   const k = locks === null ? null : lockOf(locks);
@@ -118,9 +120,9 @@ export function cardUnder(point: string, locks: string | null): number | null {
   return table().index.get(textOf(p.multiplyUnsafe(Fn.inv(k)))) ?? null;
 }
 
-/** A deck as it may arrive from a player: 52 different, well formed points. */
+/** A deck as it may arrive from a player: different, well formed points. */
 export function parseDeck(raw: unknown): string[] | null {
-  if (!Array.isArray(raw) || raw.length !== DECK_SIZE || !raw.every(isWord) || new Set(raw).size !== DECK_SIZE) return null;
+  if (!Array.isArray(raw) || (raw.length !== DECK_SIZE && raw.length !== TILE_COUNT) || !raw.every(isWord) || new Set(raw).size !== raw.length) return null;
   return raw.every((t) => pointOf(t) !== null) ? raw : null;
 }
 

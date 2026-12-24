@@ -1,4 +1,5 @@
-import { useLayoutEffect, useRef, useSyncExternalStore, type MouseEvent, type ReactNode } from 'react';
+import { useLayoutEffect, useRef, type MouseEvent, type ReactNode } from 'react';
+import { useWide } from '../../ui/useWide';
 import { BAR, countAt, fromBoardText, other, PIECES, seat, type Position, type Side } from './logic';
 
 /*
@@ -234,19 +235,6 @@ export interface TavlaBoardProps {
   movable?: ReadonlySet<number>;
   onTap?(d: number): void;
   children?: ReactNode;
-}
-
-const wide = '(min-width: 640px)';
-function useWide(): boolean {
-  return useSyncExternalStore(
-    (changed) => {
-      const query = window.matchMedia(wide);
-      query.addEventListener('change', changed);
-      return () => query.removeEventListener('change', changed);
-    },
-    () => window.matchMedia(wide).matches,
-    () => true,
-  );
 }
 
 const NONE: ReadonlySet<number> = new Set<number>();
