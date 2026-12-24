@@ -767,6 +767,7 @@
 .tavla {
   position: relative;
 }
+.tavla__zar-solan { transition: opacity 260ms var(--ease-out); }
 .tavla__uc {
   stroke: var(--masa-ink);
   stroke-width: 1.6;

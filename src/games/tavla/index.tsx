@@ -5,7 +5,6 @@ import {
   boardText,
   parseTavlaAction,
   parseTavlaSettings,
-  pips,
   playerOf,
   sideOfPlayer,
   TAVLA_DEFAULTS,
@@ -66,10 +65,10 @@ export const tavlaGame = defineGame<TavlaState, TavlaAction, TavlaSettings, Tavl
     line: (pub, id, me) => {
       const side = sideOfPlayer(pub, id);
       if (!side) return '';
-      const left = `Kalan yol ${pips(pub.pos, side)}`;
-      if (pub.result || waitingFor(pub) !== side) return left;
-      if (id !== me) return `${left}, ${pub.phase === 'oyna' ? 'düşünüyor' : 'zar atıyor'}`;
-      return `${left}, ${pub.phase === 'oyna' && pub.roll ? `sıra sende: ${pub.roll.zar.join(' ve ')}` : 'zar sende'}`;
+      // No pip count here: knowing who is ahead takes the fun out of the race.
+      if (pub.result || waitingFor(pub) !== side) return side === 'm' ? 'Açık pullar' : 'Koyu pullar';
+      if (id !== me) return pub.phase === 'oyna' ? 'Düşünüyor' : 'Zar atıyor';
+      return pub.phase === 'oyna' && pub.roll ? `Sıra sende: ${pub.roll.zar.join(' ve ')}` : 'Zar sende';
     },
     ending: (pub) => {
       if (!pub.result) return null;

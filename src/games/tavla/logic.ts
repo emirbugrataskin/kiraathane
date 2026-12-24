@@ -47,13 +47,6 @@ export function countAt(pos: Position, side: Side, d: number): number {
   return Math.max(0, side === 'm' ? n : -n);
 }
 
-/** "Kalan yol": the pips a side still has to walk. */
-export function pips(pos: Position, side: Side): number {
-  let sum = 0;
-  for (let d = 1; d <= BAR; d++) sum += d * countAt(pos, side, d);
-  return sum;
-}
-
 function furthest(pos: Position, side: Side): number {
   for (let d = BAR; d > 0; d--) if (countAt(pos, side, d) > 0) return d;
   return 0;

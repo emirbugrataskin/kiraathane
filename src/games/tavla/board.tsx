@@ -216,7 +216,8 @@ function Slide({ from, to, late, children }: { from: Pt; to: Pt; late: boolean; 
 
 export interface DieView {
   value: number;
-  used: boolean;
+  /** How much of it has been played, 0 to 1: the die fades with it. */
+  used: number;
 }
 export interface TavlaBoardProps {
   pos: Position;
@@ -262,7 +263,7 @@ export function TavlaBoard({ pos, viewer, dice, thrower, throwKey, stamp, landin
   });
   const rival = other(viewer);
   const center = thrower === viewer ? 9 * W + g.bar : 3 * W;
-  const apart = (dice.length > 2 ? 43 : 52) * g.die;
+  const apart = 52 * g.die;
   const half = g.h / 2 - 10;
 
   const spots = [
@@ -303,7 +304,7 @@ export function TavlaBoard({ pos, viewer, dice, thrower, throwKey, stamp, landin
           {dice.map((die, i) => {
             const [x, y] = [center + (i - (dice.length - 1) / 2) * apart, g.h / 2 + (i % 2 ? 6 : -6)];
             return (
-              <g key={i} transform={`translate(${x} ${y}) rotate(${i % 2 ? 8 : -9}) scale(${g.die})`} opacity={die.used ? 0.35 : 1}>
+              <g key={i} transform={`translate(${x} ${y}) rotate(${i % 2 ? 8 : -9}) scale(${g.die})`} opacity={1 - die.used * 0.7} className="tavla__zar-solan">
                 <g className="tavla__zar" style={{ animationDelay: `${i * 60}ms` }}>
                   <DieG n={die.value} />
                 </g>
