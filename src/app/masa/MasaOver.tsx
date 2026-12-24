@@ -41,7 +41,7 @@ export function MasaOver({ pub, masa, me, spec, title, api }: { pub: PublicRoomS
         {ending ? <span className={`cm-stamp bitis__damga ${winner !== undefined && seated && !iWon ? 'cm-stamp--lose' : ''}`}>{ending.stamp}</span> : null}
       </div>
       <h2 className="text-h2">
-        {winner === undefined ? `${title} berabere bitti` : iWon ? 'Kazandın!' : `${nameOf(winner)} kazandı`}
+        {winner === undefined ? (losers.length > winners.length ? `${winners.map(nameOf).join(' ve ')} birinci` : `${title} berabere bitti`) : iWon ? 'Kazandın!' : `${nameOf(winner)} kazandı`}
         {pub.session.gamesPlayed > 1 ? <span className="bitis__skor num"> {board.join('–')}</span> : null}
       </h2>
       {ending ? <p>{ending.text}</p> : null}

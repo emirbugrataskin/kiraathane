@@ -604,7 +604,7 @@ describe('host engine + client sessions', () => {
     const t = await makeTable({ screen: true });
     const ali = await t.join('p1', 'Ali');
     await t.join('p2', 'Ayşe');
-    await waitFor(() => t.host.view().pub?.players.filter((p) => p.online).length === 2, 'presence');
+    await waitFor(() => ali.view().pub?.players.filter((p) => p.online).length === 2, 'presence');
     expect(ali.view().pub?.screen).toBe(true);
     expect(ali.view().pub?.players.map((p) => p.id)).toEqual(['p1', 'p2']);
 

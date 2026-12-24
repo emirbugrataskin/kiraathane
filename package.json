@@ -27,6 +27,7 @@
     "@fontsource-variable/martian-mono": "^5.3.1",
     "@fontsource/anton": "^5.3.1",
     "@fontsource/caveat": "^5.3.1",
+    "@noble/curves": "^2.5.2",
     "@noble/hashes": "^2.5.1",
     "@supabase/supabase-js": "^2.120.0",
     "chess.js": "^1.4.0",
