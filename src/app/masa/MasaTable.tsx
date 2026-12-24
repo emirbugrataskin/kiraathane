@@ -7,7 +7,7 @@ import type { IkramId } from '../../rewards/catalog';
 import { hasFreeSeat, isSeated, type MasaState } from '../../room/masa';
 import type { PublicPlayer, RoomApi, RoomView } from '../../room/types';
 import { Avatar } from '../../ui/Avatar';
-import { Countdown } from '../../ui/Countdown';
+import { Countdown, StillClock } from '../../ui/Countdown';
 import { DrinkCup } from '../../ui/cups';
 import { IconChat, IconEye, IconX } from '../../ui/icons';
 import { Mascot } from '../../ui/Mascot';
@@ -115,6 +115,7 @@ export function MasaTable({ view, api }: { view: RoomView; api: RoomApi }) {
       line={id !== null && game?.pub ? spec.line(game.pub, id, me) : ''}
       turn={turn !== null && turn === id}
       deadline={turn === id ? deadline : null}
+      left={id !== null && game?.pub ? (spec.left?.(game.pub, id) ?? null) : null}
       clock={clock}
       drink={<DrinkCup drink={(id === null ? null : pub.drinks?.[id]) ?? 'cay'} />}
       treats={treatsOf(masa, person(id)?.name)}
@@ -210,6 +211,7 @@ function Strip({
   line,
   turn,
   deadline,
+  left,
   clock,
   drink,
   treats,
@@ -220,6 +222,8 @@ function Strip({
   line: string;
   turn: boolean;
   deadline: number | null;
+  /** Set when each player has a clock of their own; it shows on both strips. */
+  left: number | null;
   clock: Clock;
   drink: React.ReactNode;
   treats: { n: number; item: IkramId }[];
@@ -246,7 +250,7 @@ function Strip({
           {player.online ? line : 'Bağlantısı koptu'}
         </span>
       </span>
-      {deadline !== null ? <Countdown deadline={deadline} clock={clock} className="serit__sure" /> : null}
+      {deadline !== null ? <Countdown deadline={deadline} clock={clock} long={left !== null} className="serit__sure" /> : left !== null ? <StillClock ms={left} className="serit__sure" /> : null}
       <span className="serit__ikram" aria-hidden="true">
         <span className="block h-9 w-7">{drink}</span>
         {treats.map((t) => (

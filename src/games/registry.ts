@@ -6,6 +6,7 @@ import { memeQuiplashGame, sprintCapsGame } from './meme-quiplash';
 import { pasaparolaGame } from './pasaparola';
 import { pingGame } from './ping';
 import { tahminPokeriGame } from './tahmin-pokeri';
+import { satrancGame } from './satranc';
 import { tavlaGame } from './tavla';
 import type { RegisteredGame } from './types';
 import { vampirKoyluGame } from './vampir-koylu';
@@ -17,10 +18,10 @@ import { vampirKoyluGame } from './vampir-koylu';
 export const GAMES: readonly RegisteredGame[] = [pasaparolaGame, tahminPokeriGame, fibbageGame, ekiptenKimGame, kimSoylediGame, memeQuiplashGame, sprintCapsGame, isimSehirGame, vampirKoyluGame, pingGame];
 
 /** Sit-down games, played on a masa in the Salon (see `src/room/masa.ts`), in the order they are offered. */
-export const MASA_GAMES: readonly RegisteredGame[] = [tavlaGame, damaGame];
+export const MASA_GAMES: readonly RegisteredGame[] = [tavlaGame, satrancGame, damaGame];
 
 /** Sit-down games still being built, in the order they will arrive. */
-export const COMING_MASA_GAMES = ['Satranç', 'Pişti', 'Batak', 'Okey'] as const;
+export const COMING_MASA_GAMES = ['Pişti', 'Batak', 'Okey'] as const;
 
 export type GameLookup = (id: string) => RegisteredGame | undefined;
 
