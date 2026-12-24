@@ -145,7 +145,6 @@ describe('a game of tavla', () => {
 
   it('plays random games to the end with every piece accounted for', () => {
     const rng = createRng(7);
-    let mars = 0;
     for (let g = 0; g < 6; g++) {
       const mine: [Chain, Chain] = [newChain(), newChain()];
       // Every link once, so that a long game does not hash the chains over and over.
@@ -182,9 +181,8 @@ describe('a game of tavla', () => {
       }
       expect(s.result?.why).toBe('topladi');
       expect(s.n).toBeLessThan(MAX_ROLLS);
-      if (s.result?.mars) mars++;
+      expect(s.result?.mars).toBe(Math.min(...s.pos.off) === 0);
     }
-    expect(mars).toBeLessThan(6);
   });
 
   it('rolls again after a tie in the opening, and the bigger die starts', () => {
