@@ -139,5 +139,6 @@ Dama gibi masada oynanan bir oyun da `defineGame` ile yazılır, `registry.ts` i
 - Şansa dayanan bir oyunda `ctx.rng` kullanma: tohum masa sahibinin tarayıcısındadır. Zarı iki tarafa birlikte attıran örnek [`src/games/tavla/zar.ts`](../src/games/tavla/zar.ts).
 - Kapalı kâğıdı da `state` içinde açık tutma; masa sahibi görür. Kilitli deste [`src/games/shared/kart`](../src/games/shared/kart) klasöründe hazır: `deste.ts` durumu, `useDeste` ekranı yönetir. Örnekler: `pisti` (iki kişi) ve `batak` (dört kişi).
 - `PlayerScreen` yalnızca tahtayı ve oyuna özel düğmeleri çizer. Hamle oynanınca sıra kendiliğinden geçer, ayrıca onay düğmesi koyma. Oyunun laflarını `src/room/laflar.ts` içine ekle (eldeki kâğıdı ya da taşı söylemesinler). Şeritler, laf baloncukları, ikram, izleyiciler, rövanş ve sonuç ekranı `src/app/masa` içinde hazırdır. İzleyende `me` oyuncular arasında yoktur.
+- Sandalye sayısı belli olmayan bir oyunda `masa.acik` ver (en çok kaç kişi oturur). Masa dolmayı ve kopanı beklemez, yeni eli masa sahibi açar. Pul alıp veren oyun `hareketler` ile söyler, motor deftere yazar. Örnek: [`src/games/tombala`](../src/games/tombala).
 
 En küçük örnek: [`src/games/dama/`](../src/games/dama).

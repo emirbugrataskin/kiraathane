@@ -41,6 +41,7 @@ Ekibinle çay molasında oynanan, sunucusuz çok oyunculu parti oyunları. Bir k
 | **Pişti** (Salon) | Hazır | 2 | Karşılıklı masada pişti: tek el, 51 ya da 101. Tek kâğıdı yakalayan 10, vale piştisi 20 puan. Desteyi iki tarayıcı birlikte karıp kilitler, elini masa sahibi bile göremez. |
 | **Batak** (Salon) | Hazır | 4 | İhaleli batak, herkes kendine. En az 5'ten ihale, kozu alan seçer; büyütme ve çakma zorunlu, oynanamayan kâğıt solar. 4, 8 ya da 12 el. |
 | **Okey** (Salon) | Hazır | 4 | Düz okey ya da 101. Istakada taşlar sürüklenir, seri ve çift dizme düğmeleri vardır. 101'de açma sayısı kendiliğinden hesaplanır, işlek taş ve okey atmak ceza yazar. |
+| **Tombala** (Salon) | Hazır | 2–20 | Yılbaşı tombalası. Kartlar çay puluyla alınır (tanesi 2 pul, en çok 3), torbadan taşı sistem çeker, sayıyı kartında sen bulup üstünü yırtık kâğıtla kapatırsın. Çinko, ikinci çinko ve tombala ortadaki pulu paylaşır. |
 | **Dama** (Salon) | Hazır | 2 | Türk daması, karşılıklı masada. Taşlar düz ve yana gider, yemek zorunlu, en çok taş yiyen yol oynanır. İzleyenler olur, hazır laflar ve ikram vardır, istersen çayına oynanır. |
 | Telefon | Yolda (M5) | | Yaz, çiz, tarif et: cümle neye dönüşecek? |
 | Çiz & Bil | Yolda (M5) | | Biri çizer, diğerleri canlı tahmin eder. |
@@ -59,7 +60,7 @@ Ekibinle çay molasında oynanan, sunucusuz çok oyunculu parti oyunları. Bir k
 
 ### Salon: karşılıklı oyunlar
 
-Parti oyunlarından ayrı bir köşe. `#/salon` o an açık olan karşılıklı masaları gösterir; boş sandalyeye oturulur, dolu masa yan masadan izlenir. **Masa kur** ile oyun, hamle süresi, "çayına" (kaybeden kazanana 2 pulluk çay ısmarlar) ve masayı kimin göreceği seçilir. Bütün sandalyeler dolunca oyun kendiliğinden başlar, bitince herkes isterse rövanş oynanır. İzleyen en çok 10 kişidir. Masada serbest yazı yoktur: oynayan da izleyen de hazır laf baloncuklarıyla konuşur. Bağlantısı kopanın sandalyesi iki dakika tutulur; oyun sırasında kalkan o eli kaybeder. Masa, kuranın sekmesi açık kaldığı sürece yaşar. Oyunlar: tavla, satranç, dama, pişti, batak ve okey.
+Parti oyunlarından ayrı bir köşe. `#/salon` o an açık olan karşılıklı masaları gösterir; boş sandalyeye oturulur, dolu masa yan masadan izlenir. **Masa kur** ile oyun, hamle süresi, "çayına" (kaybeden kazanana 2 pulluk çay ısmarlar) ve masayı kimin göreceği seçilir. Bütün sandalyeler dolunca oyun kendiliğinden başlar, bitince herkes isterse rövanş oynanır. İzleyen en çok 10 kişidir. Masada serbest yazı yoktur: oynayan da izleyen de hazır laf baloncuklarıyla konuşur. Bağlantısı kopanın sandalyesi iki dakika tutulur; oyun sırasında kalkan o eli kaybeder. Masa, kuranın sekmesi açık kaldığı sürece yaşar. Oyunlar: tavla, satranç, dama, pişti, batak, okey ve tombala. Tombala masasında sandalye sayısı yoktur: en çok 20 kişi oturur, masa sahibi satışı kapatınca başlar, geç gelen sonraki eli bekler.
 
 ### Vampir Köylü'de roller
 

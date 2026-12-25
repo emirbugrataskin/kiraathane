@@ -38,7 +38,7 @@ export function SetupPage() {
       return;
     }
     await rename(cleaned);
-    void navigate(`/m/${createMasa(identity, cleaned, game.id, settings[game.id], { stake, listed })}`);
+    void navigate(`/m/${createMasa(identity, cleaned, game.id, settings[game.id], { stake: stake && !game.masa?.acik, listed })}`);
   };
 
   return (
@@ -76,7 +76,7 @@ export function SetupPage() {
 
             {game && Form ? <Form value={game.parseSettings(settings[game.id] ?? game.defaultSettings)} onChange={(v) => setSettings({ ...settings, [game.id]: v })} /> : null}
 
-            <ChoiceField<boolean>
+            {game?.masa?.acik ? null : <ChoiceField<boolean>
               label="Nesine?"
               value={stake}
               options={[
@@ -85,7 +85,7 @@ export function SetupPage() {
               ]}
               hint={stake ? `Kaybeden kazanana çay ısmarlar: ${findIkram('cay')?.price ?? 2} ${para.kisa}.` : 'Kimse kimseye borçlanmaz.'}
               onChange={setStake}
-            />
+            />}
             <ChoiceField<boolean>
               label="Masayı kim görsün?"
               value={listed}

@@ -3,6 +3,7 @@ import { cleanLine } from '../lib/text';
 import { isRoomCode } from '../lib/id';
 import { isKeyHint, keyHint } from '../net/crypto';
 import { isDrink, MAX_NAME_LENGTH, type Drink, type PublicRoomState } from '../room/types';
+import { hasFreeSeat } from '../room/masa';
 import type { GameLookup } from '../games/registry';
 
 /**
@@ -15,8 +16,10 @@ export interface Listing {
   code: string;
   hint: string;
   gameId: string;
-  /** One entry per chair; null is a free one. */
+  /** One entry per chair; null is a free one. An open table lists only who sits there. */
   seats: ({ name: string; color: string; drink: Drink } | null)[];
+  /** An open table: how many can sit here. */
+  acik?: number;
   watchers: number;
   state: 'bekliyor' | 'oynaniyor' | 'bitti';
   /** Games won by each chair at this sitting. */
@@ -44,6 +47,7 @@ export function listingOf(pub: PublicRoomState, findGame: GameLookup, since: num
       const p = pub.players.find((x) => x.id === id);
       return p ? { name: p.name, color: p.color, drink: pub.drinks?.[p.id] ?? 'cay' } : null;
     }),
+    ...(masa.acik === undefined ? {} : { acik: masa.acik }),
     watchers: pub.players.filter((p) => p.online && !masa.seats.includes(p.id)).length,
     state: running ? 'oynaniyor' : pub.game ? 'bitti' : 'bekliyor',
     score: masa.seats.map((id) => (id === null ? 0 : (pub.session.totals[id] ?? 0))),
@@ -60,7 +64,8 @@ export function parseListing(raw: unknown, findGame: GameLookup): Listing | null
   if (!isRecord(raw)) return null;
   const game = typeof raw.gameId === 'string' ? findGame(raw.gameId) : undefined;
   if (!game?.masa || typeof raw.code !== 'string' || !isRoomCode(raw.code) || !isKeyHint(raw.hint)) return null;
-  if (!Array.isArray(raw.seats) || raw.seats.length !== game.masa.seats) return null;
+  const { acik, seats: chairs } = game.masa;
+  if (!Array.isArray(raw.seats) || (acik ? raw.seats.length < 1 || raw.seats.length > chairs || raw.seats.includes(null) : raw.seats.length !== chairs)) return null;
   if (raw.state !== 'bekliyor' && raw.state !== 'oynaniyor' && raw.state !== 'bitti') return null;
   const seats: Listing['seats'] = [];
   for (const s of raw.seats as unknown[]) {
@@ -80,6 +85,7 @@ export function parseListing(raw: unknown, findGame: GameLookup): Listing | null
     hint: raw.hint,
     gameId: game.id,
     seats,
+    ...(acik ? { acik: chairs } : {}),
     watchers: count(raw.watchers),
     state: raw.state,
     score: seats.map((_, i) => count(score[i])),
@@ -92,6 +98,6 @@ export function parseListing(raw: unknown, findGame: GameLookup): Listing | null
 
 /** Tables with a free chair first, then the ones being played; the longest open first in each. */
 export function sortListings(list: Listing[]): Listing[] {
-  const free = (l: Listing) => (l.seats.includes(null) ? 0 : 1);
+  const free = (l: Listing) => (hasFreeSeat(l) ? 0 : 1);
   return [...list].sort((a, b) => free(a) - free(b) || a.since - b.since || a.code.localeCompare(b.code));
 }

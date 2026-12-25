@@ -8,7 +8,7 @@ export interface Say {
   /** The line that was just said, while the next one has to wait. */
   said: LafId | null;
   waitMs: number;
-  say(id: LafId): void;
+  say(id: LafId, sayi?: number): void;
 }
 
 export function useSay(seated: boolean, api: RoomApi): Say {
@@ -23,9 +23,9 @@ export function useSay(seated: boolean, api: RoomApi): Say {
   return {
     said,
     waitMs,
-    say: (id) => {
+    say: (id, sayi) => {
       if (said !== null) return;
-      api.masa({ k: 'laf', id });
+      api.masa({ k: 'laf', id, ...(sayi === undefined ? {} : { sayi }) });
       setSaid(id);
     },
   };

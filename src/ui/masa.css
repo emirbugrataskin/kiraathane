@@ -1535,3 +1535,221 @@
   .okm__at-yazi { top: auto; bottom: calc(100% + 4px); }
   .istaka { padding: 6px 4px 7px; }
 }
+
+/* ---- Açık masa: kaç kişi varsa ---- */
+.masa__oyun--acik { grid-template-areas: 'karsi' 'orta' 'ben' 'alt'; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
+.masa__oyun--acik .masa__karsi { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.masa__oyun--acik .masa__karsi :is(.serit__ikram, .serit__skor) { display: none; }
+.masa__oyun--acik .masa__tahta { max-width: 940px; }
+.masa__oyun--acik { align-content: start; }
+.masa__oyun--acik .masa__karsi .balon { max-width: 280px; }
+.masa__oyun--acik .masa__karsi .balon__yuz { display: none; }
+.serit--kalan { background: var(--color-line); color: var(--color-ink); text-align: left; }
+@media (max-width: 1023px) {
+  .masa__oyun--acik { gap: 8px; }
+  .masa__oyun--acik .masa__karsi .serit { min-height: 0; padding: 3px 2px 5px; border-width: 2px; border-radius: 12px; justify-content: center; text-align: center; }
+  .masa__oyun--acik .masa__karsi :is(.koltuk__yuz, .balon) { display: none; }
+  .masa__oyun--acik .masa__karsi .serit__ad { font-size: var(--text-small); }
+  /* What my own strip says is on the cards' line already. */
+  .masa__oyun--acik .masa__ben { display: none; }
+}
+.sayi-sor { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; }
+.sayi-sor button {
+  min-height: 44px;
+  border: 2px solid var(--color-edge);
+  border-radius: var(--radius-full);
+  background: #f3d9a8;
+  color: #b3241f;
+  font: 800 19px / 1 var(--font-display);
+}
+
+/* ---- Tombala ---- */
+.masa__ortu:has(.tombala) { gap: 12px; }
+.tombala { display: flex; flex-direction: column; gap: 14px; container-type: inline-size; }
+
+/* The printed card: one colour each, a cream frame, cream cells and lattice blanks. */
+.tkart--sari { --kart: #f4d11e; --kart-bos: #c9a91a; }
+.tkart--pembe { --kart: #ea3a9c; --kart-bos: #c23a86; }
+.tkart--yesil { --kart: #83c341; --kart-bos: #4b9a38; }
+.tkart--turuncu { --kart: #f07f23; --kart-bos: #cf6a1c; }
+.tkart--mavi { --kart: #2f54ab; --kart-bos: #3c5fb0; }
+.tkart--mor { --kart: #8c2d88; --kart-bos: #7f3a86; }
+.tkart {
+  position: relative;
+  display: block;
+  padding: 6px;
+  border: 2px solid var(--masa-ink);
+  border-radius: 4px;
+  background: var(--kart);
+  box-shadow: 3px 4px 0 var(--masa-ink);
+  container-type: inline-size;
+}
+.tkart__cerceve { display: block; padding: 2px; border: 2px solid #fff3cf; outline: 2px solid #f0a04b; outline-offset: -4px; background: #fff3cf; }
+.tkart__izgara { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); gap: 1px; border: 1px solid #3a3222; background: #3a3222; }
+.tkart__sayi,
+.tkart__bos {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  aspect-ratio: 1 / 1.03;
+  font: 800 7cqw / 1 var(--font-display);
+  letter-spacing: -0.02em;
+}
+.tkart__sayi { padding: 0; border: 0; background: #fdf7d2; color: #17120e; }
+button.tkart__sayi { cursor: pointer; touch-action: manipulation; }
+button.tkart__sayi:focus-visible { z-index: 3; outline: 3px solid var(--color-cobalt); outline-offset: -1px; }
+.tkart__bos {
+  background: var(--kart-bos)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='11' height='11'%3E%3Cpath d='M0 0L11 11M11 0L0 11' stroke='%23fff' stroke-width='1.1' opacity='.42'/%3E%3Cg fill='%23fff' opacity='.6'%3E%3Ccircle cx='5.500' cy='0' r='1.300'/%3E%3Ccircle cx='5.500' cy='11' r='1.300'/%3E%3Ccircle cx='0' cy='5.500' r='1.300'/%3E%3Ccircle cx='11' cy='5.500' r='1.300'/%3E%3C/g%3E%3C/svg%3E");
+  color: #fff;
+  font-size: 4.4cqw;
+  text-shadow: 0 0 3px var(--masa-ink), 0 0 2px var(--masa-ink);
+}
+.tkart__kagit { position: absolute; z-index: 2; left: -2px; top: -1px; width: calc(100% + 4px); height: calc(100% + 2px); overflow: visible; }
+.tkart__eski { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.tkart__sayi--titre { background: #ffc2b6; }
+
+/* A wooden tile; everything on it follows its font size. */
+.ttas {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.15em;
+  height: 2.15em;
+  border: 0.12em solid var(--masa-ink);
+  border-radius: 50%;
+  background: radial-gradient(circle, #f3d9a8 0 56%, #b9803f 57% 61%, #e7bf80 62% 100%);
+  box-shadow: 0 0.18em 0 #9a6430, 0 calc(0.18em + 3px) 0 var(--masa-ink);
+  color: #b3241f;
+  font: 800 21px / 1 var(--font-display);
+  letter-spacing: -0.03em;
+}
+.ttas__cizgi { border-bottom: 0.07em solid; line-height: 0.88; }
+
+.tombala-mini { position: relative; display: block; width: 100%; }
+.tombala-mini .tkart { padding: 3px; }
+.tombala-mini .tkart__cerceve { padding: 0; border-width: 1px; outline: 0; }
+.tombala-mini .ttas { position: absolute; right: -8px; bottom: -10px; font-size: 13px; box-shadow: 0 2px 0 var(--masa-ink); }
+
+/* Papers over the cloth: words on a tablecloth cannot be read. */
+.tombala__pano {
+  --ink: var(--masa-ink);
+  --line-strong: var(--masa-ink);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 14px;
+  border: 3px solid var(--masa-ink);
+  border-radius: 18px;
+  background: #fff8ee;
+  color: var(--masa-ink);
+}
+.masa__ortu .tombala__pano .btn-row { padding: 0; border: 0; background: none; margin: 0; }
+.tombala__renkler { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.tombala__renk { min-height: 44px; border: 2px solid var(--masa-ink); border-radius: 8px; background: var(--kart); }
+.tombala__renk > span { display: inline-block; padding: 2px 3px; border-radius: 5px; background: #fdf7d2; color: var(--masa-ink); font-size: 11.5px; font-weight: 700; line-height: 1.3; white-space: nowrap; }
+.tombala__renk[aria-pressed='true'] { box-shadow: 0 0 0 3px #ffc94d, 0 0 0 5px var(--masa-ink); }
+.tombala__renk-ad { display: none; }
+.tombala__deste {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(250px, 100%), 1fr));
+  gap: 18px 20px;
+  max-height: max(270px, calc(100dvh - 520px));
+  margin-inline: -14px;
+  padding: 18px 18px 16px;
+  overflow-y: auto;
+  overscroll-behavior-y: contain;
+  border-block: 2px solid #ecdcc8;
+}
+.tombala__secim { position: relative; display: block; width: 100%; padding: 0; color: var(--masa-ink); transition: transform 180ms var(--ease-out); }
+.tombala__secim--bende { transform: rotate(-1.2deg); }
+.tombala__secim--bende .tkart { box-shadow: 0 0 0 4px #ffc94d, 0 0 0 7px var(--masa-ink); }
+.tombala__secim--dolu { cursor: not-allowed; }
+.tombala__secim--dolu .tkart { opacity: 0.38; }
+.tombala__aldi,
+.tombala__fiyat { position: absolute; z-index: 3; border: 3px solid var(--masa-ink); font: 800 18px / 1.15 var(--font-display); }
+.tombala__aldi { left: 50%; top: 50%; max-width: 92%; overflow: hidden; text-overflow: ellipsis; padding: 5px 16px; border-radius: 12px; background: #fff; box-shadow: 3px 3px 0 var(--masa-ink); white-space: nowrap; transform: translate(-50%, -50%) rotate(-5deg); }
+.tombala__fiyat { right: -8px; top: -13px; display: flex; align-items: center; gap: 4px; padding: 3px 10px; border-radius: 999px; background: #ffc94d; font-size: 15px; }
+.tombala__al { display: flex; align-items: center; gap: 8px; }
+.tombala__pul { min-width: 44px; min-height: 48px; border: 2px solid var(--masa-ink); border-radius: 6px; background: var(--kart); color: #fff; font: 800 19px / 1 var(--font-display); text-shadow: 0 0 3px var(--masa-ink), 0 0 2px var(--masa-ink); }
+
+.tombala__ust { display: flex; gap: 9px; }
+.tombala__torba { position: relative; flex: 1; min-width: 0; display: flex; align-items: center; gap: 6px; min-height: 104px; padding: 6px 7px; border: 3px solid var(--masa-ink); border-radius: 16px; background: #fff8ee; }
+.tombala__kese { flex: none; width: 13cqw; height: 14.4cqw; overflow: visible; transform-origin: 50% 90%; }
+.tombala__tas { font-size: 8.6cqw; }
+.tombala__tas-yeri { width: 18.6cqw; }
+.tombala__onceki { display: flex; flex-direction: column; min-width: 0; }
+.tombala__onceki-ad { display: none; font-size: var(--text-small); font-weight: 700; }
+.tombala__onceki-tas { display: flex; flex-direction: column; gap: 9px; }
+.tombala__onceki .ttas { font-size: 4.5cqw; }
+.tombala__oduller { flex: none; display: flex; flex-direction: column; gap: 5px; width: 144px; }
+.tombala__odul { flex: 1; display: flex; align-items: center; justify-content: space-between; gap: 4px; min-height: 0; padding: 0 7px; border: 2px solid var(--masa-ink); border-radius: 9px; background: #fff; }
+.tombala__odul b,
+.tombala__odul-kim { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; line-height: 1.15; }
+.tombala__odul-kim { font-size: 12px; }
+.tombala__odul--sirada { background: #ffc94d; }
+.tombala__odul--verildi { background: #efe4d6; }
+.tombala__odul-pul { display: inline-flex; flex: none; align-items: center; gap: 4px; font: 800 17px / 1 var(--font-display); }
+.tombala__durum { align-self: center; padding: 4px 14px; border: 2px solid var(--masa-ink); border-radius: 999px; background: #fff; font-size: var(--text-small); font-weight: 700; line-height: 1.35; text-align: center; }
+.tombala__durum--kotu { background: #ffc2b6; }
+.tombala__kartlar { display: grid; gap: 11px; }
+.tombala__damga { position: absolute; z-index: 5; inset: 0; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+.tombala__damga-ic { max-width: 94%; padding: 10px 20px 12px; border: 4px solid var(--masa-ink); border-radius: 20px; background: #ffc94d; box-shadow: 5px 5px 0 var(--masa-ink); text-align: center; rotate: -6deg; }
+.tombala__damga-ic b { display: block; font: 800 clamp(36px, 11cqw, 60px) / 1.05 var(--font-display); white-space: nowrap; }
+.tombala__damga-ic > span { display: inline-flex; align-items: center; gap: 6px; font-size: 18px; font-weight: 700; }
+
+.tombala__liste { display: grid; gap: 10px; }
+.tombala__liste li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 14px; border: 3px solid var(--masa-ink); border-radius: 16px; background: #fff; }
+.tombala__liste b { display: block; font: 800 var(--text-lead) / 1.2 var(--font-display); }
+.tombala__liste .tombala__odul-pul { font-size: 24px; }
+.tombala__kacan { display: flex; flex-direction: column; gap: 8px; padding: 12px 14px 16px; border: 3px solid var(--masa-ink); border-radius: 16px; background: #fff; }
+
+@container (min-width: 620px) {
+  .tombala__ust { gap: 16px; }
+  .tombala__torba { gap: 20px; padding: 14px 20px; }
+  .tombala__kese { width: 112px; height: 120px; }
+  .tombala__tas { font-size: 52px; }
+  .tombala__tas-yeri { width: 112px; }
+  .tombala__onceki { gap: 9px; }
+  .tombala__onceki-ad { display: block; }
+  .tombala__onceki-tas { flex-direction: row; gap: 12px; min-height: 66px; }
+  .tombala__onceki .ttas { font-size: 28px; }
+  .tombala__oduller { width: 260px; gap: 8px; }
+  .tombala__odul { padding: 4px 12px; border-width: 3px; border-radius: 12px; }
+  .tombala__odul b { font: 800 17px / 1.15 var(--font-display); }
+  .tombala__odul-kim { font-size: 13px; }
+  .tombala__kartlar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+  .tombala__renk { min-height: 46px; }
+  .tombala__renkler { gap: 9px; }
+  .tombala__renk > span { padding: 2px 6px; font-size: 13px; }
+  .tombala__renk-ad { display: inline; }
+  .tombala__liste { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .tombala__kese { animation: tombala-sallan 1.1s ease-in-out infinite; }
+  .tombala__kese--karma { animation-duration: 0.32s; }
+  .tombala__tas { animation: tombala-cik 600ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+  .tkart__kagit { animation: tombala-kon 380ms cubic-bezier(0.3, 1.4, 0.5, 1) both; }
+  .tkart__sayi--titre { animation: tombala-titre 300ms linear; }
+  .tombala__damga-ic { animation: tombala-damga 420ms cubic-bezier(0.3, 1.5, 0.5, 1) both; }
+}
+@keyframes tombala-sallan {
+  0%, 100% { transform: rotate(-3deg); }
+  50% { transform: rotate(4deg); }
+}
+@keyframes tombala-cik {
+  from { transform: translate(-64px, 16px) scale(0.3) rotate(-200deg); }
+}
+@keyframes tombala-kon {
+  from { transform: translateY(-46px) scale(1.6) rotate(50deg); opacity: 0; }
+}
+@keyframes tombala-titre {
+  25% { transform: translateX(-4px); }
+  75% { transform: translateX(4px); }
+}
+@keyframes tombala-damga {
+  from { transform: scale(1.8) rotate(-16deg); opacity: 0; }
+}

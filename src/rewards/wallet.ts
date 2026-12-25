@@ -1,4 +1,4 @@
-import type { PlayerId } from '../games/types';
+import type { HareketTuru, PlayerId } from '../games/types';
 import { findIkram, IKRAM_IDS, KUPALAR, MASA_DAILY_GAMES, WELCOME_PUL, type IkramId, type KupaId } from './catalog';
 import type { LedgerEvent } from './rules';
 
@@ -61,7 +61,7 @@ export function parseKese(raw: unknown): Kese | null {
 export interface KeseChange {
   pul: number;
   text: string;
-  kind: 'oyun' | 'turnuva' | 'ikram-aldi' | 'ikram-verdi';
+  kind: 'oyun' | 'pot' | 'turnuva' | 'ikram-aldi' | 'ikram-verdi';
   place?: number;
   kupa?: KupaId;
   item?: IkramId;
@@ -69,6 +69,14 @@ export interface KeseChange {
   /** A game at a sit-down table: who it was played with. */
   rivals?: string;
 }
+
+const POT: Record<HareketTuru, string> = {
+  kart: 'Tombala kartı aldın',
+  cinko: 'Çinko yaptın',
+  ikinci: 'İkinci çinkoyu yaptın',
+  tombala: 'Tombala yaptın',
+  iade: 'Yarım kalan tombala geri ödendi',
+};
 
 export function changeFor(event: LedgerEvent, me: PlayerId, nameOf: (id: PlayerId) => string): KeseChange | null {
   switch (event.t) {
@@ -83,6 +91,10 @@ export function changeFor(event: LedgerEvent, me: PlayerId, nameOf: (id: PlayerI
         return { kind: 'oyun', pul, place, rivals: rivals.sort().join('+'), text: draw ? `${names} ile berabere kaldın` : place === 1 ? `Masada kazandın: ${names}` : `Masada kaybettin: ${names}` };
       }
       return { kind: 'oyun', pul, place, text: place && place <= 3 ? `Oyunu ${place}. bitirdin` : 'Oyuna katıldın' };
+    }
+    case 'pot': {
+      const pul = event.pul[me];
+      return pul ? { kind: 'pot', pul, text: POT[event.ne] } : null;
     }
     case 'turnuva': {
       const kupa = event.kupa[me];

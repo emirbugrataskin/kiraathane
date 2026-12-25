@@ -56,6 +56,17 @@ describe('salon listing', () => {
     expect(parseListing({ ...l, info: 'x'.repeat(5000), board: 'x'.repeat(5000), watchers: 1e12 }, findGame)).toMatchObject({ info: 'x'.repeat(40), board: '', watchers: 999 });
   });
 
+  it('lists an open table by who is there', () => {
+    const l = make({ selectedGameId: 'tombala', settings: {}, masa: newMasa('a', 20, { listed: true, stake: false, acik: true }) });
+    expect(l).toMatchObject({ acik: 20, seats: [{ name: 'Elif' }] });
+    expect(parseListing(JSON.parse(JSON.stringify(l)), findGame)).toEqual(l);
+    const seat = l.seats[0] ?? null;
+    const full = { ...l, code: 'AAAA', since: 0, seats: Array.from({ length: 20 }, () => seat) };
+    expect(sortListings([full, l]).map((x) => x.code)).toEqual(['KXPR', 'AAAA']);
+    expect(parseListing({ ...l, seats: [...full.seats, seat] }, findGame)).toBeNull();
+    expect(parseListing({ ...l, seats: [null] }, findGame)).toBeNull();
+  });
+
   it('puts tables with a free chair first', () => {
     const free = make();
     const full = { ...free, code: 'AAAA', since: 1, seats: [free.seats[0] ?? null, free.seats[0] ?? null] };

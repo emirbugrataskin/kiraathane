@@ -1,11 +1,15 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import type { DamaPublic } from '../games/dama/logic';
+import { nameOf } from '../games/shared/kart/karma';
+import { kartOf } from '../games/tombala/deste';
+import type { TombalaPublic } from '../games/tombala/logic';
 import { findGame, MASA_GAMES } from '../games/registry';
 import { createMemoryStore } from '../lib/storage';
 import { startIntervalTicker } from '../lib/ticker';
 import { generateKeyPair } from '../net/crypto';
 import { MemoryHub } from '../net/MemoryTransport';
 import { parseLedger } from '../rewards/rules';
+import { applyChange, changeFor, newKese } from '../rewards/wallet';
 import { ClientSession } from './ClientSession';
 import { createHostState, HostEngine } from './HostEngine';
 import { HostStorage } from './hostStorage';
@@ -28,12 +32,12 @@ afterEach(() => {
   for (const dispose of disposers.splice(0)) dispose();
 });
 
-async function makeMasa(options: { stake?: boolean; launchMs?: number } = {}) {
+async function makeMasa(options: { stake?: boolean; launchMs?: number; tombala?: boolean } = {}) {
   const hub = new MemoryHub();
   const storage = new HostStorage(createMemoryStore());
   const clock = { t: 1_000_000 };
   const hostIdentity = { id: 'host', name: 'Emir', ...(await generateKeyPair()) };
-  storage.save(createHostState(CODE, hostIdentity, '#ff8a70', 'dama', clock.t, 42, { masa: newMasa('host', 2, { listed: true, stake: options.stake === true }) }));
+  storage.save(createHostState(CODE, hostIdentity, '#ff8a70', options.tombala ? 'tombala' : 'dama', clock.t, 42, { masa: options.tombala ? newMasa('host', 20, { listed: true, stake: false, acik: true }) : newMasa('host', 2, { listed: true, stake: options.stake === true }) }));
 
   const startHost = async () => {
     const state = storage.load(CODE);
@@ -276,5 +280,102 @@ describe('sit-down tables', () => {
       }
     }
     expect(maySay('dama-elinle', false)).toBe(false);
+  });
+});
+
+describe('open tables (tombala)', () => {
+  const tombala = (s: Seat) => s.pub().game?.pub as TombalaPublic;
+  const sir = (id: string) => nameOf(`sir ${id}`);
+  type Oyuncu = Seat & { api: { dispatchGame(a: unknown): void; masa(a: { k: 'otur' | 'kalk' | 'rovans' }): void } };
+  const al = (p: Oyuncu, id: string, no: number) => {
+    p.api.dispatchGame({ t: 'sec', no, al: true });
+    p.api.dispatchGame({ t: 'hazir', muhur: nameOf(sir(id)) });
+  };
+
+  async function basla() {
+    const t = await makeMasa({ tombala: true });
+    await waitFor(() => tombala(t.host)?.phase === 'sec', 'the sale');
+    const ali = await t.join('p1', 'Ali', true);
+    const can = await t.join('p2', 'Can', true);
+    await waitFor(() => tombala(can).oyuncular.length === 3, 'three players');
+    al(t.host, 'host', 1);
+    al(ali, 'p1', 2);
+    al(can, 'p2', 3);
+    await waitFor(() => tombala(t.host).oyuncular.every((o) => o.muhur !== null), 'three buyers');
+    t.host.api.dispatchGame({ t: 'basla' });
+    await waitFor(() => tombala(can).phase === 'karma', 'the bag');
+    for (const [p, id] of [[t.host, 'host'], [ali, 'p1'], [can, 'p2']] as const) p.api.dispatchGame({ t: 'sir', sir: sir(id) });
+    return { ...t, ali, can };
+  }
+
+  it('sells cards at once, takes the pul when the bag is shaken, and plays without waiting for anyone', async () => {
+    const t = await basla();
+    const pots = () => parseLedger(t.host.pub().ledger).filter((e) => e.t === 'pot');
+    expect(pots()).toMatchObject([{ ne: 'kart', pul: { host: -2, p1: -2, p2: -2 } }]);
+    expect(t.host.pub().masa.seats).toEqual(['host', 'p1', 'p2']);
+
+    // A cut connection neither stops the bag nor costs the chair while the cards are in play.
+    t.can.session.dispose();
+    await waitFor(() => t.host.pub().players.find((p) => p.id === 'p2')?.online === false, 'Can gone');
+    t.clock.t += 10_000;
+    await waitFor(() => tombala(t.host).cekilen > 0, 'first tile');
+    expect(t.host.pub().game?.pausedAt).toBeNull();
+    t.clock.t += SEAT_HOLD_MS;
+    await waitFor(() => tombala(t.host).cekilen > 1, 'second tile');
+    expect(t.host.pub().masa.seats).toContain('p2');
+
+    // Someone new sits down and waits for the next game; a watcher is not dealt in.
+    const eda = await t.join('p3', 'Eda', true);
+    await waitFor(() => tombala(eda).oyuncular.some((o) => o.id === 'p3'), 'Eda at the table');
+    await t.join('p4', 'Naz');
+    expect(tombala(t.host).oyuncular.map((o) => o.id)).toEqual(['host', 'p1', 'p2', 'p3']);
+
+    // Covering what comes out wins; the engine pays each stage once.
+    let tiles = tombala(t.host).cekilen;
+    while (running(t.host) && tiles < 300) {
+      tiles++;
+      const n = tombala(t.host).taslar[0] ?? 0;
+      if (kartOf(1)?.sayilar.includes(n)) t.host.api.dispatchGame({ t: 'koy', no: 1, sayi: n });
+      await t.host.engine.idle();
+      const before = tombala(t.host).tur;
+      t.clock.t += 70_000;
+      await waitFor(() => over(t.host) || tombala(t.host).tur > before, 'next tile');
+    }
+    await waitFor(() => over(t.host), 'the end');
+    expect(pots().map((e) => e.ne)).toEqual(['kart', 'cinko', 'ikinci', 'tombala']);
+    expect(pots().reduce((sum, e) => sum + Object.values(e.pul).reduce((a, b) => a + b, 0), 0)).toBeGreaterThanOrEqual(-2);
+    expect(parseLedger(t.host.pub().ledger).some((e) => e.t === 'oyun')).toBe(false);
+
+    // The next game is the owner's to open.
+    t.ali.api.masa({ k: 'rovans' });
+    await waitFor(() => t.host.pub().masa.again.includes('p1'), 'Ali asks');
+    expect(over(t.host)).toBe(true);
+    t.host.api.masa({ k: 'rovans' });
+    await waitFor(() => running(t.ali) && tombala(t.ali).phase === 'sec', 'next sale');
+  });
+
+  it('plays on when someone leaves, and refunds when the owner closes the table', async () => {
+    const t = await basla();
+    t.clock.t += 10_000;
+    await waitFor(() => tombala(t.host).cekilen > 0, 'first tile');
+    t.can.api.masa({ k: 'kalk' });
+    await waitFor(() => t.host.pub().masa.seats.length === 2, 'Can up');
+    expect(running(t.host)).toBe(true);
+    expect(t.host.pub().game?.participants).toEqual(['host', 'p1']);
+    t.host.api.host?.closeTable();
+    await waitFor(() => t.ali.pub().masa.closed === true, 'closed');
+    const pots = parseLedger(t.ali.pub().ledger).filter((e) => e.t === 'pot');
+    expect(pots.at(-1)).toMatchObject({ ne: 'iade', pul: { host: 3, p1: 3 } });
+    let kese = newKese();
+    for (const e of pots) kese = applyChange(kese, `T#${e.n}`, changeFor(e, 'p1', (id) => id), 0);
+    expect(kese.pul).toBe(newKese().pul - 2 + 3);
+  });
+
+  it('sends a line with its number, and only where one belongs', async () => {
+    expect(parseWireAction({ k: 'laf', id: 'tombala-cekildi', sayi: 52 })).toEqual({ k: 'laf', id: 'tombala-cekildi', sayi: 52 });
+    expect(parseWireAction({ k: 'laf', id: 'tombala-cekildi', sayi: '<b>' })).toEqual({ k: 'laf', id: 'tombala-cekildi' });
+    expect(parseWireAction({ k: 'laf', id: 'selam', sayi: 52 })).toEqual({ k: 'laf', id: 'selam' });
+    const chat = [{ n: 1, t: 'soz', by: 'a', name: 'A', laf: 'tombala-cekildi', sayi: 'x' }, { n: 2, t: 'soz', by: 'a', name: 'A', laf: 'tombala-cekildi', sayi: 9 }];
+    expect(parseMasaState({ ...newMasa('a', 20, { listed: true, stake: false, acik: true }), chat })?.chat.map((l) => l.n)).toEqual([2]);
   });
 });

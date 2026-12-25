@@ -26,7 +26,7 @@ export function Balon({ line, drink, showOld = false, withName = false }: { line
     <span key={n} className={`balon balon--${mood}`} aria-hidden="true">
       <span className="balon__soz">
         {withName ? <b className="balon__kim">{line.name}</b> : null}
-        {lafText(line.laf)}
+        {lafText(line.laf, line.sayi)}
       </span>
       <Mascot size={44} mood={mood} drink={drink} name={line.name} className="balon__yuz" />
     </span>

@@ -77,6 +77,14 @@ const LAFLAR = {
   'okey-atma': ['Attığın taşa bak', 'tebrikler'],
   'okey-bitiyor': ['Bitiyorum, haberiniz olsun', 'tebrikler'],
 
+  'tombala-cekildi': ['# çekildi mi?', 'dusunuyor'],
+  'tombala-kapat': ['# çekildi, kapat!', 'hayaksi'],
+  'tombala-gelmedi': ['# daha gelmedi', 'selam'],
+  'tombala-tek': ['Tek sayı kaldı!', 'tebrikler'],
+  'tombala-torba': ['Torbayı iyi karıştır', 'dusunuyor'],
+  'tombala-koku': ['Çinko kokusu alıyorum', 'tebrikler'],
+  'tombala-kagit': ['Kâğıdım bitti!', 'hayaksi'],
+
   'vay-be': ['Vay be', 'tebrikler'],
   'orasi-olmaz': ['Orası olmaz!', 'hayaksi'],
   'geldim-izle': ['Çayımı aldım geldim', 'selam'],
@@ -107,6 +115,7 @@ const OYUNUN: Record<string, readonly LafId[]> = {
   dama: ['dama-mecbur', 'dama-cikiyor', 'dama-azaldi', 'dama-elinle', 'dama-sikistim'],
   pisti: ['pisti-koku', 'pisti-vale', 'pisti-yer', 'pisti-boyle', 'pisti-kagit'],
   batak: ['batak-batarsin', 'batak-fazla', 'batak-alan', 'batak-ayakta', 'batak-kagit'],
+  tombala: ['tombala-cekildi', 'tombala-kapat', 'tombala-gelmedi', 'tombala-tek', 'tombala-torba', 'tombala-koku', 'tombala-kagit'],
   okey: ['okey-saklayan', 'okey-tas', 'okey-istaka', 'okey-atma', 'okey-bitiyor'],
 };
 
@@ -122,7 +131,16 @@ export function lafGroups(seated: boolean, phase: MasaPhase, game: { id: string;
 }
 
 export const isLafId = (v: unknown): v is LafId => typeof v === 'string' && Object.hasOwn(LAFLAR, v);
-export const lafText = (id: LafId): string => LAFLAR[id][0];
+/** A few lines are about a number; "#" in the text is where it goes. */
+export const takesNumber = (id: LafId): boolean => LAFLAR[id][0].startsWith('#');
+export const isSayi = (v: unknown): v is number => Number.isInteger(v) && (v as number) >= 1 && (v as number) <= 90;
+export function lafText(id: LafId, sayi?: number): string {
+  const text = LAFLAR[id][0];
+  if (!takesNumber(id)) return text;
+  if (sayi !== undefined) return text.replace('#', String(sayi));
+  // Without a number: "Çekildi, kapat!", and the question keeps a gap to fill in.
+  return id === 'tombala-cekildi' ? `… ${text.slice(2)}` : text.charAt(2).toLocaleUpperCase('tr') + text.slice(3);
+}
 export const lafMood = (id: LafId): LafMood => LAFLAR[id][1];
 
 const WATCHER_IDS: ReadonlySet<LafId> = new Set(IZLEYEN.laflar);
