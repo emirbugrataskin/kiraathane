@@ -1,11 +1,11 @@
-import { cleanLine } from '../lib/text';
 import { isRecord } from '../lib/storage';
 import type { PlayerId } from '../net/protocol';
 import { IKRAM_IDS, type IkramId } from '../rewards/catalog';
+import { isLafId, type LafId } from './laflar';
 
 /**
  * A "masa" is a table for a sit-down game (dama, tavla…) instead of the party games: a fixed set
- * of chairs, people watching from the next table, a chat, and a rematch at the end. It is part of
+ * of chairs, people watching from the next table, ready-made lines to say (see `laflar.ts`), and a rematch at the end. It is part of
  * the host's state like everything else; a party table simply has none.
  */
 export interface MasaState {
@@ -25,25 +25,26 @@ export interface MasaState {
 }
 
 export type ChatLine =
-  | { n: number; t: 'soz'; by: PlayerId; name: string; text: string }
+  | { n: number; t: 'soz'; by: PlayerId; name: string; laf: LafId }
   | { n: number; t: 'ikram'; by: PlayerId; name: string; to: string; item: IkramId }
   /** Something the table itself says: who sat down, who left. */
-  | { n: number; t: 'olay'; text: string };
+  | { n: number; t: 'olay'; name: string; olay: MasaOlay };
+
+const OLAYLAR = ['oturdu', 'kalkti', 'donmedi'] as const;
+export type MasaOlay = (typeof OLAYLAR)[number];
+
+export type Soz = Extract<ChatLine, { t: 'soz' }>;
+export const isSoz = (line: ChatLine): line is Soz => line.t === 'soz';
 
 export const MAX_WATCHERS = 10;
-export const CHAT_LENGTH = 120;
 /** How many lines travel in the table's public state. */
 export const CHAT_SIZE = 20;
-export const CHAT_COOLDOWN_MS = 800;
+export const CHAT_COOLDOWN_MS = 2_000;
 export const WATCHER_COOLDOWN_MS = 4_000;
 /** A chair is kept this long for a player whose connection dropped. */
 export const SEAT_HOLD_MS = 120_000;
 /** Snapshots at a masa repeat less often than at a party table: turns are slow, messages cost. */
 export const MASA_HEARTBEAT_MS = 15_000;
-
-/** Ready-made lines: one tap at the table, and the only thing a watcher can say. */
-export const OYUNCU_LAFLARI = ['Eline sağlık', 'Göz göre göre!', 'Çayın soğudu', 'Acele etme, demli düşün', 'Bir el daha?'] as const;
-export const SEYIRCI_LAFLARI = ['Vay be', 'Ustasın', 'Orası olmaz!', 'Çayımı aldım geldim', 'Helal olsun'] as const;
 
 /** What people at a masa can ask of the host's browser, besides playing. */
 export type MasaAction =
@@ -53,8 +54,7 @@ export type MasaAction =
   | { k: 'kalk' }
   | { k: 'rovans' }
   | { k: 'sira'; on: boolean }
-  | { k: 'sohbet'; text: string }
-  | { k: 'laf'; i: number };
+  | { k: 'laf'; id: LafId };
 
 export function parseMasaAction(raw: Record<string, unknown>): MasaAction | null {
   switch (raw.k) {
@@ -64,12 +64,8 @@ export function parseMasaAction(raw: Record<string, unknown>): MasaAction | null
       return { k: raw.k };
     case 'sira':
       return typeof raw.on === 'boolean' ? { k: 'sira', on: raw.on } : null;
-    case 'sohbet': {
-      const text = typeof raw.text === 'string' ? cleanLine(raw.text.slice(0, CHAT_LENGTH * 4), CHAT_LENGTH) : '';
-      return text === '' ? null : { k: 'sohbet', text };
-    }
     case 'laf':
-      return Number.isInteger(raw.i) && (raw.i as number) >= 0 && (raw.i as number) < 20 ? { k: 'laf', i: raw.i as number } : null;
+      return isLafId(raw.id) ? { k: 'laf', id: raw.id } : null;
     default:
       return null;
   }
@@ -90,15 +86,20 @@ export function addLine(masa: MasaState, line: NewLine): void {
 export const isSeated = (masa: MasaState, id: PlayerId): boolean => masa.seats.includes(id);
 export const hasFreeSeat = (masa: MasaState): boolean => masa.seats.includes(null);
 
-/** Structural check of the public copy, so a broken snapshot cannot crash the screen. */
-export function isMasaState(raw: unknown): raw is MasaState {
-  if (!isRecord(raw)) return false;
+/**
+ * Structural check of the public copy, so a broken snapshot cannot crash the screen. Lines this
+ * browser does not know are left out, whatever a host sends: nobody can put their own words here.
+ */
+export function parseMasaState(raw: unknown): MasaState | null {
+  if (!isRecord(raw)) return null;
   const ids = (v: unknown, orNull = false) => Array.isArray(v) && v.every((x) => typeof x === 'string' || (orNull && x === null));
-  if (!ids(raw.seats, true) || !ids(raw.again) || !ids(raw.queue) || !Array.isArray(raw.chat)) return false;
-  return raw.chat.every((l: unknown) => {
-    if (!isRecord(l) || typeof l.n !== 'number') return false;
-    if (l.t === 'olay') return typeof l.text === 'string';
-    if (typeof l.by !== 'string' || typeof l.name !== 'string') return false;
-    return l.t === 'soz' ? typeof l.text === 'string' : l.t === 'ikram' && typeof l.to === 'string' && IKRAM_IDS.includes(l.item as IkramId);
-  });
+  if (!ids(raw.seats, true) || !ids(raw.again) || !ids(raw.queue) || !Array.isArray(raw.chat)) return null;
+  return { ...(raw as unknown as MasaState), chat: raw.chat.filter(isChatLine) };
+}
+
+function isChatLine(l: unknown): l is ChatLine {
+  if (!isRecord(l) || typeof l.n !== 'number' || typeof l.name !== 'string') return false;
+  if (l.t === 'olay') return OLAYLAR.includes(l.olay as MasaOlay);
+  if (typeof l.by !== 'string') return false;
+  return l.t === 'soz' ? isLafId(l.laf) : l.t === 'ikram' && typeof l.to === 'string' && IKRAM_IDS.includes(l.item as IkramId);
 }

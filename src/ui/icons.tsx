@@ -191,13 +191,3 @@ export const IconEye = (p: P) => (
     <circle cx="10" cy="10" r="2.500" />
   </Icon>
 );
-export const IconChat = (p: P) => (
-  <Icon {...p}>
-    <path d="M3.500 4.500h13v9H9l-4 3v-3H3.500z" />
-  </Icon>
-);
-export const IconSend = (p: P) => (
-  <Icon {...p}>
-    <path d="m3.500 10 13-5.500-4.800 12.500-2.400-5.300z" />
-  </Icon>
-);

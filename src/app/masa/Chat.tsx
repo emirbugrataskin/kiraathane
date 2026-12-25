@@ -1,12 +1,19 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { IkramArt } from '../../rewards/art';
 import { findIkram, IKRAM_COOLDOWN_MS, IKRAMLAR } from '../../rewards/catalog';
 import { usePara } from '../../rewards/para';
 import { ParaIcon } from '../../rewards/paraUi';
 import { useKese } from '../../rewards/useKese';
-import { CHAT_LENGTH, OYUNCU_LAFLARI, SEYIRCI_LAFLARI, WATCHER_COOLDOWN_MS, type ChatLine, type MasaState } from '../../room/masa';
+import { lafMood, lafText, type LafGrubu, type LafId } from '../../room/laflar';
+import type { ChatLine, MasaOlay, MasaState } from '../../room/masa';
 import type { PublicPlayer, RoomApi } from '../../room/types';
-import { IconSend } from '../../ui/icons';
+import type { Say } from './useSay';
+
+const OLAY: Record<MasaOlay, string> = {
+  oturdu: 'masaya oturdu',
+  kalkti: 'masadan kalktı',
+  donmedi: 'dönmedi, sandalyesi boşaldı',
+};
 
 /** What was said and treated at this table, newest at the bottom. */
 export function ChatLog({ chat, me }: { chat: ChatLine[]; me: string }) {
@@ -17,13 +24,13 @@ export function ChatLog({ chat, me }: { chat: ChatLine[]; me: string }) {
     if (el) el.scrollTop = el.scrollHeight;
   }, [last]);
   return (
-    <ol ref={ref} className="sohbet__liste" aria-live="polite" aria-label="Sohbet" tabIndex={0}>
+    <ol ref={ref} className="sohbet__liste" aria-label="Masada konuşulanlar" tabIndex={0}>
       {chat.length === 0 ? <li className="sohbet__olay">Henüz laf atan yok.</li> : null}
       {chat.map((line) => {
         if (line.t === 'olay')
           return (
             <li key={line.n} className="sohbet__olay">
-              {line.text}
+              {line.name} {OLAY[line.olay]}
             </li>
           );
         if (line.t === 'ikram')
@@ -34,9 +41,9 @@ export function ChatLog({ chat, me }: { chat: ChatLine[]; me: string }) {
             </li>
           );
         return (
-          <li key={line.n} className={`sohbet__soz ${line.by === me ? 'sohbet__soz--ben' : ''}`}>
+          <li key={line.n} className={`sohbet__soz sohbet__soz--${lafMood(line.laf)} ${line.by === me ? 'sohbet__soz--ben' : ''}`}>
             {line.by === me ? null : <span className="sohbet__kim">{line.name}</span>}
-            {line.text}
+            {lafText(line.laf)}
           </li>
         );
       })}
@@ -44,49 +51,45 @@ export function ChatLog({ chat, me }: { chat: ChatLine[]; me: string }) {
   );
 }
 
-/** One tap each: the only way a watcher can speak, a shortcut for the ones playing. */
-export function Phrases({ seated, api }: { seated: boolean; api: RoomApi }) {
-  const [cooling, setCooling] = useState(false);
-  useEffect(() => {
-    if (!cooling) return;
-    const t = setTimeout(() => setCooling(false), seated ? 900 : WATCHER_COOLDOWN_MS);
-    return () => clearTimeout(t);
-  }, [cooling, seated]);
+/** One tap each: ready-made lines are the only way anyone speaks at a masa. */
+export function Laflar({ laflar, say: { said, waitMs, say }, className = '' }: { laflar: readonly LafId[]; say: Say; className?: string }) {
   return (
-    <div className="flex flex-wrap gap-2">
-      {(seated ? OYUNCU_LAFLARI : SEYIRCI_LAFLARI).map((text, i) => (
+    <div className={`laflar ${className}`} role="group" aria-label="Hazır laflar">
+      {laflar.map((id) => (
         <button
-          key={text}
+          key={id}
           type="button"
-          className="cip cip--ince"
-          disabled={cooling}
-          onClick={() => {
-            api.masa({ k: 'laf', i });
-            setCooling(true);
-          }}
+          className={`laf laf--${lafMood(id)} ${said === id ? 'laf--dedi' : ''}`}
+          // Not `disabled`: that would throw the keyboard off the row after every line.
+          aria-disabled={said !== null}
+          style={said === id ? ({ '--bekle': `${waitMs}ms` } as CSSProperties) : undefined}
+          onClick={() => say(id)}
         >
-          {text}
+          {lafText(id)}
         </button>
       ))}
     </div>
   );
 }
 
-export function SayForm({ api }: { api: RoomApi }) {
-  const [text, setText] = useState('');
-  const submit = (event: FormEvent) => {
-    event.preventDefault();
-    if (text.trim() === '') return;
-    api.masa({ k: 'sohbet', text });
-    setText('');
-  };
+/** The lines group by group; the group that fits the moment is open first. */
+export function LafKutusu({ groups, say }: { groups: readonly LafGrubu[]; say: Say }) {
+  const [picked, setPicked] = useState<string | null>(null);
+  const open = groups.find((g) => g.id === picked) ?? groups[0];
+  if (!open) return null;
   return (
-    <form className="flex gap-2" onSubmit={submit}>
-      <input className="input min-w-0 flex-1" aria-label="Mesajın" placeholder="Laf at…" value={text} maxLength={CHAT_LENGTH} autoComplete="off" enterKeyHint="send" onChange={(e) => setText(e.target.value)} />
-      <button type="submit" className="btn btn--primary masa-gonder" aria-label="Gönder">
-        <IconSend />
-      </button>
-    </form>
+    <div className="flex flex-col gap-3">
+      {groups.length > 1 ? (
+        <div className="laf-grup" role="group" aria-label="Laf türü">
+          {groups.map((g) => (
+            <button key={g.id} type="button" className="laf-grup__ad" aria-pressed={g.id === open.id} onClick={() => setPicked(g.id)}>
+              {g.name}
+            </button>
+          ))}
+        </div>
+      ) : null}
+      <Laflar laflar={open.laflar} say={say} />
+    </div>
   );
 }
 

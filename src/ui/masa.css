@@ -44,12 +44,6 @@
 .masa-btn--quiet:not(:disabled):hover {
   background: color-mix(in oklab, var(--color-lemon) 30%, var(--color-surface));
 }
-.masa-gonder {
-  width: 52px;
-  height: 52px;
-  padding: 0;
-  flex-shrink: 0;
-}
 
 .cip {
   min-height: 44px;
@@ -349,32 +343,22 @@
   bottom: 0;
   z-index: 5;
   display: flex;
-  flex-direction: column;
+  align-items: center;
   gap: 8px;
+  min-width: 0;
   margin-inline: calc(-1 * var(--gut));
-  padding: 10px var(--gut) 14px;
+  padding: 8px var(--gut) 12px 0;
   background: var(--color-bg);
   border-top: var(--edge);
 }
-.masa__sonlaf {
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-size: var(--text-small);
-  animation: enter 300ms var(--ease-enter) both;
+.masa__ikram {
+  flex: none;
+  gap: 4px;
+  padding-inline: 10px 14px;
 }
-.masa__okunmamis {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-width: 24px;
-  height: 24px;
-  padding: 0 6px;
-  border-radius: var(--radius-full);
-  background: var(--color-lemon);
-  border: 2px solid var(--masa-ink);
-  font-size: var(--text-label);
-  animation: bump 520ms var(--ease-enter);
+.masa__yan {
+  position: relative;
+  min-width: 0;
 }
 @media (min-width: 1024px) {
   .masa {
@@ -401,9 +385,15 @@
     display: none;
   }
 }
+@media (max-width: 1023px) {
+  .masa__yan > .balon {
+    display: none;
+  }
+}
 
 /* A player's strip; lemon while it is their turn. */
 .serit {
+  position: relative;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -455,7 +445,175 @@
   font: 800 30px / 1 var(--font-display);
 }
 
-/* ---- Chat ---- */
+/* ---- What is said: a colour for each mood, the same on the button, the bubble and in the list ---- */
+:is(.laf, .balon, .sohbet__soz) {
+  --laf-renk: #fff;
+}
+:is(.laf--tebrikler, .balon--tebrikler, .sohbet__soz--tebrikler) {
+  --laf-renk: #b5ead7;
+}
+:is(.laf--hayaksi, .balon--hayaksi, .sohbet__soz--hayaksi) {
+  --laf-renk: #ffc2b6;
+}
+:is(.laf--dusunuyor, .balon--dusunuyor, .sohbet__soz--dusunuyor) {
+  --laf-renk: #ffe3a0;
+}
+.laflar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.laflar--serit {
+  flex: 1;
+  flex-wrap: nowrap;
+  min-width: 0;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  padding: 4px 22px 4px var(--gut);
+  mask-image: linear-gradient(to right, transparent, #000 var(--gut), #000 calc(100% - 26px), transparent);
+}
+.laf {
+  position: relative;
+  flex: none;
+  min-height: 44px;
+  padding: 0 14px;
+  border: 3px solid var(--color-edge);
+  border-radius: 18px 18px 18px 5px;
+  background: var(--laf-renk);
+  color: var(--masa-ink);
+  font: 700 var(--text-small) / 1.15 var(--font-sans);
+  overflow: hidden;
+  transition:
+    transform 140ms var(--ease-out),
+    opacity 200ms;
+}
+.laf:not([aria-disabled='true']):hover {
+  transform: translateY(-2px) rotate(-1deg);
+}
+.laf:not([aria-disabled='true']):active {
+  transform: scale(0.94);
+}
+.laf[aria-disabled='true']:not(.laf--dedi) {
+  opacity: 0.5;
+}
+/* The line just said fills up again while the next one waits. */
+.laf--dedi::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 0;
+  height: 6px;
+  background: var(--masa-ink);
+  transform-origin: left;
+  animation: laf-bekle var(--bekle) linear both;
+}
+@keyframes laf-bekle {
+  from { transform: scaleX(0); }
+}
+.laf-grup {
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 3px solid var(--color-line-strong);
+  border-radius: var(--radius-full);
+}
+.laf-grup__ad {
+  flex: 1 1 auto;
+  min-height: 40px;
+  padding: 0 8px;
+  border-radius: var(--radius-full);
+  font: 700 var(--text-small) / 1.1 var(--font-sans);
+}
+.laf-grup__ad[aria-pressed='true'] {
+  background: var(--color-lemon);
+  color: var(--masa-ink);
+}
+
+/* The bubble comes out of the speaker's face, over their name, and leaves the board alone. */
+.balon {
+  position: absolute;
+  z-index: 4;
+  left: 62px;
+  top: 50%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: max-content;
+  max-width: calc(100% - 56px);
+  min-height: 52px;
+  padding: 5px 12px 5px 16px;
+  border: 3px solid var(--color-edge);
+  border-radius: 20px;
+  background: var(--laf-renk);
+  box-shadow: var(--pop-shadow-sm);
+  color: var(--masa-ink);
+  pointer-events: none;
+  translate: 0 -50%;
+  transform-origin: 0 50%;
+  rotate: -1.5deg;
+}
+.balon::before {
+  content: '';
+  position: absolute;
+  left: -10px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -8px;
+  border: 3px solid var(--color-edge);
+  border-width: 0 0 3px 3px;
+  border-radius: 0 0 0 4px;
+  background: var(--laf-renk);
+  transform: rotate(45deg);
+}
+.balon__soz {
+  font: 800 var(--text-lead) / 1.1 var(--font-display);
+  text-wrap: balance;
+}
+.balon__kim {
+  display: block;
+  font: 700 var(--text-label) / 1.2 var(--font-sans);
+}
+.balon__yuz {
+  flex: none;
+  margin-block: -12px -4px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .balon {
+    animation:
+      balon-gel 460ms cubic-bezier(0.34, 1.56, 0.64, 1) both,
+      balon-git 220ms ease-in 3580ms forwards;
+  }
+  .balon__yuz {
+    animation: balon-yuz 700ms cubic-bezier(0.34, 1.56, 0.64, 1) 160ms both;
+  }
+}
+@keyframes balon-gel {
+  from { transform: scale(0.2) rotate(-14deg); opacity: 0; }
+}
+@keyframes balon-git {
+  to { transform: scale(0.7); opacity: 0; }
+}
+@keyframes balon-yuz {
+  0% { transform: translateY(26px) scale(0.4); opacity: 0; }
+  55% { transform: translateY(-6px) rotate(10deg); opacity: 1; }
+  100% { transform: none; }
+}
+/* From the next table: over the watchers' names, or over the bar on a phone, never over the board. */
+.masa__yan > .balon {
+  left: 0;
+  max-width: 330px;
+}
+.masa__cubuk > .balon {
+  left: var(--gut);
+  max-width: calc(100% - 150px);
+  pointer-events: auto;
+}
+:is(.masa__yan, .masa__cubuk) > .balon::before {
+  display: none;
+}
+
+/* ---- The table's talk ---- */
 .sohbet {
   flex-direction: column;
   gap: 12px;
@@ -483,9 +641,11 @@
   align-self: flex-start;
   max-width: 84%;
   padding: 7px 13px;
-  border: 3px solid var(--color-line-strong);
+  border: 3px solid var(--color-edge);
   border-radius: 18px 18px 18px 4px;
-  background: var(--color-surface);
+  background: var(--laf-renk);
+  color: var(--masa-ink);
+  font-weight: 600;
   line-height: 1.35;
   overflow-wrap: anywhere;
   animation: enter 300ms var(--ease-enter) both;
@@ -493,15 +653,12 @@
 .sohbet__soz--ben {
   align-self: flex-end;
   border-radius: 18px 18px 4px 18px;
-  border-color: var(--color-edge);
-  background: var(--color-lemon);
-  color: var(--masa-ink);
 }
 .sohbet__kim {
   display: block;
   font-size: var(--text-label);
   font-weight: 700;
-  color: var(--color-muted);
+  opacity: 0.8;
 }
 .sohbet__olay {
   align-self: center;
@@ -831,14 +988,7 @@
   left: 73%;
   top: 46.4%;
 }
-.tavla--dik .tavla__orta:has(.tavla__bitir) {
-  left: 50%;
-}
-/* On a phone the turn is finished on the board itself; elsewhere by the button below it. */
-.tavla__bitir,
-.tavla--dik + .tavla__durum + .btn-row .tavla__bitir-alt { display: none; }
-.tavla--dik .tavla__bitir { display: flex; gap: 10px; }
-.tavla--dik .tavla__bitir .tavla__at { min-height: 52px; padding-inline: 16px; font-size: 18px; white-space: nowrap; }
+.tavla__at { min-height: 52px; padding-inline: 16px; font-size: 18px; white-space: nowrap; }
 .tavla__at--geri { background: #fff; color: var(--masa-ink); }
 .tavla__at {
   min-height: 56px;
@@ -1100,6 +1250,14 @@
   .masa__oyun--dort .masa__karsi :is(.koltuk__yuz, .serit__ikram > :first-child) { display: none; }
   .masa__oyun--dort .masa__karsi .serit__ad { font-size: var(--text-body); }
   .masa__oyun--dort .masa__karsi .serit__skor { min-width: 0; font-size: 20px; }
+  /* Three narrow strips side by side: the bubble hangs from them instead, each from its own side. */
+  .masa__oyun--dort .masa__karsi .balon { left: 0; top: calc(100% - 4px); max-width: 210px; min-height: 0; padding: 7px 12px; translate: none; transform-origin: 24px 0; }
+  .masa__oyun--dort .masa__karsi .serit:nth-child(2) .balon { left: 50%; translate: -50% 0; transform-origin: 50% 0; }
+  .masa__oyun--dort .masa__karsi .serit:nth-child(3) .balon { left: auto; right: 0; transform-origin: calc(100% - 24px) 0; }
+  .masa__oyun--dort .masa__karsi .balon::before { left: 24px; top: -10px; margin: 0; transform: rotate(135deg); }
+  .masa__oyun--dort .masa__karsi .serit:nth-child(2) .balon::before { left: calc(50% - 7px); }
+  .masa__oyun--dort .masa__karsi .serit:nth-child(3) .balon::before { left: auto; right: 24px; }
+  .masa__oyun--dort .masa__karsi .balon__yuz { display: none; }
   .masa__ortu:has(.batak) { margin-inline: -12px; padding: 6px 4px 10px; }
 }
 
