@@ -80,6 +80,8 @@ export interface HostGame {
    * (`pausedAt` is set), so no timer runs while everyone watches 3, 2, 1.
    */
   launchAt?: number;
+  /** How many of the game's pul movements are in the ledger already (see `GameModule.hareketler`). */
+  odenen?: number;
 }
 
 /** What everybody at the table (and the TV) sees. Sent as a full snapshot on every change. */

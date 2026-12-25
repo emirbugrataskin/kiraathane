@@ -128,6 +128,10 @@ npm run check
 
 Sonra `npm run dev` ile üç dört sekme açıp oyunu baştan sona oyna ([README: tek bilgisayarda deneme](../README.md#tek-bilgisayarda-çok-oyunculu-deneme)). Kıraathane TV'yi 1600×900 bir pencerede aç: her aşama kaydırmadan tek ekrana sığmalı. Özellikle şunları dene: host sayfasını oyun ortasında yenile, bir oyuncu sekmesini kapat, oyun sürerken yeni biri otursun, "Turu atla" ve "Duraklat". Sol alttaki mesaj sayacında saniyede 10'u aşan bir tepe ya da birkaç KB'yi aşan mesaj görürsen `publicView` fazla büyük ya da fazla sık değişiyor demektir.
 
+## Pulla oynanan oyun
+
+Pul alıp veren bir oyun her hareketi `hareketler` ile söyler; motor deftere birer kez yazar ve o oyuna ayrıca ödül vermez. Kalabalığın aynı anda dokunduğu bir oyunda `crowdFlushMs` ver, yoksa her dokunuş herkese ayrı mesaj olur. Örnek: [`src/games/tombala`](../src/games/tombala).
+
 ## Karşılıklı (Salon) oyunu eklemek
 
 Dama gibi masada oynanan bir oyun da `defineGame` ile yazılır, `registry.ts` içinde `GAMES` yerine `MASA_GAMES` listesine girer. Farkları:

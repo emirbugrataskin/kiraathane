@@ -86,6 +86,14 @@ export interface GameGuide {
   pitch: string;
 }
 
+/** Pul changing hands inside a game: minus is paid in, plus is won. */
+export interface PulHareketi {
+  ne: HareketTuru;
+  pul: Record<PlayerId, number>;
+}
+export const HAREKETLER = ['kart', 'cinko', 'ikinci', 'tombala', 'iade'] as const;
+export type HareketTuru = (typeof HAREKETLER)[number];
+
 /** What the Salon and the table's own screen need to know about a sit-down game. */
 export interface MasaSpec<Pub> {
   seats: number;
@@ -178,13 +186,24 @@ export interface GameModule<S, A, Settings, Pub, Priv> {
   /** A seated player left the table for good: end the game in the others' favour. */
   leave?(state: S, playerId: PlayerId): S;
 
+  /**
+   * For a game played for pul: everything paid in and out so far, oldest first, only ever growing.
+   * The engine writes each one into the table's ledger once. Such a game gives no other reward.
+   */
+  hareketler?(state: S): readonly PulHareketi[];
+  /**
+   * For a game in which a whole crowd taps at once: with more than `CROWD` people at the table
+   * snapshots are at least this far apart, since each one goes to every browser.
+   */
+  crowdFlushMs?: number;
+
   PlayerScreen: FC<PlayerScreenProps<A, Pub, Priv>>;
   StageScreen: FC<StageScreenProps<Pub>>;
   /**
    * Something to keep from a finished game, shown with the final scores (e.g. the winning memes).
    * `stage` is true on the TV, where nothing can be clicked.
    */
-  Summary?: FC<{ pub: Pub; players: PlayerInfo[]; stage: boolean }>;
+  Summary?: FC<{ pub: Pub; players: PlayerInfo[]; stage: boolean; me?: PlayerId }>;
 }
 
 /**

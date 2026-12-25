@@ -64,7 +64,9 @@ export function RewardsLayer({ pub, me, stage = false }: { pub: PublicRoomState;
         shows.push({ key, kind: 'turnuva', event });
       } else {
         const mine = fresh.find((f) => f.event.n === event.n);
-        if (mine && mine.change.pul > 0) shows.push({ key, kind: 'pul', pul: mine.change.pul, place: mine.change.place });
+        // While tiles are being drawn nothing may cover the cards: a çinko only sounds.
+        if (mine && mine.change.pul > 0 && event.t === 'pot' && (event.ne === 'cinko' || event.ne === 'ikinci')) playPul();
+        else if (mine && mine.change.pul > 0) shows.push({ key, kind: 'pul', pul: mine.change.pul, place: mine.change.place });
       }
     }
     if (shows.length === 0 && treats.length === 0) return;

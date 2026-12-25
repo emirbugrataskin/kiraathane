@@ -139,7 +139,7 @@ export function GameOver({ view, api }: { view: RoomView; api: RoomApi }) {
         <Scoreboard rows={rows} me={view.me} />
       </section>
 
-      {Summary && game.pub !== null ? <Summary pub={game.pub} players={toPlayerInfos(pub)} stage={false} /> : null}
+      {Summary && game.pub !== null ? <Summary pub={game.pub} players={toPlayerInfos(pub)} stage={false} me={view.me} /> : null}
 
       <section className="card flex flex-col gap-4" aria-labelledby="over-board">
         <h2 id="over-board" className="text-h3">

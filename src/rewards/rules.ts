@@ -1,4 +1,4 @@
-import type { PlayerId } from '../games/types';
+import { HAREKETLER, type HareketTuru, type PlayerId } from '../games/types';
 import { GAME_PUL, kupaForPlace, type IkramId, type KupaId } from './catalog';
 
 /** One thing that happened at the table that changes somebody's kese. Kept by the host. */
@@ -6,6 +6,8 @@ export type LedgerEvent =
   /** `masa` marks a game between the same few people at a sit-down table (see `MASA_DAILY_GAMES`). */
   | { n: number; t: 'oyun'; gameId: string; place: Record<PlayerId, number>; pul: Record<PlayerId, number>; masa?: true }
   | { n: number; t: 'turnuva'; games: number; place: Record<PlayerId, number>; kupa: Record<PlayerId, KupaId>; pul: Record<PlayerId, number> }
+  /** Pul paid into or won from the pot of a running game. */
+  | { n: number; t: 'pot'; gameId: string; ne: HareketTuru; pul: Record<PlayerId, number> }
   | { n: number; t: 'ikram'; from: PlayerId; to: PlayerId; item: IkramId };
 
 /** Competition ranking (1, 1, 3…) of the given scores, highest first. */
@@ -67,6 +69,7 @@ export function parseLedger(raw: unknown): LedgerEvent[] {
     const r = e as Record<string, unknown>;
     if (typeof r.n !== 'number') return false;
     if (r.t === 'ikram') return typeof r.from === 'string' && typeof r.to === 'string' && typeof r.item === 'string';
+    if (r.t === 'pot') return HAREKETLER.includes(r.ne as HareketTuru) && typeof r.pul === 'object' && r.pul !== null && Object.values(r.pul).every((v) => Number.isInteger(v));
     if (r.t === 'oyun' || r.t === 'turnuva') return typeof r.pul === 'object' && r.pul !== null && typeof r.place === 'object' && r.place !== null;
     return false;
   });

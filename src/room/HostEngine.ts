@@ -105,6 +105,9 @@ export function createHostState(
   };
 }
 
+/** More people than this at the table is a crowd (see `GameModule.crowdFlushMs`). */
+const CROWD = 8;
+
 /**
  * The single source of truth for a table. Runs only in the host's tab.
  *
@@ -916,12 +919,21 @@ export class HostEngine {
   private afterGameChange(): void {
     const game = this.state.game;
     const module = game ? this.findGame(game.id) : undefined;
+    if (game && module) this.payOut(game, module);
     if (game && module && !game.finished && module.isFinished(game.state)) this.finish(game, module);
     this.touch();
   }
 
+  /** Whatever the game has paid in or out since the last look goes into the ledger, once. */
+  private payOut(game: HostGame, module: RegisteredGame): void {
+    const moves = module.hareketler?.(game.state) ?? [];
+    for (const move of moves.slice(game.odenen ?? 0)) this.record({ t: 'pot', gameId: game.id, ...move });
+    if (moves.length > 0) game.odenen = moves.length;
+  }
+
   /** Close the game and add its scores to the table's running totals, exactly once. */
   private finish(game: HostGame, module: RegisteredGame): void {
+    this.payOut(game, module);
     const raw = module.finalScores(game.state);
     const scores: Record<PlayerId, number> = {};
     for (const id of game.participants) {
@@ -938,6 +950,8 @@ export class HostEngine {
     }
     session.gamesPlayed += 1;
     session.last = { gameId: game.id, scores };
+    // The pot was the prize.
+    if (module.hareketler) return;
     const masa = this.state.masa;
     if (!masa) {
       this.record({ t: 'oyun', gameId: game.id, ...gameRewards(scores) });
@@ -984,7 +998,9 @@ export class HostEngine {
 
   private scheduleFlush(): void {
     if (this.flushTimer !== null || this.disposed) return;
-    const wait = Math.max(0, this.flushMs - (Date.now() - this.lastFlushAt));
+    const game = this.state.game;
+    const crowdMs = game && !game.finished && this.state.players.length > CROWD ? (this.findGame(game.id)?.crowdFlushMs ?? 0) : 0;
+    const wait = Math.max(0, Math.max(this.flushMs, crowdMs) - (Date.now() - this.lastFlushAt));
     this.flushTimer = setTimeout(() => {
       this.flushTimer = null;
       this.flush();
