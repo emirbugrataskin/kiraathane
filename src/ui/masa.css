@@ -1536,23 +1536,6 @@
   .istaka { padding: 6px 4px 7px; }
 }
 
-/* ---- Açık masa: kaç kişi varsa ---- */
-.masa__oyun--acik { grid-template-areas: 'karsi' 'orta' 'ben' 'alt'; grid-template-columns: minmax(0, 1fr); grid-template-rows: none; }
-.masa__oyun--acik .masa__karsi { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
-.masa__oyun--acik .masa__karsi :is(.serit__ikram, .serit__skor) { display: none; }
-.masa__oyun--acik .masa__tahta { max-width: 940px; }
-.masa__oyun--acik { align-content: start; }
-.masa__oyun--acik .masa__karsi .balon { max-width: 280px; }
-.masa__oyun--acik .masa__karsi .balon__yuz { display: none; }
-.serit--kalan { background: var(--color-line); color: var(--color-ink); text-align: left; }
-@media (max-width: 1023px) {
-  .masa__oyun--acik { gap: 8px; }
-  .masa__oyun--acik .masa__karsi .serit { min-height: 0; padding: 3px 2px 5px; border-width: 2px; border-radius: 12px; justify-content: center; text-align: center; }
-  .masa__oyun--acik .masa__karsi :is(.koltuk__yuz, .balon) { display: none; }
-  .masa__oyun--acik .masa__karsi .serit__ad { font-size: var(--text-small); }
-  /* What my own strip says is on the cards' line already. */
-  .masa__oyun--acik .masa__ben { display: none; }
-}
 .sayi-sor { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 6px; }
 .sayi-sor button {
   min-height: 44px;
@@ -1564,7 +1547,6 @@
 }
 
 /* ---- Tombala ---- */
-.masa__ortu:has(.tombala) { gap: 12px; }
 .tombala { display: flex; flex-direction: column; gap: 14px; container-type: inline-size; }
 
 /* The printed card: one colour each, a cream frame, cream cells and lattice blanks. */
@@ -1611,6 +1593,37 @@ button.tkart__sayi:focus-visible { z-index: 3; outline: 3px solid var(--color-co
 .tkart__eski { position: absolute; z-index: 1; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .tkart__sayi--titre { background: #ffc2b6; }
 
+/* The table: the others on top, the cloth, and the lines to say at the thumb. */
+.seat:has(.tombala-masa) { max-width: 940px; }
+.tombala-masa { display: flex; flex-direction: column; gap: 10px; }
+.tombala__ortu { padding: 11px; }
+.tombala-yakin { position: relative; }
+.tombala-yakin ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.tombala-yakin li { display: flex; align-items: center; justify-content: center; gap: 10px; min-width: 0; padding: 3px 2px 5px; border: 2px solid var(--color-edge); border-radius: 12px; background: var(--color-surface); text-align: center; }
+.tombala-yakin li > :first-child:not(:last-child) { display: none; }
+.tombala-yakin :is(b, b + span) { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; line-height: 1.25; }
+.tombala-yakin :is(li, button) b { font: 800 var(--text-small) / 1.25 var(--font-display); }
+.tombala-yakin li.tombala-yakin__sicak { background: #ffc94d; color: var(--masa-ink); }
+.tombala-yakin li.tombala-yakin__kalan { padding: 0; background: var(--color-line); }
+.tombala-yakin__kalan button { width: 100%; min-height: 44px; color: inherit; }
+.tombala-soz { position: absolute; z-index: 6; inset: 0; display: flex; align-items: center; justify-content: center; gap: 10px; pointer-events: none; }
+.tombala-soz .balon { position: static; max-width: 100%; translate: none; }
+.tombala-soz .balon::before { display: none; }
+.tombala-laf { position: sticky; bottom: 0; z-index: 5; margin-inline: calc(-1 * var(--gut)); padding-block: 8px 12px; border-top: var(--edge); background: var(--color-bg); }
+@media (max-width: 767px) {
+  .tombala-soz .balon:not(:last-child) { display: none; }
+}
+@media (min-width: 768px) {
+  .tombala__ortu { padding: 18px; }
+  .tombala-yakin li { justify-content: flex-start; padding: 8px 12px; border-width: 3px; border-radius: 16px; text-align: left; }
+  .tombala-yakin li > :first-child:not(:last-child) { display: flex; }
+  .tombala-yakin :is(b, b + span) { font-size: 13px; }
+  .tombala-yakin :is(li, button) b { font-size: var(--text-lead); }
+  .tombala-yakin__kalan button { padding: 8px 12px; text-align: left; }
+  .tombala-laf { position: static; margin-inline: 0; padding: 0; border: 0; background: none; }
+  .tombala-laf .laflar { flex-wrap: wrap; justify-content: center; overflow: visible; padding: 4px 0; mask-image: none; }
+}
+
 /* A wooden tile; everything on it follows its font size. */
 .ttas {
   display: inline-flex;
@@ -1629,10 +1642,6 @@ button.tkart__sayi:focus-visible { z-index: 3; outline: 3px solid var(--color-co
 }
 .ttas__cizgi { border-bottom: 0.07em solid; line-height: 0.88; }
 
-.tombala-mini { position: relative; display: block; width: 100%; }
-.tombala-mini .tkart { padding: 3px; }
-.tombala-mini .tkart__cerceve { padding: 0; border-width: 1px; outline: 0; }
-.tombala-mini .ttas { position: absolute; right: -8px; bottom: -10px; font-size: 13px; box-shadow: 0 2px 0 var(--masa-ink); }
 
 /* Papers over the cloth: words on a tablecloth cannot be read. */
 .tombala__pano {
@@ -1647,7 +1656,7 @@ button.tkart__sayi:focus-visible { z-index: 3; outline: 3px solid var(--color-co
   background: #fff8ee;
   color: var(--masa-ink);
 }
-.masa__ortu .tombala__pano .btn-row { padding: 0; border: 0; background: none; margin: 0; }
+.tombala__ortu .tombala__pano .btn-row { padding: 0; border: 0; background: none; margin: 0; }
 .tombala__renkler { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
 .tombala__renk { min-height: 44px; border: 2px solid var(--masa-ink); border-radius: 8px; background: var(--kart); }
 .tombala__renk > span { display: inline-block; padding: 2px 3px; border-radius: 5px; background: #fdf7d2; color: var(--masa-ink); font-size: 11.5px; font-weight: 700; line-height: 1.3; white-space: nowrap; }

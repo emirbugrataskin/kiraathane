@@ -1,5 +1,5 @@
 import { useEffect, useState, type CSSProperties } from 'react';
-import { DESTE, type TombalaKart } from './deste';
+import type { TombalaKart } from './deste';
 
 /** The torn papers, the bag and the wear of the cards: one hidden sheet of symbols, loaded once. */
 export function Cizimler() {
@@ -85,18 +85,6 @@ export function Tas({ n, className = '' }: { n: number; className?: string }) {
   return (
     <span className={`ttas ${className}`}>
       <span className={ALTI_CIZGILI.has(n) ? 'ttas__cizgi' : undefined}>{n}</span>
-    </span>
-  );
-}
-
-/** The small board in the Salon: a card and the last tile. `board` is that tile, or empty. */
-export function TombalaMini({ board }: { board?: string | undefined }) {
-  const n = /^\d{1,2}$/.test(board ?? '') ? Number(board) : 0;
-  const kart = DESTE[(n * 5) % DESTE.length];
-  return (
-    <span className="tombala-mini" aria-hidden="true">
-      {kart ? <TombalaKarti kart={kart} /> : null}
-      <Tas n={n >= 1 && n <= 90 ? n : 22} />
     </span>
   );
 }

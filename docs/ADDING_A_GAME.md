@@ -128,6 +128,10 @@ npm run check
 
 Sonra `npm run dev` ile üç dört sekme açıp oyunu baştan sona oyna ([README: tek bilgisayarda deneme](../README.md#tek-bilgisayarda-çok-oyunculu-deneme)). Kıraathane TV'yi 1600×900 bir pencerede aç: her aşama kaydırmadan tek ekrana sığmalı. Özellikle şunları dene: host sayfasını oyun ortasında yenile, bir oyuncu sekmesini kapat, oyun sürerken yeni biri otursun, "Turu atla" ve "Duraklat". Sol alttaki mesaj sayacında saniyede 10'u aşan bir tepe ya da birkaç KB'yi aşan mesaj görürsen `publicView` fazla büyük ya da fazla sık değişiyor demektir.
 
+## Pulla oynanan oyun
+
+Pul alıp veren bir oyun her hareketi `hareketler` ile söyler; motor deftere birer kez yazar ve o oyuna ayrıca ödül vermez. Kalabalığın aynı anda dokunduğu bir oyunda `crowdFlushMs` ver, yoksa her dokunuş herkese ayrı mesaj olur. Örnek: [`src/games/tombala`](../src/games/tombala).
+
 ## Karşılıklı (Salon) oyunu eklemek
 
 Dama gibi masada oynanan bir oyun da `defineGame` ile yazılır, `registry.ts` içinde `GAMES` yerine `MASA_GAMES` listesine girer. Farkları:
@@ -139,6 +143,5 @@ Dama gibi masada oynanan bir oyun da `defineGame` ile yazılır, `registry.ts` i
 - Şansa dayanan bir oyunda `ctx.rng` kullanma: tohum masa sahibinin tarayıcısındadır. Zarı iki tarafa birlikte attıran örnek [`src/games/tavla/zar.ts`](../src/games/tavla/zar.ts).
 - Kapalı kâğıdı da `state` içinde açık tutma; masa sahibi görür. Kilitli deste [`src/games/shared/kart`](../src/games/shared/kart) klasöründe hazır: `deste.ts` durumu, `useDeste` ekranı yönetir. Örnekler: `pisti` (iki kişi) ve `batak` (dört kişi).
 - `PlayerScreen` yalnızca tahtayı ve oyuna özel düğmeleri çizer. Hamle oynanınca sıra kendiliğinden geçer, ayrıca onay düğmesi koyma. Oyunun laflarını `src/room/laflar.ts` içine ekle (eldeki kâğıdı ya da taşı söylemesinler). Şeritler, laf baloncukları, ikram, izleyiciler, rövanş ve sonuç ekranı `src/app/masa` içinde hazırdır. İzleyende `me` oyuncular arasında yoktur.
-- Sandalye sayısı belli olmayan bir oyunda `masa.acik` ver (en çok kaç kişi oturur). Masa dolmayı ve kopanı beklemez, yeni eli masa sahibi açar. Pul alıp veren oyun `hareketler` ile söyler, motor deftere yazar. Örnek: [`src/games/tombala`](../src/games/tombala).
 
 En küçük örnek: [`src/games/dama/`](../src/games/dama).

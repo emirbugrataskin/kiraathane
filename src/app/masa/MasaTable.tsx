@@ -4,9 +4,9 @@ import { findGame } from '../../games/registry';
 import type { Clock } from '../../games/types';
 import { IkramArt } from '../../rewards/art';
 import type { IkramId } from '../../rewards/catalog';
-import { lafGroups, lafText, takesNumber, type LafGrubu } from '../../room/laflar';
+import { lafGroups, lafText, type LafGrubu } from '../../room/laflar';
 import { hasFreeSeat, isSeated, isSoz, type MasaState } from '../../room/masa';
-import type { PublicPlayer, PublicRoomState, RoomApi, RoomView } from '../../room/types';
+import type { PublicPlayer, RoomApi, RoomView } from '../../room/types';
 import { Avatar } from '../../ui/Avatar';
 import { Countdown, StillClock } from '../../ui/Countdown';
 import { DrinkCup } from '../../ui/cups';
@@ -106,22 +106,18 @@ export function MasaTable({ view, api }: { view: RoomView; api: RoomApi }) {
   // Round the table starting from my own chair, so I always sit at the near side.
   const around = masa.seats.map((_, i) => masa.seats[(mySeat + i) % masa.seats.length] ?? null);
   const rivals = around.slice(1);
-  const acik = masa.acik !== undefined;
   // Play goes counter-clockwise: the next player sits on my right.
-  if (rivals.length > 1 && !acik) rivals.reverse();
+  if (rivals.length > 1) rivals.reverse();
   const turn = playing && game.pub !== null && !launching ? spec.turn(game.pub) : null;
   const deadline = playing && game.pub !== null && game.pausedAt === null ? (module.status?.(game.pub).deadline ?? null) : null;
-  const awayPlayer = playing && !acik ? masa.seats.map(person).find((p) => p && !p.online) : undefined;
+  const awayPlayer = playing ? masa.seats.map(person).find((p) => p && !p.online) : undefined;
   const empty = masa.seats.filter((id) => id === null).length;
   const watchers = pub.players.filter((p) => p.online && !masa.seats.includes(p.id));
 
   const said = (test: (by: string) => boolean) => masa.chat.filter(isSoz).filter((l) => test(l.by)).at(-1);
   const drinkOf = (id: string | null | undefined) => (id ? pub.drinks?.[id] : undefined) ?? 'cay';
   const nextTable = said((by) => !masa.seats.includes(by));
-  // At an open table not everybody has a strip in sight, and on a phone the strips are too small.
-  const anyone = acik ? said((by) => by !== me) : nextTable;
   const fromNextTable = <Balon line={nextTable} drink={drinkOf(nextTable?.by)} withName />;
-  const forPhone = acik ? <Balon line={anyone} drink={drinkOf(anyone?.by)} withName /> : fromNextTable;
   const groups = lafGroups(seated, game === null ? 'bekle' : finished ? 'bitti' : 'oyun', module);
 
   const strip = (id: string | null, near: boolean, i = 0) => (
@@ -130,7 +126,7 @@ export function MasaTable({ view, api }: { view: RoomView; api: RoomApi }) {
       player={person(id)}
       near={near}
       line={id !== null && game?.pub ? spec.line(game.pub, id, me) : ''}
-      turn={(turn !== null && turn === id) || (playing && id !== null && spec.sicak?.(game.pub, id) === true)}
+      turn={turn !== null && turn === id}
       deadline={turn === id ? deadline : null}
       left={id !== null && game?.pub ? (spec.left?.(game.pub, id) ?? null) : null}
       clock={clock}
@@ -150,16 +146,12 @@ export function MasaTable({ view, api }: { view: RoomView; api: RoomApi }) {
 
   return (
     <div className="masa">
-      <section className={`masa__oyun ${acik ? 'masa__oyun--acik' : rivals.length > 1 ? 'masa__oyun--dort' : ''}`} aria-label={module.title}>
-        {acik ? (
-          <Kalabalik ids={(game?.pub ? (spec.yakin?.(game.pub) ?? []) : []).filter((id) => id !== me && masa.seats.includes(id))} strip={(id) => strip(id, false)} />
-        ) : (
-          <div className="masa__karsi">{rivals.map((id, i) => strip(id, false, i))}</div>
-        )}
-        <div className="masa__ben">{acik && !seated ? null : strip(around[0] ?? null, true)}</div>
+      <section className={`masa__oyun ${rivals.length > 1 ? 'masa__oyun--dort' : ''}`} aria-label={module.title}>
+        <div className="masa__karsi">{rivals.map((id, i) => strip(id, false, i))}</div>
+        <div className="masa__ben">{strip(around[0] ?? null, true)}</div>
 
         <div className="masa__orta">
-          {showResult && game.pub !== null && !acik ? (
+          {showResult && game.pub !== null ? (
             <MasaOver pub={pub} masa={masa} me={me} spec={spec} title={module.title} api={api} />
           ) : (
             <div className="ortu masa__ortu">
@@ -175,8 +167,7 @@ export function MasaTable({ view, api }: { view: RoomView; api: RoomApi }) {
                   <Mini />
                 )}
               </div>
-              {acik ? <AcikAlt pub={pub} masa={masa} me={me} finished={finished} open={game?.pub != null && spec.kapida?.(game.pub) === true} api={api} /> : null}
-              {game === null && !acik ? (
+              {game === null ? (
                 <div className="masa__davet">
                   <Mascot size={84} mood="dusunuyor" />
                   <div className="flex flex-col gap-2">
@@ -213,13 +204,13 @@ export function MasaTable({ view, api }: { view: RoomView; api: RoomApi }) {
                 {masa.queue.includes(me) ? 'Sıradan çık' : 'Sıradaki benim'}
               </button>
             ) : null}
-            <LeaveButton refund={acik && playing} stakes={acik ? playing && spec.oynuyor?.(game.pub, me) === true : playing} seated={seated} host={api.host !== null} busy={leaving} onLeave={seated || api.host ? leave : () => void navigate('/salon')} />
+            <LeaveButton seated={seated} host={api.host !== null} playing={playing} busy={leaving} onLeave={seated || api.host ? leave : () => void navigate('/salon')} />
           </div>
           <Rules game={module} />
         </div>
       </section>
 
-      <ChatPanel masa={masa} players={pub.players} me={me} groups={groups} seated={seated} api={api} aside={forPhone} sorulacak={playing && game.pub !== null ? (spec.sorulacak?.(game.pub, me) ?? []) : []} />
+      <ChatPanel masa={masa} players={pub.players} me={me} groups={groups} seated={seated} api={api} aside={fromNextTable} />
 
       {launching && game?.launchAt !== undefined ? <LaunchCountdown launchAt={game.launchAt} clockOffset={view.clockOffset} title={module.title} /> : null}
     </div>
@@ -228,87 +219,6 @@ export function MasaTable({ view, api }: { view: RoomView; api: RoomApi }) {
 
 function treatsOf(masa: MasaState, name: string | undefined): { n: number; item: IkramId }[] {
   return masa.chat.flatMap((l) => (l.t === 'ikram' && l.to === name ? [{ n: l.n, item: l.item }] : [])).slice(-3);
-}
-
-/** How many strips an open table shows before "+N kişi". */
-const GORUNEN = 4;
-
-/** Everybody else at an open table: the closest to winning first, the rest behind a button. */
-function Kalabalik({ ids, strip }: { ids: string[]; strip(id: string): ReactNode }) {
-  const [all, setAll] = useState(false);
-  const many = ids.length > GORUNEN + 1;
-  const shown = many && !all ? ids.slice(0, GORUNEN) : ids;
-  if (ids.length === 0) return null;
-  return (
-    <div className="masa__karsi">
-      {shown.map(strip)}
-      {many ? (
-        <button type="button" className="serit serit--kalan" aria-expanded={all} onClick={() => setAll(!all)}>
-          <span className="min-w-0">
-            <span className="serit__ad">{all ? 'Kapat' : `+${ids.length - GORUNEN}`}</span>
-            <span className="serit__alt">{all ? 'en yakınlar' : 'kişi daha'}</span>
-          </span>
-        </button>
-      ) : null}
-    </div>
-  );
-}
-
-/** Under an open table: the invitation while cards are on sale, the next game when one is over. */
-function AcikAlt({ pub, masa, me, finished, open, api }: { pub: PublicRoomState; masa: MasaState; me: string; finished: boolean; open: boolean; api: RoomApi }) {
-  const nameOf = (id: string) => pub.players.find((p) => p.id === id)?.name ?? 'Biri';
-  if (finished && isSeated(masa, me)) {
-    const host = pub.hostId === me;
-    const isteyen = masa.again.filter((id) => id !== me).map(nameOf);
-    const asked = masa.again.includes(me);
-    return (
-      <div className="masa__davet flex-wrap justify-center">
-        {isteyen.length > 0 ? <p className="font-bold">{isteyen.join(', ')} bir el daha istiyor.</p> : null}
-        <button type="button" className="btn btn--primary" disabled={asked} onClick={() => api.masa({ k: 'rovans' })}>
-          {host ? 'Yeni el kur' : asked ? `${nameOf(pub.hostId)} yeni eli kuracak…` : 'Bir el daha'}
-        </button>
-      </div>
-    );
-  }
-  if (!open || !hasFreeSeat(masa)) return null;
-  return (
-    <div className="masa__davet">
-      <div className="flex w-full flex-wrap items-center justify-between gap-2">
-        <p className="text-small">{masa.listed ? 'Masan Salon’da görünüyor. Kart satışı kapanana kadar gelen herkes oynar.' : 'Masa gizli: bağlantıyı yolladığın herkes oynar.'}</p>
-        <div className="btn-row">
-          <CopyLinkButton code={pub.code} signKey={pub.hostSignKey} small />
-          <QrJoinToggle code={pub.code} signKey={pub.hostSignKey} />
-        </div>
-      </div>
-    </div>
-  );
-}
-
-/** "Hangisi çekildi mi?": one of the numbers still open on my own cards. */
-function SayiSor({ sayilar, onPick, onClose }: { sayilar: readonly number[]; onPick(n: number): void; onClose(): void }) {
-  const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => ref.current?.showModal(), []);
-  return (
-    <dialog ref={ref} className="sheet sohbet-kagit" aria-labelledby="sayi-sor" onClose={onClose} onClick={(e) => e.target === ref.current && ref.current?.close()}>
-      <div className="flex flex-col gap-4 p-4">
-        <div className="flex items-center justify-between gap-3">
-          <h2 id="sayi-sor" className="text-h3">
-            Hangisi çekildi mi?
-          </h2>
-          <button type="button" className="btn btn--secondary btn--sm" onClick={() => ref.current?.close()}>
-            Vazgeç
-          </button>
-        </div>
-        <div className="sayi-sor">
-          {sayilar.map((n) => (
-            <button key={n} type="button" onClick={() => onPick(n)}>
-              {n}
-            </button>
-          ))}
-        </div>
-      </div>
-    </dialog>
-  );
 }
 
 /** One side of the table: who sits there, what they drink, how it stands, and whose turn it is. */
@@ -392,9 +302,9 @@ function Watchers({ watchers, me, queue }: { watchers: PublicPlayer[]; me: strin
 }
 
 /** Standing up during a game loses it, so that asks once more. */
-function LeaveButton({ seated, host, stakes, refund, busy, onLeave }: { seated: boolean; host: boolean; stakes: boolean; refund: boolean; busy: boolean; onLeave(): void }) {
+function LeaveButton({ seated, host, playing, busy, onLeave }: { seated: boolean; host: boolean; playing: boolean; busy: boolean; onLeave(): void }) {
   const [asking, setAsking] = useState(false);
-  const warn = refund && host ? 'Kalkarsan masa toplanır, ortada kalan geri ödenir.' : refund && stakes ? 'Kalkarsan kartların yanar.' : seated && stakes ? 'Kalkarsan bu eli kaybedersin.' : host ? 'Kalkarsan masa toplanır.' : null;
+  const warn = seated && playing ? 'Kalkarsan bu eli kaybedersin.' : host ? 'Kalkarsan masa toplanır.' : null;
   if (asking && warn) {
     return (
       <span className="btn-row">
@@ -416,21 +326,10 @@ function LeaveButton({ seated, host, stakes, refund, busy, onLeave }: { seated: 
 }
 
 /** Beside the board on a wide screen; on a phone a row of lines at the thumb, the rest in a sheet. */
-function ChatPanel({ masa, players, me, groups, seated, api, aside, sorulacak }: { masa: MasaState; players: PublicPlayer[]; me: string; groups: readonly LafGrubu[]; seated: boolean; api: RoomApi; aside: ReactNode; sorulacak: readonly number[] }) {
+function ChatPanel({ masa, players, me, groups, seated, api, aside }: { masa: MasaState; players: PublicPlayer[]; me: string; groups: readonly LafGrubu[]; seated: boolean; api: RoomApi; aside: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
-  const plain = useSay(seated, api);
-  const [asking, setAsking] = useState(false);
-  const asked = masa.chat.filter(isSoz).filter((l) => l.laf === 'tombala-cekildi' && l.by !== me).at(-1)?.sayi;
-  // Some lines are about a number: the question asks me which, an answer takes the one last asked.
-  const say: Say = {
-    ...plain,
-    say: (id) => {
-      if (id === 'tombala-cekildi') {
-        if (plain.said === null && sorulacak.length > 0) setAsking(true);
-      } else plain.say(id, takesNumber(id) ? asked : undefined);
-    },
-  };
+  const say = useSay(seated, api);
   const last = masa.chat.at(-1);
   const lastN = last?.n ?? 0;
   const heard = useRef(lastN);
@@ -443,7 +342,7 @@ function ChatPanel({ masa, players, me, groups, seated, api, aside, sorulacak }:
   return (
     <>
       <p className="sr-only" aria-live="polite">
-        {words && isSoz(words) ? `${words.name}: ${lafText(words.laf, words.sayi)}` : ''}
+        {words && isSoz(words) ? `${words.name}: ${lafText(words.laf)}` : ''}
       </p>
       <aside className="masa__sohbet sohbet" aria-label="Laf ve ikram">
         <h2 className="text-h3">Laf at, ikram et</h2>
@@ -466,16 +365,6 @@ function ChatPanel({ masa, players, me, groups, seated, api, aside, sorulacak }:
           İkram
         </button>
       </div>
-      {asking ? (
-        <SayiSor
-          sayilar={sorulacak}
-          onPick={(n) => {
-            setAsking(false);
-            plain.say('tombala-cekildi', n);
-          }}
-          onClose={() => setAsking(false)}
-        />
-      ) : null}
       <dialog ref={ref} className="sheet sohbet-kagit" aria-labelledby="sohbet-baslik" onClose={() => setOpen(false)} onClick={(e) => e.target === ref.current && ref.current?.close()}>
         <div className="sohbet p-4">
           <div className="flex items-center justify-between">

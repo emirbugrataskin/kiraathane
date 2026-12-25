@@ -96,23 +96,7 @@ export type HareketTuru = (typeof HAREKETLER)[number];
 
 /** What the Salon and the table's own screen need to know about a sit-down game. */
 export interface MasaSpec<Pub> {
-  /** Chairs; with `acik`, the most who can sit down. */
   seats: number;
-  /**
-   * An open table: no chairs to fill, the game starts with whoever is there and people come and go
-   * (`addPlayer`, `leave`). The table's owner sets up every new game and nobody's absence stops it.
-   */
-  acik?: true;
-  /** Open tables: who to show first of the many at the table. */
-  yakin?(pub: Pub): PlayerId[];
-  /** Open tables: can someone who sits down now still get into this game? */
-  kapida?(pub: Pub): boolean;
-  /** Open tables: does this player lose something by leaving now? */
-  oynuyor?(pub: Pub, id: PlayerId): boolean;
-  /** Open tables: about to win; their strip lights up. */
-  sicak?(pub: Pub, id: PlayerId): boolean;
-  /** The numbers a player may want to ask the table about ("52 çekildi mi?"). */
-  sorulacak?(pub: Pub, id: PlayerId): number[];
   /** One line about the picked settings ("Hamle başı 60 sn"). */
   settingsLabel(settings: unknown): string;
   /** The position as a short text, for the small board in the Salon. */
@@ -201,13 +185,17 @@ export interface GameModule<S, A, Settings, Pub, Priv> {
   masa?: MasaSpec<Pub>;
   /** A seated player left the table for good: end the game in the others' favour. */
   leave?(state: S, playerId: PlayerId): S;
-  /** Open tables: this player has something at stake, so their chair is kept while the game runs. */
-  keepsSeat?(state: S, playerId: PlayerId): boolean;
+
   /**
    * For a game played for pul: everything paid in and out so far, oldest first, only ever growing.
    * The engine writes each one into the table's ledger once. Such a game gives no other reward.
    */
   hareketler?(state: S): readonly PulHareketi[];
+  /**
+   * For a game in which a whole crowd taps at once: with more than `CROWD` people at the table
+   * snapshots are at least this far apart, since each one goes to every browser.
+   */
+  crowdFlushMs?: number;
 
   PlayerScreen: FC<PlayerScreenProps<A, Pub, Priv>>;
   StageScreen: FC<StageScreenProps<Pub>>;
@@ -215,7 +203,7 @@ export interface GameModule<S, A, Settings, Pub, Priv> {
    * Something to keep from a finished game, shown with the final scores (e.g. the winning memes).
    * `stage` is true on the TV, where nothing can be clicked.
    */
-  Summary?: FC<{ pub: Pub; players: PlayerInfo[]; stage: boolean }>;
+  Summary?: FC<{ pub: Pub; players: PlayerInfo[]; stage: boolean; me?: PlayerId }>;
 }
 
 /**

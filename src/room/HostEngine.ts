@@ -15,10 +15,7 @@ import type { Identity } from './identity';
 import { maySay } from './laflar';
 import {
   addLine,
-  chairs,
   CHAT_COOLDOWN_MS,
-  CROWD,
-  CROWD_FLUSH_MS,
   hasFreeSeat,
   isSeated,
   MASA_HEARTBEAT_MS,
@@ -107,6 +104,9 @@ export function createHostState(
     ledger: [],
   };
 }
+
+/** More people than this at the table is a crowd (see `GameModule.crowdFlushMs`). */
+const CROWD = 8;
 
 /**
  * The single source of truth for a table. Runs only in the host's tab.
@@ -345,7 +345,7 @@ export class HostEngine {
       // Anyone can repeat a seat's hello (the key is public). Renaming needs proof of the key.
       if (existing.name !== name && (await this.provesName(msg, name))) existing.name = this.uniqueName(name, msg.from);
     } else {
-      if (s.players.length >= (s.masa ? chairs(s.masa) + MAX_WATCHERS : MAX_PLAYERS_AT_TABLE)) return;
+      if (s.players.length >= (s.masa ? s.masa.seats.length + MAX_WATCHERS : MAX_PLAYERS_AT_TABLE)) return;
       s.players.push({
         id: msg.from,
         name: this.uniqueName(name, msg.from),
@@ -608,13 +608,6 @@ export class HostEngine {
           const masa = this.state.masa;
           if (!masa || masa.closed) return;
           masa.queue = [];
-          const game = this.state.game;
-          const module = game ? this.findGame(game.id) : undefined;
-          // An open table outlives its players but not its owner: whatever is in the pot goes back.
-          if (masa.acik !== undefined && game && module?.stop && !game.finished) {
-            game.state = module.stop(game.state);
-            this.finish(game, module);
-          }
           this.standUp(this.state.hostId, null);
           masa.closed = true;
           this.touch();
@@ -656,7 +649,7 @@ export class HostEngine {
         const now = this.now();
         if (!maySay(action.id, seated) || now - (this.lastSaidAt.get(from) ?? -Infinity) < (seated ? CHAT_COOLDOWN_MS : WATCHER_COOLDOWN_MS)) return;
         this.lastSaidAt.set(from, now);
-        addLine(masa, { t: 'soz', by: from, name: player.name, laf: action.id, ...(action.sayi === undefined ? {} : { sayi: action.sayi }) });
+        addLine(masa, { t: 'soz', by: from, name: player.name, laf: action.id });
         break;
       }
     }
@@ -667,13 +660,12 @@ export class HostEngine {
     const s = this.state;
     const masa = s.masa;
     const player = s.players.find((p) => p.id === id);
-    if (!masa || !player || !hasFreeSeat(masa)) return;
-    const seat = masa.seats.indexOf(null);
-    masa.seats = masa.acik === undefined ? masa.seats.map((x, i) => (i === seat ? id : x)) : [...masa.seats, id];
+    const seat = masa?.seats.indexOf(null) ?? -1;
+    if (!masa || !player || seat < 0) return;
+    masa.seats = masa.seats.map((x, i) => (i === seat ? id : x));
     masa.queue = masa.queue.filter((x) => x !== id);
-    addLine(masa, { t: 'olay', name: player.name, olay: 'oturdu' });
-    if (masa.acik !== undefined) return this.addToRunningGame(id);
     this.newCompany(masa);
+    addLine(masa, { t: 'olay', name: player.name, olay: 'oturdu' });
     this.dealIfReady();
   }
 
@@ -689,15 +681,10 @@ export class HostEngine {
     const module = game ? this.findGame(game.id) : undefined;
     if (game && module && !game.finished) {
       if (module.leave) game.state = module.leave(game.state, id);
-      if (masa.acik === undefined) this.finish(game, module);
-      else {
-        // The others play on.
-        game.participants = game.participants.filter((x) => x !== id);
-        this.afterGameChange();
-      }
+      this.finish(game, module);
     }
-    masa.seats = masa.acik === undefined ? masa.seats.map((x) => (x === id ? null : x)) : masa.seats.filter((x) => x !== id);
-    masa.again = masa.acik === undefined ? [] : masa.again.filter((x) => x !== id);
+    masa.seats = masa.seats.map((x) => (x === id ? null : x));
+    masa.again = [];
     this.awaySince.delete(id);
     if (olay !== null) addLine(masa, { t: 'olay', name, olay });
     this.seatFromQueue();
@@ -718,20 +705,11 @@ export class HostEngine {
     this.state.session = { totals: {}, gamesPlayed: 0, last: null };
   }
 
-  /**
-   * Every chair taken by someone who is here (and, after a game, wants another): deal. An open table
-   * deals as soon as its owner is there and says so.
-   */
+  /** Every chair taken by someone who is here (and, after a game, wants another): deal. */
   private dealIfReady(): void {
     const s = this.state;
     const masa = s.masa;
     if (!masa || masa.closed || this.starting || (s.game && !s.game.finished)) return;
-    if (masa.acik !== undefined) {
-      if (s.game && !masa.again.includes(s.hostId)) return;
-      masa.again = [];
-      this.enqueue(() => this.startGame());
-      return;
-    }
     const seats = masa.seats.filter((id): id is PlayerId => id !== null);
     if (seats.length < masa.seats.length || !seats.every((id) => this.online.has(id))) return;
     if (s.session.gamesPlayed > 0 && !seats.every((id) => masa.again.includes(id))) return;
@@ -750,7 +728,6 @@ export class HostEngine {
       } else if (!this.awaySince.has(id)) this.awaySince.set(id, now);
     }
     this.dealIfReady();
-    if (masa.acik !== undefined) return;
     // During the start countdown the game is held anyway; `launchIfDue` looks again after it.
     if (!game || game.finished || game.launchAt !== undefined) return;
     if (this.awaySince.size > 0 && game.pausedAt === null) game.pausedAt = now;
@@ -764,10 +741,8 @@ export class HostEngine {
   private releaseSeats(): void {
     if (!this.state.masa || this.awaySince.size === 0) return;
     const now = this.now();
-    const running = this.runningGame();
     for (const [id, since] of [...this.awaySince]) {
       if (now - since < SEAT_HOLD_MS) continue;
-      if (running?.module.keepsSeat?.(running.game.state, id)) continue;
       this.awaySince.delete(id);
       this.standUp(id, 'donmedi');
       this.dropWatchers((x) => x === id);
@@ -804,7 +779,6 @@ export class HostEngine {
     const { masa, players, session } = this.state;
     if (!masa) return players.filter((p) => this.online.has(p.id));
     const seated = masa.seats.map((id) => players.find((p) => p.id === id && this.online.has(p.id))).filter((p) => p !== undefined);
-    if (masa.acik !== undefined) return seated;
     // Whoever started last time goes second now.
     const first = seated.length > 0 ? session.gamesPlayed % seated.length : 0;
     return [...seated.slice(first), ...seated.slice(0, first)];
@@ -819,9 +793,8 @@ export class HostEngine {
     const players: PlayerInfo[] = this.dealt()
       .map((p) => ({ id: p.id, name: p.name, color: p.color }));
     // Someone got up between the last chair filling and the deal: wait for the next one.
-    const open = s.masa?.acik !== undefined;
-    if (s.masa && (open ? players.length === 0 : players.length < s.masa.seats.length)) return;
-    if (!open && players.length < module.minPlayers) {
+    if (s.masa && players.length < s.masa.seats.length) return;
+    if (players.length < module.minPlayers) {
       this.onNotice(`${module.title} için en az ${module.minPlayers} kişi gerekli (masada ${players.length} kişi var).`);
       return;
     }
@@ -851,22 +824,18 @@ export class HostEngine {
 
     this.starting = false;
     const now = this.now();
-    // An open table's game begins by letting people in: nothing to count down to.
-    const launchMs = open ? 0 : this.launchMs;
     // The game is dealt now but held still for the countdown, so it never opens out of nowhere.
     s.game = {
       id: module.id,
       state: initial,
       participants: players.map((p) => p.id),
-      pausedAt: launchMs > 0 ? now : null,
+      pausedAt: this.launchMs > 0 ? now : null,
       pausedTotal: 0,
       finished: false,
       scores: null,
-      ...(launchMs > 0 ? { launchAt: now + launchMs } : {}),
+      ...(this.launchMs > 0 ? { launchAt: now + this.launchMs } : {}),
     };
     s.votes = {};
-    // Whoever sat down while it was being dealt.
-    if (open) for (const id of s.masa?.seats ?? []) if (id !== null) this.addToRunningGame(id);
     this.applyOnline();
     this.afterGameChange();
   }
@@ -923,8 +892,6 @@ export class HostEngine {
     const module = game ? this.findGame(game.id) : undefined;
     const player = this.state.players.find((p) => p.id === playerId);
     if (!game || !module || !player || game.finished || game.participants.includes(playerId)) return;
-    // At a masa only those in a chair play.
-    if (this.state.masa && !isSeated(this.state.masa, playerId)) return;
     const addPlayer = module.addPlayer;
     if (!addPlayer) return;
     if (game.participants.length >= module.maxPlayers) return;
@@ -983,12 +950,13 @@ export class HostEngine {
     }
     session.gamesPlayed += 1;
     session.last = { gameId: game.id, scores };
+    // The pot was the prize.
+    if (module.hareketler) return;
     const masa = this.state.masa;
     if (!masa) {
       this.record({ t: 'oyun', gameId: game.id, ...gameRewards(scores) });
       return;
     }
-    if (module.hareketler) return;
     const rewards = masaRewards(scores);
     this.record({ t: 'oyun', gameId: game.id, ...rewards, masa: true });
     const winners = Object.keys(scores).filter((id) => rewards.place[id] === 1);
@@ -1030,9 +998,9 @@ export class HostEngine {
 
   private scheduleFlush(): void {
     if (this.flushTimer !== null || this.disposed) return;
-    // Every snapshot goes to every browser: a full open table gathers a little more into each one.
-    const gap = this.state.masa && this.state.players.length > CROWD ? Math.max(this.flushMs, CROWD_FLUSH_MS) : this.flushMs;
-    const wait = Math.max(0, gap - (Date.now() - this.lastFlushAt));
+    const game = this.state.game;
+    const crowdMs = game && !game.finished && this.state.players.length > CROWD ? (this.findGame(game.id)?.crowdFlushMs ?? 0) : 0;
+    const wait = Math.max(0, Math.max(this.flushMs, crowdMs) - (Date.now() - this.lastFlushAt));
     this.flushTimer = setTimeout(() => {
       this.flushTimer = null;
       this.flush();

@@ -7,27 +7,28 @@ import {
   CEZA_MS,
   EN_COK_KISI,
   GORUNEN,
+  LAF_MS,
   kalan,
   KART_PULU,
   KUTLAMA_MS,
   kazanc,
-  oynar,
   oyuncuOf,
   parseTombalaAction,
   paylar,
   sahibi,
   tombalaAddPlayer,
   tombalaInit,
-  tombalaLeave,
   tombalaPrivate,
   tombalaPublic,
   tombalaReduce,
   tombalaScores,
+  tombalaSkip,
   tombalaStop,
   tombalaTick,
   type TombalaAction,
   type TombalaState,
 } from './logic';
+import { lafMetni } from './laflar';
 import { torbaSirasi, torbaTutuyor } from './torba';
 
 const HIZ = 6000;
@@ -101,7 +102,6 @@ describe('buying cards', () => {
     expect(s.phase).toBe('karma');
     expect(s.pot).toBe(2 * KART_PULU);
     expect(oyuncuOf(s, 'c')?.kartlar).toEqual([]);
-    expect(oynar(s, 'c')).toBe(false);
     expect(s.hareketler).toEqual([{ ne: 'kart', pul: { a: -2, b: -2 } }]);
   });
 
@@ -199,7 +199,8 @@ describe('the stages', () => {
       // Only what cannot be split evenly is left over.
       expect(toplam(son)).toBeLessThanOrEqual(0);
       expect(toplam(son)).toBeGreaterThan(-(son.oduller[2]?.kim.length ?? 1));
-      expect(Object.values(tombalaScores(son)).reduce((a, b) => a + b, 0)).toBe(son.oduller[2]?.kim.length);
+      const puan = (son.oduller[0]?.kim.length ?? 0) * 200 + (son.oduller[1]?.kim.length ?? 0) * 300 + (son.oduller[2]?.kim.length ?? 0) * 500;
+      expect(Object.values(tombalaScores(son)).reduce((a, b) => a + b, 0)).toBe(puan);
     }
   });
 
@@ -252,26 +253,55 @@ describe('the stages', () => {
 describe('coming and going', () => {
   it('lets latecomers in for the next game', () => {
     const s = tombalaAddPlayer(basla({ a: [1], b: [2] }), kisi('c'));
-    expect(oynar(s, 'c')).toBe(false);
     expect(yap(s, 'c', { t: 'sec', no: 9, al: true })).toBe(s);
     expect(tombalaAddPlayer(s, kisi('c'))).toBe(s);
   });
 
-  it('goes on without someone who leaves, and refunds the last one left', () => {
-    let s = tas(basla({ a: [1], b: [2], c: [3] })).s;
-    s = tombalaLeave(s, 'c');
-    expect(s.phase).toBe('cek');
-    expect(sahibi(s, 3)).toBeUndefined();
-    s = tombalaLeave(s, 'b');
-    expect(s).toMatchObject({ phase: 'bitti', son: 'yarim' });
-    expect(s.hareketler.at(-1)).toEqual({ ne: 'iade', pul: { a: 6 } });
-  });
-
-  it('gives the pot back by the card when the table closes', () => {
+  it('gives the pot back by the card when the game is stopped', () => {
     const s = tombalaStop(basla({ a: [1, 2, 3], b: [4] }));
     expect(s.hareketler.at(-1)).toEqual({ ne: 'iade', pul: { a: 6, b: 2 } });
     expect(tombalaStop(s)).toBe(s);
     expect(tombalaStop(kur('a')).hareketler).toEqual([]);
+  });
+});
+
+describe('turu atla', () => {
+  it('closes the sale without the player who opened the table, once two have bought', () => {
+    let s = kur('a', 'b', 'c');
+    expect(tombalaSkip(s, 0)).toBe(s);
+    for (const [id, no] of [['b', 1], ['c', 2]] as const) s = yap(yap(s, id, { t: 'sec', no, al: true }), id, { t: 'hazir', muhur: muhurOf(id) });
+    expect(tombalaSkip(s, 0).phase).toBe('karma');
+  });
+
+  it('brings the next tile, but does not cut a win short', () => {
+    const s = tas(basla({ a: [1], b: [2] })).s;
+    expect(tombalaSkip(s, 20_000)).toMatchObject({ cekilen: 2, deadline: 20_000 + HIZ });
+    const kazanan = { ...s, oduller: [{ kim: [{ id: 'a', ad: 'A' }], pul: 1, tur: s.tur }] };
+    expect(tombalaSkip(kazanan, 20_000)).toBe(kazanan);
+  });
+});
+
+describe('ready-made lines', () => {
+  it('keeps the last few, one per person at a time', () => {
+    let s = yap(kur('a', 'b'), 'a', { t: 'laf', id: 'cekildi', sayi: 52 }, 100);
+    expect(yap(s, 'a', { t: 'laf', id: 'tek' }, 100 + LAF_MS - 1)).toBe(s);
+    s = yap(s, 'b', { t: 'laf', id: 'kapat', sayi: 52 }, 200);
+    expect(tombalaPublic(s).laflar).toEqual([
+      { n: 1, kim: 'a', ad: 'A', id: 'cekildi', sayi: 52 },
+      { n: 2, kim: 'b', ad: 'B', id: 'kapat', sayi: 52 },
+    ]);
+    for (let i = 1; i < 9; i++) s = yap(s, 'a', { t: 'laf', id: 'tek' }, 10_000 * i);
+    expect(s.laflar).toHaveLength(4);
+    expect(yap(s, 'x', { t: 'laf', id: 'tek' }, 999_999)).toBe(s);
+  });
+
+  it('lets nobody write their own', () => {
+    expect(parseTombalaAction({ t: 'laf', id: 'merhaba' })).toBeNull();
+    expect(parseTombalaAction({ t: 'laf', id: 'toString' })).toBeNull();
+    expect(parseTombalaAction({ t: 'laf', id: 'cekildi', sayi: '<b>' })).toEqual({ t: 'laf', id: 'cekildi' });
+    expect(parseTombalaAction({ t: 'laf', id: 'tek', sayi: 5 })).toEqual({ t: 'laf', id: 'tek' });
+    expect(lafMetni('cekildi', 52)).toBe('52 çekildi mi?');
+    expect(lafMetni('kapat')).toBe('Çekildi, kapat!');
   });
 });
 

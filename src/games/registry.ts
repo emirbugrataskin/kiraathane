@@ -19,10 +19,10 @@ import { vampirKoyluGame } from './vampir-koylu';
  * Every game module the app knows, in the order the lobby shows them.
  * Adding a game = a folder under `src/games/` + one line here.
  */
-export const GAMES: readonly RegisteredGame[] = [pasaparolaGame, tahminPokeriGame, fibbageGame, ekiptenKimGame, kimSoylediGame, memeQuiplashGame, sprintCapsGame, isimSehirGame, vampirKoyluGame, pingGame];
+export const GAMES: readonly RegisteredGame[] = [pasaparolaGame, tahminPokeriGame, fibbageGame, ekiptenKimGame, kimSoylediGame, memeQuiplashGame, sprintCapsGame, isimSehirGame, vampirKoyluGame, tombalaGame, pingGame];
 
 /** Sit-down games, played on a masa in the Salon (see `src/room/masa.ts`), in the order they are offered. */
-export const MASA_GAMES: readonly RegisteredGame[] = [tavlaGame, satrancGame, damaGame, pistiGame, batakGame, okeyGame, tombalaGame];
+export const MASA_GAMES: readonly RegisteredGame[] = [tavlaGame, satrancGame, damaGame, pistiGame, batakGame, okeyGame];
 
 export type GameLookup = (id: string) => RegisteredGame | undefined;
 
@@ -47,6 +47,7 @@ export const PLANNED_GAMES: readonly { id: string; title: string; summary: strin
   { id: 'sprint-caps', title: "Sprint Caps'i", summary: 'Retro ısınması: sprintten bir anıyı görsele altyazı yaz, kazanan retronun açıklaması olsun.' },
   { id: 'isim-sehir', title: 'İsim Şehir', summary: 'Harf çıkar, beş sütunu ilk dolduran "DUR!" der; listede olmayanı masa oylar.' },
   { id: 'vampir-koylu', title: 'Vampir Köylü', summary: 'Gizli roller, gece ve gündüz: köy vampirleri bulabilecek mi?' },
+  { id: 'tombala', title: 'Tombala', summary: 'Kartını al, çekilen sayıyı kendin kapat: çinko, ikinci çinko, tombala!' },
   { id: 'telefon', title: 'Telefon', summary: 'Yaz, çiz, tarif et: cümle zincirin sonunda neye dönüşecek?' },
   { id: 'ciz-bil', title: 'Çiz & Bil', summary: 'Biri çizer, diğerleri canlı izleyip tahmin eder.' },
 ];

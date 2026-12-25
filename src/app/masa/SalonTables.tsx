@@ -1,19 +1,18 @@
 import { Link } from 'react-router';
 import { findGame } from '../../games/registry';
-import { hasFreeSeat } from '../../room/masa';
 import type { Listing } from '../../salon/listing';
 import { DrinkCup } from '../../ui/cups';
 import { IconEye, IconPlus } from '../../ui/icons';
 import { Seat } from './Seat';
 import { tablePath } from './links';
 
-function names(table: Listing): string {
-  const all = table.seats.filter((s) => s !== null).map((s) => s.name);
-  if (table.acik === undefined || all.length < 3) return all.join(' ile ');
-  return `${all.slice(0, 2).join(', ')} ve ${all.length - 2} kişi`;
-}
+const names = (table: Listing) =>
+  table.seats
+    .filter((s) => s !== null)
+    .map((s) => s.name)
+    .join(' ile ');
 
-const isFree = hasFreeSeat;
+const isFree = (table: Listing) => table.seats.includes(null);
 
 function title(table: Listing): string {
   const game = findGame(table.gameId)?.title ?? 'Oyun';
@@ -21,7 +20,7 @@ function title(table: Listing): string {
 }
 
 function details(table: Listing): string {
-  return [table.acik === undefined ? null : `${table.seats.length} kişi`, table.info, table.stake ? 'çayına' : null, table.watchers > 0 ? `${table.watchers} kişi izliyor` : null].filter(Boolean).join(' · ');
+  return [table.info, table.stake ? 'çayına' : null, table.watchers > 0 ? `${table.watchers} kişi izliyor` : null].filter(Boolean).join(' · ');
 }
 
 function Join({ table }: { table: Listing }) {
@@ -41,12 +40,10 @@ function Join({ table }: { table: Listing }) {
 /** A table seen from above: chairs on both sides, cups and the board on a gingham cloth. */
 export function SalonTable({ table, i }: { table: Listing; i: number }) {
   const Mini = findGame(table.gameId)?.masa?.Mini;
-  // Of an open table only the first few are drawn, and one chair for whoever comes next.
-  const seats = table.acik === undefined ? table.seats : [...table.seats.slice(0, 4), null].slice(0, 4);
-  const half = Math.ceil(seats.length / 2);
+  const half = Math.ceil(table.seats.length / 2);
   const side = (from: number, to: number) => (
     <div className="salon-masa__yan">
-      {seats.slice(from, to).map((s, k) => (
+      {table.seats.slice(from, to).map((s, k) => (
         <Seat key={k} person={s} />
       ))}
     </div>
@@ -58,9 +55,9 @@ export function SalonTable({ table, i }: { table: Listing; i: number }) {
         <div className="ortu salon-masa__ortu">
           <span className="salon-masa__bardak">{table.seats[0] ? <DrinkCup drink={table.seats[0].drink} /> : null}</span>
           <span className="salon-masa__tahta">{Mini ? <Mini board={table.board || undefined} /> : null}</span>
-          <span className="salon-masa__bardak">{seats[half] ? <DrinkCup drink={seats[half].drink} /> : null}</span>
+          <span className="salon-masa__bardak">{table.seats[half] ? <DrinkCup drink={table.seats[half].drink} /> : null}</span>
         </div>
-        {side(half, seats.length)}
+        {side(half, table.seats.length)}
       </div>
       <div className="flex items-center justify-between gap-3 px-2">
         <div className="min-w-0">
@@ -110,7 +107,7 @@ export function SalonRow({ table, i }: { table: Listing; i: number }) {
       <span className="w-[68px] shrink-0">{Mini ? <Mini board={table.board || undefined} /> : null}</span>
       <div className="min-w-0 flex-1">
         <h3 className="text-lead">{title(table)}</h3>
-        <p className="truncate text-small text-muted">{table.acik !== undefined ? `${names(table)} masada` : free ? `${names(table)} rakip bekliyor` : `${names(table)} oynuyor`}</p>
+        <p className="truncate text-small text-muted">{free ? `${names(table)} rakip bekliyor` : `${names(table)} oynuyor`}</p>
       </div>
       <Join table={table} />
     </li>

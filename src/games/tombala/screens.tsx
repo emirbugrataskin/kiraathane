@@ -1,24 +1,24 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { create } from 'zustand';
 import { playFanfare, playIkram, playTas, playTick, playWrong } from '../../app/sound';
 import { createRng, randomSeed } from '../../lib/rng';
 import { usePara } from '../../rewards/para';
 import { ParaIcon } from '../../rewards/paraUi';
 import { useKese } from '../../rewards/useKese';
+import { Avatar } from '../../ui/Avatar';
 import { ChoiceField } from '../../ui/ChoiceField';
-import { Mascot } from '../../ui/Mascot';
 import { findSecret, nameOf, newSecret, saveSecret } from '../shared/kart/karma';
-import type { Clock, PlayerScreenProps, StageScreenProps } from '../types';
+import type { Clock, PlayerInfo, PlayerScreenProps, StageScreenProps } from '../types';
 import { Cizim, Cizimler, Tas, TombalaKarti } from './board';
 import { DESTE, kartOf, RENKLER, type Renk } from './deste';
-import { asamaOf, EN_COK_KART, HIZLAR, kalan, KART_PULU, kazanc, oyuncuOf, sahibi, type Oyuncu, type TombalaAction, type TombalaPrivate, type TombalaPublic, type TombalaSettings } from './logic';
+import { LAF_IDLERI, lafHali, lafMetni, lafSayili, type TombalaLaf } from './laflar';
+import { adlar, asamaOf, EN_COK_KART, HIZLAR, kalan, KART_PULU, kazanc, LAF_MS, oyuncuOf, sahibi, type Oyuncu, type TombalaAction, type TombalaPrivate, type TombalaPublic, type TombalaSettings } from './logic';
 import { torbaTutuyor } from './torba';
 
 const ADLAR = ['Çinko', 'İkinci çinko', 'Tombala'] as const;
 const DAMGALAR = ['ÇİNKO!', 'İKİNCİ ÇİNKO!', 'TOMBALA!'] as const;
 const RENK_ADI: Record<Renk, string> = { sari: 'Sarı', pembe: 'Pembe', yesil: 'Yeşil', turuncu: 'Turuncu', mavi: 'Mavi', mor: 'Mor' };
 const HIZ_ADI: Record<number, string> = { 8: 'Ağır ağır', 6: 'Kararında', 4: 'Hızlı' };
-
-const adlar = (list: readonly { ad: string }[]) => (list.length < 2 ? (list[0]?.ad ?? '') : `${list.slice(0, -1).map((k) => k.ad).join(', ')} ve ${list.at(-1)?.ad ?? ''}`);
 
 export function TombalaSettingsForm({ value, onChange }: { value: TombalaSettings; onChange(v: TombalaSettings): void }) {
   return (
@@ -34,13 +34,26 @@ export function TombalaSettingsForm({ value, onChange }: { value: TombalaSetting
 
 type Props = PlayerScreenProps<TombalaAction, TombalaPublic, TombalaPrivate>;
 
-export function TombalaPlayerScreen({ pub, priv, me, dispatch, clock }: Props) {
+export function TombalaPlayerScreen({ pub, priv, me, players, dispatch, clock }: Props) {
   useSir(pub, me, dispatch);
-  const dogru = useTorbaDenetimi(pub);
+  useMuhurler(pub);
   return (
-    <div className="tombala">
-      <Cizimler />
-      {pub.phase === 'sec' ? <KartSec pub={pub} me={me} dispatch={dispatch} /> : pub.phase === 'bitti' ? <Sonuc pub={pub} me={me} dogru={dogru} /> : <Oyun pub={pub} priv={priv} me={me} dispatch={dispatch} clock={clock} />}
+    <div className="tombala-masa">
+      <Yakinlar pub={pub} me={me} players={players} />
+      <Ortu>{pub.phase === 'sec' ? <KartSec pub={pub} me={me} dispatch={dispatch} /> : <Oyun pub={pub} priv={priv} me={me} dispatch={dispatch} clock={clock} />}</Ortu>
+      {oyuncuOf(pub, me) ? <LafCubugu pub={pub} me={me} dispatch={dispatch} /> : null}
+    </div>
+  );
+}
+
+/** The gingham cloth everything lies on. */
+function Ortu({ children }: { children: ReactNode }) {
+  return (
+    <div className="ortu tombala__ortu">
+      <div className="tombala">
+        <Cizimler />
+        {children}
+      </div>
     </div>
   );
 }
@@ -61,15 +74,189 @@ function useSir(pub: TombalaPublic, me: string, dispatch: (a: TombalaAction) => 
   }, [muhur]);
 }
 
-/** Remembers the seals as they were when the bag was shaken, and holds the end of the game to them. */
+/**
+ * The seals as this browser saw them when the bag was shaken, kept until the end of the game is
+ * held to them. The final screen is another one, so they live outside of both.
+ */
+const useGorulen = create<{ muhurler: Record<string, string> | null }>(() => ({ muhurler: null }));
+
+function useMuhurler(pub: TombalaPublic) {
+  useEffect(() => {
+    if (pub.phase === 'sec') useGorulen.setState({ muhurler: null });
+    else if (useGorulen.getState().muhurler === null) {
+      useGorulen.setState({ muhurler: Object.fromEntries(pub.oyuncular.flatMap((o) => (o.muhur === null ? [] : [[o.id, o.muhur]]))) });
+    }
+  }, [pub]);
+}
+
+/** Did the tiles come in the order everybody's secrets make? Null when this browser cannot tell. */
 function useTorbaDenetimi(pub: TombalaPublic): boolean | null {
-  const [muhurler, setMuhurler] = useState<Record<string, string> | null>(null);
-  if (muhurler === null && (pub.phase === 'karma' || pub.phase === 'cek')) {
-    setMuhurler(Object.fromEntries(pub.oyuncular.flatMap((o) => (o.muhur === null ? [] : [[o.id, o.muhur]]))));
-  }
-  if (muhurler !== null && pub.phase === 'sec') setMuhurler(null);
+  const muhurler = useGorulen((s) => s.muhurler);
   if (!pub.acik || muhurler === null || pub.cekilen === 0) return null;
   return torbaTutuyor(muhurler, pub.acik.sirlar, pub.acik.sira);
+}
+
+/* ---- The others, and what they say ---- */
+
+/** How many of the others are in sight before "+N kişi". */
+const YAKIN = 4;
+
+/** Closest to the next prize first, then those who sit this one out. */
+function yakinlik(pub: TombalaPublic, o: Oyuncu): number {
+  if (o.kartlar.length === 0) return 100;
+  return pub.phase === 'cek' ? kalan(o, asamaOf(pub)) : 50;
+}
+
+function durumu(pub: TombalaPublic, o: Oyuncu): string {
+  if (pub.phase === 'sec') return o.muhur !== null ? `${o.kartlar.length} kart` : 'seçiyor';
+  if (o.kartlar.length === 0) return 'sonraki elde';
+  return pub.phase === 'cek' ? `${kalan(o, asamaOf(pub))} kaldı` : `${o.kartlar.length} kart`;
+}
+
+function Yakinlar({ pub, me, players }: { pub: TombalaPublic; me: string; players: PlayerInfo[] }) {
+  const [hepsi, setHepsi] = useState(false);
+  const digerleri = pub.oyuncular.filter((o) => o.id !== me).sort((a, b) => yakinlik(pub, a) - yakinlik(pub, b));
+  const cok = digerleri.length > YAKIN + 1;
+  return (
+    <div className="tombala-yakin">
+      <ul>
+        {(cok && !hepsi ? digerleri.slice(0, YAKIN) : digerleri).map((o) => {
+          const oyuncu = players.find((p) => p.id === o.id);
+          return (
+            <li key={o.id} className={pub.phase === 'cek' && asamaOf(pub) < 3 && yakinlik(pub, o) === 1 ? 'tombala-yakin__sicak' : ''}>
+              {oyuncu ? <Avatar name={o.ad} color={oyuncu.color} size={36} /> : null}
+              <span className="min-w-0">
+                <b>{o.ad}</b>
+                <span>{durumu(pub, o)}</span>
+              </span>
+            </li>
+          );
+        })}
+        {cok ? (
+          <li className="tombala-yakin__kalan">
+            <button type="button" aria-expanded={hepsi} onClick={() => setHepsi(!hepsi)}>
+              <b>{hepsi ? 'Kapat' : `+${digerleri.length - YAKIN}`}</b>
+              <span>{hepsi ? 'en yakınlar' : 'kişi daha'}</span>
+            </button>
+          </li>
+        ) : null}
+      </ul>
+      <Sozler pub={pub} me={me} />
+    </div>
+  );
+}
+
+/** How long a line hangs over the table; `balon-git` in masa.css ends with it. */
+const SOZ_MS = 3_800;
+
+/** What was just said, over the names: the cards stay free. */
+function Sozler({ pub, me }: { pub: TombalaPublic; me: string }) {
+  const son = pub.laflar.at(-1)?.n ?? 0;
+  const [bitti, setBitti] = useState(son);
+  useEffect(() => {
+    if (son <= bitti) return;
+    const t = setTimeout(() => setBitti(son), SOZ_MS);
+    return () => clearTimeout(t);
+  }, [son, bitti]);
+  const yeni = pub.laflar.filter((l) => l.n > bitti).slice(-2);
+  return (
+    <div className="tombala-soz" role="status">
+      {yeni.map((l) => (
+        <span key={l.n} className={`balon balon--${lafHali(l.id)}`}>
+          <span className="balon__soz">
+            <b className="balon__kim">{l.kim === me ? 'Sen' : l.ad}</b>
+            {lafMetni(l.id, l.sayi)}
+          </span>
+        </span>
+      ))}
+    </div>
+  );
+}
+
+/** Before the first tile there is nothing to ask about yet. */
+const BASTA: readonly TombalaLaf[] = ['torba', 'koku'];
+
+/** Ready-made lines at the thumb. The question asks me which number; an answer takes the one last asked. */
+function LafCubugu({ pub, me, dispatch }: Pick<Props, 'pub' | 'me' | 'dispatch'>) {
+  const [dedi, setDedi] = useState<TombalaLaf | null>(null);
+  const [soruyor, setSoruyor] = useState(false);
+  // A little longer than the host's own count, so a line is never lost on the way.
+  const bekle = LAF_MS + 200;
+  useEffect(() => {
+    if (dedi === null) return;
+    const t = setTimeout(() => setDedi(null), bekle);
+    return () => clearTimeout(t);
+  }, [dedi, bekle]);
+
+  const ben = oyuncuOf(pub, me);
+  const acik =
+    pub.phase === 'cek' ? [...new Set((ben?.kartlar ?? []).flatMap((no, i) => kartOf(no)?.sayilar.filter((_, bit) => ((ben?.isaretler[i] ?? 0) & (1 << bit)) === 0) ?? []))].sort((a, b) => a - b) : [];
+  const sorulan = pub.laflar.filter((l) => l.id === 'cekildi' && l.kim !== me).at(-1)?.sayi;
+  const de = (id: TombalaLaf, sayi?: number) => {
+    if (dedi !== null) return;
+    dispatch({ t: 'laf', id, ...(sayi === undefined ? {} : { sayi }) });
+    setDedi(id);
+  };
+  const bas = (id: TombalaLaf) => {
+    if (id !== 'cekildi') de(id, lafSayili(id) ? sorulan : undefined);
+    else if (dedi === null) setSoruyor(true);
+  };
+  return (
+    <div className="tombala-laf" role="group" aria-label="Hazır laflar">
+      <div className="laflar laflar--serit">
+        {(pub.phase === 'cek' ? LAF_IDLERI : BASTA).filter((id) => id !== 'cekildi' || acik.length > 0).map((id) => (
+          <button
+            key={id}
+            type="button"
+            className={`laf laf--${lafHali(id)} ${dedi === id ? 'laf--dedi' : ''}`}
+            // Not `disabled`: that would throw the keyboard off the row after every line.
+            aria-disabled={dedi !== null}
+            style={dedi === id ? ({ '--bekle': `${bekle}ms` } as CSSProperties) : undefined}
+            onClick={() => bas(id)}
+          >
+            {lafMetni(id)}
+          </button>
+        ))}
+      </div>
+      {soruyor ? (
+        <SayiSor
+          sayilar={acik}
+          onPick={(n) => {
+            setSoruyor(false);
+            de('cekildi', n);
+          }}
+          onClose={() => setSoruyor(false)}
+        />
+      ) : null}
+    </div>
+  );
+}
+
+/** "Hangisi çekildi mi?": one of the numbers still open on my own cards. */
+function SayiSor({ sayilar, onPick, onClose }: { sayilar: readonly number[]; onPick(n: number): void; onClose(): void }) {
+  const ref = useRef<HTMLDialogElement>(null);
+  useEffect(() => ref.current?.showModal(), []);
+  return (
+    <dialog ref={ref} className="sheet sohbet-kagit" aria-labelledby="sayi-sor" onClose={onClose} onClick={(e) => e.target === ref.current && ref.current?.close()}>
+      <div className="flex flex-col gap-4 p-4">
+        <div className="flex items-center justify-between gap-3">
+          <h2 id="sayi-sor" className="text-h3">
+            Hangisi çekildi mi?
+          </h2>
+          <button type="button" className="btn btn--secondary btn--sm" onClick={() => ref.current?.close()}>
+            Vazgeç
+          </button>
+        </div>
+        <div className="sayi-sor">
+          {sayilar.map((n) => (
+            <button key={n} type="button" onClick={() => onPick(n)}>
+              {n}
+            </button>
+          ))}
+        </div>
+      </div>
+    </dialog>
+  );
 }
 
 /* ---- Buying cards ---- */
@@ -123,7 +310,7 @@ function KartSec({ pub, me, dispatch }: Pick<Props, 'pub' | 'me' | 'dispatch'>) 
               Satışı kapat, torbayı karıştır
             </button>
           ) : (
-            <p className="font-bold">Masayı kuran torbayı karıştırınca başlıyoruz.</p>
+            <p className="font-bold">{oyuncuOf(pub, pub.kurucu)?.ad ?? 'Masa sahibi'} torbayı karıştırınca başlıyoruz.</p>
           )}
           <button type="button" className="btn btn--secondary btn--sm" onClick={() => dispatch({ t: 'vazgec' })}>
             Kart değiştir
@@ -246,6 +433,8 @@ function Oyun({ pub, priv, me, dispatch, clock }: Pick<Props, 'pub' | 'priv' | '
         ? 'Torba karışıyor…'
         : pub.arama
           ? 'Torba bitti! Kaçırdığın sayı varsa şimdi kapat.'
+          : me === ''
+            ? `En yakın: ${bakilan?.ad ?? ''}`
           : !oynuyor
             ? `${bakilan ? `${bakilan.ad} oynuyor. ` : ''}Bir sonraki elde sen de kart al.`
             : pub.oduller.length === 3
@@ -376,24 +565,21 @@ function Oduller({ pub }: { pub: TombalaPublic }) {
 
 /* ---- The end ---- */
 
-function Sonuc({ pub, me, dogru }: { pub: TombalaPublic; me: string; dogru: boolean | null }) {
+/** Under the points of the finished game: who won what, what I missed, and whether the bag was fair. */
+export function TombalaSummary({ pub, me = '' }: { pub: TombalaPublic; me?: string }) {
   const para = usePara();
+  const dogru = useTorbaDenetimi(pub);
   const ben = oyuncuOf(pub, me);
-  const tombala = pub.oduller[2];
-  const benim = tombala?.kim.some((k) => k.id === me) === true;
   const verdim = (ben?.kartlar.length ?? 0) * KART_PULU;
-  const kazandim = kazanc(pub, me);
   const kacan = [...new Set((ben?.kartlar ?? []).flatMap((no, i) => kartOf(no)?.sayilar.filter((n, bit) => ((ben?.isaretler[i] ?? 0) & (1 << bit)) === 0 && pub.acik?.sira.includes(n)) ?? []))].sort((a, b) => a - b);
-  const baslik = pub.son === 'yarim' ? 'Oyun yarım kaldı' : benim ? 'Tombala senin!' : `Tombalayı ${adlar(tombala?.kim ?? [])} yaptı`;
+  // Stopped while the cards were still on sale: nothing was paid.
+  if (pub.pot === 0) return null;
   return (
-    <div className="tombala__pano tombala__sonuc">
-      <div className="flex items-center gap-4">
-        <Mascot size={112} mood={pub.son === 'yarim' ? 'selam' : 'tebrikler'} />
-        <div role="status">
-          <h2 className="text-h2">{baslik}</h2>
-          {pub.son === 'yarim' ? <p>Masada tek kişi kaldı, ortada kalan {para.kisa} geri ödendi.</p> : verdim > 0 ? <p>{`${verdim} ${para.kisa} verdin, ${kazandim} ${para.kisa} kazandın.`}</p> : null}
-          {pub.son === 'torba' ? <p>Torba bitti, tamamlayan çıkmadı: ödül en dolu kartın.</p> : null}
-        </div>
+    <Ortu>
+      <div className="tombala__pano">
+      <div role="status">
+        {pub.son === 'yarim' ? <p>Oyun erken bitti, ortada kalan {para.kisa} geri ödendi.</p> : verdim > 0 ? <p className="font-bold">{`${verdim} ${para.kisa} verdin, ${kazanc(pub, me)} ${para.kisa} kazandın.`}</p> : null}
+        {pub.son === 'torba' ? <p>Torba bitti, tamamlayan çıkmadı: ödül en dolu kartın.</p> : null}
       </div>
       {pub.oduller.length > 0 ? (
         <ol className="tombala__liste">
@@ -431,15 +617,16 @@ function Sonuc({ pub, me, dogru }: { pub: TombalaPublic; me: string; dogru: bool
         </section>
       ) : null}
       {dogru !== null ? <p className={dogru ? 'text-small' : 'tavla__durum tavla__durum--kotu'}>{dogru ? 'Torba denetlendi: taşlar, herkesin birlikte karıştırdığı sırayla çıktı.' : 'Torba tutmuyor: çekilen taşlar, birlikte karıştırılan sırada değil.'}</p> : null}
-    </div>
+      </div>
+    </Ortu>
   );
 }
 
-export function TombalaStageScreen({ pub, clock }: StageScreenProps<TombalaPublic>) {
+export function TombalaStageScreen({ pub, players, clock }: StageScreenProps<TombalaPublic>) {
   return (
-    <div className="tombala">
-      <Cizimler />
-      {pub.phase === 'bitti' ? <Sonuc pub={pub} me="" dogru={null} /> : <Oyun pub={pub} priv={null} me="" dispatch={() => undefined} clock={clock} />}
+    <div className="tombala-masa tombala-masa--tv">
+      <Yakinlar pub={pub} me="" players={players} />
+      <Ortu>{pub.phase === 'sec' ? <KartSec pub={pub} me="" dispatch={() => undefined} /> : <Oyun pub={pub} priv={null} me="" dispatch={() => undefined} clock={clock} />}</Ortu>
     </div>
   );
 }

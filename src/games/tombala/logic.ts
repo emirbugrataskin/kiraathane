@@ -1,6 +1,7 @@
 import { isRecord } from '../../lib/storage';
 import { nameOf } from '../shared/kart/karma';
 import type { GameCtx, HareketTuru, InitCtx, PlayerId, PlayerInfo, PulHareketi } from '../types';
+import { isLafId, lafSayili, type TombalaLaf } from './laflar';
 import { DOLU, kalanKart, kartOf } from './deste';
 import { torbaSirasi } from './torba';
 
@@ -27,6 +28,9 @@ const SIR_MS = 10_000;
 export const KUTLAMA_MS = 5_000;
 /** The bag is empty: this long to find the numbers that slipped by. */
 const SON_ARAMA_MS = 60_000;
+/** One line per person in this time, and the last few stay in the state. */
+export const LAF_MS = 2_000;
+const LAF_SAYISI = 4;
 /** The tiles that stay in sight. */
 export const GORUNEN = 3;
 
@@ -46,10 +50,12 @@ export type TombalaAction =
   /** Buy the cards taken, with the seal of this player's secret; or think again. */
   | { t: 'hazir'; muhur: string }
   | { t: 'vazgec' }
-  /** The owner of the table closes the sale. */
+  /** Whoever opened the table closes the sale. */
   | { t: 'basla' }
   | { t: 'sir'; sir: string }
-  | { t: 'koy'; no: number; sayi: number };
+  | { t: 'koy'; no: number; sayi: number }
+  /** Say one of the ready-made lines, some of them about a number. */
+  | { t: 'laf'; id: TombalaLaf; sayi?: number };
 
 const isHex = (v: unknown): v is string => typeof v === 'string' && /^[0-9a-f]{32}$/.test(v);
 const isBetween = (v: unknown, max: number): v is number => Number.isInteger(v) && (v as number) >= 1 && (v as number) <= max;
@@ -68,9 +74,21 @@ export function parseTombalaAction(raw: unknown): TombalaAction | null {
       return isHex(raw.sir) ? { t: 'sir', sir: raw.sir } : null;
     case 'koy':
       return isBetween(raw.no, 72) && isBetween(raw.sayi, 90) ? { t: 'koy', no: raw.no, sayi: raw.sayi } : null;
+    case 'laf':
+      if (!isLafId(raw.id)) return null;
+      return lafSayili(raw.id) && isBetween(raw.sayi, 90) ? { t: 'laf', id: raw.id, sayi: raw.sayi } : { t: 'laf', id: raw.id };
     default:
       return null;
   }
+}
+
+/** A line somebody said at the table. */
+export interface Soz {
+  n: number;
+  kim: PlayerId;
+  ad: string;
+  id: TombalaLaf;
+  sayi?: number;
 }
 
 export interface Oyuncu {
@@ -112,6 +130,8 @@ interface Ortak {
   son: TombalaEnd | null;
   /** The bag is empty: a last look for numbers that slipped by. */
   arama: boolean;
+  /** The last things said, oldest first. */
+  laflar: Soz[];
 }
 
 interface Ceza {
@@ -126,6 +146,8 @@ export interface TombalaState extends Ortak {
   sirlar: Record<PlayerId, string>;
   sira: number[];
   cezalar: Record<PlayerId, Ceza>;
+  /** When each player last said something, in game time. */
+  sonLaf: Record<PlayerId, number>;
   /** How many of `oduller` are paid. */
   odenen: number;
   hareketler: PulHareketi[];
@@ -185,6 +207,8 @@ export function tombalaInit(ctx: InitCtx<TombalaSettings>): TombalaState {
     sirlar: {},
     sira: [],
     cezalar: {},
+    laflar: [],
+    sonLaf: {},
     odenen: 0,
     hareketler: [],
     enErken: 0,
@@ -253,15 +277,6 @@ export function tombalaStop(state: TombalaState): TombalaState {
   return bitir(hareket(s, 'iade', iade), 'yarim');
 }
 
-export function tombalaLeave(state: TombalaState, id: PlayerId): TombalaState {
-  if (state.phase === 'bitti' || !oyuncuOf(state, id)) return state;
-  const s: TombalaState = { ...state, oyuncular: state.oyuncular.filter((o) => o.id !== id) };
-  // Their cards leave with them, what they paid stays in the pot. Nobody plays on alone.
-  return s.phase !== 'sec' && kartli(s).length < 2 && s.oduller.length < 3 ? tombalaStop(s) : s;
-}
-
-export const oynar = (s: Pick<Ortak, 'phase' | 'oyuncular'>, id: PlayerId): boolean => s.phase !== 'sec' && s.phase !== 'bitti' && (oyuncuOf(s, id)?.kartlar.length ?? 0) > 0;
-
 function basla(state: TombalaState, now: number): TombalaState {
   const alan = state.oyuncular.filter((o) => o.muhur !== null && o.kartlar.length > 0);
   if (alan.length < 2) return state;
@@ -313,6 +328,11 @@ export function tombalaReduce(state: TombalaState, action: TombalaAction & { pla
     }
     case 'koy':
       return koy(state, ben, action.no, action.sayi, ctx.now);
+    case 'laf': {
+      if (state.phase === 'bitti' || ctx.now - (state.sonLaf[id] ?? -Infinity) < LAF_MS) return state;
+      const soz: Soz = { n: (state.laflar.at(-1)?.n ?? 0) + 1, kim: id, ad: ben.ad, id: action.id, ...(action.sayi === undefined ? {} : { sayi: action.sayi }) };
+      return { ...state, laflar: [...state.laflar, soz].slice(-LAF_SAYISI), sonLaf: { ...state.sonLaf, [id]: ctx.now } };
+    }
   }
 }
 
@@ -328,6 +348,14 @@ function koy(state: TombalaState, ben: Oyuncu, no: number, sayi: number, now: nu
   }
   const isaretler = ben.isaretler.map((m, i) => (i === yer ? m | (1 << bit) : m) & DOLU);
   return bak(degistir(state, ben.id, { isaretler }), now);
+}
+
+/** "Turu atla": closes the sale, or brings the next tile right away. On a TV table it is the way to start. */
+export function tombalaSkip(state: TombalaState, now: number): TombalaState {
+  if (state.phase === 'sec') return basla(state, now);
+  // A win keeps its moment, and the opened secrets are waited for.
+  if (state.phase !== 'cek' || state.arama || state.oduller.at(-1)?.tur === state.tur) return state;
+  return tombalaTick({ ...state, deadline: now }, now);
 }
 
 export function tombalaTick(state: TombalaState, now: number): TombalaState {
@@ -367,6 +395,7 @@ export function tombalaPublic(s: TombalaState): TombalaPublic {
     cekilen: s.cekilen,
     tur: s.tur,
     arama: s.arama,
+    laflar: s.laflar,
     deadline: s.deadline,
     son: s.son,
     taslar: s.sira.slice(Math.max(0, s.cekilen - GORUNEN), s.cekilen).reverse(),
@@ -377,11 +406,13 @@ export function tombalaPublic(s: TombalaState): TombalaPublic {
 
 export const tombalaPrivate = (s: TombalaState, id: PlayerId): TombalaPrivate => s.cezalar[id] ?? null;
 
-/** A tombala is worth one on the table's running count. */
+/** For the kara tahta, in the same proportions as the pot. */
+const PUANLAR = [200, 300, 500] as const;
 export function tombalaScores(s: TombalaState): Record<PlayerId, number> {
-  const kim = s.oduller[2]?.kim ?? [];
-  return Object.fromEntries(s.oyuncular.map((o) => [o.id, kim.some((k) => k.id === o.id) ? 1 : 0]));
+  return Object.fromEntries(s.oyuncular.map((o) => [o.id, s.oduller.reduce((sum, odul, i) => sum + (odul.kim.some((k) => k.id === o.id) ? (PUANLAR[i] ?? 0) : 0), 0)]));
 }
 
 /** What one player won in this game. */
 export const kazanc = (s: Pick<Ortak, 'oduller'>, id: PlayerId): number => s.oduller.reduce((sum, o) => sum + (o.kim.some((k) => k.id === id) ? o.pul : 0), 0);
+
+export const adlar = (list: readonly { ad: string }[]): string => (list.length < 2 ? (list[0]?.ad ?? '') : `${list.slice(0, -1).map((k) => k.ad).join(', ')} ve ${list.at(-1)?.ad ?? ''}`);

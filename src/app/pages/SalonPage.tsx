@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { MASA_GAMES } from '../../games/registry';
-import { hasFreeSeat } from '../../room/masa';
 import { transportKind } from '../../net';
 import { AppHeader, SoundToggle } from '../../ui/AppHeader';
 import { IconPlus } from '../../ui/icons';
@@ -16,7 +15,7 @@ export function SalonPage() {
   const navigate = useNavigate();
   const [filter, setFilter] = useState<string | null>(null);
   const shown = filter === null ? tables : tables.filter((t) => t.gameId === filter);
-  const free = tables.filter(hasFreeSeat);
+  const free = tables.filter((t) => t.seats.includes(null));
   const first = free[0];
   const line = !ready
     ? 'Dur, masalara bir bakayım…'

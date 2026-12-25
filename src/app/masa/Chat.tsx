@@ -43,7 +43,7 @@ export function ChatLog({ chat, me }: { chat: ChatLine[]; me: string }) {
         return (
           <li key={line.n} className={`sohbet__soz sohbet__soz--${lafMood(line.laf)} ${line.by === me ? 'sohbet__soz--ben' : ''}`}>
             {line.by === me ? null : <span className="sohbet__kim">{line.name}</span>}
-            {lafText(line.laf, line.sayi)}
+            {lafText(line.laf)}
           </li>
         );
       })}

@@ -26,6 +26,6 @@ export function createTable(identity: Identity, name: string, gameId: string, se
 
 /** Sets up a sit-down table (see `room/masa.ts`): the one who opens it takes the first chair. */
 export function createMasa(identity: Identity, name: string, gameId: string, settings: unknown, options: { stake: boolean; listed: boolean }): string {
-  const spec = findGame(gameId)?.masa;
-  return createTable(identity, name, gameId, settings, { masa: newMasa(identity.id, spec?.seats ?? 2, { ...options, acik: spec?.acik === true }) });
+  const seats = findGame(gameId)?.masa?.seats ?? 2;
+  return createTable(identity, name, gameId, settings, { masa: newMasa(identity.id, seats, options) });
 }
