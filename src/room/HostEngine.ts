@@ -12,6 +12,7 @@ import { gameRewards, masaRewards, tournamentRewards, type LedgerEvent } from '.
 import { assignColor } from './colors';
 import type { HostStorage } from './hostStorage';
 import type { Identity } from './identity';
+import { maySay } from './laflar';
 import {
   addLine,
   CHAT_COOLDOWN_MS,
@@ -19,11 +20,10 @@ import {
   isSeated,
   MASA_HEARTBEAT_MS,
   MAX_WATCHERS,
-  OYUNCU_LAFLARI,
   SEAT_HOLD_MS,
-  SEYIRCI_LAFLARI,
   WATCHER_COOLDOWN_MS,
   type MasaAction,
+  type MasaOlay,
   type MasaState,
 } from './masa';
 import {
@@ -630,7 +630,7 @@ export class HostEngine {
         break;
       case 'kalk':
         if (!seated) return;
-        this.standUp(from, `${player.name} masadan kalktı`);
+        this.standUp(from, 'kalkti');
         break;
       case 'rovans':
         if (!seated || !s.game?.finished || masa.again.includes(from)) return;
@@ -642,15 +642,11 @@ export class HostEngine {
         masa.queue = action.on ? [...masa.queue, from] : masa.queue.filter((id) => id !== from);
         this.seatFromQueue();
         break;
-      case 'sohbet':
       case 'laf': {
-        // Watchers only have the ready-made lines: no coaching from the next table.
-        if (action.k === 'sohbet' && !seated) return;
-        const text = action.k === 'sohbet' ? action.text : (seated ? OYUNCU_LAFLARI : SEYIRCI_LAFLARI)[action.i];
         const now = this.now();
-        if (text === undefined || now - (this.lastSaidAt.get(from) ?? -Infinity) < (seated ? CHAT_COOLDOWN_MS : WATCHER_COOLDOWN_MS)) return;
+        if (!maySay(action.id, seated) || now - (this.lastSaidAt.get(from) ?? -Infinity) < (seated ? CHAT_COOLDOWN_MS : WATCHER_COOLDOWN_MS)) return;
         this.lastSaidAt.set(from, now);
-        addLine(masa, { t: 'soz', by: from, name: player.name, text });
+        addLine(masa, { t: 'soz', by: from, name: player.name, laf: action.id });
         break;
       }
     }
@@ -666,17 +662,18 @@ export class HostEngine {
     masa.seats = masa.seats.map((x, i) => (i === seat ? id : x));
     masa.queue = masa.queue.filter((x) => x !== id);
     this.newCompany(masa);
-    addLine(masa, { t: 'olay', text: `${player.name} masaya oturdu` });
+    addLine(masa, { t: 'olay', name: player.name, olay: 'oturdu' });
     this.dealIfReady();
   }
 
   /** Free a chair. Leaving in the middle of a game loses it; then the next in line sits down. */
-  private standUp(id: PlayerId, line: string | null): void {
+  private standUp(id: PlayerId, olay: MasaOlay | null): void {
     const s = this.state;
     const masa = s.masa;
     if (!masa) return;
     masa.queue = masa.queue.filter((x) => x !== id);
     if (!isSeated(masa, id)) return;
+    const name = s.players.find((p) => p.id === id)?.name ?? 'Oyuncu';
     const game = s.game;
     const module = game ? this.findGame(game.id) : undefined;
     if (game && module && !game.finished) {
@@ -686,7 +683,7 @@ export class HostEngine {
     masa.seats = masa.seats.map((x) => (x === id ? null : x));
     masa.again = [];
     this.awaySince.delete(id);
-    if (line !== null) addLine(masa, { t: 'olay', text: line });
+    if (olay !== null) addLine(masa, { t: 'olay', name, olay });
     this.seatFromQueue();
   }
 
@@ -744,8 +741,7 @@ export class HostEngine {
     for (const [id, since] of [...this.awaySince]) {
       if (now - since < SEAT_HOLD_MS) continue;
       this.awaySince.delete(id);
-      const name = this.state.players.find((p) => p.id === id)?.name ?? 'Oyuncu';
-      this.standUp(id, `${name} dönmedi, sandalyesi boşaldı`);
+      this.standUp(id, 'donmedi');
       this.dropWatchers((x) => x === id);
       this.touch();
     }

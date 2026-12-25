@@ -217,7 +217,9 @@ Sahibi bir oyunda "Pencere" cevabının yanında C harfini görüp hata sandı (
 
 - **Ayrı kavram, aynı altyapı:** Dama, tavla gibi oyunlar parti lobisinde değil Salon'da oynanır. Masa yine host tarayıcısında yaşar; `HostState.masa` (sandalyeler, sohbet, sıra) olması onu karşılıklı masa yapar. İmza, şifreleme ve sıra numarası aynen geçerli.
 - **Menü:** Sahibi "Menü B"yi seçti: ana sayfa olduğu gibi kalır, altına "Salonda şu an" şeridi gelir. Batak, pişti ve okey de listeye eklendi, bu yüzden masa iki değil iki ile dört sandalyeli tasarlandı.
-- **İzleyici var:** Parti oyunlarındaki "gelen herkes oynar" kararı burada geçmez. En çok 10 izleyici; serbest yazı yok (kopya vermesinler), hazır laf ve ikram var.
+- **İzleyici var:** Parti oyunlarındaki "gelen herkes oynar" kararı burada geçmez. En çok 10 izleyici; yan masanın kendi hazır lafları ve ikram var (kopya vermesinler).
+- **Serbest yazı yok, yalnızca baloncuk:** Uygulama herkese açık olduğu için Salon masalarında kimse kendi cümlesini yazamaz. Ağdan yalnızca lafın kimliği geçer (`src/room/laflar.ts`); her tarayıcı listede bulmadığı satırı atar, yani değiştirilmiş bir host da yazı gösteremez. Laflar duruma göre gelir: rakip beklerken hoş beş, oyunda o oyunun lafları, el bitince rövanş. Oyuncu iki, izleyen dört saniyede bir konuşur. Vampir Köylü'nün vampir ve ruh sohbetleri serbest yazı kalır, çünkü oyunun parçasıdır ve yalnızca o masadakiler görür.
+- **Hamleyi bitir düğmesi yok:** Son pul oynanınca sıra kendiliğinden geçer. Geri alma, son pul oynanana kadar vardır.
 - **Masa sahibi de oyuncu:** Duraklatma, tur atlama, oyunu bitirme ve oyun sırasında rakibi kaldırma bu masada kapalı.
 - **Kopan oyuncu:** Oyun saatiyle birlikte durur, sandalye 2 dakika tutulur, sonra el rakibe yazılır. Kendi kalkan da eli kaybeder.
 - **Pul:** Kazanan 10, kaybeden 6, beraberlikte ikişer 6. Aynı rakiple günde ilk 5 oyun pul verir (kese sayar); yoksa iki kişi karşılıklı pes ederek pul basardı.

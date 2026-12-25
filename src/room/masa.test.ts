@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import type { DamaPublic } from '../games/dama/logic';
-import { findGame } from '../games/registry';
+import { findGame, MASA_GAMES } from '../games/registry';
 import { createMemoryStore } from '../lib/storage';
 import { startIntervalTicker } from '../lib/ticker';
 import { generateKeyPair } from '../net/crypto';
@@ -9,7 +9,8 @@ import { parseLedger } from '../rewards/rules';
 import { ClientSession } from './ClientSession';
 import { createHostState, HostEngine } from './HostEngine';
 import { HostStorage } from './hostStorage';
-import { MAX_WATCHERS, newMasa, OYUNCU_LAFLARI, SEAT_HOLD_MS, SEYIRCI_LAFLARI, WATCHER_COOLDOWN_MS } from './masa';
+import { lafGroups, maySay } from './laflar';
+import { MAX_WATCHERS, newMasa, parseMasaState, SEAT_HOLD_MS, WATCHER_COOLDOWN_MS } from './masa';
 import { parseWireAction, type RoomView } from './types';
 
 const CODE = 'KXPR';
@@ -108,22 +109,20 @@ describe('sit-down tables', () => {
     await waitFor(() => running(ali), 'the game');
     const can = await t.join('p2', 'Can', true);
     can.api.dispatchGame({ t: 'pes' });
-    can.api.masa({ k: 'sohbet', text: 'soldaki taşı oyna' });
-    can.api.masa({ k: 'laf', i: 0 });
-    can.api.masa({ k: 'laf', i: 1 });
+    can.api.masa({ k: 'laf', id: 'dama-elinle' });
+    can.api.masa({ k: 'laf', id: 'vay-be' });
+    can.api.masa({ k: 'laf', id: 'ustasin' });
     can.api.ikram('p1', 'cay');
     await waitFor(() => can.pub().masa.chat.some((l) => l.t === 'ikram'), 'the tea');
-    const said = can.pub().masa.chat.filter((l) => l.t === 'soz').map((l) => l.text);
-    expect(said).toEqual([SEYIRCI_LAFLARI[0]]);
+    const said = can.pub().masa.chat.filter((l) => l.t === 'soz').map((l) => l.laf);
+    expect(said).toEqual(['vay-be']);
     t.clock.t += WATCHER_COOLDOWN_MS;
-    can.api.masa({ k: 'laf', i: 1 });
+    can.api.masa({ k: 'laf', id: 'ustasin' });
     await waitFor(() => can.pub().masa.chat.filter((l) => l.t === 'soz').length === 2, 'second line');
     expect(can.pub().masa.seats).toEqual(['host', 'p1']);
     expect(running(can)).toBe(true);
-    ali.api.masa({ k: 'sohbet', text: '  çay   geldi ' });
-    await waitFor(() => t.host.pub().masa.chat.some((l) => l.t === 'soz' && l.text === 'çay geldi'), 'player chat');
-    t.host.api.masa({ k: 'laf', i: 0 });
-    await waitFor(() => ali.pub().masa.chat.some((l) => l.t === 'soz' && l.text === OYUNCU_LAFLARI[0]), 'player phrase');
+    t.host.api.masa({ k: 'laf', id: 'dama-elinle' });
+    await waitFor(() => ali.pub().masa.chat.some((l) => l.t === 'soz' && l.laf === 'dama-elinle'), 'player phrase');
   });
 
   it('pays the tea, asks both for a rematch and swaps who starts', async () => {
@@ -243,9 +242,39 @@ describe('sit-down tables', () => {
   });
 
   it('checks what comes over the wire', () => {
-    expect(parseWireAction({ k: 'sohbet', text: 'a'.repeat(500) })).toEqual({ k: 'sohbet', text: 'a'.repeat(120) });
-    for (const bad of [{ k: 'sohbet', text: '  ' }, { k: 'sohbet' }, { k: 'laf', i: -1 }, { k: 'laf', i: 1.5 }, { k: 'sira' }, { k: 'yok' }]) {
+    expect(parseWireAction({ k: 'laf', id: 'vay-be', text: 'serbest yazı' })).toEqual({ k: 'laf', id: 'vay-be' });
+    for (const bad of [{ k: 'sohbet', text: 'serbest yazı' }, { k: 'laf' }, { k: 'laf', id: 'serbest yazı' }, { k: 'laf', id: 'toString' }, { k: 'sira' }, { k: 'yok' }]) {
       expect(parseWireAction(bad)).toBeNull();
     }
+  });
+
+  it('shows nobody words of their own, whatever a host sends or a browser stored', () => {
+    const line = { n: 1, by: 'p1', name: 'Ali' };
+    const good = [
+      { ...line, t: 'soz', laf: 'helal' },
+      { n: 2, t: 'olay', name: 'Ali', olay: 'oturdu' },
+    ];
+    const bad = [
+      { ...line, t: 'soz', text: 'eski serbest yazı' },
+      { ...line, t: 'soz', laf: 'serbest yazı' },
+      { n: 3, t: 'olay', text: 'serbest yazı' },
+      { n: 4, t: 'olay', name: 'Ali', olay: 'serbest yazı' },
+      null,
+    ];
+    const masa = newMasa('host', 2, { listed: true, stake: false });
+    expect(parseMasaState({ ...masa, chat: [...bad, ...good] })?.chat).toEqual(good);
+    expect(parseMasaState({ ...masa, chat: 'x' })).toBeNull();
+  });
+
+  it('has lines for every game and lets each side say all that it is offered', () => {
+    for (const game of MASA_GAMES) {
+      expect(lafGroups(true, 'oyun', game)[0]?.id).toBe('oyun');
+      for (const phase of ['bekle', 'oyun', 'bitti'] as const) {
+        for (const seated of [true, false]) {
+          for (const id of lafGroups(seated, phase, game).flatMap((g) => g.laflar)) expect(maySay(id, seated)).toBe(true);
+        }
+      }
+    }
+    expect(maySay('dama-elinle', false)).toBe(false);
   });
 });

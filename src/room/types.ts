@@ -3,7 +3,7 @@ import { IKRAM_IDS, type IkramId } from '../rewards/catalog';
 import type { LedgerEvent } from '../rewards/rules';
 import type { PlayerId, PlayerInfo } from '../games/types';
 import type { TransportKind } from '../net/transport';
-import { isMasaState, parseMasaAction, type MasaAction, type MasaState } from './masa';
+import { parseMasaState, parseMasaAction, type MasaAction, type MasaState } from './masa';
 
 
 /** What a player drinks: it decides their mascot, their tiles and their moments (see `ui/drink.tsx`). */
@@ -234,6 +234,7 @@ export function parsePublicRoomState(raw: unknown): PublicRoomState | null {
   if (raw.game !== null) {
     if (!isRecord(raw.game) || typeof raw.game.id !== 'string' || !Array.isArray(raw.game.participants)) return null;
   }
-  if (raw.masa !== undefined && !isMasaState(raw.masa)) return null;
-  return raw as unknown as PublicRoomState;
+  if (raw.masa === undefined) return raw as unknown as PublicRoomState;
+  const masa = parseMasaState(raw.masa);
+  return masa && ({ ...raw, masa } as unknown as PublicRoomState);
 }

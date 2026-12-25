@@ -1,15 +1,16 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Link, useNavigate } from 'react-router';
 import { findGame } from '../../games/registry';
 import type { Clock } from '../../games/types';
 import { IkramArt } from '../../rewards/art';
 import type { IkramId } from '../../rewards/catalog';
-import { hasFreeSeat, isSeated, type MasaState } from '../../room/masa';
+import { lafGroups, lafText, type LafGrubu } from '../../room/laflar';
+import { hasFreeSeat, isSeated, isSoz, type MasaState } from '../../room/masa';
 import type { PublicPlayer, RoomApi, RoomView } from '../../room/types';
 import { Avatar } from '../../ui/Avatar';
 import { Countdown, StillClock } from '../../ui/Countdown';
 import { DrinkCup } from '../../ui/cups';
-import { IconChat, IconEye, IconX } from '../../ui/icons';
+import { IconEye, IconX } from '../../ui/icons';
 import { Mascot } from '../../ui/Mascot';
 import { Waiting } from '../../ui/Waiting';
 import { useGameClock } from '../clock';
@@ -19,15 +20,17 @@ import { QrJoinToggle } from '../room/QrJoin';
 import { toPlayerInfos } from '../room/shared';
 import { playLaf } from '../sound';
 import { useAnnounce } from '../useSalon';
-import { ChatLog, IkramRow, Phrases, SayForm } from './Chat';
+import { Balon } from './Balon';
+import { ChatLog, IkramRow, LafKutusu, Laflar } from './Chat';
 import { cameToWatch } from './links';
 import { MasaOver } from './MasaOver';
 import { Rules } from './Rules';
+import { useSay, type Say } from './useSay';
 
 /** The last move is seen on the board for this long before the result takes its place. */
 const LAST_LOOK_MS = 1900;
 
-/** A sit-down table: the two players facing each other over the board, chat and treats beside it. */
+/** A sit-down table: the two players facing each other over the board, lines to say and treats beside it. */
 export function MasaTable({ view, api }: { view: RoomView; api: RoomApi }) {
   useAnnounce(view);
   const clock = useGameClock(view);
@@ -111,6 +114,12 @@ export function MasaTable({ view, api }: { view: RoomView; api: RoomApi }) {
   const empty = masa.seats.filter((id) => id === null).length;
   const watchers = pub.players.filter((p) => p.online && !masa.seats.includes(p.id));
 
+  const said = (test: (by: string) => boolean) => masa.chat.filter(isSoz).filter((l) => test(l.by)).at(-1);
+  const drinkOf = (id: string | null | undefined) => (id ? pub.drinks?.[id] : undefined) ?? 'cay';
+  const nextTable = said((by) => !masa.seats.includes(by));
+  const fromNextTable = <Balon line={nextTable} drink={drinkOf(nextTable?.by)} withName />;
+  const groups = lafGroups(seated, game === null ? 'bekle' : finished ? 'bitti' : 'oyun', module);
+
   const strip = (id: string | null, near: boolean, i = 0) => (
     <Strip
       key={id ?? `bos${i}`}
@@ -121,7 +130,8 @@ export function MasaTable({ view, api }: { view: RoomView; api: RoomApi }) {
       deadline={turn === id ? deadline : null}
       left={id !== null && game?.pub ? (spec.left?.(game.pub, id) ?? null) : null}
       clock={clock}
-      drink={<DrinkCup drink={(id === null ? null : pub.drinks?.[id]) ?? 'cay'} />}
+      drink={<DrinkCup drink={drinkOf(id)} />}
+      balon={id === null ? null : <Balon line={said((by) => by === id)} drink={drinkOf(id)} showOld={game === null} />}
       treats={treatsOf(masa, person(id)?.name)}
       score={id !== null && pub.session.gamesPlayed > 0 ? (pub.session.totals[id] ?? 0) : null}
     />
@@ -179,7 +189,10 @@ export function MasaTable({ view, api }: { view: RoomView; api: RoomApi }) {
         </div>
 
         <div className="masa__alt">
-          <Watchers watchers={watchers} me={me} queue={masa.queue} />
+          <div className="masa__yan">
+            {fromNextTable}
+            <Watchers watchers={watchers} me={me} queue={masa.queue} />
+          </div>
           <div className="btn-row">
             {!seated && free && masa.queue.length === 0 ? (
               <button type="button" className="btn btn--primary" onClick={() => api.masa({ k: 'otur' })}>
@@ -197,7 +210,7 @@ export function MasaTable({ view, api }: { view: RoomView; api: RoomApi }) {
         </div>
       </section>
 
-      <ChatPanel masa={masa} players={pub.players} me={me} seated={seated} api={api} />
+      <ChatPanel masa={masa} players={pub.players} me={me} groups={groups} seated={seated} api={api} aside={fromNextTable} />
 
       {launching && game?.launchAt !== undefined ? <LaunchCountdown launchAt={game.launchAt} clockOffset={view.clockOffset} title={module.title} /> : null}
     </div>
@@ -219,6 +232,7 @@ function Strip({
   clock,
   drink,
   treats,
+  balon,
   score,
 }: {
   player: PublicPlayer | null;
@@ -229,8 +243,10 @@ function Strip({
   /** Set when each player has a clock of their own; it shows on both strips. */
   left: number | null;
   clock: Clock;
-  drink: React.ReactNode;
+  drink: ReactNode;
   treats: { n: number; item: IkramId }[];
+  /** What they just said, over their name for a moment. */
+  balon: ReactNode;
   score: number | null;
 }) {
   if (!player) {
@@ -269,6 +285,7 @@ function Strip({
           {score}
         </span>
       ) : null}
+      {balon}
     </div>
   );
 }
@@ -308,82 +325,77 @@ function LeaveButton({ seated, host, playing, busy, onLeave }: { seated: boolean
   );
 }
 
-/** Beside the board on a wide screen; on a phone a button and the last line, opening as a sheet. */
-function ChatPanel({ masa, players, me, seated, api }: { masa: MasaState; players: PublicPlayer[]; me: string; seated: boolean; api: RoomApi }) {
+/** Beside the board on a wide screen; on a phone a row of lines at the thumb, the rest in a sheet. */
+function ChatPanel({ masa, players, me, groups, seated, api, aside }: { masa: MasaState; players: PublicPlayer[]; me: string; groups: readonly LafGrubu[]; seated: boolean; api: RoomApi; aside: ReactNode }) {
   const ref = useRef<HTMLDialogElement>(null);
   const [open, setOpen] = useState(false);
+  const say = useSay(seated, api);
   const last = masa.chat.at(-1);
   const lastN = last?.n ?? 0;
-  const [read, setRead] = useState(lastN);
   const heard = useRef(lastN);
   useEffect(() => {
     if (lastN > heard.current && last?.t === 'soz' && last.by !== me) playLaf();
     heard.current = lastN;
   }, [lastN, last, me]);
-  const unread = open ? 0 : masa.chat.filter((l) => l.n > read && l.t === 'soz' && l.by !== me).length;
-  const words = masa.chat.filter((l) => l.t === 'soz' && l.by !== me).at(-1);
+  const words = masa.chat.filter((l) => isSoz(l) && l.by !== me).at(-1);
 
-  const body = (
-    <>
-      <ChatLog chat={masa.chat} me={me} />
-      <Phrases seated={seated} api={api} />
-      {seated ? <SayForm api={api} /> : <p className="text-small text-muted">İzlerken hazır laflarla konuşulur; oyuna karışmak yok.</p>}
-      <IkramRow masa={masa} players={players} me={me} api={api} />
-    </>
-  );
   return (
     <>
-      <aside className="masa__sohbet sohbet" aria-label="Sohbet ve ikram">
-        <h2 className="text-h3">Masa sohbeti</h2>
-        {body}
+      <p className="sr-only" aria-live="polite">
+        {words && isSoz(words) ? `${words.name}: ${lafText(words.laf)}` : ''}
+      </p>
+      <aside className="masa__sohbet sohbet" aria-label="Laf ve ikram">
+        <h2 className="text-h3">Laf at, ikram et</h2>
+        <LafVeIkram masa={masa} players={players} me={me} groups={groups} say={say} api={api} />
       </aside>
 
       <div className="masa__cubuk">
-        {words && words.t === 'soz' ? (
-          <p key={words.n} className="masa__sonlaf">
-            <b>{words.name}:</b> {words.text}
-          </p>
-        ) : null}
+        {aside}
+        <Laflar key={groups[0]?.id} className="laflar--serit" laflar={[...new Set(groups.flatMap((g) => g.laflar))]} say={say} />
         <button
           type="button"
-          className="btn btn--primary btn--wide"
+          className="btn btn--primary masa__ikram"
+          aria-label="İkram ve bütün laflar"
           onClick={() => {
             setOpen(true);
             ref.current?.showModal();
           }}
         >
-          <IconChat />
-          Sohbet ve ikram
-          {unread > 0 ? (
-            <span className="masa__okunmamis num">
-              {unread}
-              <span className="sr-only"> yeni mesaj</span>
-            </span>
-          ) : null}
+          <IkramArt id="cay" size={30} />
+          İkram
         </button>
       </div>
-      <dialog
-        ref={ref}
-        className="sheet sohbet-kagit"
-        aria-labelledby="sohbet-baslik"
-        onClose={() => {
-          setOpen(false);
-          setRead(lastN);
-        }}
-        onClick={(e) => e.target === ref.current && ref.current?.close()}
-      >
+      <dialog ref={ref} className="sheet sohbet-kagit" aria-labelledby="sohbet-baslik" onClose={() => setOpen(false)} onClick={(e) => e.target === ref.current && ref.current?.close()}>
         <div className="sohbet p-4">
           <div className="flex items-center justify-between">
             <h2 id="sohbet-baslik" className="text-h3">
-              Masa sohbeti
+              Laf at, ikram et
             </h2>
-            <button type="button" className="btn btn--secondary btn--sm" aria-label="Sohbeti kapat" onClick={() => ref.current?.close()}>
+            <button type="button" className="btn btn--secondary btn--sm" aria-label="Kapat" onClick={() => ref.current?.close()}>
               <IconX />
             </button>
           </div>
-          {open ? body : null}
+          {open ? <LafVeIkram masa={masa} players={players} me={me} groups={groups} say={say} api={api} onSaid={() => ref.current?.close()} /> : null}
         </div>
       </dialog>
+    </>
+  );
+}
+
+function LafVeIkram({ masa, players, me, groups, say, api, onSaid }: { masa: MasaState; players: PublicPlayer[]; me: string; groups: readonly LafGrubu[]; say: Say; api: RoomApi; onSaid?(): void }) {
+  // In the sheet, saying something closes it: the bubble comes up on the table behind.
+  const use: Say = {
+    ...say,
+    say: (id) => {
+      say.say(id);
+      onSaid?.();
+    },
+  };
+  return (
+    <>
+      <ChatLog chat={masa.chat} me={me} />
+      <LafKutusu key={groups[0]?.id} groups={groups} say={use} />
+      <IkramRow masa={masa} players={players} me={me} api={api} />
     </>
   );
 }

@@ -1,5 +1,6 @@
 import { isRecord, readJson, writeJson, type KeyValueStore } from '../lib/storage';
 import type { PlayerId } from '../games/types';
+import { parseMasaState } from './masa';
 import type { HostState } from './types';
 
 const PREFIX = 'kiraathane:host:';
@@ -16,7 +17,9 @@ export class HostStorage {
     const raw = readJson(this.store, PREFIX + code);
     if (!isRecord(raw) || raw.v !== 1 || raw.code !== code || typeof raw.hostId !== 'string') return null;
     if (!Array.isArray(raw.players) || typeof raw.rev !== 'number') return null;
-    return raw as unknown as HostState;
+    if (raw.masa === undefined) return raw as unknown as HostState;
+    const masa = parseMasaState(raw.masa);
+    return masa && ({ ...raw, masa } as unknown as HostState);
   }
 
   /** Returns false if the browser refused the write (storage full). */

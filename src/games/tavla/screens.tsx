@@ -72,20 +72,26 @@ export function TavlaPlayerScreen({ pub, me, players, dispatch, clock }: PlayerS
   // A piece on the bar has to come in first, so it is already in the hand.
   const picked = movable.has(BAR) ? BAR : mine.picked !== null && movable.has(mine.picked) ? mine.picked : null;
   const routes = useMemo(() => (turn && picked !== null ? reach(turn, picked) : new Map<number, Step[]>()), [turn, picked]);
-  const complete = turn !== null && open.length === 0 && groups.length > 0;
 
+  // The piece that ended my turn is still sliding when the table hears of it, so it keeps its landing.
+  const { last } = pub;
+  const ended = !playing && draft.sent && last !== null && last.side === side && last.n === draft.n;
+  const landed = ended ? draft.groups : groups;
+  const base = ended ? last.before : pub.pos;
+  const landedZar = ended ? last.zar : zar;
+  const landedN = ended ? last.n : pub.n;
   const myLanding = useMemo((): Landing | null => {
-    const group = groups.at(-1);
+    const group = landed.at(-1);
     const start = group?.[0]?.[0];
-    if (!group || start === undefined || !zar) return null;
-    const before = playSteps(beginTurn(pub.pos, viewer, zar), groups.slice(0, -1).flat());
+    if (!group || start === undefined || !landedZar) return null;
+    const before = playSteps(beginTurn(base, viewer, landedZar), landed.slice(0, -1).flat());
     if (!before) return null;
     let pos = before.pos;
     let hit = false;
     let to = start;
     for (const step of group) ({ pos, to, hit } = applyStep(pos, viewer, step));
-    return { key: `${pub.n}b${groups.length}`, side: viewer, from: start, to, hit, before: before.pos };
-  }, [groups, zar, pub.pos, pub.n, viewer]);
+    return { key: `${landedN}b${landed.length}`, side: viewer, from: start, to, hit, before: before.pos };
+  }, [landed, landedZar, base, landedN, viewer]);
 
   const tap = (d: number) => {
     if (!playing || mine.sent) return;
@@ -93,12 +99,14 @@ export function TavlaPlayerScreen({ pub, me, players, dispatch, clock }: PlayerS
     const route = routes.get(d === picked && d !== BAR && routes.has(0) ? 0 : d);
     if (route) {
       playTas();
-      setDraft({ n: pub.n, groups: [...groups, route], picked: null, sent: false });
+      const next = [...groups, route];
+      const steps = next.flat();
+      const after = zar ? playSteps(beginTurn(pub.pos, viewer, zar), steps) : null;
+      // Nothing left to play: the turn passes by itself.
+      const sent = after !== null && nextSteps(after).length === 0;
+      setDraft({ n: pub.n, groups: next, picked: null, sent });
+      if (sent) dispatch({ t: 'oyna', steps, v: link(pub.n + 1) });
     } else setDraft({ ...mine, picked: movable.has(d) && picked !== d ? d : null });
-  };
-  const finish = () => {
-    dispatch({ t: 'oyna', steps: groups.flat(), v: link(pub.n + 1) });
-    setDraft({ ...mine, sent: true });
   };
   const undo = () => setDraft({ ...mine, groups: groups.slice(0, -1), picked: null });
   const rollNow = () => {
@@ -128,7 +136,6 @@ export function TavlaPlayerScreen({ pub, me, players, dispatch, clock }: PlayerS
   if (promise.includes(null) && promise.join() !== pub.promise.join()) setPromise(pub.promise);
   const honest = useMemo(() => pub.roll === null || rollIsHonest(promise, pub.link, pub.roll), [promise, pub.link, pub.roll]);
 
-  const last = pub.last;
   const passed = last !== null && last.steps.length === 0 && last.n === pub.roll?.n;
   const mayRoll = side !== null && pub.phase === 'zar' && pub.open[seat(side)] === null && (pub.opening || pub.turn === side) && !replay.busy && pub.result === null;
   const canRoll = mayRoll && link(pub.n) !== null;
@@ -165,8 +172,8 @@ export function TavlaPlayerScreen({ pub, me, players, dispatch, clock }: PlayerS
           : pub.phase === 'oyna'
             ? !playing
               ? `${nameOf(pub.turn)} düşünüyor.`
-              : complete
-                ? 'Hamleni bitir ya da geri al.'
+              : mine.sent
+                ? 'Sıra rakibine geçiyor.'
                 : countAt(turn?.pos ?? pub.pos, viewer, BAR) > 0
                   ? 'Önce kırık pulunu içeri sok.'
                   : routes.has(0)
@@ -195,7 +202,7 @@ export function TavlaPlayerScreen({ pub, me, players, dispatch, clock }: PlayerS
         thrower={thrower}
         throwKey={`r${rolledN}`}
         stamp={stamp}
-        landing={playing ? myLanding : replay.landing}
+        landing={playing || ended ? myLanding : replay.landing}
         picked={picked}
         targets={new Set(routes.keys())}
         movable={movable}
@@ -205,15 +212,6 @@ export function TavlaPlayerScreen({ pub, me, players, dispatch, clock }: PlayerS
           <button type="button" className="btn btn--primary tavla__at" disabled={!canRoll || pressed === pub.n} onClick={rollNow}>
             Zar at
           </button>
-        ) : complete && !mine.sent ? (
-          <span className="tavla__bitir">
-            <button type="button" className="btn masa-btn tavla__at tavla__at--geri" onClick={undo}>
-              Geri al
-            </button>
-            <button type="button" className="btn btn--primary tavla__at" onClick={finish}>
-              Hamleyi bitir
-            </button>
-          </span>
         ) : null}
       </TavlaBoard>
       <p className={`tavla__durum ${honest ? '' : 'tavla__durum--kotu'}`} role="status">
@@ -237,9 +235,6 @@ export function TavlaPlayerScreen({ pub, me, players, dispatch, clock }: PlayerS
             </button>
             <button type="button" className="btn btn--secondary btn--sm" disabled={groups.length === 0 || mine.sent} onClick={undo}>
               Geri al
-            </button>
-            <button type="button" className="btn btn--primary btn--sm tavla__bitir-alt" disabled={!complete || mine.sent} onClick={finish}>
-              Hamleyi bitir
             </button>
           </div>
         )
