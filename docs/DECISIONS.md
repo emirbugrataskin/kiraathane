@@ -125,7 +125,7 @@ Meme Quiplash:
 Roller ve denge:
 
 - **Rol seti masaya göre büyür ("Otomatik"):** 5–6 kişi klasik (Vampir, Doktor, Gözcü, Köylüler). Avcı 7, Sarımsakçı 9, Soytarı 10, Uşak 11, Muhtar 13 kişiden itibaren eklenir. PLAN.md'deki rollere Sarımsakçı (ilk ısırıktan sağ çıkar), Uşak (vampirleri bilen köylü görünümlü yardımcı) ve Muhtar (oyu iki sayılır) eklendi; sahibi "kalabalıkken daha eğlenceli roller" istedi. "Sade" ayarı her masada klasik seti verir.
-- **Vampir sayısı PLAN.md'deki gibi:** 5–7 kişi 1, 8–11 kişi 2, 12–16 kişi 3; 17–20 kişi için 4 eklendi. Ayardan elle 1–4 seçilebilir ama masanın üçte birini geçemez. En fazla 20 oyuncu.
+- **Vampir sayısı PLAN.md'deki gibi:** 5–7 kişi 1, 8–11 kişi 2, 12–16 kişi 3; 17–20 kişi için 4 eklendi. Ayardan elle 1–4 seçilebilir ama masanın üçte birini geçemez: 2 vampir en az 6, 3 vampir 9, 4 vampir 12 kişi ister (2026-12-31'e kadar 6 kişide 2 seçilse de 1 çıkıyordu). Simülasyonda 6 kişide 2 vampirle köy yalnızca %18–21 kazanıyor, bu yüzden otomatik ayar 6 kişide 1 vampirde kaldı. En fazla 20 oyuncu.
 - **Denge gerçek gruplarla denenmedi:** Eşikler ve puanlar masa başı tahminidir. İlk oyunlardan sonra `roles.ts` içindeki `EXTRA_ROLES` ve `autoVampires` ile ayarlanır.
 - **Uşak eşitlik sayımında vampirlerle sayılır,** Gözcü'ye "vampir değil" görünür, vampirler onu tanımaz ve fısıltıyı okuyamaz.
 - **Soytarı asılırsa +1.000 alır ve oyun sürer;** kazanan taraf ayrıca belirlenir.
@@ -156,7 +156,7 @@ Ruhlar kıraathanesi ve gece uğraşları (24 Aralık 2026, sahibinin isteği ve
 - **Ruhlar kıraathanesi:** Ölen, asılan ve vurulan herkes kendi sohbetine geçer (`haunt` eylemi, `seance` durumu). Gece gündüz açıktır, yalnızca ölülere şifreli gider; yaşayanlar ve TV görmez. Avcı son kurşununu atmadan giremez, çünkü içeride roller konuşulur. Kişi başı turda 30 satır, toplam son 60 satır tutulur. Sohbet faz süresine bakmaz: oylar her saniye açılırken gelen satır kaybolmasın.
 - **Gece uğraşları:** Seçimini kilitleyen herkese aynı mini oyun açılır; her gece başka biri gelir (`choreOrder`, oyun başında karılır). Amaç gizlilik: köylü de ekrana dokunur, fal uğraşında klavye de kullanır. Herkes kilitleyince sabah olduğu için geceyi uzatmaz.
 - **Uğraşın sonucu telefondan çıkmaz:** Puan yok, ses yok, host'a mesaj yok. Sabah "Dün gece ne yapıyordun?" kartında görünür. Oynamayana ortalama bir sonuç uydurulur ve kart farkı söylemez; sonuçlar kişiden kişiye değiştiği için karşılaştırarak vampir yakalanmaz.
-- **Perde:** Vampir tek dokunuşla köylününkiyle birebir aynı ekrana geçer (kilitlemediyse bile "Seçimin kilitlendi" yazar), aya dokununca döner. Yeni fısıltı gelirse ayın yanında bir yıldız yanar; gökyüzünde zaten 30 yıldız var.
+- **Perde:** Vampir tek dokunuşla köylününkiyle birebir aynı ekrana geçer (kilitlemediyse bile "Seçimin kilitlendi" yazar), "Seçimime dön" düğmesine ya da aya dokununca döner. Düğme, seçimini kilitleyen herkesin uğraş ekranında var, yani rolü ele vermez; yalnızca ay varken küçük telefonda ay ekranın üstünde kalıyor ve vampir geri dönemiyordu. Yeni fısıltı gelirse ayın yanında bir yıldız yanar; gökyüzünde zaten 30 yıldız var.
 
 Puan ve platform:
 
