@@ -129,9 +129,14 @@ export function autoVampires(players: number): number {
   return players < 8 ? 1 : players < 12 ? 2 : players < 17 ? 3 : 4;
 }
 
-/** Vampires must stay well under a third of the table, or the first night decides the game. */
+/** At most a third of the table: the most a host may choose by hand (6 players can bear 2). */
 export function maxVampires(players: number): number {
-  return Math.max(1, Math.floor((players - 1) / 3));
+  return Math.max(1, Math.floor(players / 3));
+}
+
+/** The smallest table that really gets `vampires` when the host asks for that many. */
+export function playersForVampires(vampires: number): number {
+  return Math.max(MIN_PLAYERS, vampires * 3);
 }
 
 /** The extra roles and the table size each one joins at. */

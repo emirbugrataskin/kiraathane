@@ -13,7 +13,7 @@ import { CHORE_TEXT, choreLine, type ChoreResult } from './chores';
 import { GhostRoom } from './GhostRoom';
 import { WHISPER_MAX, type AwardReason, type Cause, type VkAction, type VkPhase, type VkPrivate, type VkPublic, type NightChore, type VkSettings, type Whisper } from './logic';
 import { dawnLine, hunterAimsLine, hunterShotLine, nightfallLine, verdictLine, winLine } from './narrator';
-import { MAX_PLAYERS, MIN_PLAYERS, ROLES, TEAM_LABEL, castFor, castLine, type Role } from './roles';
+import { MAX_PLAYERS, MIN_PLAYERS, ROLES, TEAM_LABEL, castFor, castLine, maxVampires, playersForVampires, type Role } from './roles';
 import { RoleFace, RoleIcon, RoleTag, Say, Sky, Village, type TimeOfDay } from './scene';
 import { nameOf } from './names';
 import { WhisperLines } from './Whispers';
@@ -442,9 +442,10 @@ function RolesSeat({ pub, priv, me, players, inGame, dispatch }: Pick<SeatProps,
 
 /**
  * The night's chore, the same screen for everyone: behind it a vampire may still be choosing.
- * It says nothing about the role or the pick.
+ * It says nothing about the role or the pick. The way back is on every phone too: the moon does the
+ * same for a vampire, but it scrolls out of sight on a small screen.
  */
-function ChoreSeat({ night, progress, hidden }: { night: NightChore; progress: ReactNode; hidden: boolean }) {
+function ChoreSeat({ night, progress, hidden, onBack }: { night: NightChore; progress: ReactNode; hidden: boolean; onBack(): void }) {
   const { id, at } = night;
   // Every snapshot brings a new `night` object; the game must not notice.
   const report = useCallback((result: ChoreResult) => rememberChore({ id, at }, result), [id, at]);
@@ -456,6 +457,9 @@ function ChoreSeat({ night, progress, hidden }: { night: NightChore; progress: R
   return (
     <div ref={box} className="vk-night-in" hidden={hidden}>
       <div className="flex flex-col gap-4">
+        <button type="button" className="vk-curtain self-end" onClick={onBack}>
+          Seçimime dön
+        </button>
         <ChoreGame id={id} report={report} />
         <div className="flex flex-col gap-1">
           <Locked>Seçimin kilitlendi. Köy uyanana kadar oyalan.</Locked>
@@ -535,6 +539,10 @@ function NightSeat({
     });
   };
 
+  // Everyone else is done with choosing once the pick is locked. A vampire can go back and forth,
+  // so their chore stays mounted behind the choice and keeps its score.
+  const canChore = pub.chore !== null && (locked || priv.role === 'vampir');
+
   const choosing = (
     <>
       <div className="flex flex-col gap-2">
@@ -543,9 +551,9 @@ function NightSeat({
             <RoleIcon role={priv.role} size={20} />
             {info.name}
           </span>
-          {priv.role === 'vampir' && pub.chore ? (
+          {canChore ? (
             <button type="button" className="vk-curtain" onClick={() => onCurtain(true)}>
-              Perdeyi çek
+              {priv.role === 'vampir' ? 'Perdeyi çek' : 'Uğraşa dön'}
             </button>
           ) : null}
         </div>
@@ -553,7 +561,7 @@ function NightSeat({
         <p className="text-small text-muted">
           {priv.sleepy ? 'Tek vampirli köyde Gözcü ilk gece uyur; gözetlemeye yarın gece başlarsın. Şüphen tutarsa sezgi puanı alırsın.' : info.nightHint}
         </p>
-        {priv.role === 'vampir' && pub.chore ? <p className="text-small text-muted">Yanına biri mi geldi? Perdeyi çek: ekranın köylülerinkiyle aynı olur. Geri gelmek için aya dokun.</p> : null}
+        {priv.role === 'vampir' && pub.chore ? <p className="text-small text-muted">Yanına biri mi geldi? Perdeyi çek: ekranın köylülerinkiyle aynı olur. Geri gelmek için “Seçimime dön”e ya da aya dokun.</p> : null}
       </div>
       {priv.role === 'vampir' && priv.mates.some((m) => pub.alive.includes(m)) ? <Den lines={priv.den ?? []} me={me} players={players} dispatch={dispatch} /> : null}
       <People
@@ -585,12 +593,9 @@ function NightSeat({
     </>
   );
   if (!pub.chore) return choosing;
-  // Everyone else is done with choosing once the pick is locked. A vampire can go back and forth,
-  // so their chore stays mounted behind the choice and keeps its score.
-  const canChore = locked || priv.role === 'vampir';
   return (
     <>
-      {canChore ? <ChoreSeat night={pub.chore} progress={progress} hidden={!curtain} /> : null}
+      {canChore ? <ChoreSeat night={pub.chore} progress={progress} hidden={!curtain} onBack={() => onCurtain(false)} /> : null}
       {curtain && canChore ? null : choosing}
     </>
   );
@@ -800,7 +805,8 @@ export function VkPlayerScreen({ pub, priv, me, players, dispatch, clock }: Seat
   const key = `${pub.phase}-${pub.round}`;
   const dead = priv !== null && !priv.alive;
 
-  // The curtain falls by itself when the pick is locked; a vampire may draw and open it at will.
+  // The curtain falls by itself when the pick is locked and can then be opened and drawn at will;
+  // a vampire may do so before locking too.
   const [drawn, setDrawn] = useState<{ round: number; locked: boolean; drawn: boolean } | null>(null);
   const [heard, setHeard] = useState(0);
   const locked = priv?.pick?.locked === true;
@@ -1122,6 +1128,11 @@ export function VkSettingsForm({ value, onChange }: { value: VkSettings; onChang
           onChange={(v) => onChange({ ...value, revealRoles: v === 'on' })}
         />
       </div>
+      {value.vampires > maxVampires(MIN_PLAYERS) ? (
+        <p className="text-small text-muted">
+          {value.vampires} vampir için masada en az {playersForVampires(value.vampires)} kişi olmalı; daha azsa vampir sayısı masaya göre düşer.
+        </p>
+      ) : null}
       <CastPreview settings={value} />
     </div>
   );
@@ -1129,7 +1140,7 @@ export function VkSettingsForm({ value, onChange }: { value: VkSettings; onChang
 
 /** What the chosen settings deal at a few table sizes, so the host knows what they are starting. */
 function CastPreview({ settings }: { settings: VkSettings }) {
-  const sizes = [MIN_PLAYERS, 8, 11, 14, MAX_PLAYERS];
+  const sizes = [MIN_PLAYERS, 6, 8, 11, 14, MAX_PLAYERS];
   return (
     <details className="text-small text-muted">
       <summary className="cursor-pointer font-medium text-ink">Kaç kişiyle hangi roller çıkar?</summary>

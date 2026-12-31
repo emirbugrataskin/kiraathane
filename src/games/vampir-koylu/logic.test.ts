@@ -37,7 +37,7 @@ import {
   type VkState,
 } from './logic';
 import { ALL_LINES, dawnLine, hunterShotLine, verdictLine } from './narrator';
-import { EXTRA_ROLES, MAX_PLAYERS, MIN_PLAYERS, ROLES, autoVampires, castFor, castLine, maxVampires, type Role } from './roles';
+import { EXTRA_ROLES, MAX_PLAYERS, MIN_PLAYERS, ROLES, autoVampires, castFor, castLine, maxVampires, playersForVampires, type Role } from './roles';
 
 const ctx = (now: number, seed = 7) => ({ now, rng: createRng(seed) });
 /** One clock for the whole file: it only ever moves forward, and every game starts at "now". */
@@ -247,8 +247,17 @@ describe('vampir köylü: the cast', () => {
   it('keeps a chosen vampire count within what the table can bear', () => {
     expect(castFor(5, 'auto', 3).filter((r) => r === 'vampir')).toHaveLength(maxVampires(5));
     expect(maxVampires(5)).toBe(1);
+    expect(castFor(6, 'auto', 2).filter((r) => r === 'vampir')).toHaveLength(2);
     expect(castFor(10, 'auto', 3).filter((r) => r === 'vampir')).toHaveLength(3);
     expect(castFor(10, 'auto', 1).filter((r) => r === 'vampir')).toHaveLength(1);
+  });
+
+  it('names the smallest table that gets the chosen count', () => {
+    for (const v of [1, 2, 3, 4]) {
+      const n = playersForVampires(v);
+      expect(castFor(n, 'auto', v).filter((r) => r === 'vampir')).toHaveLength(v);
+      if (n > MIN_PLAYERS) expect(maxVampires(n - 1)).toBeLessThan(v);
+    }
   });
 
   it('describes the cast in a sentence', () => {
